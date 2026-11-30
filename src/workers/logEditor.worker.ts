@@ -1,0 +1,69 @@
+import { buildLineIndex, readLinePage, readSelectedLines, MAX_PAGE_LINES } from '../core/editor/lineIndex';
+import type { LineIndex, EditorLine } from '../core/editor/lineIndex';
+import { buildMatchPage, containsLine, matchDensity, MATCH_PAGE_SIZE, scanMatches } from '../core/editor/relatedIndex';
+import type { NginxProblemId } from '../core/logs/analysis/nginxProblemPatterns';
+import type { EditorRequest, EditorResponse, EditorBlock, ExplorerLine } from '../core/editor/types';
+
+let file: File | undefined;
+let index: LineIndex | undefined;
+let problem: NginxProblemId;
+let base: number[] = [];
+let cached: { key: string; matches: number[] } | undefined;
+const send = (message: EditorResponse) => self.postMessage(message);
+const mark = (row: EditorLine): ExplorerLine => ({ ...row, related: containsLine(base, row.number) });
+function reporter(stage: 'index' | 'matches' | 'search', size: number) {
+  let last = -Infinity;
+  return (bytes: number) => {
+    const now = performance.now();
+    if (now - last >= 50 || bytes === size) { last = now; send({ type: 'progress', stage, bytes }); }
+  };
+}
+
+self.onmessage = async (event: MessageEvent<EditorRequest>) => {
+  const request = event.data;
+  try {
+    if (request.type === 'open') {
+      if (file) throw new Error('Editor session already open');
+      file = request.file;
+      problem = request.problem;
+      index = await buildLineIndex(file, reporter('index', file.size));
+      base = await scanMatches(file, { problem, text: '', level: 'all' }, reporter('matches', file.size));
+      send({ type: 'ready', lineCount: index.lineCount, matchCount: base.length, density: matchDensity(base, index.lineCount) });
+      return;
+    }
+    if (!file || !index) throw new Error('Editor index not ready');
+    if (request.type === 'context') {
+      const lines = await readLinePage(file, index, request.first, request.count);
+      send({ type: 'context', id: request.id, lines: lines.map(mark) });
+      return;
+    }
+    const { query } = request;
+    const filtered = query.mode === 'related' || !!query.text.trim() || query.level !== 'all';
+    let matches: number[] | undefined;
+    if (filtered) {
+      if (query.mode === 'related' && !query.text.trim() && query.level === 'all') matches = base;
+      else {
+        const key = JSON.stringify(query);
+        if (cached?.key !== key) cached = { key, matches: await scanMatches(file, { problem: query.mode === 'related' ? problem : null, text: query.text, level: query.level }, reporter('search', file.size)) };
+        matches = cached.matches;
+      }
+    }
+    const totalItems = matches?.length ?? index.lineCount;
+    const pageSize = filtered ? MATCH_PAGE_SIZE : MAX_PAGE_LINES;
+    const offset = Math.max(0, Math.min(request.offset, Math.max(0, totalItems - 1)));
+    let blocks: EditorBlock[];
+    if (matches) {
+      const layout = buildMatchPage(matches, offset, index.lineCount);
+      const numbers = layout.flatMap((block) => block.kind === 'line' ? [block.number] : []);
+      const rows = await readSelectedLines(file, index, numbers);
+      const byNumber = new Map(rows.map((row) => [row.number, mark(row)]));
+      blocks = layout.map((block): EditorBlock => block.kind === 'gap' ? block : { kind: 'line', row: byNumber.get(block.number)! });
+    } else {
+      const rows = await readLinePage(file, index, offset + 1);
+      blocks = rows.map((row) => ({ kind: 'line', row: mark(row) }));
+    }
+    send({ type: 'page', id: request.id, page: { blocks, offset, totalItems, pageSize, filtered } });
+  } catch (error) {
+    send({ type: 'error', id: request.type === 'open' ? undefined : request.id, message: error instanceof Error ? error.message : String(error) });
+  }
+};

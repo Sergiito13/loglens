@@ -8,6 +8,8 @@ import { DashboardLayout } from '../../components/DashboardLayout';
 
 import { formatFileSize } from '../../../../core/utils/formatFileSize';
 
+import { LogExplorer } from '../../../explorer/LogExplorer';
+
 import { NginxErrorMetrics } from './components/NginxErrorMetrics';
 
 import { NginxErrorTimeline } from './components/NginxErrorTimeline';
@@ -15,7 +17,6 @@ import { NginxErrorTimeline } from './components/NginxErrorTimeline';
 import { NginxSeverityChart } from './components/NginxSeverityChart';
 
 import { NginxFrequentErrors } from './components/NginxFrequentErrors';
-import { NginxProblemConsole } from './components/NginxProblemConsole';
 import type { NginxProblemSummary } from '../../../../core/logs/analysis/nginxProblemPatterns';
 
 import { NginxErrorTable } from './components/NginxErrorTable';
@@ -71,6 +72,18 @@ export function NginxErrorDashboard({ file, result, onNewFile }: DashboardProps)
   /* ========================================================
      RENDER
   ======================================================== */
+
+  if (consoleProblem) {
+    return (
+      <LogExplorer
+        file={file}
+        format={result.detection.name ?? result.format}
+        problem={consoleProblem}
+        totalRecords={result.parsedLines}
+        onBack={() => setConsoleProblem(null)}
+      />
+    );
+  }
 
   return (
     <>
@@ -137,13 +150,6 @@ export function NginxErrorDashboard({ file, result, onNewFile }: DashboardProps)
           onClearSeverityFilters={clearSeverityFilters}
         />
       </DashboardLayout>
-      {consoleProblem && (
-        <NginxProblemConsole
-          result={result}
-          problem={consoleProblem}
-          onBack={() => setConsoleProblem(null)}
-        />
-      )}
     </>
   );
 }
