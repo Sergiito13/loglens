@@ -7,13 +7,17 @@ import { NGINX_PROBLEM_PATTERNS } from '../../core/logs/analysis/nginxProblemPat
 import { formatFileSize } from '../../core/utils/formatFileSize';
 import { LogSyntax } from './components/LogSyntax';
 import { EditorInspector } from './components/EditorInspector';
+import { EditorLoading } from './components/EditorLoading';
+import type { EditorProgressStage } from './components/EditorLoading';
+import { EditorMinimap } from './components/EditorMinimap';
+import type { VisibleLines } from './components/EditorMinimap';
 import './LogExplorer.css';
 
 interface Props { file: File; format: string; problem: NginxProblemSummary; totalRecords: number; onBack: () => void }
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', level: 'all' };
 const CONTEXT_STEP = 80;
-const emptyPage: EditorPage = { blocks: [], offset: 0, totalItems: 0, pageSize: 40, filtered: true };
+const emptyPage: EditorPage = { blocks: [], offset: 0, totalItems: 0, pageSize: 40, filtered: true, queryDensity: null };
 
 function CopyIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>; }
 
@@ -27,7 +31,7 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
   const [total, setTotal] = useState<number | null>(null);
   const [matchCount, setMatchCount] = useState<number | null>(null);
   const [density, setDensity] = useState<number[]>([]);
-  const [progress, setProgress] = useState({ stage: 'index', percent: 0 });
+  const [progress, setProgress] = useState<{ stage: EditorProgressStage; percent: number }>({ stage: 'index', percent: 0 });
   const [page, setPage] = useState<EditorPage>(emptyPage);
   const [query, setQuery] = useState<EditorQuery>(initialQuery);
   const [search, setSearch] = useState('');
@@ -38,6 +42,7 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
   const [selected, setSelected] = useState<ExplorerLine | null>(null);
   const [notice, setNotice] = useState('');
   const [inspector, setInspector] = useState(true);
+  const [visible, setVisible] = useState<VisibleLines | null>(null);
   const [gaps, setGaps] = useState<Record<string, ExplorerLine[]>>({});
   const name = NGINX_PROBLEM_PATTERNS.find((item) => item.id === problem.id)?.label ?? problem.id;
   const count = matchCount ?? problem.count;
@@ -64,6 +69,7 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
           setProgress({ stage: message.stage, percent: file.size ? Math.floor(message.bytes / file.size * 100) : 100 });
         } else if (message.type === 'ready') {
           setTotal(message.lineCount); setMatchCount(message.matchCount); setDensity(message.density);
+          setProgress({ stage: 'page', percent: 0 });
           const request: EditorRequest = { type: 'page', id: ++requestId.current, query: initialQuery, offset: 0 };
           instance?.postMessage(request);
         } else if (message.type === 'page' && message.id === requestId.current) {
@@ -86,6 +92,37 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
     return () => { instance?.terminate(); worker.current = null; };
   }, [file, problem.id]);
 
+  // Measure only rows physically intersecting the current viewport, not the whole page.
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    let frame = 0;
+    const measure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = element.getBoundingClientRect();
+        let first = Infinity;
+        let last = 0;
+        for (const row of Array.from(element.querySelectorAll<HTMLElement>('[data-editor-line]'))) {
+          const bounds = row.getBoundingClientRect();
+          if (bounds.bottom <= rect.top || bounds.top >= rect.bottom) continue;
+          const line = Number(row.dataset.editorLine);
+          first = Math.min(first, line);
+          last = Math.max(last, line);
+        }
+        setVisible((previous) => {
+          const next = last > 0 ? { first, last } : null;
+          return previous?.first === next?.first && previous?.last === next?.last ? previous : next;
+        });
+      });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    element.addEventListener('scroll', measure, { passive: true });
+    measure();
+    return () => { observer.disconnect(); element.removeEventListener('scroll', measure); cancelAnimationFrame(frame); };
+  }, [page, gaps, wrap, busy, inspector]);
+
   const navigate = (next: EditorQuery, offset = 0) => {
     if (!worker.current || total === null || busy) return;
     setQuery(next); setBusy(true); setError(''); setNotice('');
@@ -105,7 +142,7 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
     if (gaps[key] && !more) { setGaps((old) => { const next = { ...old }; delete next[key]; return next; }); return; }
     const start = first + (gaps[key]?.length ?? 0);
     if (start > last) return;
-    pendingGap.current = key; setBusy(true); setError(''); setProgress({ stage: 'page', percent: 0 });
+    pendingGap.current = key; setBusy(true); setError(''); setProgress({ stage: 'context', percent: 0 });
     const request: EditorRequest = { type: 'context', id: ++requestId.current, first: start, count: Math.min(CONTEXT_STEP, last - start + 1) };
     worker.current.postMessage(request);
   };
@@ -121,15 +158,12 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
     const a = document.createElement('a'); a.href = url; a.download = `${file.name}.pagina.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     setNotice('Registros visibles exportados.');
   };
-  const renderLine = (row: ExplorerLine) => <div key={row.number} className={`ll-editor__row${row.related ? ' ll-editor__row--match' : ''}${selected?.number === row.number ? ' ll-editor__row--selected' : ''}`}>
+  const renderLine = (row: ExplorerLine) => <div key={row.number} data-editor-line={row.number} className={`ll-editor__row${row.related ? ' ll-editor__row--match' : ''}${selected?.number === row.number ? ' ll-editor__row--selected' : ''}`}>
     <button className="ll-editor__gutter" type="button" aria-label={`Seleccionar línea ${row.number}`} aria-pressed={selected?.number === row.number} onClick={() => { setSelected(row); setInspector(true); }}>{row.number}</button>
     <code onClick={() => { setSelected(row); setInspector(true); }}><LogSyntax text={row.text || ' '} problem={row.related ? problem.id : undefined} query={query.text}/>{row.truncated && <span className="ll-editor__truncated"> [vista parcial]</span>}</code>
     <button className="ll-editor__copy" type="button" disabled={row.truncated} title="Copiar registro" aria-label={`Copiar línea ${row.number}`} onClick={() => void copy(row)}><CopyIcon /></button>
   </div>;
-  const firstBlock = page.blocks[0];
-  const currentLine = selected?.number ?? (firstBlock?.kind === 'line' ? firstBlock.row.number : firstBlock?.first) ?? 1;
-  const maxDensity = Math.max(1, ...density);
-  const activeBin = Math.min(density.length - 1, Math.floor((currentLine - 1) / Math.max(1, total ?? 1) * density.length));
+  const loading = busy && !error && progress.stage !== 'context';
   const firstItem = page.totalItems ? page.offset + 1 : 0;
   const lastItem = Math.min(page.totalItems, page.offset + page.pageSize);
   const label = page.filtered ? 'coincidencias' : 'líneas';
@@ -152,20 +186,20 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
             <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
             <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportPage}>Exportar página</button>
           </div>
-          <div className="ll-editor__scope"><span>{query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : 'Cargando…') : `${nf.format(page.totalItems)} ${label} · archivo completo`}</span></div>
+          <div className="ll-editor__scope"><span>{query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : `${nf.format(page.totalItems)} ${label} · archivo completo`}</span></div>
           <div className={`ll-editor__viewport${wrap ? ' ll-editor__viewport--wrap' : ''}`} ref={viewport} tabIndex={0} aria-label="Registros originales" aria-busy={busy}>
             {error && <div role="alert" className="ll-editor__message">{error}</div>}
-            {total === null && !error && <div className="ll-editor__message" role="status">Preparando el archivo localmente…<progress max={100} value={progress.percent}/></div>}
+            {loading && <EditorLoading stage={progress.stage} percent={progress.percent} fileName={file.name} fileSize={formatFileSize(file.size)} />}
             {!busy && total !== null && !page.totalItems && !error && <div className="ll-editor__message">No se encontraron registros para esta consulta.</div>}
-            {page.blocks.map((block) => {
+            {!loading && page.blocks.map((block) => {
               if (block.kind === 'line') return renderLine(block.row);
               const key = `${block.first}-${block.last}`; const opened = gaps[key]; const length = block.last - block.first + 1;
               return <div key={key} className="ll-editor__fold"><button type="button" className="ll-editor__fold-button" disabled={busy} aria-expanded={!!opened} onClick={() => toggleGap(block.first, block.last)}><span aria-hidden="true">{opened ? '⌄' : '›'}</span><span>{opened ? 'Ocultar' : 'Mostrar'} líneas {nf.format(block.first)}–{nf.format(block.last)} <small>({nf.format(length)} {length === 1 ? 'línea' : 'líneas'})</small></span></button>{opened?.map(renderLine)}{opened && opened.length < length && <button className="ll-editor__more" type="button" disabled={busy} onClick={() => toggleGap(block.first, block.last, true)}>Mostrar {nf.format(Math.min(CONTEXT_STEP, length - opened.length))} más · {nf.format(length - opened.length)} pendientes</button>}</div>;
             })}
           </div>
-          <div className="ll-editor__pager"><span>{nf.format(firstItem)}–{nf.format(lastItem)} de {nf.format(page.totalItems)} {label}</span><div><button type="button" disabled={disabled || page.offset === 0} onClick={() => navigate(query, 0)}>Primera</button><button type="button" disabled={disabled || page.offset === 0} onClick={() => navigate(query, Math.max(0, page.offset - page.pageSize))}>Anterior</button><button type="button" disabled={disabled || lastItem >= page.totalItems} onClick={() => navigate(query, page.offset + page.pageSize)}>Siguiente</button><button type="button" disabled={disabled || lastItem >= page.totalItems} onClick={() => navigate(query, Math.floor((page.totalItems - 1) / page.pageSize) * page.pageSize)}>Última</button></div></div>
+          <div className="ll-editor__pager"><span>{loading ? 'Preparando registros…' : `${nf.format(firstItem)}–${nf.format(lastItem)} de ${nf.format(page.totalItems)} ${label}`}</span><div><button type="button" disabled={disabled || page.offset === 0} onClick={() => navigate(query, 0)}>Primera</button><button type="button" disabled={disabled || page.offset === 0} onClick={() => navigate(query, Math.max(0, page.offset - page.pageSize))}>Anterior</button><button type="button" disabled={disabled || lastItem >= page.totalItems} onClick={() => navigate(query, page.offset + page.pageSize)}>Siguiente</button><button type="button" disabled={disabled || lastItem >= page.totalItems} onClick={() => navigate(query, Math.floor((page.totalItems - 1) / page.pageSize) * page.pageSize)}>Última</button></div></div>
         </main>
-        {inspector && <div className="ll-editor__side"><EditorInspector row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => setInspector(false)} onSearch={(text) => { if (!disabled) findAll(text); }}/><aside className="ll-editor__minimap" aria-label="Distribución del problema por posición en el archivo"><span>Mapa</span><div>{density.map((value, i) => <button key={i} type="button" disabled={disabled} className={activeBin === i ? 'is-active' : ''} title={`${nf.format(value)} coincidencias · desde línea ${nf.format(Math.floor(i * (total ?? 0) / density.length) + 1)}`} aria-label={`Ir al tramo ${i + 1}, ${value} coincidencias`} onClick={() => jump(Math.floor(i * (total ?? 0) / density.length) + 1)}><i style={{ width: `${value ? Math.max(8, value / maxDensity * 100) : 5}%`, opacity: value ? 0.9 : 0.25 }}/></button>)}</div></aside></div>}
+        {inspector && <div className="ll-editor__side"><EditorInspector row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => setInspector(false)} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} onJump={jump}/></div>}
       </div>
       <footer className="ll-editor__status"><span>UTF-8 · {format} · {selected ? `Ln ${nf.format(selected.number)}` : 'Sin selección'}</span><span className="ll-editor__status-count">{nf.format(count)} coincidencias ({percentage})</span><span role="status">{notice}</span><span>Lectura local · Ajuste {wrap ? 'activo' : 'inactivo'}</span></footer>
     </div>

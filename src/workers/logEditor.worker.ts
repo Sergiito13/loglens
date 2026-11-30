@@ -8,7 +8,7 @@ let file: File | undefined;
 let index: LineIndex | undefined;
 let problem: NginxProblemId;
 let base: number[] = [];
-let cached: { key: string; matches: number[] } | undefined;
+let cached: { key: string; matches: number[]; density: number[] } | undefined;
 const send = (message: EditorResponse) => self.postMessage(message);
 const mark = (row: EditorLine): ExplorerLine => ({ ...row, related: containsLine(base, row.number) });
 function reporter(stage: 'index' | 'matches' | 'search', size: number) {
@@ -28,7 +28,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       problem = request.problem;
       index = await buildLineIndex(file, reporter('index', file.size));
       base = await scanMatches(file, { problem, text: '', level: 'all' }, reporter('matches', file.size));
-      send({ type: 'ready', lineCount: index.lineCount, matchCount: base.length, density: matchDensity(base, index.lineCount) });
+      send({ type: 'ready', lineCount: index.lineCount, matchCount: base.length, density: matchDensity(base, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) });
       return;
     }
     if (!file || !index) throw new Error('Editor index not ready');
@@ -40,12 +40,17 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
     const { query } = request;
     const filtered = query.mode === 'related' || !!query.text.trim() || query.level !== 'all';
     let matches: number[] | undefined;
+    let queryDensity: number[] | null = null;
     if (filtered) {
       if (query.mode === 'related' && !query.text.trim() && query.level === 'all') matches = base;
       else {
         const key = JSON.stringify(query);
-        if (cached?.key !== key) cached = { key, matches: await scanMatches(file, { problem: query.mode === 'related' ? problem : null, text: query.text, level: query.level }, reporter('search', file.size)) };
+        if (cached?.key !== key) {
+          const found = await scanMatches(file, { problem: query.mode === 'related' ? problem : null, text: query.text, level: query.level }, reporter('search', file.size));
+          cached = { key, matches: found, density: matchDensity(found, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) };
+        }
         matches = cached.matches;
+        queryDensity = cached.density;
       }
     }
     const totalItems = matches?.length ?? index.lineCount;
@@ -62,7 +67,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       const rows = await readLinePage(file, index, offset + 1);
       blocks = rows.map((row) => ({ kind: 'line', row: mark(row) }));
     }
-    send({ type: 'page', id: request.id, page: { blocks, offset, totalItems, pageSize, filtered } });
+    send({ type: 'page', id: request.id, page: { blocks, offset, totalItems, pageSize, filtered, queryDensity } });
   } catch (error) {
     send({ type: 'error', id: request.type === 'open' ? undefined : request.id, message: error instanceof Error ? error.message : String(error) });
   }
