@@ -22,7 +22,6 @@ export function EditorLoading({ stage, percent, fileName, fileSize }: Props) {
   return (
     <div className="ll-editor__loading">
       <div className="ll-editor__loading-inner">
-        <div className="ll-editor__loading-symbol"><img src="/LogLens_loglens-symbol.svg" alt="" /></div>
         <div className="ll-editor__loading-step">{detail.step}</div>
         <h2>{detail.title}</h2>
         <p>{detail.description}</p>

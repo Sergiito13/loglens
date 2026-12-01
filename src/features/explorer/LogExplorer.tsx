@@ -174,8 +174,22 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
   }} aria-label="LogLens Editor">
     <AmbientBackground />
     <div className="ll-editor__shell">
-      <header className="ll-editor__header"><div className="ll-editor__identity"><button type="button" onClick={onBack}>← Dashboard</button><span className="ll-editor__separator"/><img src="/LogLens_loglens-symbol.svg" alt=""/><strong>LogLens Editor</strong></div><span className="ll-editor__badge">SOLO LECTURA · LOCAL</span></header>
-      <div className="ll-editor__file"><div className="ll-editor__filename"><span className="ll-editor__file-icon" aria-hidden="true">▤</span><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div><div className="ll-editor__summary"><div><small>Problema seleccionado</small><strong className="ll-editor__problem">{name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{nf.format(count)}</strong></div><div><small>De registros válidos</small><strong>{percentage}</strong></div></div></div>
+      <header className="ll-editor__header">
+        <div className="ll-editor__identity">
+          <img src="/LogLens_loglens-horizontal.svg" alt="LogLens" />
+          <span className="ll-editor__title-pill">Explorador de registros</span>
+        </div>
+        <div className="ll-editor__header-actions">
+          <span className="ll-editor__badge">SOLO LECTURA · LOCAL</span>
+          <button type="button" className="ll-editor__back" onClick={onBack}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m12 6-6 6 6 6M6 12h14" />
+            </svg>
+            Volver al dashboard
+          </button>
+        </div>
+      </header>
+      <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div><div className="ll-editor__summary"><div><small>Problema seleccionado</small><strong className="ll-editor__problem">{name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{nf.format(count)}</strong></div><div><small>De registros válidos</small><strong>{percentage}</strong></div></div></div>
       <div className={`ll-editor__layout${inspector ? '' : ' ll-editor__layout--wide'}`}>
         <main className="ll-editor__workspace">
           <div className="ll-editor__tabs"><button type="button" aria-pressed={query.mode === 'related'} disabled={disabled} onClick={() => { setSearch(''); navigate(initialQuery); }}>Registros relacionados</button><button type="button" aria-pressed={query.mode === 'all'} disabled={disabled} onClick={() => { setSearch(''); navigate({ mode: 'all', text: '', level: 'all' }); }}>Archivo completo</button>{!inspector && <button className="ll-editor__show-inspector" type="button" onClick={() => setInspector(true)}>Mostrar inspector</button>}</div>
