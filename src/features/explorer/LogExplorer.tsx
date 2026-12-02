@@ -213,7 +213,12 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
           </div>
           <div className="ll-editor__pager"><span>{loading ? 'Preparando registros…' : `${nf.format(firstItem)}–${nf.format(lastItem)} de ${nf.format(page.totalItems)} ${label}`}</span><div><button type="button" disabled={disabled || page.offset === 0} onClick={() => navigate(query, 0)}>Primera</button><button type="button" disabled={disabled || page.offset === 0} onClick={() => navigate(query, Math.max(0, page.offset - page.pageSize))}>Anterior</button><button type="button" disabled={disabled || lastItem >= page.totalItems} onClick={() => navigate(query, page.offset + page.pageSize)}>Siguiente</button><button type="button" disabled={disabled || lastItem >= page.totalItems} onClick={() => navigate(query, Math.floor((page.totalItems - 1) / page.pageSize) * page.pageSize)}>Última</button></div></div>
         </main>
-        {inspector && <div className="ll-editor__side"><EditorInspector row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => setInspector(false)} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} onJump={jump}/></div>}
+        {inspector && <div className="ll-editor__side"><EditorInspector row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => setInspector(false)} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} page={loading ? emptyPage : page} gaps={gaps} onJump={jump} onSelect={(row) => {
+          if (disabled) return;
+          setSelected(row);
+          const element = viewport.current?.querySelector<HTMLElement>(`[data-editor-line="${row.number}"]`);
+          element?.scrollIntoView({ block: 'center', inline: 'nearest' });
+        }}/></div>}
       </div>
       <footer className="ll-editor__status"><span>UTF-8 · {format} · {selected ? `Ln ${nf.format(selected.number)}` : 'Sin selección'}</span><span className="ll-editor__status-count">{nf.format(count)} coincidencias ({percentage})</span><span role="status">{notice}</span><span>Lectura local · Ajuste {wrap ? 'activo' : 'inactivo'}</span></footer>
     </div>
