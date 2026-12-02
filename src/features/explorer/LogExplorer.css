@@ -273,3 +273,59 @@
 }
 .ll-editor__window-status { min-height: 42px; }
 .ll-editor__stream-label { color: #c3a9ed; white-space: nowrap; }
+
+/* The vertical track uses logical result positions, not an enormous DOM height. */
+.ll-editor__scroll-area {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.ll-editor__scroll-area > .ll-editor__viewport { min-width: 0; }
+@supports selector(::-webkit-scrollbar) {
+  .ll-editor .ll-editor__scroll-area--global > .ll-editor__viewport::-webkit-scrollbar { width: 0; height: 9px; }
+}
+@supports not selector(::-webkit-scrollbar) {
+  /* Keep the native horizontal scrollbar when text wrapping is disabled. */
+  .ll-editor .ll-editor__scroll-area--global > .ll-editor__viewport--wrap { scrollbar-width: none; }
+}
+.ll-editor__global-scroll {
+  position: relative;
+  flex: 0 0 14px;
+  background: rgba(13, 17, 38, .68);
+  border-left: 1px solid rgba(136,115,190,.18);
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+  z-index: 3;
+}
+.ll-editor__global-travel { position: absolute; inset: 13px 0; pointer-events: none; }
+.ll-editor__global-thumb {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 24px;
+  border-radius: 6px;
+  background: #72518e;
+  transform: translateY(-50%);
+  transition: background 150ms ease;
+}
+.ll-editor__global-scroll:hover .ll-editor__global-thumb,
+.ll-editor__global-scroll.is-dragging .ll-editor__global-thumb,
+.ll-editor__global-scroll:focus-visible .ll-editor__global-thumb { background: #b582dc; }
+.ll-editor__global-scroll:focus-visible { outline: 1px solid #d5a5f2; outline-offset: -1px; }
+.ll-editor__global-scroll[aria-disabled='true'] { opacity: .35; cursor: default; }
+.ll-editor__global-tooltip {
+  position: absolute;
+  right: 17px;
+  padding: 6px 9px;
+  border: 1px solid rgba(183,125,236,.45);
+  border-radius: 6px;
+  background: #17182e;
+  color: #e9dcff;
+  white-space: nowrap;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+}
