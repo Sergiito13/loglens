@@ -255,3 +255,21 @@
 .ll-editor__map-range { text-align: center; color: var(--ll-editor-muted); font-size: 9px; padding-top: 5px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .ll-editor__map-empty { color: var(--ll-editor-muted); text-align: center; font-size: 10px; padding-top: 12px; }
 .ll-editor__map-legend .is-normal { background: rgba(152,163,205,.45); }
+
+/* Continuous bounded window: manual anchoring prevents browser double compensation. */
+.ll-editor__viewport { overflow-anchor: none; }
+.ll-editor .ll-editor__stream-edge {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 0;
+  background: rgba(25, 29, 59, .54);
+  color: #bfb0df;
+  font-size: 11px;
+  white-space: normal;
+  text-align: center;
+}
+.ll-editor__window-status { min-height: 42px; }
+.ll-editor__stream-label { color: #c3a9ed; white-space: nowrap; }

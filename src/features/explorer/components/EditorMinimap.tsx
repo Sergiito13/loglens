@@ -30,7 +30,7 @@ export function EditorMinimap({ density, queryDensity, total, selected, visible,
     <aside className="ll-editor__minimap" aria-label="Mapa de registros">
       <span className="ll-editor__map-heading">Mapa</span>
       <div className="ll-editor__map-modes" role="group" aria-label="Escala del mapa">
-        <button type="button" aria-pressed={mode === 'detail'} onClick={() => setMode('detail')} title="Líneas cargadas de la página actual">Vista</button>
+        <button type="button" aria-pressed={mode === 'detail'} onClick={() => setMode('detail')} title="Líneas cargadas del tramo actual">Vista</button>
         <button type="button" aria-pressed={mode === 'global'} onClick={() => setMode('global')} title="Distribución en todo el archivo">Todo</button>
       </div>
       <div className="ll-editor__map-caption" title={mode === 'detail' ? 'Cada marca representa una línea cargada, no las líneas plegadas' : 'Cada marca representa un tramo del archivo completo'}>

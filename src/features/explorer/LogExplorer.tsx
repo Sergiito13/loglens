@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AmbientBackground } from '../../components/ui/AmbientBackground';
 import type { EditorRequest, EditorResponse, EditorPage, EditorQuery, ExplorerLine } from '../../core/editor/types';
 import type { NginxProblemSummary } from '../../core/logs/analysis/nginxProblemPatterns';
 import { NGINX_PROBLEM_PATTERNS } from '../../core/logs/analysis/nginxProblemPatterns';
 import { formatFileSize } from '../../core/utils/formatFileSize';
+import { MAX_PAGE_LINES } from '../../core/editor/lineIndex';
+import { adjacentOffset, combineWindow, extendWindow, remainingContext, retainWindowContext } from '../../core/editor/scrollWindow';
+import type { WindowDirection } from '../../core/editor/scrollWindow';
 import { LogSyntax } from './components/LogSyntax';
 import { EditorInspector } from './components/EditorInspector';
 import { EditorLoading } from './components/EditorLoading';
@@ -17,6 +20,16 @@ interface Props { file: File; format: string; problem: NginxProblemSummary; tota
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', level: 'all' };
 const CONTEXT_STEP = 80;
+const PREFETCH_DISTANCE = 160;
+type ScrollAction = { kind: 'anchor'; key: string; top: number } | { kind: 'reset'; line?: number; end?: boolean };
+
+function captureAnchor(element: HTMLDivElement | null): ScrollAction | null {
+  if (!element) return null;
+  const top = element.getBoundingClientRect().top;
+  const anchor = Array.from(element.querySelectorAll<HTMLElement>('[data-editor-anchor]'))
+    .find((row) => row.getBoundingClientRect().bottom > top);
+  return anchor ? { kind: 'anchor', key: anchor.dataset.editorAnchor!, top: anchor.getBoundingClientRect().top - top } : null;
+}
 const emptyPage: EditorPage = { blocks: [], offset: 0, totalItems: 0, pageSize: 40, filtered: true, queryDensity: null };
 
 function CopyIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>; }
@@ -28,6 +41,13 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
   const worker = useRef<Worker | null>(null);
   const requestId = useRef(0);
   const pendingGap = useRef<string | null>(null);
+  const windowPages = useRef<EditorPage[]>([]);
+  const pendingWindow = useRef<WindowDirection | null>(null);
+  const pendingNavigation = useRef(true);
+  const scrollAction = useRef<ScrollAction | null>(null);
+  const nextSelection = useRef<{ line?: number; end?: boolean }>({});
+  const lastScroll = useRef(0);
+  const [streaming, setStreaming] = useState(false);
   const [total, setTotal] = useState<number | null>(null);
   const [matchCount, setMatchCount] = useState<number | null>(null);
   const [density, setDensity] = useState<number[]>([]);
@@ -59,7 +79,19 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
 
   useEffect(() => {
     let instance: Worker | undefined;
-    const fail = (message: string) => { setError(message); setBusy(false); if (pendingGap.current === null) { setPage(emptyPage); setSelected(null); setGaps({}); } pendingGap.current = null; };
+    pendingNavigation.current = true;
+    const fail = (message: string) => {
+      if (pendingWindow.current) {
+        pendingWindow.current = null;
+        setStreaming(false);
+        setNotice(`No se pudo ampliar el tramo: ${message}`);
+        return;
+      }
+      pendingNavigation.current = false;
+      setError(message); setBusy(false);
+      if (pendingGap.current === null) { windowPages.current = []; setPage(emptyPage); setSelected(null); setGaps({}); }
+      pendingGap.current = null;
+    };
     try {
       instance = new Worker(new URL('../../workers/logEditor.worker.ts', import.meta.url), { type: 'module' });
       worker.current = instance;
@@ -73,10 +105,31 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
           const request: EditorRequest = { type: 'page', id: ++requestId.current, query: initialQuery, offset: 0 };
           instance?.postMessage(request);
         } else if (message.type === 'page' && message.id === requestId.current) {
-          setPage(message.page); setBusy(false); setGaps({});
-          const firstLine = message.page.blocks.find((block) => block.kind === 'line');
-          setSelected(firstLine?.kind === 'line' ? firstLine.row : null);
-          viewport.current?.scrollTo({ top: 0, left: 0 });
+          const direction = pendingWindow.current;
+          if (direction) {
+            try {
+              const next = extendWindow(windowPages.current, message.page, direction);
+              const combined = combineWindow(next);
+              scrollAction.current = captureAnchor(viewport.current);
+              windowPages.current = next;
+              setPage(combined);
+              setGaps((old) => retainWindowContext(combined, old));
+              pendingWindow.current = null;
+              setStreaming(false);
+            } catch (cause) { fail(cause instanceof Error ? cause.message : String(cause)); }
+          } else {
+            pendingNavigation.current = false;
+            windowPages.current = [message.page];
+            setPage(combineWindow(windowPages.current)); setBusy(false); setGaps({});
+            const { line, end } = nextSelection.current;
+            nextSelection.current = {};
+            const blocks = message.page.blocks;
+            const firstLine = line !== undefined
+              ? blocks.find((block) => block.kind === 'line' && block.row.number === line)
+              : end ? blocks.findLast((block) => block.kind === 'line') : blocks.find((block) => block.kind === 'line');
+            setSelected(firstLine?.kind === 'line' ? firstLine.row : null);
+            scrollAction.current = { kind: 'reset', line, end };
+          }
         } else if (message.type === 'context' && message.id === requestId.current) {
           const key = pendingGap.current;
           pendingGap.current = null;
@@ -92,7 +145,27 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
     return () => { instance?.terminate(); worker.current = null; };
   }, [file, problem.id]);
 
-  // Measure only rows physically intersecting the current viewport, not the whole page.
+  // Compensate for inserted/evicted blocks using actual DOM heights, including wrapped lines.
+  useLayoutEffect(() => {
+    const element = viewport.current;
+    const action = scrollAction.current;
+    if (!element || !action) return;
+    scrollAction.current = null;
+    if (action.kind === 'anchor') {
+      const row = Array.from(element.querySelectorAll<HTMLElement>('[data-editor-anchor]'))
+        .find((item) => item.dataset.editorAnchor === action.key);
+      if (row) element.scrollTop += row.getBoundingClientRect().top - element.getBoundingClientRect().top - action.top;
+    } else {
+      element.scrollTo({ top: action.end ? element.scrollHeight : 0, left: 0 });
+      if (action.line !== undefined) {
+        const row = element.querySelector<HTMLElement>(`[data-editor-line="${action.line}"]`);
+        if (row) element.scrollTop += row.getBoundingClientRect().top - element.getBoundingClientRect().top;
+      }
+    }
+    lastScroll.current = element.scrollTop;
+  }, [page, gaps]);
+
+  // Measure only rows physically intersecting the current viewport, not the whole window.
   useEffect(() => {
     const element = viewport.current;
     if (!element) return;
@@ -123,8 +196,11 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
     return () => { observer.disconnect(); element.removeEventListener('scroll', measure); cancelAnimationFrame(frame); };
   }, [page, gaps, wrap, busy, inspector]);
 
-  const navigate = (next: EditorQuery, offset = 0) => {
-    if (!worker.current || total === null || busy) return;
+  const navigate = (next: EditorQuery, offset = 0, selection: { line?: number; end?: boolean } = {}) => {
+    if (!worker.current || total === null || busy || pendingNavigation.current || pendingWindow.current || pendingGap.current || scrollAction.current) return;
+    pendingNavigation.current = true;
+    nextSelection.current = selection;
+    scrollAction.current = null;
     setQuery(next); setBusy(true); setError(''); setNotice('');
     setProgress({ stage: 'page', percent: 0 });
     const request: EditorRequest = { type: 'page', id: ++requestId.current, query: next, offset };
@@ -132,18 +208,36 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
   };
   const jump = (line: number) => {
     if (total === null || !Number.isSafeInteger(line) || line < 1 || line > total) { setNotice('Introduce un número de línea válido.'); return; }
-    setSearch(''); navigate({ mode: 'all', text: '', level: 'all' }, line - 1);
+    setSearch(''); navigate({ mode: 'all', text: '', level: 'all' }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
   };
   const goTo = (event: FormEvent) => { event.preventDefault(); jump(Number(target)); };
+  const requestWindow = (direction: WindowDirection) => {
+    if (!worker.current || total === null || busy || pendingNavigation.current || pendingWindow.current || pendingGap.current || scrollAction.current) return;
+    const offset = adjacentOffset(windowPages.current, direction);
+    if (offset === null) return;
+    pendingWindow.current = direction;
+    setStreaming(true); setNotice('');
+    const request: EditorRequest = { type: 'page', id: ++requestId.current, query, offset };
+    worker.current.postMessage(request);
+  };
+  const handleScroll = (element: HTMLDivElement) => {
+    const top = element.scrollTop;
+    const delta = top - lastScroll.current;
+    lastScroll.current = top;
+    if (delta > 0 && element.scrollHeight - element.clientHeight - top <= PREFETCH_DISTANCE) requestWindow('next');
+    else if (delta < 0 && top <= PREFETCH_DISTANCE) requestWindow('previous');
+  };
   const findAll = (text: string) => { setSearch(text); navigate({ mode: 'all', text, level: 'all' }); };
   const toggleGap = (first: number, last: number, more = false) => {
-    if (!worker.current || busy) return;
+    if (!worker.current || busy || pendingNavigation.current || pendingWindow.current || pendingGap.current || scrollAction.current) return;
     const key = `${first}-${last}`;
     if (gaps[key] && !more) { setGaps((old) => { const next = { ...old }; delete next[key]; return next; }); return; }
     const start = first + (gaps[key]?.length ?? 0);
+    const available = remainingContext(gaps);
     if (start > last) return;
+    if (!available) { setNotice('Límite de contexto del tramo. Cierra otro bloque o abre el archivo completo.'); return; }
     pendingGap.current = key; setBusy(true); setError(''); setProgress({ stage: 'context', percent: 0 });
-    const request: EditorRequest = { type: 'context', id: ++requestId.current, first: start, count: Math.min(CONTEXT_STEP, last - start + 1) };
+    const request: EditorRequest = { type: 'context', id: ++requestId.current, first: start, count: Math.min(CONTEXT_STEP, last - start + 1, available) };
     worker.current.postMessage(request);
   };
   const copy = async (row: ExplorerLine) => {
@@ -151,14 +245,14 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
     try { await navigator.clipboard.writeText(row.text); setNotice(`Línea ${nf.format(row.number)} copiada.`); }
     catch { setNotice('No se pudo acceder al portapapeles.'); }
   };
-  const exportPage = () => {
+  const exportWindow = () => {
     const rows = page.blocks.flatMap((block) => block.kind === 'line' ? [block.row] : (gaps[`${block.first}-${block.last}`] ?? []));
-    if (!rows.length || rows.some((row) => row.truncated)) { setNotice('No se puede exportar una página vacía o con líneas parciales.'); return; }
+    if (!rows.length || rows.some((row) => row.truncated)) { setNotice('No se puede exportar un tramo vacío o con líneas parciales.'); return; }
     const url = URL.createObjectURL(new Blob([rows.map((row) => row.text).join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
-    const a = document.createElement('a'); a.href = url; a.download = `${file.name}.pagina.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNotice('Registros visibles exportados.');
+    const a = document.createElement('a'); a.href = url; a.download = `${file.name}.tramo.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setNotice('Registros cargados exportados.');
   };
-  const renderLine = (row: ExplorerLine) => <div key={row.number} data-editor-line={row.number} className={`ll-editor__row${row.related ? ' ll-editor__row--match' : ''}${selected?.number === row.number ? ' ll-editor__row--selected' : ''}`}>
+  const renderLine = (row: ExplorerLine) => <div key={row.number} data-editor-line={row.number} data-editor-anchor={`line-${row.number}`} className={`ll-editor__row${row.related ? ' ll-editor__row--match' : ''}${selected?.number === row.number ? ' ll-editor__row--selected' : ''}`}>
     <button className="ll-editor__gutter" type="button" aria-label={`Seleccionar línea ${row.number}`} aria-pressed={selected?.number === row.number} onClick={() => { setSelected(row); setInspector(true); }}>{row.number}</button>
     <code onClick={() => { setSelected(row); setInspector(true); }}><LogSyntax text={row.text || ' '} problem={row.related ? problem.id : undefined} query={query.text}/>{row.truncated && <span className="ll-editor__truncated"> [vista parcial]</span>}</code>
     <button className="ll-editor__copy" type="button" disabled={row.truncated} title="Copiar registro" aria-label={`Copiar línea ${row.number}`} onClick={() => void copy(row)}><CopyIcon /></button>
@@ -167,7 +261,10 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
   const firstItem = page.totalItems ? page.offset + 1 : 0;
   const lastItem = Math.min(page.totalItems, page.offset + page.pageSize);
   const label = page.filtered ? 'coincidencias' : 'líneas';
-  const disabled = busy || total === null;
+  const disabled = busy || streaming || total === null;
+  const hasPrevious = page.offset > 0;
+  const hasNext = lastItem < page.totalItems;
+  const contextAvailable = remainingContext(gaps);
   return <dialog className="ll-editor" ref={dialog} onCancel={(event) => { event.preventDefault(); onBack(); }} onKeyDown={(event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') { event.preventDefault(); searchInput.current?.focus(); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'g') { event.preventDefault(); document.getElementById('ll-editor-line-target')?.focus(); }
@@ -198,20 +295,38 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
             <select aria-label="Filtrar severidad" disabled={disabled} value={query.level} onChange={(event) => navigate({ ...query, level: event.target.value })}><option value="all">Severidad: todas</option>{['debug','info','notice','warn','error','crit','alert','emerg'].map((level) => <option key={level} value={level}>{level.toUpperCase()}</option>)}</select>
             {(query.text || query.level !== 'all') && <button type="button" disabled={disabled} onClick={() => { setSearch(''); navigate({ ...query, text: '', level: 'all' }); }}>Limpiar</button>}
             <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
-            <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportPage}>Exportar página</button>
+            <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportWindow}>Exportar tramo</button>
           </div>
-          <div className="ll-editor__scope"><span>{query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : `${nf.format(page.totalItems)} ${label} · archivo completo`}</span></div>
-          <div className={`ll-editor__viewport${wrap ? ' ll-editor__viewport--wrap' : ''}`} ref={viewport} tabIndex={0} aria-label="Registros originales" aria-busy={busy}>
+          <div className="ll-editor__scope"><span>{query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Ampliando tramo…' : `${nf.format(page.totalItems)} ${label} · archivo completo`}</span></div>
+          <div className={`ll-editor__viewport${wrap ? ' ll-editor__viewport--wrap' : ''}`} ref={viewport} tabIndex={0} aria-label="Registros originales" aria-busy={busy || streaming}
+            onScroll={(event) => handleScroll(event.currentTarget)}
+            onWheel={(event) => {
+              if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+              const element = event.currentTarget;
+              if (event.deltaY < 0 && element.scrollTop <= 2) requestWindow('previous');
+              if (event.deltaY > 0 && element.scrollHeight - element.clientHeight - element.scrollTop <= 2) requestWindow('next');
+            }}
+            onKeyDown={(event) => {
+              if (event.target !== event.currentTarget) return;
+              if ((event.ctrlKey || event.metaKey) && (event.key === 'Home' || event.key === 'End')) {
+                event.preventDefault();
+                const end = event.key === 'End';
+                const size = windowPages.current[0]?.pageSize;
+                if (size) navigate(query, end ? Math.floor(Math.max(0, page.totalItems - 1) / size) * size : 0, { end });
+              }
+            }}>
             {error && <div role="alert" className="ll-editor__message">{error}</div>}
             {loading && <EditorLoading stage={progress.stage} percent={progress.percent} fileName={file.name} fileSize={formatFileSize(file.size)} />}
             {!busy && total !== null && !page.totalItems && !error && <div className="ll-editor__message">No se encontraron registros para esta consulta.</div>}
+            {!loading && hasPrevious && <button className="ll-editor__stream-edge" type="button" disabled={disabled} onClick={() => requestWindow('previous')}>{streaming ? 'Ampliando tramo…' : '↑ Desplázate para cargar registros anteriores'}</button>}
             {!loading && page.blocks.map((block) => {
               if (block.kind === 'line') return renderLine(block.row);
               const key = `${block.first}-${block.last}`; const opened = gaps[key]; const length = block.last - block.first + 1;
-              return <div key={key} className="ll-editor__fold"><button type="button" className="ll-editor__fold-button" disabled={busy} aria-expanded={!!opened} onClick={() => toggleGap(block.first, block.last)}><span aria-hidden="true">{opened ? '⌄' : '›'}</span><span>{opened ? 'Ocultar' : 'Mostrar'} líneas {nf.format(block.first)}–{nf.format(block.last)} <small>({nf.format(length)} {length === 1 ? 'línea' : 'líneas'})</small></span></button>{opened?.map(renderLine)}{opened && opened.length < length && <button className="ll-editor__more" type="button" disabled={busy} onClick={() => toggleGap(block.first, block.last, true)}>Mostrar {nf.format(Math.min(CONTEXT_STEP, length - opened.length))} más · {nf.format(length - opened.length)} pendientes</button>}</div>;
+              return <div key={key} className="ll-editor__fold"><button type="button" className="ll-editor__fold-button" data-editor-anchor={`gap-${key}`} disabled={disabled} aria-expanded={!!opened} onClick={() => toggleGap(block.first, block.last)}><span aria-hidden="true">{opened ? '⌄' : '›'}</span><span>{opened ? 'Ocultar' : 'Mostrar'} líneas {nf.format(block.first)}–{nf.format(block.last)} <small>({nf.format(length)} {length === 1 ? 'línea' : 'líneas'})</small></span></button>{opened?.map(renderLine)}{opened && opened.length < length && <button className="ll-editor__more" type="button" disabled={disabled} onClick={() => contextAvailable ? toggleGap(block.first, block.last, true) : jump(block.first + opened.length)}>{contextAvailable ? `Mostrar ${nf.format(Math.min(CONTEXT_STEP, length - opened.length, contextAvailable))} más · ${nf.format(length - opened.length)} pendientes` : 'Continuar contexto en archivo completo'}</button>}</div>;
             })}
+            {!loading && hasNext && <button className="ll-editor__stream-edge" type="button" disabled={disabled} onClick={() => requestWindow('next')}>{streaming ? 'Ampliando tramo…' : '↓ Desplázate para cargar más registros'}</button>}
           </div>
-          <div className="ll-editor__pager"><span>{loading ? 'Preparando registros…' : `${nf.format(firstItem)}–${nf.format(lastItem)} de ${nf.format(page.totalItems)} ${label}`}</span><div><button type="button" disabled={disabled || page.offset === 0} onClick={() => navigate(query, 0)}>Primera</button><button type="button" disabled={disabled || page.offset === 0} onClick={() => navigate(query, Math.max(0, page.offset - page.pageSize))}>Anterior</button><button type="button" disabled={disabled || lastItem >= page.totalItems} onClick={() => navigate(query, page.offset + page.pageSize)}>Siguiente</button><button type="button" disabled={disabled || lastItem >= page.totalItems} onClick={() => navigate(query, Math.floor((page.totalItems - 1) / page.pageSize) * page.pageSize)}>Última</button></div></div>
+          <div className="ll-editor__pager ll-editor__window-status"><span>{loading ? 'Preparando registros…' : `Cargados ${nf.format(firstItem)}–${nf.format(lastItem)} de ${nf.format(page.totalItems)} ${label}`}</span><span>{!loading && visible ? `Vista: líneas ${nf.format(visible.first)}–${nf.format(visible.last)}` : ''}</span><span className="ll-editor__stream-label">{streaming ? 'Cargando registros…' : 'Desplazamiento continuo'}</span></div>
         </main>
         {inspector && <div className="ll-editor__side"><EditorInspector row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => setInspector(false)} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} page={loading ? emptyPage : page} gaps={gaps} onJump={jump} onSelect={(row) => {
           if (disabled) return;
