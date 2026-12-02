@@ -258,7 +258,6 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
     <button className="ll-editor__copy" type="button" disabled={row.truncated} title="Copiar registro" aria-label={`Copiar línea ${row.number}`} onClick={() => void copy(row)}><CopyIcon /></button>
   </div>;
   const loading = busy && !error && progress.stage !== 'context';
-  const firstItem = page.totalItems ? page.offset + 1 : 0;
   const lastItem = Math.min(page.totalItems, page.offset + page.pageSize);
   const label = page.filtered ? 'coincidencias' : 'líneas';
   const disabled = busy || streaming || total === null;
@@ -297,7 +296,7 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
             <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
             <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportWindow}>Exportar tramo</button>
           </div>
-          <div className="ll-editor__scope"><span>{query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Ampliando tramo…' : `${nf.format(page.totalItems)} ${label} · archivo completo`}</span></div>
+          <div className="ll-editor__scope"><span>{query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Cargando registros…' : `${nf.format(page.totalItems)} ${label} · archivo completo`}</span></div>
           <div className={`ll-editor__viewport${wrap ? ' ll-editor__viewport--wrap' : ''}`} ref={viewport} tabIndex={0} aria-label="Registros originales" aria-busy={busy || streaming}
             onScroll={(event) => handleScroll(event.currentTarget)}
             onWheel={(event) => {
@@ -318,15 +317,28 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
             {error && <div role="alert" className="ll-editor__message">{error}</div>}
             {loading && <EditorLoading stage={progress.stage} percent={progress.percent} fileName={file.name} fileSize={formatFileSize(file.size)} />}
             {!busy && total !== null && !page.totalItems && !error && <div className="ll-editor__message">No se encontraron registros para esta consulta.</div>}
-            {!loading && hasPrevious && <button className="ll-editor__stream-edge" type="button" disabled={disabled} onClick={() => requestWindow('previous')}>{streaming ? 'Ampliando tramo…' : '↑ Desplázate para cargar registros anteriores'}</button>}
+            {!loading && hasPrevious && <button className="ll-editor__stream-edge" type="button" disabled={disabled} onClick={() => requestWindow('previous')}>{streaming ? 'Cargando registros…' : '↑ Desplázate para cargar registros anteriores'}</button>}
             {!loading && page.blocks.map((block) => {
               if (block.kind === 'line') return renderLine(block.row);
               const key = `${block.first}-${block.last}`; const opened = gaps[key]; const length = block.last - block.first + 1;
               return <div key={key} className="ll-editor__fold"><button type="button" className="ll-editor__fold-button" data-editor-anchor={`gap-${key}`} disabled={disabled} aria-expanded={!!opened} onClick={() => toggleGap(block.first, block.last)}><span aria-hidden="true">{opened ? '⌄' : '›'}</span><span>{opened ? 'Ocultar' : 'Mostrar'} líneas {nf.format(block.first)}–{nf.format(block.last)} <small>({nf.format(length)} {length === 1 ? 'línea' : 'líneas'})</small></span></button>{opened?.map(renderLine)}{opened && opened.length < length && <button className="ll-editor__more" type="button" disabled={disabled} onClick={() => contextAvailable ? toggleGap(block.first, block.last, true) : jump(block.first + opened.length)}>{contextAvailable ? `Mostrar ${nf.format(Math.min(CONTEXT_STEP, length - opened.length, contextAvailable))} más · ${nf.format(length - opened.length)} pendientes` : 'Continuar contexto en archivo completo'}</button>}</div>;
             })}
-            {!loading && hasNext && <button className="ll-editor__stream-edge" type="button" disabled={disabled} onClick={() => requestWindow('next')}>{streaming ? 'Ampliando tramo…' : '↓ Desplázate para cargar más registros'}</button>}
+            {!loading && hasNext && <button className="ll-editor__stream-edge" type="button" disabled={disabled} onClick={() => requestWindow('next')}>{streaming ? 'Cargando registros…' : '↓ Desplázate para cargar más registros'}</button>}
           </div>
-          <div className="ll-editor__pager ll-editor__window-status"><span>{loading ? 'Preparando registros…' : `Cargados ${nf.format(firstItem)}–${nf.format(lastItem)} de ${nf.format(page.totalItems)} ${label}`}</span><span>{!loading && visible ? `Vista: líneas ${nf.format(visible.first)}–${nf.format(visible.last)}` : ''}</span><span className="ll-editor__stream-label">{streaming ? 'Cargando registros…' : 'Desplazamiento continuo'}</span></div>
+          <div className="ll-editor__pager ll-editor__window-status">
+            <span>
+              {loading
+                ? 'Preparando registros…'
+                : visible
+                  ? `Líneas ${nf.format(visible.first)}–${nf.format(visible.last)}`
+                  : ''}
+            </span>
+            {streaming && (
+              <span className="ll-editor__stream-label" role="status">
+                Cargando registros…
+              </span>
+            )}
+          </div>
         </main>
         {inspector && <div className="ll-editor__side"><EditorInspector row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => setInspector(false)} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} page={loading ? emptyPage : page} gaps={gaps} onJump={jump} onSelect={(row) => {
           if (disabled) return;
