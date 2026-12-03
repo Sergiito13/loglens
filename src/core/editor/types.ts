@@ -1,4 +1,3 @@
-import type { NginxProblemId } from '../logs/analysis/nginxProblemPatterns';
 import type { EditorLine } from './lineIndex';
 
 export type EditorMode = 'related' | 'all';
@@ -8,7 +7,7 @@ export type EditorBlock = { kind: 'line'; row: ExplorerLine } | { kind: 'gap'; f
 export interface EditorPage { blocks: EditorBlock[]; offset: number; totalItems: number; pageSize: number; filtered: boolean; queryDensity: number[] | null }
 
 export type EditorRequest =
-  | { type: 'open'; file: File; problem: NginxProblemId }
+  | { type: 'open'; file: File; formatId: string; problem: string }
   | { type: 'page'; id: number; query: EditorQuery; offset: number }
   | { type: 'context'; id: number; first: number; count: number };
 

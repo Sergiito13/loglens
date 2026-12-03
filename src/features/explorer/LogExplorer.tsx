@@ -18,7 +18,7 @@ import { EditorGlobalScrollbar } from './components/EditorGlobalScrollbar';
 import type { VisibleLines } from './components/EditorMinimap';
 import './LogExplorer.css';
 
-interface Props { file: File; format: string; problem: NginxProblemSummary; totalRecords: number; onBack: () => void }
+interface Props { file: File; formatId: string; format: string; problem: NginxProblemSummary; totalRecords: number; onBack: () => void }
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', level: 'all' };
 const CONTEXT_STEP = 80;
@@ -37,7 +37,7 @@ const emptyPage: EditorPage = { blocks: [], offset: 0, totalItems: 0, pageSize: 
 
 function CopyIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>; }
 
-export function LogExplorer({ file, format, problem, totalRecords, onBack }: Props) {
+export function LogExplorer({ file, formatId, format, problem, totalRecords, onBack }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -147,11 +147,11 @@ export function LogExplorer({ file, format, problem, totalRecords, onBack }: Pro
       };
       instance.onerror = () => fail('No se pudo ejecutar el motor del editor.');
       instance.onmessageerror = () => fail('No se pudo leer la respuesta del motor.');
-      const request: EditorRequest = { type: 'open', file, problem: problem.id };
+      const request: EditorRequest = { type: 'open', file, formatId, problem: problem.id };
       instance.postMessage(request);
     } catch (cause) { fail(cause instanceof Error ? cause.message : String(cause)); }
     return () => { instance?.terminate(); worker.current = null; };
-  }, [file, problem.id]);
+  }, [file, formatId, problem.id]);
 
   // Compensate for inserted/evicted blocks using actual DOM heights, including wrapped lines.
   useLayoutEffect(() => {

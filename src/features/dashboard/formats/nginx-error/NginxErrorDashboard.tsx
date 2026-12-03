@@ -77,6 +77,7 @@ export function NginxErrorDashboard({ file, result, onNewFile }: DashboardProps)
     return (
       <LogExplorer
         file={file}
+        formatId={result.format}
         format={result.detection.name ?? result.format}
         problem={consoleProblem}
         totalRecords={result.parsedLines}

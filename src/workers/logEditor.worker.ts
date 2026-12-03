@@ -1,12 +1,14 @@
 import { buildLineIndex, readLinePage, readSelectedLines, MAX_PAGE_LINES } from '../core/editor/lineIndex';
 import type { LineIndex, EditorLine } from '../core/editor/lineIndex';
 import { buildMatchPage, containsLine, matchDensity, MATCH_PAGE_SIZE, scanMatches } from '../core/editor/relatedIndex';
-import type { NginxProblemId } from '../core/logs/analysis/nginxProblemPatterns';
+import { getEditorAdapter } from '../core/editor/adapters/registry';
+import type { EditorAdapter } from '../core/editor/adapters/types';
 import type { EditorRequest, EditorResponse, EditorBlock, ExplorerLine } from '../core/editor/types';
 
 let file: File | undefined;
 let index: LineIndex | undefined;
-let problem: NginxProblemId;
+let problem: string;
+let adapter: EditorAdapter | undefined;
 let base: number[] = [];
 let cached: { key: string; matches: number[]; density: number[] } | undefined;
 const send = (message: EditorResponse) => self.postMessage(message);
@@ -24,14 +26,15 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
   try {
     if (request.type === 'open') {
       if (file) throw new Error('Editor session already open');
+      adapter = getEditorAdapter(request.formatId);
       file = request.file;
       problem = request.problem;
       index = await buildLineIndex(file, reporter('index', file.size));
-      base = await scanMatches(file, { problem, text: '', level: 'all' }, reporter('matches', file.size));
+      base = await scanMatches(file, { problem, text: '', level: 'all' }, adapter, reporter('matches', file.size));
       send({ type: 'ready', lineCount: index.lineCount, matchCount: base.length, density: matchDensity(base, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) });
       return;
     }
-    if (!file || !index) throw new Error('Editor index not ready');
+    if (!file || !index || !adapter) throw new Error('Editor index not ready');
     if (request.type === 'context') {
       const lines = await readLinePage(file, index, request.first, request.count);
       send({ type: 'context', id: request.id, lines: lines.map(mark) });
@@ -46,7 +49,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       else {
         const key = JSON.stringify(query);
         if (cached?.key !== key) {
-          const found = await scanMatches(file, { problem: query.mode === 'related' ? problem : null, text: query.text, level: query.level }, reporter('search', file.size));
+          const found = await scanMatches(file, { problem: query.mode === 'related' ? problem : null, text: query.text, level: query.level }, adapter, reporter('search', file.size));
           cached = { key, matches: found, density: matchDensity(found, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) };
         }
         matches = cached.matches;

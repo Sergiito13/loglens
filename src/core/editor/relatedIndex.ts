@@ -1,9 +1,7 @@
-import { NGINX_PROBLEM_PATTERNS } from '../logs/analysis/nginxProblemPatterns';
-import type { NginxProblemId } from '../logs/analysis/nginxProblemPatterns';
-import { parseNginxErrorLine } from '../logs/parsers/nginxError.parser';
+import type { EditorAdapter } from './adapters/types';
 
 export interface MatchQuery {
-  problem: NginxProblemId | null;
+  problem: string | null;
   text: string;
   level: string;
 }
@@ -12,6 +10,7 @@ export interface MatchQuery {
 export async function scanMatches(
   file: Blob,
   query: MatchQuery,
+  adapter: EditorAdapter,
   progress?: (bytes: number) => void,
   chunkBytes = 256 * 1024,
 ): Promise<number[]> {
@@ -27,9 +26,9 @@ export async function scanMatches(
     number++;
     if (needle && !raw.toLowerCase().includes(needle)) return;
     if (query.problem !== null || query.level !== 'all') {
-      const entry = parseNginxErrorLine(raw, number);
+      const entry = adapter.parser.parseLine(raw, number);
       if (!entry || (query.level !== 'all' && entry.level !== query.level)) return;
-      if (query.problem !== null && NGINX_PROBLEM_PATTERNS.find(({ test }) => test.test(entry.message))?.id !== query.problem) return;
+      if (query.problem !== null && adapter.classifyProblem(entry) !== query.problem) return;
     }
     matches.push(number);
   };
