@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { AmbientBackground } from '../../components/ui/AmbientBackground';
 import type { EditorRequest, EditorResponse, EditorPage, EditorQuery, ExplorerLine } from '../../core/editor/types';
 import type { NginxProblemSummary } from '../../core/logs/analysis/nginxProblemPatterns';
-import { NGINX_PROBLEM_PATTERNS } from '../../core/logs/analysis/nginxProblemPatterns';
+import { findEditorAdapter } from '../../core/editor/adapters/registry';
 import { formatFileSize } from '../../core/utils/formatFileSize';
 import { MAX_PAGE_LINES } from '../../core/editor/lineIndex';
 import { adjacentOffset, combineWindow, extendWindow, remainingContext, retainWindowContext } from '../../core/editor/scrollWindow';
@@ -68,7 +68,8 @@ export function LogExplorer({ file, formatId, format, problem, totalRecords, onB
   const [visible, setVisible] = useState<VisibleLines | null>(null);
   const [visibleItem, setVisibleItem] = useState(0);
   const [gaps, setGaps] = useState<Record<string, ExplorerLine[]>>({});
-  const name = NGINX_PROBLEM_PATTERNS.find((item) => item.id === problem.id)?.label ?? problem.id;
+  const adapter = findEditorAdapter(formatId);
+  const name = adapter?.problems.find((item) => item.id === problem.id)?.label ?? problem.id;
   const count = matchCount ?? problem.count;
   const percentage = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 }).format(totalRecords ? count / totalRecords : 0);
 
@@ -296,7 +297,7 @@ export function LogExplorer({ file, formatId, format, problem, totalRecords, onB
   };
   const renderLine = (row: ExplorerLine, item?: number) => <div key={row.number} data-editor-item={item} data-editor-line={row.number} data-editor-anchor={`line-${row.number}`} className={`ll-editor__row${row.related ? ' ll-editor__row--match' : ''}${selected?.number === row.number ? ' ll-editor__row--selected' : ''}`}>
     <button className="ll-editor__gutter" type="button" aria-label={`Seleccionar línea ${row.number}`} aria-pressed={selected?.number === row.number} onClick={() => { setSelected(row); setInspector(true); }}>{row.number}</button>
-    <code onClick={() => { setSelected(row); setInspector(true); }}><LogSyntax text={row.text || ' '} problem={row.related ? problem.id : undefined} query={query.text}/>{row.truncated && <span className="ll-editor__truncated"> [vista parcial]</span>}</code>
+    <code onClick={() => { setSelected(row); setInspector(true); }}><LogSyntax text={row.text || ' '} adapter={adapter} problem={row.related ? problem.id : undefined} query={query.text}/>{row.truncated && <span className="ll-editor__truncated"> [vista parcial]</span>}</code>
     <button className="ll-editor__copy" type="button" disabled={row.truncated} title="Copiar registro" aria-label={`Copiar línea ${row.number}`} onClick={() => void copy(row)}><CopyIcon /></button>
   </div>;
   const loading = busy && !error && progress.stage !== 'context';

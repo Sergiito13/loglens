@@ -45,6 +45,8 @@ describe('full-file related editor', () => {
 // without claiming support for any additional real-world log format yet.
 const synthetic: EditorAdapter = {
   format: 'test-format',
+  syntax: [],
+  problems: [{ id: 'disk-fault', label: 'Disk fault', test: /DISK/ }],
   parser: {
     format: 'test-format',
     parseLine(raw, lineNumber) {
