@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { AmbientBackground } from '../../components/ui/AmbientBackground';
 import type { EditorRequest, EditorResponse, EditorPage, EditorQuery, ExplorerLine, EditorProblemSummary } from '../../core/editor/types';
 import { findEditorAdapter } from '../../core/editor/adapters/registry';
+import { hasEditorFilters, updateEditorFilter } from '../../core/editor/filters';
 import { formatFileSize } from '../../core/utils/formatFileSize';
 import { MAX_PAGE_LINES } from '../../core/editor/lineIndex';
 import { adjacentOffset, combineWindow, extendWindow, remainingContext, retainWindowContext } from '../../core/editor/scrollWindow';
@@ -19,7 +20,7 @@ import './LogExplorer.css';
 
 interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary; totalRecords: number; onBack: () => void }
 const nf = new Intl.NumberFormat('es-ES');
-const initialQuery: EditorQuery = { mode: 'related', text: '', level: 'all' };
+const initialQuery: EditorQuery = { mode: 'related', text: '', filters: {} };
 const CONTEXT_STEP = 80;
 const PREFETCH_DISTANCE = 160;
 type ScrollAction = { kind: 'anchor'; key: string; top: number } | { kind: 'reset'; line?: number; end?: boolean; keepHorizontal?: boolean };
@@ -226,7 +227,7 @@ export function LogExplorer({ file, formatId, format, problem, totalRecords, onB
   };
   const jump = (line: number) => {
     if (total === null || !Number.isSafeInteger(line) || line < 1 || line > total) { setNotice('Introduce un número de línea válido.'); return; }
-    setSearch(''); navigate({ mode: 'all', text: '', level: 'all' }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
+    setSearch(''); navigate({ mode: 'all', text: '', filters: {} }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
   };
   const navigateGlobal = (requested: number) => {
     const element = viewport.current;
@@ -269,7 +270,7 @@ export function LogExplorer({ file, formatId, format, problem, totalRecords, onB
     if (delta > 0 && element.scrollHeight - element.clientHeight - top <= PREFETCH_DISTANCE) requestWindow('next');
     else if (delta < 0 && top <= PREFETCH_DISTANCE) requestWindow('previous');
   };
-  const findAll = (text: string) => { setSearch(text); navigate({ mode: 'all', text, level: 'all' }); };
+  const findAll = (text: string) => { setSearch(text); navigate({ mode: 'all', text, filters: {} }); };
   const toggleGap = (first: number, last: number, more = false) => {
     if (!worker.current || busy || pendingNavigation.current || pendingWindow.current || pendingGap.current || scrollAction.current) return;
     const key = `${first}-${last}`;
@@ -331,11 +332,22 @@ export function LogExplorer({ file, formatId, format, problem, totalRecords, onB
       <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div><div className="ll-editor__summary"><div><small>Problema seleccionado</small><strong className="ll-editor__problem">{name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{nf.format(count)}</strong></div><div><small>De registros válidos</small><strong>{percentage}</strong></div></div></div>
       <div className={`ll-editor__layout${inspector ? '' : ' ll-editor__layout--wide'}`}>
         <main className="ll-editor__workspace">
-          <div className="ll-editor__tabs"><button type="button" aria-pressed={query.mode === 'related'} disabled={disabled} onClick={() => { setSearch(''); navigate(initialQuery); }}>Registros relacionados</button><button type="button" aria-pressed={query.mode === 'all'} disabled={disabled} onClick={() => { setSearch(''); navigate({ mode: 'all', text: '', level: 'all' }); }}>Archivo completo</button>{!inspector && <button className="ll-editor__show-inspector" type="button" onClick={() => setInspector(true)}>Mostrar inspector</button>}</div>
+          <div className="ll-editor__tabs"><button type="button" aria-pressed={query.mode === 'related'} disabled={disabled} onClick={() => { setSearch(''); navigate(initialQuery); }}>Registros relacionados</button><button type="button" aria-pressed={query.mode === 'all'} disabled={disabled} onClick={() => { setSearch(''); navigate({ mode: 'all', text: '', filters: {} }); }}>Archivo completo</button>{!inspector && <button className="ll-editor__show-inspector" type="button" onClick={() => setInspector(true)}>Mostrar inspector</button>}</div>
           <div className="ll-editor__toolbar">
             <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder="Buscar IP, mensaje, ruta…" value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
-            <select aria-label="Filtrar severidad" disabled={disabled} value={query.level} onChange={(event) => navigate({ ...query, level: event.target.value })}><option value="all">Severidad: todas</option>{['debug','info','notice','warn','error','crit','alert','emerg'].map((level) => <option key={level} value={level}>{level.toUpperCase()}</option>)}</select>
-            {(query.text || query.level !== 'all') && <button type="button" disabled={disabled} onClick={() => { setSearch(''); navigate({ ...query, text: '', level: 'all' }); }}>Limpiar</button>}
+            {adapter?.filters.map((filter) => (
+              <select
+                key={filter.id}
+                aria-label={`Filtrar ${filter.label.toLowerCase()}`}
+                disabled={disabled}
+                value={query.filters[filter.id] ?? ''}
+                onChange={(event) => navigate({ ...query, filters: updateEditorFilter(query.filters, filter.id, event.target.value) })}
+              >
+                <option value="">{filter.allLabel}</option>
+                {filter.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            ))}
+            {(query.text || hasEditorFilters(query.filters)) && <button type="button" disabled={disabled} onClick={() => { setSearch(''); navigate({ ...query, text: '', filters: {} }); }}>Limpiar</button>}
             <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
             <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportWindow}>Exportar tramo</button>
           </div>

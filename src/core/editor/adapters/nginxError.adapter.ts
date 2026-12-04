@@ -6,6 +6,15 @@ export const nginxErrorEditorAdapter: EditorAdapter = {
   format: nginxErrorParser.format,
   parser: nginxErrorParser,
   problems: NGINX_PROBLEM_PATTERNS,
+  filters: [
+    {
+      id: 'severity',
+      label: 'Severidad',
+      allLabel: 'Severidad: todas',
+      options: ['debug', 'info', 'notice', 'warn', 'error', 'crit', 'alert', 'emerg'].map((value) => ({ value, label: value.toUpperCase() })),
+      matches: (entry, value) => entry.level === value,
+    },
+  ],
   syntax: [
     { pattern: /\b\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}:\d{2}\b/g, kind: 'date' },
     { pattern: /\[(?:debug|info|notice|warn|error|crit|alert|emerg)\]/g, kind: (match) => `level-${match[0].slice(1, -1)}` },

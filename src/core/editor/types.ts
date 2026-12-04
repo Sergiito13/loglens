@@ -1,4 +1,5 @@
 import type { EditorLine } from './lineIndex';
+import type { EditorFilterValues } from './adapters/types';
 
 /** Shared diagnostic context required by the explorer, regardless of format. */
 export interface EditorProblemSummary {
@@ -9,7 +10,7 @@ export interface EditorProblemSummary {
 }
 
 export type EditorMode = 'related' | 'all';
-export interface EditorQuery { mode: EditorMode; text: string; level: string }
+export interface EditorQuery { mode: EditorMode; text: string; filters: EditorFilterValues }
 export interface ExplorerLine extends EditorLine { related: boolean }
 export type EditorBlock = { kind: 'line'; row: ExplorerLine } | { kind: 'gap'; first: number; last: number };
 export interface EditorPage { blocks: EditorBlock[]; offset: number; totalItems: number; pageSize: number; filtered: boolean; queryDensity: number[] | null }

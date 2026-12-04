@@ -1,9 +1,10 @@
-import type { EditorAdapter } from './adapters/types';
+import type { EditorAdapter, EditorFilterValues } from './adapters/types';
+import { compileEditorFilters } from './filters';
 
 export interface MatchQuery {
   problem: string | null;
   text: string;
-  level: string;
+  filters: EditorFilterValues;
 }
 
 /** Physical line numbers, in file order. No message bodies are retained. */
@@ -20,14 +21,15 @@ export async function scanMatches(
   const decoder = new TextDecoder('utf-8');
   const matches: number[] = [];
   const needle = query.text.trim().toLowerCase();
+  const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   let pending = '';
   let number = 0;
   const visit = (raw: string) => {
     number++;
     if (needle && !raw.toLowerCase().includes(needle)) return;
-    if (query.problem !== null || query.level !== 'all') {
+    if (query.problem !== null || activeFilters.length > 0) {
       const entry = adapter.parser.parseLine(raw, number);
-      if (!entry || (query.level !== 'all' && entry.level !== query.level)) return;
+      if (!entry || !activeFilters.every((matches) => matches(entry))) return;
       if (query.problem !== null && adapter.classifyProblem(entry) !== query.problem) return;
     }
     matches.push(number);

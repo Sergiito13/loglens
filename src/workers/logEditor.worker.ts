@@ -2,6 +2,7 @@ import { buildLineIndex, readLinePage, readSelectedLines, MAX_PAGE_LINES } from 
 import type { LineIndex, EditorLine } from '../core/editor/lineIndex';
 import { buildMatchPage, containsLine, matchDensity, MATCH_PAGE_SIZE, scanMatches } from '../core/editor/relatedIndex';
 import { getEditorAdapter } from '../core/editor/adapters/registry';
+import { hasEditorFilters, editorQueryKey } from '../core/editor/filters';
 import type { EditorAdapter } from '../core/editor/adapters/types';
 import type { EditorRequest, EditorResponse, EditorBlock, ExplorerLine } from '../core/editor/types';
 
@@ -30,7 +31,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       file = request.file;
       problem = request.problem;
       index = await buildLineIndex(file, reporter('index', file.size));
-      base = await scanMatches(file, { problem, text: '', level: 'all' }, adapter, reporter('matches', file.size));
+      base = await scanMatches(file, { problem, text: '', filters: {} }, adapter, reporter('matches', file.size));
       send({ type: 'ready', lineCount: index.lineCount, matchCount: base.length, density: matchDensity(base, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) });
       return;
     }
@@ -41,15 +42,16 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       return;
     }
     const { query } = request;
-    const filtered = query.mode === 'related' || !!query.text.trim() || query.level !== 'all';
+    const activeFilters = hasEditorFilters(query.filters);
+    const filtered = query.mode === 'related' || !!query.text.trim() || activeFilters;
     let matches: number[] | undefined;
     let queryDensity: number[] | null = null;
     if (filtered) {
-      if (query.mode === 'related' && !query.text.trim() && query.level === 'all') matches = base;
+      if (query.mode === 'related' && !query.text.trim() && !activeFilters) matches = base;
       else {
-        const key = JSON.stringify(query);
+        const key = editorQueryKey(query);
         if (cached?.key !== key) {
-          const found = await scanMatches(file, { problem: query.mode === 'related' ? problem : null, text: query.text, level: query.level }, adapter, reporter('search', file.size));
+          const found = await scanMatches(file, { problem: query.mode === 'related' ? problem : null, text: query.text, filters: query.filters }, adapter, reporter('search', file.size));
           cached = { key, matches: found, density: matchDensity(found, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) };
         }
         matches = cached.matches;

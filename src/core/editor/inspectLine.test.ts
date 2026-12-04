@@ -10,7 +10,7 @@ const message = 'connect() failed, client: 192.0.2.1, server: example.com, reque
 const row = (text: string, truncated = false): ExplorerLine => ({ number: 42, text, related: false, truncated });
 
 const synthetic: EditorAdapter = {
-  format: 'test-format', syntax: [], problems: [],
+  format: 'test-format', syntax: [], problems: [], filters: [],
   parser: {
     format: 'test-format',
     parseLine(raw, lineNumber) {
