@@ -55,6 +55,9 @@ const synthetic: EditorAdapter = {
       return { lineNumber, format: 'test-format', timestamp: null, level: match[1], message: match[2], raw, metadata: {} };
     },
   },
+  inspect(entry) {
+    return { message: entry.message, fields: [], actions: [] };
+  },
   classifyProblem(entry) {
     return entry.message.includes('DISK') ? 'disk-fault' : null;
   },

@@ -1,4 +1,4 @@
-import type { LogEntry, LogParser } from '../../logs/parsers/types';
+import type { LogEntry, LogMetadataValue, LogParser } from '../../logs/parsers/types';
 
 /** CSS token kind, optionally derived from a regex match (e.g. severity). */
 export interface EditorSyntaxRule {
@@ -13,6 +13,26 @@ export interface EditorProblemPattern {
   readonly test: RegExp;
 }
 
+/** Display-ready metadata supplied by the selected format. */
+export interface EditorInspectorField {
+  readonly id: string;
+  readonly label: string;
+  readonly value: LogMetadataValue | undefined;
+}
+
+export interface EditorInspectorAction {
+  readonly id: string;
+  readonly label: string;
+  readonly query: string;
+}
+
+export interface EditorInspection {
+  readonly badge?: { readonly label: string; readonly kind: string };
+  readonly message: string;
+  readonly fields: readonly EditorInspectorField[];
+  readonly actions: readonly EditorInspectorAction[];
+}
+
 /** Format-specific interpretation used by the shared editor engine. */
 export interface EditorAdapter {
   readonly format: string;
@@ -21,4 +41,5 @@ export interface EditorAdapter {
   readonly problems: readonly EditorProblemPattern[];
   /** Return the same primary problem identifier as the format's analysis engine. */
   classifyProblem(entry: LogEntry): string | null;
+  inspect(entry: LogEntry): EditorInspection;
 }

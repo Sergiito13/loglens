@@ -1,5 +1,13 @@
 import type { EditorLine } from './lineIndex';
 
+/** Shared diagnostic context required by the explorer, regardless of format. */
+export interface EditorProblemSummary {
+  id: string;
+  count: number;
+  firstSeen: string | null;
+  lastSeen: string | null;
+}
+
 export type EditorMode = 'related' | 'all';
 export interface EditorQuery { mode: EditorMode; text: string; level: string }
 export interface ExplorerLine extends EditorLine { related: boolean }

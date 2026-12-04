@@ -1,6 +1,6 @@
 import { nginxErrorParser } from '../../logs/parsers/nginxError.parser';
 import { NGINX_PROBLEM_PATTERNS } from '../../logs/analysis/nginxProblemPatterns';
-import type { EditorAdapter } from './types';
+import type { EditorAdapter, EditorInspectorAction } from './types';
 
 export const nginxErrorEditorAdapter: EditorAdapter = {
   format: nginxErrorParser.format,
@@ -14,6 +14,30 @@ export const nginxErrorEditorAdapter: EditorAdapter = {
     { pattern: /\b(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|CONNECT|TRACE)\b/g, kind: 'method' },
     { pattern: /(?:https?:\/\/[^\s",]+|\/[\w./?&=%~:@+-]+)/g, kind: 'path' },
   ],
+  inspect(entry) {
+    const field = (name: string) => entry.message.match(new RegExp(`(?:^|,\\s*)${name}:\\s*(?:"([^"]*)"|([^,]*))`, 'i'))?.slice(1).find((value) => value !== undefined)?.trim();
+    const client = field('client');
+    const upstream = field('upstream');
+    const actions: EditorInspectorAction[] = [];
+    if (client) actions.push({ id: 'client', label: 'Buscar IP en el archivo', query: client });
+    if (upstream) actions.push({ id: 'upstream', label: 'Buscar upstream en el archivo', query: upstream });
+    return {
+      badge: { label: entry.level.toUpperCase(), kind: `level-${entry.level}` },
+      message: entry.message,
+      fields: [
+        { id: 'timestamp', label: 'Fecha', value: entry.timestamp?.replace('T', ' ') },
+        { id: 'pid', label: 'PID', value: entry.metadata.processId },
+        { id: 'thread', label: 'Hilo', value: entry.metadata.threadId },
+        { id: 'connection', label: 'Conexión', value: entry.metadata.connectionId },
+        { id: 'client', label: 'Cliente', value: client },
+        { id: 'request', label: 'Solicitud', value: field('request') },
+        { id: 'upstream', label: 'Upstream', value: upstream },
+        { id: 'host', label: 'Host', value: field('host') },
+        { id: 'server', label: 'Servidor', value: field('server') },
+      ],
+      actions,
+    };
+  },
   classifyProblem(entry) {
     return NGINX_PROBLEM_PATTERNS.find(({ test }) => test.test(entry.message))?.id ?? null;
   },

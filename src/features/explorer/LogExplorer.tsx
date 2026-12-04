@@ -1,8 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AmbientBackground } from '../../components/ui/AmbientBackground';
-import type { EditorRequest, EditorResponse, EditorPage, EditorQuery, ExplorerLine } from '../../core/editor/types';
-import type { NginxProblemSummary } from '../../core/logs/analysis/nginxProblemPatterns';
+import type { EditorRequest, EditorResponse, EditorPage, EditorQuery, ExplorerLine, EditorProblemSummary } from '../../core/editor/types';
 import { findEditorAdapter } from '../../core/editor/adapters/registry';
 import { formatFileSize } from '../../core/utils/formatFileSize';
 import { MAX_PAGE_LINES } from '../../core/editor/lineIndex';
@@ -18,7 +17,7 @@ import { EditorGlobalScrollbar } from './components/EditorGlobalScrollbar';
 import type { VisibleLines } from './components/EditorMinimap';
 import './LogExplorer.css';
 
-interface Props { file: File; formatId: string; format: string; problem: NginxProblemSummary; totalRecords: number; onBack: () => void }
+interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary; totalRecords: number; onBack: () => void }
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', level: 'all' };
 const CONTEXT_STEP = 80;
@@ -388,7 +387,7 @@ export function LogExplorer({ file, formatId, format, problem, totalRecords, onB
             )}
           </div>
         </main>
-        {inspector && <div className="ll-editor__side"><EditorInspector row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => setInspector(false)} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} page={loading ? emptyPage : page} gaps={gaps} onJump={jump} onSelect={(row) => {
+        {inspector && <div className="ll-editor__side"><EditorInspector adapter={adapter} row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => setInspector(false)} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} page={loading ? emptyPage : page} gaps={gaps} onJump={jump} onSelect={(row) => {
           if (disabled) return;
           setSelected(row);
           const element = viewport.current?.querySelector<HTMLElement>(`[data-editor-line="${row.number}"]`);
