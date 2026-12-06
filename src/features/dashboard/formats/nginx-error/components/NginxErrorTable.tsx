@@ -1,5 +1,23 @@
 import type { TableSession } from '../../../../../core/logs/processing/tableSession';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+} from 'react';
+import { PAGE_SIZE } from '../../../../../core/logs/processing/nginxTableQuery';
+import {
+  RECORD_ROW_HEIGHT,
+  rebaseRecordWindow,
+  recordOffset,
+  recordsInWindow,
+  recordViewport,
+  scrollWindowStart,
+} from './nginxRecordViewport';
 import { NginxCopyButton } from './NginxCopyButton';
 
 import type { LogEntry } from '../../../../../core/logs/parsers/types';
@@ -165,7 +183,11 @@ export function NginxErrorTable({
   );
 }
 
-type Answer = { id: number; rows?: LogEntry[]; total?: number; error?: string };
+type LoadedRecords = {
+  total: number | null;
+  pages: Map<number, LogEntry[]>;
+  error: string | null;
+};
 
 function Results({
   session,
@@ -177,46 +199,191 @@ function Results({
   text: string;
   levels: readonly string[];
 }) {
-  const [page, setPage] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [reply, setReply] = useState<Answer | null>(null);
-  useEffect(
-    () => session.query({ text, levels }, page, (response) => setReply({ ...response, id: page })),
-    [session, text, levels, page],
-  );
-  const answer = reply?.id === page || reply?.id === -1 ? reply : null;
-  const rows = answer?.rows ?? [];
-  const pages = Math.ceil((answer?.total ?? 0) / 25);
-  function go(next: number) {
-    setSelected(null);
-    setPage(next);
+  const scroller = useRef<HTMLDivElement>(null);
+  const header = useRef<HTMLTableSectionElement>(null);
+  const pendingScroll = useRef<number | null>(null);
+  const [view, setView] = useState({ origin: 0, top: 0 });
+  const [height, setHeight] = useState(400);
+  const [selection, setSelection] = useState<{ index: number; line: number } | null>(null);
+  const [detailNode, setDetailNode] = useState<HTMLTableRowElement | null>(null);
+  const [detailHeight, setDetailHeight] = useState(0);
+  const [pageInput, setPageInput] = useState('');
+  const [loaded, setLoaded] = useState<LoadedRecords>({
+    total: null,
+    pages: new Map(),
+    error: null,
+  });
+  const total = loaded.total ?? 0;
+  const count = recordsInWindow(view.origin, total);
+  const detail =
+    selection && selection.index >= view.origin && selection.index < view.origin + count
+      ? { index: selection.index - view.origin, height: detailHeight }
+      : null;
+  const visible = recordViewport(count, view.top, height, detail);
+
+  const firstPage = Math.floor((view.origin + visible.start) / PAGE_SIZE);
+  const lastPage = Math.floor((view.origin + visible.end - 1) / PAGE_SIZE);
+  const anchorPage = Math.floor((view.origin + visible.first) / PAGE_SIZE);
+  let requestPage: number | undefined;
+  if (loaded.total == null) {
+    requestPage = 0;
+  } else if (count > 0) {
+    if (!loaded.pages.has(anchorPage)) {
+      requestPage = anchorPage;
+    } else {
+      for (let page = firstPage; page <= lastPage; page++) {
+        if (!loaded.pages.has(page)) {
+          requestPage = page;
+          break;
+        }
+      }
+    }
   }
-  function toggle(line: number) {
-    setSelected((old) => (old === line ? null : line));
+
+  useEffect(() => {
+    if (requestPage === undefined || loaded.error) return;
+    return session.query({ text, levels }, requestPage, (response) => {
+      setLoaded((previous) => {
+        if (response.error) return { ...previous, error: response.error };
+        const pages = new Map(
+          [...previous.pages].filter(([page]) => Math.abs(requestPage - page) <= 4),
+        );
+        pages.set(requestPage, response.rows ?? []);
+        return { total: response.total ?? 0, pages, error: null };
+      });
+    });
+  }, [session, text, levels, requestPage, loaded.error]);
+
+  useLayoutEffect(() => {
+    const viewport = scroller.current;
+    const tableHeader = header.current;
+    if (!viewport || !tableHeader) return;
+    const observer = new ResizeObserver(() => {
+      setHeight(Math.max(RECORD_ROW_HEIGHT, viewport.clientHeight - tableHeader.offsetHeight));
+    });
+    observer.observe(viewport);
+    observer.observe(tableHeader);
+    return () => observer.disconnect();
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!detailNode) return;
+    const observer = new ResizeObserver(() => setDetailHeight(detailNode.offsetHeight));
+    observer.observe(detailNode);
+    return () => observer.disconnect();
+  }, [detailNode]);
+
+  useLayoutEffect(() => {
+    if (pendingScroll.current === null || !scroller.current) return;
+    const top = pendingScroll.current;
+    pendingScroll.current = null;
+    const viewport = scroller.current;
+    viewport.scrollTop = top;
+    if (viewport.scrollTop !== top) {
+      const actualTop = viewport.scrollTop;
+      const frame = requestAnimationFrame(() => {
+        setView((previous) => (previous === view ? { ...previous, top: actualTop } : previous));
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [view]);
+
+  function scroll(top: number) {
+    // Limit the native scroll surface to a rolling window: browser element heights
+    // are capped long before the largest logs supported by the worker.
+    const range = recordViewport(count, top, height, detail);
+    const origin = rebaseRecordWindow(view.origin, count, total, range.first, range.last);
+    if (origin === view.origin) {
+      setView((previous) => (previous.top === top ? previous : { origin, top }));
+      return;
+    }
+
+    const anchor = view.origin + range.first;
+    const nextCount = recordsInWindow(origin, total);
+    const nextDetail =
+      selection && selection.index >= origin && selection.index < origin + nextCount
+        ? { index: selection.index - origin, height: detailHeight }
+        : null;
+    const offsetInRecord = top - recordOffset(range.first, detail);
+    const nextTop = recordOffset(anchor - origin, nextDetail) + offsetInRecord;
+    pendingScroll.current = nextTop;
+    setView({ origin, top: nextTop });
   }
+
+  function jump(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const page = Number(pageInput);
+    if (!Number.isInteger(page) || page < 1 || page > Math.ceil(total / PAGE_SIZE)) return;
+    const anchor = (page - 1) * PAGE_SIZE;
+    const origin = scrollWindowStart(anchor, total);
+    const top = recordOffset(anchor - origin, null);
+    pendingScroll.current = top;
+    setView({ origin, top });
+    setSelection(null);
+    setDetailHeight(0);
+    setPageInput('');
+    scroller.current?.focus({ preventScroll: true });
+  }
+
+  function toggle(index: number, line: number) {
+    setSelection((old) => (old?.index === index ? null : { index, line }));
+    setDetailHeight(0);
+  }
+
+  const pagedRecords = Array.from({ length: visible.end - visible.start }, (_, offset) => {
+    const localIndex = visible.start + offset;
+    const index = view.origin + localIndex;
+    return { index, entry: loaded.pages.get(Math.floor(index / PAGE_SIZE))?.[index % PAGE_SIZE] };
+  });
+  const topSpace = recordOffset(visible.start, detail);
+  const bottomSpace = recordOffset(count, detail) - recordOffset(visible.end, detail);
+  const pages = Math.ceil(total / PAGE_SIZE);
+  const filtered = Boolean(text.trim() || levels.length);
+  const caption = filtered
+    ? total === 1
+      ? 'coincidencia'
+      : 'coincidencias'
+    : total === 1
+      ? 'registro'
+      : 'registros';
+
   return (
     <>
-      <p role="status" className="ll-dash-note">
-        {answer
-          ? (answer.error ??
-            `${nf.format(answer.total ?? 0)} ${answer.total === 1 ? 'coincidencia' : 'coincidencias'}`)
-          : 'Buscando registros…'}
-      </p>
-      {/* TABLE */}
-
-      <div className="ll-dash-table-scroller">
+      <div
+        className="ll-dash-table-scroller ll-nginx-record-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label="Registros con scroll continuo"
+        ref={scroller}
+        style={{ '--record-row-height': `${RECORD_ROW_HEIGHT}px` } as CSSProperties}
+        onScroll={(event) => scroll(event.currentTarget.scrollTop)}
+      >
         <table>
-          <thead>
+          <thead ref={header}>
             <tr>
-              <th>FECHA Y HORA</th>
-              <th>NIVEL</th>
-              <th>MENSAJE</th>
+              <th scope="col">FECHA Y HORA</th>
+              <th scope="col">NIVEL</th>
+              <th scope="col">MENSAJE</th>
             </tr>
           </thead>
 
           <tbody>
-            {rows.map((entry) => {
-              const expanded = selected === entry.lineNumber;
+            {topSpace > 0 && (
+              <tr aria-hidden="true" className="ll-nginx-record-gap">
+                <td colSpan={3} style={{ height: topSpace }} />
+              </tr>
+            )}
+            {pagedRecords.map(({ index, entry }) => {
+              if (!entry) {
+                return (
+                  <tr aria-hidden="true" key={index} className="ll-nginx-record-placeholder">
+                    <td colSpan={3}>
+                      <span />
+                    </td>
+                  </tr>
+                );
+              }
+              const expanded = selection?.index === index && selection.line === entry.lineNumber;
               const detailId = `nginx-record-${entry.lineNumber}`;
               const metadata = [
                 ['PID', entry.metadata.processId],
@@ -225,10 +392,11 @@ function Results({
               ].filter(([, value]) => value != null);
 
               return (
-                <Fragment key={entry.lineNumber}>
+                <Fragment key={index}>
                   <tr
                     className={`ll-nginx-record-row${expanded ? ' ll-nginx-record-row--expanded' : ''}`}
-                    onClick={() => toggle(entry.lineNumber)}
+                    onClick={() => toggle(index, entry.lineNumber)}
+                    data-record-index={index}
                   >
                     <td className="ll-dash-nowrap">{entry.timestamp?.replace('T', ' ') ?? '-'}</td>
                     <td>
@@ -244,7 +412,7 @@ function Results({
                         aria-controls={expanded ? detailId : undefined}
                         onClick={(event) => {
                           event.stopPropagation();
-                          toggle(entry.lineNumber);
+                          toggle(index, entry.lineNumber);
                         }}
                       >
                         <span className="ll-nginx-record-message">{entry.message}</span>
@@ -263,7 +431,7 @@ function Results({
                     </td>
                   </tr>
                   {expanded && (
-                    <tr className="ll-nginx-record-detail-row">
+                    <tr className="ll-nginx-record-detail-row" ref={setDetailNode}>
                       <td colSpan={3}>
                         <div
                           className="ll-nginx-detail"
@@ -324,53 +492,72 @@ function Results({
                 </Fragment>
               );
             })}
+            {bottomSpace > 0 && (
+              <tr aria-hidden="true" className="ll-nginx-record-gap">
+                <td colSpan={3} style={{ height: bottomSpace }} />
+              </tr>
+            )}
           </tbody>
         </table>
-
-        {answer && !answer.error && rows.length === 0 && (
+        {loaded.total === 0 && (
           <p className="ll-dash-empty">No se encontraron registros con estos filtros.</p>
         )}
       </div>
 
-      {pages > 1 && (
-        <nav aria-label="Páginas de registros" className="ll-dash-controls">
-          <button
-            type="button"
-            className="ll-nginx-detail-button"
-            disabled={!page}
-            onClick={() => go(0)}
-          >
-            Primera
-          </button>
-          <button
-            type="button"
-            className="ll-nginx-detail-button"
-            disabled={!page}
-            onClick={() => go(page - 1)}
-          >
-            Anterior
-          </button>
+      <div className="ll-nginx-record-footer">
+        <div>
           <span>
-            Página {nf.format(page + 1)} de {nf.format(pages)}
+            {loaded.total !== null &&
+              (total > 0
+                ? `${nf.format(view.origin + visible.first + 1)}–${nf.format(view.origin + visible.last)} de ${nf.format(total)} ${caption}`
+                : `0 ${caption}`)}
           </span>
-          <button
-            type="button"
-            className="ll-nginx-detail-button"
-            disabled={page + 1 >= pages}
-            onClick={() => go(page + 1)}
+          {loaded.error ? (
+            <div className="ll-nginx-record-load" role="status">
+              {loaded.error}{' '}
+              <button
+                type="button"
+                className="ll-nginx-detail-button"
+                onClick={() => setLoaded((old) => ({ ...old, error: null }))}
+              >
+                Reintentar
+              </button>
+            </div>
+          ) : (
+            requestPage !== undefined && (
+              <span className="ll-nginx-record-load" role="status">
+                {loaded.total === null ? 'Buscando registros…' : 'Cargando registros…'}
+              </span>
+            )
+          )}
+        </div>
+
+        {pages > 1 && (
+          <form
+            className="ll-nginx-record-jump"
+            onSubmit={jump}
+            aria-label="Saltar en los registros"
           >
-            Siguiente
-          </button>
-          <button
-            type="button"
-            className="ll-nginx-detail-button"
-            disabled={page + 1 >= pages}
-            onClick={() => go(pages - 1)}
-          >
-            Última
-          </button>
-        </nav>
-      )}
+            <label htmlFor="ll-nginx-jump-page">Ir a página</label>
+            <input
+              id="ll-nginx-jump-page"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={pages}
+              step={1}
+              required
+              value={pageInput}
+              placeholder="N.º"
+              title={`Páginas disponibles: 1–${nf.format(pages)}`}
+              onChange={(event) => setPageInput(event.target.value)}
+            />
+            <button type="submit" className="ll-nginx-detail-button">
+              Ir
+            </button>
+          </form>
+        )}
+      </div>
     </>
   );
 }

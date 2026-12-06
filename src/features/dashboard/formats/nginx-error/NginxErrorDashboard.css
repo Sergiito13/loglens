@@ -909,3 +909,105 @@
     transition: none;
   }
 }
+
+#ll-nginx-records .ll-nginx-record-scroll {
+  max-height: clamp(280px, 60vh, 590px);
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-color: #675891 #10142d;
+  scrollbar-width: thin;
+}
+
+#ll-nginx-records .ll-nginx-record-scroll table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#ll-nginx-records .ll-nginx-record-scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #171a39;
+}
+
+#ll-nginx-records :is(.ll-nginx-record-row, .ll-nginx-record-placeholder) > td {
+  box-sizing: border-box;
+  height: var(--record-row-height, 44px);
+  padding-block: 0;
+}
+
+#ll-nginx-records .ll-nginx-record-toggle {
+  box-sizing: border-box;
+  height: calc(var(--record-row-height, 44px) - 1px);
+  padding-block: 0;
+}
+
+#ll-nginx-records .ll-nginx-record-gap > td {
+  padding: 0;
+  border: 0;
+}
+
+#ll-nginx-records .ll-nginx-record-gap:hover {
+  background: none;
+}
+
+.ll-nginx-record-placeholder span {
+  display: block;
+  width: min(230px, 40%);
+  height: 7px;
+  border-radius: 6px;
+  background: rgba(144, 131, 193, 0.18);
+}
+
+.ll-nginx-record-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-height: 57px;
+  padding: 10px 17px;
+  border-top: 1px solid rgba(119, 106, 181, 0.28);
+  color: #b7c4e3;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ll-nginx-record-load {
+  margin-inline-start: 10px;
+  color: #a4afd0;
+}
+
+.ll-nginx-record-load:only-child {
+  margin-inline-start: 0;
+}
+
+.ll-nginx-record-jump {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ll-nginx-record-jump input {
+  width: 76px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid rgba(170, 142, 225, 0.32);
+  border-radius: 7px;
+  background: #141831;
+  color: #f0e5ff;
+}
+
+.ll-nginx-record-jump input::placeholder {
+  color: #a4afd0;
+}
+
+.ll-nginx-record-scroll:focus-visible {
+  outline: 2px solid #ee8fff;
+  outline-offset: -2px;
+}
+
+.ll-nginx-record-jump input:focus-visible {
+  outline: 2px solid #ee8fff;
+  outline-offset: 2px;
+}
