@@ -1011,3 +1011,145 @@
   outline: 2px solid #ee8fff;
   outline-offset: 2px;
 }
+
+#ll-nginx-records:has(.ll-nginx-time-menu) {
+  overflow: visible;
+}
+
+.ll-nginx-time-filter {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ll-nginx-time-pill {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 39px;
+  max-width: 100%;
+  border: 1px solid rgba(156, 102, 219, 0.29);
+  border-radius: 9px;
+  background: #101735;
+  color: #f5f2ff;
+  font-size: 12px;
+}
+
+.ll-nginx-time-pill--active {
+  border-color: rgba(174, 105, 245, 0.52);
+  background: #241a47;
+  color: #e7ceff;
+}
+
+.ll-nginx-time-trigger,
+.ll-nginx-time-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ll-nginx-time-trigger[aria-expanded='true'],
+.ll-nginx-time-trigger:hover,
+.ll-nginx-time-clear:hover {
+  background: rgba(139, 53, 245, 0.16);
+}
+
+.ll-nginx-time-clear {
+  flex-shrink: 0;
+  padding-inline: 8px;
+}
+
+.ll-nginx-time-pill svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.ll-nginx-time-menu {
+  position: absolute;
+  z-index: 6;
+  inset-block-start: calc(100% + 7px);
+  inset-inline-end: 0;
+  display: grid;
+  gap: 11px;
+  width: 320px;
+  padding: 14px;
+  border: 1px solid rgba(174, 105, 245, 0.48);
+  border-radius: 10px;
+  background: #171933;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+  color: #f5f2ff;
+  color-scheme: dark;
+  font-size: 12px;
+}
+
+.ll-nginx-time-menu fieldset {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ll-nginx-time-menu legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.ll-nginx-time-radio,
+.ll-nginx-time-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#ll-nginx-records .ll-nginx-time-menu input[type='radio'] {
+  width: 16px;
+  min-height: 16px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  accent-color: #b387f7;
+}
+
+.ll-nginx-time-field > span {
+  flex: 0 0 42px;
+}
+
+#ll-nginx-records .ll-nginx-time-menu input[type='datetime-local'] {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  min-height: 36px;
+}
+
+#ll-nginx-records .ll-nginx-time-error {
+  margin: 0;
+  color: #ff9ac4;
+}
+
+.ll-nginx-time-apply {
+  justify-self: stretch;
+}
+
+.ll-nginx-time-trigger:focus-visible,
+.ll-nginx-time-clear:focus-visible {
+  outline: 2px solid #ee8fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 740px) {
+  .ll-nginx-time-filter {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .ll-nginx-time-menu {
+    inset-inline: 0 auto;
+    max-width: 100%;
+  }
+}

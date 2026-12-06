@@ -9,7 +9,12 @@ import {
   type CSSProperties,
   type FormEvent,
 } from 'react';
-import { PAGE_SIZE } from '../../../../../core/logs/processing/nginxTableQuery';
+import {
+  PAGE_SIZE,
+  hasTableFilters,
+  tableQueryKey,
+  type Query,
+} from '../../../../../core/logs/processing/nginxTableQuery';
 import {
   RECORD_ROW_HEIGHT,
   rebaseRecordWindow,
@@ -19,6 +24,8 @@ import {
   scrollWindowStart,
 } from './nginxRecordViewport';
 import { NginxCopyButton } from './NginxCopyButton';
+import { NginxTableTimeFilter } from './NginxTableTimeFilter';
+import type { TableTimeRange } from '../../../../../core/logs/processing/tableTimeRange';
 
 import type { LogEntry } from '../../../../../core/logs/parsers/types';
 
@@ -77,6 +84,7 @@ export function NginxErrorTable({
   onClearSeverityFilters,
 }: NginxErrorTableProps) {
   const [search, setSearch] = useState('');
+  const [range, setRange] = useState<TableTimeRange | null>(null);
   const levels = useMemo(() => {
     return Object.keys(result.levelCounts)
       .filter((level) => result.levelCounts[level] > 0)
@@ -151,6 +159,12 @@ export function NginxErrorTable({
               </option>
             ))}
           </select>
+          <NginxTableTimeFilter
+            value={range}
+            onChange={setRange}
+            firstTime={result.temporal?.firstTime}
+            lastTime={result.temporal?.lastTime}
+          />
         </div>
       </div>
 
@@ -166,17 +180,18 @@ export function NginxErrorTable({
           <span>{nf.format(selectedTotal)} eventos en el archivo completo</span>
 
           <button type="button" onClick={onClearSeverityFilters}>
-            Limpiar filtros
+            Quitar filtro de severidad
           </button>
         </div>
       )}
 
       <Results
         session={session}
-        key={JSON.stringify([search, selectedSeverities])}
+        key={tableQueryKey({ text: search, levels: selectedSeverities, range })}
         file={file}
         text={search}
         levels={selectedSeverities}
+        range={range}
         onOpenInEditor={onOpenInEditor}
       />
     </section>
@@ -194,11 +209,9 @@ function Results({
   file,
   text,
   levels,
+  range,
   onOpenInEditor,
-}: Pick<NginxErrorTableProps, 'file' | 'onOpenInEditor' | 'session'> & {
-  text: string;
-  levels: readonly string[];
-}) {
+}: Pick<NginxErrorTableProps, 'file' | 'onOpenInEditor' | 'session'> & Query) {
   const scroller = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLTableSectionElement>(null);
   const pendingScroll = useRef<number | null>(null);
@@ -242,7 +255,7 @@ function Results({
 
   useEffect(() => {
     if (requestPage === undefined || loaded.error) return;
-    return session.query({ text, levels }, requestPage, (response) => {
+    return session.query({ text, levels, range }, requestPage, (response) => {
       setLoaded((previous) => {
         if (response.error) return { ...previous, error: response.error };
         const pages = new Map(
@@ -252,7 +265,7 @@ function Results({
         return { total: response.total ?? 0, pages, error: null };
       });
     });
-  }, [session, text, levels, requestPage, loaded.error]);
+  }, [session, text, levels, range, requestPage, loaded.error]);
 
   useLayoutEffect(() => {
     const viewport = scroller.current;
@@ -338,7 +351,7 @@ function Results({
   const topSpace = recordOffset(visible.start, detail);
   const bottomSpace = recordOffset(count, detail) - recordOffset(visible.end, detail);
   const pages = Math.ceil(total / PAGE_SIZE);
-  const filtered = Boolean(text.trim() || levels.length);
+  const filtered = hasTableFilters({ text, levels, range });
   const caption = filtered
     ? total === 1
       ? 'coincidencia'

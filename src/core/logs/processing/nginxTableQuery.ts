@@ -1,9 +1,19 @@
 import { parseNginxErrorLine } from '../parsers/nginxError.parser';
 import type { LogEntry } from '../parsers/types';
 import { scanLines, type Anchor } from './scanLines';
+import type { TableTimeRange } from './tableTimeRange';
 
 export const PAGE_SIZE = 25;
-export type Query = { text: string; levels: readonly string[] };
+export type Query = { text: string; levels: readonly string[]; range?: TableTimeRange | null };
+
+export function hasTableFilters({ text, levels, range }: Query) {
+  return Boolean(text.trim() || levels.length || range);
+}
+
+export function tableQueryKey({ text, levels, range }: Query) {
+  return JSON.stringify([text, levels, range?.from, range?.through]);
+}
+
 export type Index = { total: number; pages: Anchor[] };
 
 export function recordMatch(index: Index, line: number, byte: number) {
@@ -14,8 +24,14 @@ export function recordMatch(index: Index, line: number, byte: number) {
 function matchQuery(query: Query) {
   const needle = query.text.trim().toLocaleLowerCase('es');
   const levels = new Set(query.levels);
+  // Nginx writes no offset; lexical order matches the clock fields in the file.
+  const from = query.range && `${query.range.from}:00`;
+  const through = query.range && `${query.range.through}:59`;
   return (entry: LogEntry) =>
     (!levels.size || levels.has(entry.level)) &&
+    (!from ||
+      !through ||
+      (entry.timestamp !== null && entry.timestamp >= from && entry.timestamp <= through)) &&
     (!needle ||
       [entry.message, entry.raw, entry.timestamp]
         .join(' ')
