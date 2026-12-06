@@ -1,101 +1,100 @@
 import type { LogDetectionResult } from '../detection/types';
-
 import type { LogEntry, LogParseIssue } from '../parsers/types';
+import type { NginxProblemSummary } from '../analysis/nginxProblemPatterns';
 
 /* ==========================================================
    LOGLENS — PROCESSING TYPES
 ========================================================== */
 
-/**
- * Current processing stage.
- */
 export type ProcessingStage = 'detecting' | 'parsing' | 'completed';
 
-/**
- * Progress information emitted during processing.
- */
 export interface LogProcessingProgress {
   stage: ProcessingStage;
 
   bytesRead: number;
-
   totalBytes: number;
-
   percent: number;
 
   processedLines: number;
-
   parsedLines: number;
-
   invalidLines: number;
 }
 
-/**
- * Processing configuration.
- */
+/* ==========================================================
+   PROCESSING OPTIONS
+========================================================== */
+
 export interface ProcessLogFileOptions {
-  /**
-   * Allows cancelling the operation.
-   */
   signal?: AbortSignal;
 
-  /**
-   * Reports real processing progress.
-   */
   onProgress?: (progress: LogProcessingProgress) => void;
 
-  /**
-   * Number of bytes read per chunk.
-   */
   chunkSizeBytes?: number;
 
-  /**
-   * Maximum number of parsed entries retained in memory.
-   */
   maxStoredEntries?: number;
-
-  /**
-   * Maximum number of parsing issues retained in memory.
-   */
   maxStoredIssues?: number;
 }
 
-/**
- * Final processing result.
- */
+/* ==========================================================
+   TEMPORAL AGGREGATION
+========================================================== */
+
+export interface LogTimeCounts {
+  error: number;
+  warn: number;
+  critical: number;
+  other: number;
+}
+
+export interface LogTimeBucket {
+  time: number;
+  counts: LogTimeCounts;
+}
+
+export interface LogTimeSeries {
+  stepMs: number;
+  buckets: LogTimeBucket[];
+}
+
+export interface LogTimeData {
+  firstTime: number | null;
+  lastTime: number | null;
+
+  totalDated: number;
+
+  all: LogTimeSeries;
+
+  lastHour: LogTimeSeries;
+  lastSixHours: LogTimeSeries;
+
+  lastDay: LogTimeSeries;
+  lastWeek: LogTimeSeries;
+}
+
+/* ==========================================================
+   PROCESSING RESULT
+========================================================== */
+
 export interface LogProcessingResult {
   detection: LogDetectionResult;
 
   format: string;
 
-  /**
-   * Retained parsed entries.
-   */
   entries: LogEntry[];
-
-  /**
-   * Retained invalid entries.
-   */
   issues: LogParseIssue[];
 
-  /**
-   * Actual counts across the processed file.
-   */
   totalNonEmptyLines: number;
 
   parsedLines: number;
-
   invalidLines: number;
 
-  /**
-   * Number of entries grouped by severity.
-   */
   levelCounts: Record<string, number>;
 
-  /**
-   * Indicates whether retention limits were reached.
-   */
-  truncatedEntries: boolean;
+  temporal?: LogTimeData;
 
+  /** Recuentos para TODO el archivo Nginx (no solo las entradas retenidas). */
+  nginxProblems?: NginxProblemSummary[];
+
+  truncatedEntries: boolean;
   truncatedIssues: boolean;
 }

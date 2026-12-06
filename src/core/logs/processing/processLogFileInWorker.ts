@@ -1,3 +1,4 @@
+import { TableSession } from './tableSession';
 import type { LogProcessingResult, ProcessLogFileOptions } from './types';
 
 import type { WorkerRequest, WorkerResponse } from '../../../workers/logProcessing.types';
@@ -33,6 +34,7 @@ function createAbortError(): DOMException {
 export function processLogFileInWorker(
   file: Blob,
   options: ProcessLogFileOptions = {},
+  takeSession?: (session: TableSession) => void,
 ): Promise<LogProcessingResult> {
   return new Promise<LogProcessingResult>((resolve, reject) => {
     /* ======================================================
@@ -85,8 +87,10 @@ export function processLogFileInWorker(
 
       settled = true;
 
-      cleanup();
-
+      if (takeSession) {
+        options.signal?.removeEventListener('abort', handleAbort);
+        takeSession(new TableSession(worker));
+      } else cleanup();
       resolve(result);
     }
 

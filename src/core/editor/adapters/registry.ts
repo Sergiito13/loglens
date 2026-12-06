@@ -1,0 +1,18 @@
+import { nginxErrorEditorAdapter } from './nginxError.adapter';
+import type { EditorAdapter } from './types';
+
+const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
+  [nginxErrorEditorAdapter.format, nginxErrorEditorAdapter],
+]);
+
+/** Non-throwing lookup for the UI, which must be able to display worker errors. */
+export function findEditorAdapter(format: string): EditorAdapter | undefined {
+  return adapters.get(format);
+}
+
+/** Use stable detector identifiers, never translated display names. */
+export function getEditorAdapter(format: string): EditorAdapter {
+  const adapter = findEditorAdapter(format);
+  if (!adapter) throw new Error(`El explorador aún no admite el formato: ${format}`);
+  return adapter;
+}

@@ -1,0 +1,414 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+import { AmbientBackground } from '../../components/ui/AmbientBackground';
+import type { EditorRequest, EditorResponse, EditorPage, EditorQuery, ExplorerLine, EditorProblemSummary } from '../../core/editor/types';
+import { findEditorAdapter } from '../../core/editor/adapters/registry';
+import { hasEditorFilters, updateEditorFilter } from '../../core/editor/filters';
+import { formatFileSize } from '../../core/utils/formatFileSize';
+import { MAX_PAGE_LINES } from '../../core/editor/lineIndex';
+import { adjacentOffset, combineWindow, extendWindow, remainingContext, retainWindowContext } from '../../core/editor/scrollWindow';
+import type { WindowDirection } from '../../core/editor/scrollWindow';
+import { clampItem, itemPageOffset, windowItemOrdinals } from '../../core/editor/globalScroll';
+import { LogSyntax } from './components/LogSyntax';
+import { EditorInspector } from './components/EditorInspector';
+import { EditorLoading } from './components/EditorLoading';
+import type { EditorProgressStage } from './components/EditorLoading';
+import { EditorMinimap } from './components/EditorMinimap';
+import { EditorGlobalScrollbar } from './components/EditorGlobalScrollbar';
+import type { VisibleLines } from './components/EditorMinimap';
+import './LogExplorer.css';
+
+interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; initialLine?: number; totalRecords: number; onBack: () => void }
+const nf = new Intl.NumberFormat('es-ES');
+const initialQuery: EditorQuery = { mode: 'related', text: '', filters: {} };
+const allLinesQuery: EditorQuery = { mode: 'all', text: '', filters: {} };
+const CONTEXT_STEP = 80;
+const PREFETCH_DISTANCE = 160;
+type ScrollAction = { kind: 'anchor'; key: string; top: number } | { kind: 'reset'; line?: number; end?: boolean; keepHorizontal?: boolean };
+type NavigationSelection = { line?: number; end?: boolean; item?: number; preserveSelection?: boolean };
+
+function captureAnchor(element: HTMLDivElement | null): ScrollAction | null {
+  if (!element) return null;
+  const top = element.getBoundingClientRect().top;
+  const anchor = Array.from(element.querySelectorAll<HTMLElement>('[data-editor-anchor]'))
+    .find((row) => row.getBoundingClientRect().bottom > top);
+  return anchor ? { kind: 'anchor', key: anchor.dataset.editorAnchor!, top: anchor.getBoundingClientRect().top - top } : null;
+}
+const emptyPage: EditorPage = { blocks: [], offset: 0, totalItems: 0, pageSize: 40, filtered: true, queryDensity: null };
+
+function CopyIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>; }
+
+export function LogExplorer({ file, formatId, format, problem, initialLine, totalRecords, onBack }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const worker = useRef<Worker | null>(null);
+  const requestId = useRef(0);
+  const pendingGap = useRef<string | null>(null);
+  const windowPages = useRef<EditorPage[]>([]);
+  const pendingWindow = useRef<WindowDirection | null>(null);
+  const pendingNavigation = useRef(true);
+  const scrollAction = useRef<ScrollAction | null>(null);
+  const nextSelection = useRef<NavigationSelection>({});
+  const lastScroll = useRef(0);
+  const [streaming, setStreaming] = useState(false);
+  const [total, setTotal] = useState<number | null>(null);
+  const [matchCount, setMatchCount] = useState<number | null>(null);
+  const [density, setDensity] = useState<number[]>([]);
+  const [progress, setProgress] = useState<{ stage: EditorProgressStage; percent: number }>({ stage: 'index', percent: 0 });
+  const [page, setPage] = useState<EditorPage>(emptyPage);
+  const [query, setQuery] = useState<EditorQuery>(problem ? initialQuery : allLinesQuery);
+  const [search, setSearch] = useState('');
+  const [busy, setBusy] = useState(true);
+  const [error, setError] = useState('');
+  const [target, setTarget] = useState('');
+  const [wrap, setWrap] = useState(true);
+  const [selected, setSelected] = useState<ExplorerLine | null>(null);
+  const [notice, setNotice] = useState('');
+  const [inspector, setInspector] = useState(true);
+  const [visible, setVisible] = useState<VisibleLines | null>(null);
+  const [visibleItem, setVisibleItem] = useState(0);
+  const [gaps, setGaps] = useState<Record<string, ExplorerLine[]>>({});
+  const adapter = findEditorAdapter(formatId);
+  const name = adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
+  const count = matchCount ?? problem?.count ?? 0;
+  const percentage = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 }).format(totalRecords ? count / totalRecords : 0);
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    element.showModal();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { element.close(); document.body.style.overflow = overflow; };
+  }, []);
+
+  useEffect(() => {
+    let instance: Worker | undefined;
+    pendingNavigation.current = true;
+    const fail = (message: string) => {
+      if (pendingWindow.current) {
+        pendingWindow.current = null;
+        setStreaming(false);
+        setNotice(`No se pudo ampliar el tramo: ${message}`);
+        return;
+      }
+      pendingNavigation.current = false;
+      setError(message); setBusy(false);
+      if (pendingGap.current === null) { windowPages.current = []; setPage(emptyPage); setSelected(null); setGaps({}); }
+      pendingGap.current = null;
+    };
+    try {
+      instance = new Worker(new URL('../../workers/logEditor.worker.ts', import.meta.url), { type: 'module' });
+      worker.current = instance;
+      instance.onmessage = (event: MessageEvent<EditorResponse>) => {
+        const message = event.data;
+        if (message.type === 'progress') {
+          setProgress({ stage: message.stage, percent: file.size ? Math.floor(message.bytes / file.size * 100) : 100 });
+        } else if (message.type === 'ready') {
+          setTotal(message.lineCount); setMatchCount(message.matchCount); setDensity(message.density);
+          setProgress({ stage: 'page', percent: 0 });
+          const request: EditorRequest = { type: 'page', id: ++requestId.current, query: initialLine === undefined ? initialQuery : allLinesQuery, offset: initialLine === undefined ? 0 : Math.floor((initialLine - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES };
+          nextSelection.current = { line: initialLine };
+          instance?.postMessage(request);
+        } else if (message.type === 'page' && message.id === requestId.current) {
+          const direction = pendingWindow.current;
+          if (direction) {
+            try {
+              const next = extendWindow(windowPages.current, message.page, direction);
+              const combined = combineWindow(next);
+              scrollAction.current = captureAnchor(viewport.current);
+              windowPages.current = next;
+              setPage(combined);
+              setGaps((old) => retainWindowContext(combined, old));
+              pendingWindow.current = null;
+              setStreaming(false);
+            } catch (cause) { fail(cause instanceof Error ? cause.message : String(cause)); }
+          } else {
+            pendingNavigation.current = false;
+            windowPages.current = [message.page];
+            setPage(combineWindow(windowPages.current)); setBusy(false); setGaps({});
+            const { line, end, item, preserveSelection } = nextSelection.current;
+            nextSelection.current = {};
+            const blocks = message.page.blocks;
+            const firstLine = item !== undefined
+              ? blocks.filter((block) => block.kind === 'line')[item - message.page.offset]
+              : line !== undefined
+                ? blocks.find((block) => block.kind === 'line' && block.row.number === line)
+                : end ? blocks.findLast((block) => block.kind === 'line') : blocks.find((block) => block.kind === 'line');
+            if (!preserveSelection) setSelected(firstLine?.kind === 'line' ? firstLine.row : null);
+            const anchorLine = item !== undefined && item !== 0 && !end && firstLine?.kind === 'line' ? firstLine.row.number : line;
+            scrollAction.current = { kind: 'reset', line: anchorLine, end, keepHorizontal: preserveSelection };
+            setVisibleItem(item ?? message.page.offset);
+          }
+        } else if (message.type === 'context' && message.id === requestId.current) {
+          const key = pendingGap.current;
+          pendingGap.current = null;
+          if (key) setGaps((old) => ({ ...old, [key]: [...(old[key] ?? []), ...message.lines] }));
+          setBusy(false);
+        } else if (message.type === 'error' && (message.id === undefined || message.id === requestId.current)) fail(message.message);
+      };
+      instance.onerror = () => fail('No se pudo ejecutar el motor del editor.');
+      instance.onmessageerror = () => fail('No se pudo leer la respuesta del motor.');
+      const request: EditorRequest = { type: 'open', file, formatId, problem: problem?.id ?? null };
+      instance.postMessage(request);
+    } catch (cause) { fail(cause instanceof Error ? cause.message : String(cause)); }
+    return () => { instance?.terminate(); worker.current = null; };
+  }, [file, formatId, problem?.id, initialLine]);
+
+  // Compensate for inserted/evicted blocks using actual DOM heights, including wrapped lines.
+  useLayoutEffect(() => {
+    const element = viewport.current;
+    const action = scrollAction.current;
+    if (!element || !action) return;
+    scrollAction.current = null;
+    if (action.kind === 'anchor') {
+      const row = Array.from(element.querySelectorAll<HTMLElement>('[data-editor-anchor]'))
+        .find((item) => item.dataset.editorAnchor === action.key);
+      if (row) element.scrollTop += row.getBoundingClientRect().top - element.getBoundingClientRect().top - action.top;
+    } else {
+      element.scrollTo({ top: action.end ? element.scrollHeight : 0, left: action.keepHorizontal ? element.scrollLeft : 0 });
+      if (action.line !== undefined) {
+        const row = element.querySelector<HTMLElement>(`[data-editor-line="${action.line}"]`);
+        if (row) element.scrollTop += row.getBoundingClientRect().top - element.getBoundingClientRect().top;
+      }
+    }
+    lastScroll.current = element.scrollTop;
+  }, [page, gaps]);
+
+  // Measure only rows physically intersecting the current viewport, not the whole window.
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    let frame = 0;
+    const measure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = element.getBoundingClientRect();
+        let first = Infinity;
+        let last = 0;
+        for (const row of Array.from(element.querySelectorAll<HTMLElement>('[data-editor-line]'))) {
+          const bounds = row.getBoundingClientRect();
+          if (bounds.bottom <= rect.top || bounds.top >= rect.bottom) continue;
+          const line = Number(row.dataset.editorLine);
+          first = Math.min(first, line);
+          last = Math.max(last, line);
+        }
+        const firstItem = Array.from(element.querySelectorAll<HTMLElement>('[data-editor-item]')).find((row) => {
+          const bounds = row.getBoundingClientRect();
+          return bounds.bottom > rect.top && bounds.top < rect.bottom;
+        });
+        if (firstItem) setVisibleItem(Number(firstItem.dataset.editorItem));
+        else if (!busy) setVisibleItem(page.offset);
+        // At the actual end of the last window the global thumb reaches the end.
+        if (!busy && page.totalItems > 1 && page.offset + page.pageSize >= page.totalItems && element.scrollHeight > element.clientHeight + 2 && element.scrollHeight - element.clientHeight - element.scrollTop <= 2) {
+          setVisibleItem(page.totalItems - 1);
+        }
+        setVisible((previous) => {
+          const next = last > 0 ? { first, last } : null;
+          return previous?.first === next?.first && previous?.last === next?.last ? previous : next;
+        });
+      });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    element.addEventListener('scroll', measure, { passive: true });
+    measure();
+    return () => { observer.disconnect(); element.removeEventListener('scroll', measure); cancelAnimationFrame(frame); };
+  }, [page, gaps, wrap, busy, inspector]);
+
+  const navigate = (next: EditorQuery, offset = 0, selection: NavigationSelection = {}) => {
+    if (!worker.current || total === null || busy || pendingNavigation.current || pendingWindow.current || pendingGap.current || scrollAction.current) return;
+    pendingNavigation.current = true;
+    nextSelection.current = selection;
+    scrollAction.current = null;
+    setQuery(next); setBusy(true); setError(''); setNotice('');
+    setProgress({ stage: 'page', percent: 0 });
+    const request: EditorRequest = { type: 'page', id: ++requestId.current, query: next, offset };
+    worker.current.postMessage(request);
+  };
+  const jump = (line: number) => {
+    if (total === null || !Number.isSafeInteger(line) || line < 1 || line > total) { setNotice('Introduce un número de línea válido.'); return; }
+    setSearch(''); navigate({ mode: 'all', text: '', filters: {} }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
+  };
+  const navigateGlobal = (requested: number) => {
+    const element = viewport.current;
+    const size = windowPages.current[0]?.pageSize;
+    if (!element || !size || !page.totalItems || busy || pendingNavigation.current || pendingWindow.current || pendingGap.current || scrollAction.current) return;
+    const item = clampItem(requested, page.totalItems);
+    const end = item === page.totalItems - 1;
+    if (item >= page.offset && item < page.offset + page.pageSize) {
+      const row = element.querySelector<HTMLElement>(`.ll-editor__row[data-editor-item="${item}"]`);
+      if (item === 0 || end || row) {
+        if (item === 0) element.scrollTop = 0;
+        else if (end) element.scrollTop = element.scrollHeight;
+        else if (row) element.scrollTop += row.getBoundingClientRect().top - element.getBoundingClientRect().top;
+        return;
+      }
+    }
+    navigate(query, itemPageOffset(item, page.totalItems, size), { item, end, preserveSelection: true });
+  };
+  const goTo = (event: FormEvent) => { event.preventDefault(); jump(Number(target)); };
+  const requestWindow = (direction: WindowDirection) => {
+    if (!worker.current || total === null || busy || pendingNavigation.current || pendingWindow.current || pendingGap.current || scrollAction.current) return;
+    const offset = adjacentOffset(windowPages.current, direction);
+    if (offset === null) return;
+    pendingWindow.current = direction;
+    setStreaming(true); setNotice('');
+    const request: EditorRequest = { type: 'page', id: ++requestId.current, query, offset };
+    worker.current.postMessage(request);
+  };
+  const scrollGlobalStep = (direction: -1 | 1, fullPage: boolean) => {
+    const element = viewport.current;
+    if (!element || busy || streaming) return;
+    const previous = element.scrollTop;
+    element.scrollTop += direction * (fullPage ? Math.max(36, element.clientHeight - 36) : 36);
+    if (element.scrollTop === previous) requestWindow(direction < 0 ? 'previous' : 'next');
+  };
+  const handleScroll = (element: HTMLDivElement) => {
+    const top = element.scrollTop;
+    const delta = top - lastScroll.current;
+    lastScroll.current = top;
+    if (delta > 0 && element.scrollHeight - element.clientHeight - top <= PREFETCH_DISTANCE) requestWindow('next');
+    else if (delta < 0 && top <= PREFETCH_DISTANCE) requestWindow('previous');
+  };
+  const findAll = (text: string) => { setSearch(text); navigate({ mode: 'all', text, filters: {} }); };
+  const toggleGap = (first: number, last: number, more = false) => {
+    if (!worker.current || busy || pendingNavigation.current || pendingWindow.current || pendingGap.current || scrollAction.current) return;
+    const key = `${first}-${last}`;
+    if (gaps[key] && !more) { setGaps((old) => { const next = { ...old }; delete next[key]; return next; }); return; }
+    const start = first + (gaps[key]?.length ?? 0);
+    const available = remainingContext(gaps);
+    if (start > last) return;
+    if (!available) { setNotice('Límite de contexto del tramo. Cierra otro bloque o abre el archivo completo.'); return; }
+    pendingGap.current = key; setBusy(true); setError(''); setProgress({ stage: 'context', percent: 0 });
+    const request: EditorRequest = { type: 'context', id: ++requestId.current, first: start, count: Math.min(CONTEXT_STEP, last - start + 1, available) };
+    worker.current.postMessage(request);
+  };
+  const copy = async (row: ExplorerLine) => {
+    if (row.truncated) return;
+    try { await navigator.clipboard.writeText(row.text); setNotice(`Línea ${nf.format(row.number)} copiada.`); }
+    catch { setNotice('No se pudo acceder al portapapeles.'); }
+  };
+  const exportWindow = () => {
+    const rows = page.blocks.flatMap((block) => block.kind === 'line' ? [block.row] : (gaps[`${block.first}-${block.last}`] ?? []));
+    if (!rows.length || rows.some((row) => row.truncated)) { setNotice('No se puede exportar un tramo vacío o con líneas parciales.'); return; }
+    const url = URL.createObjectURL(new Blob([rows.map((row) => row.text).join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = `${file.name}.tramo.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setNotice('Registros cargados exportados.');
+  };
+  const renderLine = (row: ExplorerLine, item?: number) => <div key={row.number} data-editor-item={item} data-editor-line={row.number} data-editor-anchor={`line-${row.number}`} className={`ll-editor__row${row.related ? ' ll-editor__row--match' : ''}${selected?.number === row.number ? ' ll-editor__row--selected' : ''}`}>
+    <button className="ll-editor__gutter" type="button" aria-label={`Seleccionar línea ${row.number}`} aria-pressed={selected?.number === row.number} onClick={() => { setSelected(row); setInspector(true); }}>{row.number}</button>
+    <code onClick={() => { setSelected(row); setInspector(true); }}><LogSyntax text={row.text || ' '} adapter={adapter} problem={row.related ? problem?.id : undefined} query={query.text}/>{row.truncated && <span className="ll-editor__truncated"> [vista parcial]</span>}</code>
+    <button className="ll-editor__copy" type="button" disabled={row.truncated} title="Copiar registro" aria-label={`Copiar línea ${row.number}`} onClick={() => void copy(row)}><CopyIcon /></button>
+  </div>;
+  const loading = busy && !error && progress.stage !== 'context';
+  const lastItem = Math.min(page.totalItems, page.offset + page.pageSize);
+  const label = page.filtered ? 'coincidencias' : 'líneas';
+  const disabled = busy || streaming || total === null;
+  const hasPrevious = page.offset > 0;
+  const hasNext = lastItem < page.totalItems;
+  const contextAvailable = remainingContext(gaps);
+  const itemOrdinals = windowItemOrdinals(page);
+  return <dialog className="ll-editor" ref={dialog} onCancel={(event) => { event.preventDefault(); onBack(); }} onKeyDown={(event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') { event.preventDefault(); searchInput.current?.focus(); }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'g') { event.preventDefault(); document.getElementById('ll-editor-line-target')?.focus(); }
+  }} aria-label="LogLens Editor">
+    <AmbientBackground />
+    <div className="ll-editor__shell">
+      <header className="ll-editor__header">
+        <div className="ll-editor__identity">
+          <img src="/LogLens_loglens-horizontal.svg" alt="LogLens" />
+          <span className="ll-editor__title-pill">Explorador de registros</span>
+        </div>
+        <div className="ll-editor__header-actions">
+          <span className="ll-editor__badge">SOLO LECTURA · LOCAL</span>
+          <button type="button" className="ll-editor__back" onClick={onBack}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m12 6-6 6 6 6M6 12h14" />
+            </svg>
+            Volver al dashboard
+          </button>
+        </div>
+      </header>
+      <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div>{problem && <div className="ll-editor__summary"><div><small>Problema seleccionado</small><strong className="ll-editor__problem">{name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{nf.format(count)}</strong></div><div><small>De registros válidos</small><strong>{percentage}</strong></div></div>}</div>
+      <div className={`ll-editor__layout${inspector ? '' : ' ll-editor__layout--wide'}`}>
+        <main className="ll-editor__workspace">
+          <div className="ll-editor__tabs">{problem && <button type="button" aria-pressed={query.mode === 'related'} disabled={disabled} onClick={() => { setSearch(''); navigate(initialQuery); }}>Registros relacionados</button>}<button type="button" aria-pressed={query.mode === 'all'} disabled={disabled} onClick={() => { setSearch(''); navigate({ mode: 'all', text: '', filters: {} }); }}>Archivo completo</button>{!inspector && <button className="ll-editor__show-inspector" type="button" onClick={() => setInspector(true)}>Mostrar inspector</button>}</div>
+          <div className="ll-editor__toolbar">
+            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder="Buscar IP, mensaje, ruta…" value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
+            {adapter?.filters.map((filter) => (
+              <select
+                key={filter.id}
+                aria-label={`Filtrar ${filter.label.toLowerCase()}`}
+                disabled={disabled}
+                value={query.filters[filter.id] ?? ''}
+                onChange={(event) => navigate({ ...query, filters: updateEditorFilter(query.filters, filter.id, event.target.value) })}
+              >
+                <option value="">{filter.allLabel}</option>
+                {filter.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            ))}
+            {(query.text || hasEditorFilters(query.filters)) && <button type="button" disabled={disabled} onClick={() => { setSearch(''); navigate({ ...query, text: '', filters: {} }); }}>Limpiar</button>}
+            <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
+            <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportWindow}>Exportar tramo</button>
+          </div>
+          <div className="ll-editor__scope"><span>{query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Cargando registros…' : `${nf.format(page.totalItems)} ${label} · archivo completo`}</span></div>
+          <div className={`ll-editor__scroll-area${page.totalItems > 1 ? ' ll-editor__scroll-area--global' : ''}`}>
+          <div id="ll-editor-viewport" className={`ll-editor__viewport${wrap ? ' ll-editor__viewport--wrap' : ''}`} ref={viewport} tabIndex={0} aria-label="Registros originales" aria-busy={busy || streaming}
+            onScroll={(event) => handleScroll(event.currentTarget)}
+            onWheel={(event) => {
+              if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+              const element = event.currentTarget;
+              if (event.deltaY < 0 && element.scrollTop <= 2) requestWindow('previous');
+              if (event.deltaY > 0 && element.scrollHeight - element.clientHeight - element.scrollTop <= 2) requestWindow('next');
+            }}
+            onKeyDown={(event) => {
+              if (event.target !== event.currentTarget) return;
+              if ((event.ctrlKey || event.metaKey) && (event.key === 'Home' || event.key === 'End')) {
+                event.preventDefault();
+                const end = event.key === 'End';
+                const size = windowPages.current[0]?.pageSize;
+                if (size) navigate(query, end ? Math.floor(Math.max(0, page.totalItems - 1) / size) * size : 0, { end });
+              }
+            }}>
+            {error && <div role="alert" className="ll-editor__message">{error}</div>}
+            {loading && <EditorLoading stage={progress.stage} percent={progress.percent} fileName={file.name} fileSize={formatFileSize(file.size)} />}
+            {!busy && total !== null && !page.totalItems && !error && <div className="ll-editor__message">No se encontraron registros para esta consulta.</div>}
+            {!loading && hasPrevious && <button className="ll-editor__stream-edge" type="button" disabled={disabled} onClick={() => requestWindow('previous')}>{streaming ? 'Cargando registros…' : '↑ Desplázate para cargar registros anteriores'}</button>}
+            {!loading && page.blocks.map((block, index) => {
+              const item = itemOrdinals[index];
+              if (block.kind === 'line') return renderLine(block.row, item);
+              const key = `${block.first}-${block.last}`; const opened = gaps[key]; const length = block.last - block.first + 1;
+              return <div key={key} className="ll-editor__fold" data-editor-item={item}><button type="button" className="ll-editor__fold-button" data-editor-anchor={`gap-${key}`} disabled={disabled} aria-expanded={!!opened} onClick={() => toggleGap(block.first, block.last)}><span aria-hidden="true">{opened ? '⌄' : '›'}</span><span>{opened ? 'Ocultar' : 'Mostrar'} líneas {nf.format(block.first)}–{nf.format(block.last)} <small>({nf.format(length)} {length === 1 ? 'línea' : 'líneas'})</small></span></button>{opened?.map((row) => renderLine(row))}{opened && opened.length < length && <button className="ll-editor__more" type="button" disabled={disabled} onClick={() => contextAvailable ? toggleGap(block.first, block.last, true) : jump(block.first + opened.length)}>{contextAvailable ? `Mostrar ${nf.format(Math.min(CONTEXT_STEP, length - opened.length, contextAvailable))} más · ${nf.format(length - opened.length)} pendientes` : 'Continuar contexto en archivo completo'}</button>}</div>;
+            })}
+            {!loading && hasNext && <button className="ll-editor__stream-edge" type="button" disabled={disabled} onClick={() => requestWindow('next')}>{streaming ? 'Cargando registros…' : '↓ Desplázate para cargar más registros'}</button>}
+          </div>
+            {page.totalItems > 1 && <EditorGlobalScrollbar total={page.totalItems} item={visibleItem} filtered={page.filtered} disabled={disabled || !!error} onScrollStep={scrollGlobalStep} onNavigate={navigateGlobal} />}
+          </div>
+          <div className="ll-editor__pager ll-editor__window-status">
+            <span>
+              {loading
+                ? 'Preparando registros…'
+                : visible
+                  ? `Líneas ${nf.format(visible.first)}–${nf.format(visible.last)}`
+                  : ''}
+            </span>
+            {streaming && (
+              <span className="ll-editor__stream-label" role="status">
+                Cargando registros…
+              </span>
+            )}
+          </div>
+        </main>
+        {inspector && <div className="ll-editor__side"><EditorInspector adapter={adapter} row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => setInspector(false)} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} page={loading ? emptyPage : page} gaps={gaps} onJump={jump} onSelect={(row) => {
+          if (disabled) return;
+          setSelected(row);
+          const element = viewport.current?.querySelector<HTMLElement>(`[data-editor-line="${row.number}"]`);
+          element?.scrollIntoView({ block: 'center', inline: 'nearest' });
+        }}/></div>}
+      </div>
+      <footer className="ll-editor__status"><span>UTF-8 · {format} · {selected ? `Ln ${nf.format(selected.number)}` : 'Sin selección'}</span>{problem && <span className="ll-editor__status-count">{nf.format(count)} coincidencias ({percentage})</span>}<span role="status">{notice}</span><span>Lectura local · Ajuste {wrap ? 'activo' : 'inactivo'}</span></footer>
+    </div>
+  </dialog>;
+}

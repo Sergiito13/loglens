@@ -1,6 +1,8 @@
+import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
-
 import { logParsers } from '../parsers';
+import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
+import { NginxProblemAggregator } from '../analysis/nginxProblemPatterns';
 
 import type { LogEntry, LogParseIssue } from '../parsers/types';
 
@@ -13,26 +15,14 @@ import type {
 
 /* ==========================================================
    LOGLENS — FILE PROCESSING ENGINE
+   Streaming reader + full-file temporal and problem aggregation
 ========================================================== */
 
-/**
- * Default reading chunk: 256 KiB.
- */
 const DEFAULT_CHUNK_BYTES = 256 * 1024;
 
-/**
- * Maximum configurable chunk: 1 MiB.
- */
 const MAX_CHUNK_BYTES = 1024 * 1024;
 
-/**
- * Maximum individual log line length.
- */
-const MAX_LINE_CHARACTERS = 1024 * 1024;
 
-/**
- * Default memory retention limits.
- */
 const DEFAULT_STORED_ENTRIES = 10_000;
 
 const DEFAULT_STORED_ISSUES = 250;
@@ -64,23 +54,15 @@ function checkAborted(signal?: AbortSignal): void {
 ========================================================== */
 
 /**
- * Process a browser File or Blob.
+ * Process the entire file without loading it as one huge string.
  *
- * Features:
- *
- * - Automatic format detection.
- * - Chunk-based file reading.
- * - Registered parser selection.
- * - Real progress reporting.
- * - Cancellation support.
- * - Bounded result retention.
- *
- * The complete file is not loaded into memory
- * as one large string.
+ * Full-file counters, problem patterns and temporal buckets are calculated
+ * before applying the bounded retention limit used by the explorer.
  */
 export async function processLogFile(
   file: Blob,
   options: ProcessLogFileOptions = {},
+  onValidLine?: (line: number, byte: number) => void,
 ): Promise<LogProcessingResult> {
   /* ========================================================
      1. CONFIGURATION
@@ -119,15 +101,18 @@ export async function processLogFile(
 
   let bytesRead = 0;
 
-  let lineNumber = 0;
-
-  let pending = '';
-
   const entries: LogEntry[] = [];
 
   const issues: LogParseIssue[] = [];
 
   const levelCounts: Record<string, number> = {};
+
+  /* ========================================================
+     AGGREGATIONS
+  ======================================================== */
+
+  const timeAggregator = new LogTimeAggregator();
+  const problemAggregator = new NginxProblemAggregator();
 
   /* ========================================================
      3. PROGRESS REPORTING
@@ -161,8 +146,6 @@ export async function processLogFile(
 
   report('detecting');
 
-  checkAborted(options.signal);
-
   const detection = await detectFileFormat(file);
 
   checkAborted(options.signal);
@@ -185,8 +168,7 @@ export async function processLogFile(
      6. PROCESS A SINGLE LINE
   ======================================================== */
 
-  const handleLine = (raw: string): void => {
-    lineNumber++;
+  const handleLine = (raw: string, lineNumber: number, byte: number): void => {
 
     if (!raw.trim()) {
       return;
@@ -198,15 +180,32 @@ export async function processLogFile(
 
     if (entry) {
       parsedLines++;
+      onValidLine?.(lineNumber, byte);
+
+      /* ====================================================
+         SEVERITY COUNTERS
+      ==================================================== */
 
       levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
 
-      /*
-       * Keep only a bounded number of entries.
-       *
-       * All entries are counted, even when
-       * the retention limit has been reached.
-       */
+      /* ====================================================
+         TEMPORAL AGGREGATION
+      ==================================================== */
+
+      timeAggregator.add(entry);
+
+      /* ====================================================
+         NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
+      ==================================================== */
+
+      if (detection.format === 'nginx-error') {
+        problemAggregator.add(entry);
+      }
+
+      /* ====================================================
+         RETAIN ENTRIES
+      ==================================================== */
+
       if (entries.length < maxEntries) {
         entries.push(entry);
       }
@@ -229,104 +228,12 @@ export async function processLogFile(
      7. HANDLE TEXT AND LINE BOUNDARIES
   ======================================================== */
 
-  const consume = (decoded: string, final = false): void => {
-    const text = pending + decoded;
-
-    let start = 0;
-
-    for (let i = 0; i < text.length; i++) {
-      const character = text[i];
-
-      if (character !== '\r' && character !== '\n') {
-        continue;
-      }
-
-      /*
-       * Wait for the next chunk when a CR
-       * is the final character.
-       *
-       * This preserves CRLF boundaries.
-       */
-      if (character === '\r' && i === text.length - 1 && !final) {
-        break;
-      }
-
-      const line = text.slice(start, i);
-
-      if (line.length > MAX_LINE_CHARACTERS) {
-        throw new RangeError('A log line exceeds the maximum supported length (1 MiB).');
-      }
-
-      handleLine(line);
-
-      /*
-       * Treat CRLF as one line ending.
-       */
-      if (character === '\r' && text[i + 1] === '\n') {
-        i++;
-      }
-
-      start = i + 1;
-    }
-
-    /*
-     * Preserve incomplete lines between chunks.
-     */
-    pending = text.slice(start);
-
-    if (pending.length > MAX_LINE_CHARACTERS) {
-      throw new RangeError('A log line exceeds the maximum supported length (1 MiB).');
-    }
-
-    /*
-     * Process the final line even when the file
-     * does not end with a newline.
-     */
-    if (final && pending.length > 0) {
-      handleLine(pending);
-
-      pending = '';
-    }
-  };
-
-  /* ========================================================
-     8. CHUNK-BASED FILE READING
-  ======================================================== */
-
   report('parsing');
-
-  const decoder = new TextDecoder('utf-8');
-
-  for (let offset = 0; offset < file.size; offset += chunkSize) {
-    checkAborted(options.signal);
-
-    const end = Math.min(offset + chunkSize, file.size);
-
-    const chunk = await file.slice(offset, end).arrayBuffer();
-
-    checkAborted(options.signal);
-
-    /*
-     * Streaming decoding preserves UTF-8
-     * characters split across chunks.
-     */
-    consume(decoder.decode(new Uint8Array(chunk), { stream: true }));
-
-    bytesRead = end;
-
-    report('parsing');
-
-    checkAborted(options.signal);
-  }
-
-  /* ========================================================
-     9. FINALIZE DECODING
-  ======================================================== */
-
-  consume(decoder.decode(), true);
-
+  await scanLines(file, handleLine, {
+    chunkSize, signal: options.signal,
+    progress(end) { bytesRead = end; report('parsing'); },
+  });
   checkAborted(options.signal);
-
   report('completed');
 
   /* ========================================================
@@ -349,6 +256,10 @@ export async function processLogFile(
     invalidLines,
 
     levelCounts,
+
+    temporal: timeAggregator.result(),
+
+    nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
     truncatedEntries: entries.length < parsedLines,
 

@@ -1,0 +1,784 @@
+/* ==========================================================
+   LOGLENS — NGINX ERROR DASHBOARD
+   Severity distribution · Frequent errors · Explorer
+========================================================== */
+
+/* ==========================================================
+   SEVERITY PANEL
+========================================================== */
+
+.ll-dash-panel--levels {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ll-nginx-severity-header {
+  margin-bottom: 13px;
+}
+
+.ll-nginx-severity-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(119, 106, 181, 0.16);
+}
+
+/* ==========================================================
+   SEVERITY TABS
+========================================================== */
+
+.ll-nginx-severity-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(153, 106, 217, 0.23);
+  border-radius: 9px;
+  background: rgba(8, 13, 37, 0.4);
+}
+
+.ll-nginx-severity-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #9eafd2;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.ll-nginx-severity-tab:hover {
+  color: #f6f7ff;
+}
+
+.ll-nginx-severity-tab.is-active {
+  border-color: rgba(185, 91, 255, 0.45);
+  background: rgba(139, 53, 245, 0.16);
+  color: #f6eaff;
+}
+
+/* ==========================================================
+   RESET FILTERS
+========================================================== */
+
+.ll-nginx-severity-reset {
+  min-height: 37px;
+  padding: 8px 12px;
+  border: 1px solid rgba(174, 105, 245, 0.32);
+  border-radius: 9px;
+  background: rgba(139, 53, 245, 0.07);
+  color: #dcc7ff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ll-nginx-severity-reset:hover:not(:disabled) {
+  background: rgba(139, 53, 245, 0.18);
+}
+
+.ll-nginx-severity-reset:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* ==========================================================
+   SEVERITY DISTRIBUTION
+========================================================== */
+
+.ll-nginx-severity-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 0.84fr)
+    minmax(0, 1.16fr);
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 30px);
+  width: 100%;
+  min-width: 0;
+  margin: auto 0;
+  padding: 22px 0;
+}
+
+/* ==========================================================
+   DONUT CHART
+========================================================== */
+
+.ll-nginx-severity-donut {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 265px);
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+.ll-nginx-severity-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================
+   DONUT CENTER
+========================================================== */
+
+.ll-nginx-severity-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 62%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.ll-nginx-severity-center strong {
+  display: block;
+  max-width: 100%;
+  color: #f6f7ff;
+  font-size: clamp(17px, 1.45vw, 26px);
+  font-weight: 720;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.ll-nginx-severity-center span {
+  color: #a6b4d4;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.ll-nginx-severity-center small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border: 1px solid rgba(245, 26, 131, 0.3);
+  border-radius: 999px;
+  background: rgba(245, 26, 131, 0.1);
+  color: #ff8cbd;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ==========================================================
+   SEVERITY LEGEND
+========================================================== */
+
+.ll-nginx-severity-legend {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.ll-nginx-severity-columns,
+.ll-nginx-severity-item {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    76px
+    50px
+    22px;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ==========================================================
+   LEGEND HEADERS
+========================================================== */
+
+.ll-nginx-severity-columns {
+  padding: 0 8px 9px;
+  border-bottom: 1px solid rgba(119, 106, 181, 0.2);
+  color: #8495ba;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ll-nginx-severity-columns span:nth-child(2),
+.ll-nginx-severity-columns span:nth-child(3) {
+  text-align: right;
+}
+
+/* ==========================================================
+   LEGEND ROW
+========================================================== */
+
+.ll-nginx-severity-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 37px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-bottom-color: rgba(119, 106, 181, 0.12);
+  border-radius: 6px;
+  background: transparent;
+  color: #d4dcf1;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    opacity 150ms;
+}
+
+.ll-nginx-severity-item:hover {
+  background: rgba(139, 53, 245, 0.08);
+}
+
+.ll-nginx-severity-item.is-selected {
+  border-color: rgba(171, 100, 241, 0.32);
+  background: rgba(139, 53, 245, 0.12);
+}
+
+.ll-nginx-severity-item.is-muted {
+  opacity: 0.48;
+}
+
+.ll-nginx-severity-item.is-muted:hover {
+  opacity: 0.84;
+}
+
+/* ==========================================================
+   LEGEND NAME
+========================================================== */
+
+.ll-nginx-severity-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #d4dcf1;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ll-nginx-severity-dot {
+  display: inline-block;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* ==========================================================
+   LEGEND VALUES
+========================================================== */
+
+.ll-nginx-severity-item > strong {
+  color: #f6f7ff;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ll-nginx-severity-item > small {
+  color: #a3b1d0;
+  font-size: 10px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   CHECKBOX
+========================================================== */
+
+.ll-nginx-severity-check {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(139, 145, 190, 0.55);
+  border-radius: 5px;
+  background: rgba(16, 23, 53, 0.8);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+}
+
+.ll-nginx-severity-check.is-checked {
+  border-color: #b45cff;
+  background: #ad42d7;
+}
+
+.ll-nginx-severity-item:hover .ll-nginx-severity-check {
+  border-color: #b45cff;
+}
+
+/* ==========================================================
+   SEVERITY DETAILS VIEW
+========================================================== */
+
+.ll-nginx-severity-breakdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  padding: 18px 0 12px;
+}
+
+.ll-nginx-breakdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid rgba(119, 106, 181, 0.16);
+  border-radius: 9px;
+  background: rgba(8, 13, 37, 0.2);
+  color: #d4dcf1;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ll-nginx-breakdown-item:hover {
+  background: rgba(139, 53, 245, 0.07);
+}
+
+.ll-nginx-breakdown-item.is-selected {
+  border-color: rgba(171, 100, 241, 0.45);
+  background: rgba(139, 53, 245, 0.1);
+}
+
+.ll-nginx-breakdown-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ll-nginx-breakdown-heading > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ll-nginx-breakdown-heading i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ll-nginx-breakdown-track {
+  display: block;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(85, 89, 137, 0.23);
+}
+
+.ll-nginx-breakdown-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* ==========================================================
+   ACTIVE FILTERS
+========================================================== */
+
+.ll-nginx-filter-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 43px;
+  margin-top: auto;
+  padding: 10px 12px;
+  border: 1px solid rgba(171, 100, 241, 0.25);
+  border-radius: 9px;
+  background: rgba(139, 53, 245, 0.07);
+}
+
+.ll-nginx-filter-label,
+.ll-nginx-filter-hint {
+  color: #aab7da;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ll-nginx-filter-label {
+  color: #c6b7e7;
+  font-weight: 600;
+}
+
+.ll-nginx-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ll-nginx-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border: 1px solid rgba(171, 100, 241, 0.4);
+  border-radius: 999px;
+  background: rgba(139, 53, 245, 0.17);
+  color: #e9d8ff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ll-nginx-filter-chip:hover {
+  background: rgba(139, 53, 245, 0.3);
+}
+
+.ll-nginx-filter-chip span {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.ll-nginx-filter-summary {
+  margin-left: auto;
+  color: #bdc8e3;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   TABLE FILTERS
+========================================================== */
+
+.ll-nginx-table-active-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 20px;
+  border-top: 1px solid rgba(119, 106, 181, 0.13);
+  border-bottom: 1px solid rgba(119, 106, 181, 0.13);
+  background: rgba(139, 53, 245, 0.06);
+  color: #aab7da;
+  font-size: 11px;
+}
+
+.ll-nginx-table-active-filter strong {
+  color: #e4d1ff;
+}
+
+.ll-nginx-table-active-filter button {
+  margin-left: auto;
+  padding: 5px 9px;
+  border: 1px solid rgba(171, 100, 241, 0.35);
+  border-radius: 7px;
+  background: rgba(139, 53, 245, 0.1);
+  color: #dcc7ff;
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* ==========================================================
+   FREQUENT ERRORS
+========================================================== */
+
+.ll-nginx-frequent {
+  width: 100%;
+  min-width: 0;
+  margin-top: 16px;
+}
+
+.ll-nginx-frequent-list {
+  display: grid;
+  min-width: 0;
+  margin-top: 16px;
+}
+
+.ll-nginx-frequent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(119, 106, 181, 0.15);
+}
+
+.ll-nginx-frequent-item:last-child {
+  border-bottom: 0;
+}
+
+.ll-nginx-frequent-item code {
+  flex: 1;
+  min-width: 0;
+  color: #e5def9;
+  font: 12px/1.5 monospace;
+  overflow-wrap: anywhere;
+}
+
+.ll-nginx-frequent-item strong {
+  flex-shrink: 0;
+  color: #ff8db9;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   RECORD DETAILS BUTTON
+========================================================== */
+
+.ll-nginx-detail-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 11px;
+  border: 1px solid rgba(174, 105, 245, 0.35);
+  border-radius: 7px;
+  background: rgba(139, 53, 245, 0.12);
+  color: #e7ceff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ll-nginx-detail-button:hover {
+  background: rgba(139, 53, 245, 0.24);
+}
+
+/* ==========================================================
+   RECORD DETAILS
+========================================================== */
+
+.ll-nginx-detail {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  border-top: 1px solid rgba(119, 106, 181, 0.24);
+  text-align: left;
+}
+
+.ll-nginx-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ll-nginx-detail-heading h3 {
+  margin: 0;
+  color: #f6f7ff;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.ll-nginx-detail p {
+  margin: 8px 0;
+  color: #b9c5e5;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.ll-nginx-detail p strong {
+  color: #e0e5f5;
+}
+
+.ll-nginx-detail pre {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 14px;
+  overflow-x: auto;
+  border: 1px solid rgba(119, 106, 181, 0.15);
+  border-radius: 9px;
+  background: #080d25;
+  color: #e7eafd;
+  font: 11px/1.7 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   ACCESSIBILITY
+========================================================== */
+
+.ll-nginx-severity-tab:focus-visible,
+.ll-nginx-severity-reset:focus-visible,
+.ll-nginx-severity-item:focus-visible,
+.ll-nginx-breakdown-item:focus-visible,
+.ll-nginx-filter-chip:focus-visible,
+.ll-nginx-table-active-filter button:focus-visible,
+.ll-nginx-detail-button:focus-visible {
+  outline: 2px solid #ee8fff;
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 1450px) and (min-width: 1101px) {
+  .ll-nginx-severity-layout {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 12px;
+  }
+
+  .ll-nginx-severity-donut {
+    width: min(100%, 205px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .ll-nginx-severity-layout {
+    grid-template-columns:
+      230px
+      minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 660px) {
+  .ll-nginx-severity-layout {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .ll-nginx-severity-donut {
+    width: min(100%, 215px);
+  }
+
+  .ll-nginx-severity-center strong {
+    font-size: 21px;
+  }
+
+  .ll-nginx-severity-toolbar {
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 560px) {
+  .ll-nginx-severity-tabs {
+    width: 100%;
+  }
+
+  .ll-nginx-severity-tab {
+    flex: 1 1 0;
+  }
+
+  .ll-nginx-severity-reset {
+    width: 100%;
+  }
+
+  .ll-nginx-severity-toolbar {
+    flex-direction: column;
+  }
+
+  .ll-nginx-severity-layout {
+    padding: 14px 0;
+  }
+
+  .ll-nginx-severity-columns,
+  .ll-nginx-severity-item {
+    grid-template-columns:
+      minmax(0, 1fr)
+      60px
+      44px
+      22px;
+    gap: 5px;
+  }
+
+  .ll-nginx-severity-columns {
+    font-size: 8px;
+  }
+
+  .ll-nginx-severity-name,
+  .ll-nginx-severity-item > strong {
+    font-size: 10px;
+  }
+
+  .ll-nginx-severity-item > small {
+    font-size: 9px;
+  }
+
+  .ll-nginx-filter-summary {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .ll-nginx-table-active-filter {
+    padding: 10px 15px;
+  }
+
+  .ll-nginx-detail {
+    padding: 15px;
+  }
+
+  .ll-nginx-detail p {
+    font-size: 11px;
+  }
+
+  .ll-nginx-detail pre {
+    font-size: 10px;
+    padding: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ll-nginx-severity-donut {
+    width: min(100%, 190px);
+  }
+
+  .ll-nginx-frequent-item code {
+    font-size: 10px;
+  }
+
+  .ll-nginx-detail {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-nginx-severity-tab,
+  .ll-nginx-severity-item,
+  .ll-nginx-severity-check,
+  .ll-nginx-detail-button {
+    transition: none;
+  }
+}

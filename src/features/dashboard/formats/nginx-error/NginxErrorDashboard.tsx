@@ -1,0 +1,162 @@
+import { useCallback, useState } from 'react';
+
+import type { DashboardProps } from '../../types';
+
+import { DashboardHeader } from '../../components/DashboardHeader';
+
+import { DashboardLayout } from '../../components/DashboardLayout';
+
+import { formatFileSize } from '../../../../core/utils/formatFileSize';
+
+import { LogExplorer } from '../../../explorer/LogExplorer';
+
+import { NginxErrorMetrics } from './components/NginxErrorMetrics';
+
+import { NginxErrorTimeline } from './components/NginxErrorTimeline';
+
+import { NginxSeverityChart } from './components/NginxSeverityChart';
+
+import { NginxFrequentErrors } from './components/NginxFrequentErrors';
+import type { NginxProblemSummary } from '../../../../core/logs/analysis/nginxProblemPatterns';
+
+import { NginxErrorTable } from './components/NginxErrorTable';
+
+import './NginxErrorDashboard.css';
+
+/* ==========================================================
+   FORMATTERS
+========================================================== */
+
+const formatter = new Intl.NumberFormat('es-ES');
+
+/* ==========================================================
+   COMPONENT
+========================================================== */
+
+export function NginxErrorDashboard({ file, result, session, onNewFile }: DashboardProps) {
+  /* ========================================================
+     SHARED SEVERITY FILTERS
+  ======================================================== */
+
+  const [selectedSeverities, setSelectedSeverities] = useState<string[]>([]);
+  const [consoleProblem, setConsoleProblem] = useState<NginxProblemSummary | null>(null);
+
+  /* ========================================================
+     TOGGLE SEVERITY
+  ======================================================== */
+
+  const toggleSeverity = useCallback((severity: string) => {
+    setSelectedSeverities((current) =>
+      current.includes(severity)
+        ? current.filter((item) => item !== severity)
+        : [...current, severity],
+    );
+  }, []);
+
+  /* ========================================================
+     SELECT SEVERITY
+  ======================================================== */
+
+  const selectSeverity = useCallback((severity: string) => {
+    setSelectedSeverities([severity]);
+  }, []);
+
+  /* ========================================================
+     RESET FILTERS
+  ======================================================== */
+
+  const clearSeverityFilters = useCallback(() => {
+    setSelectedSeverities([]);
+  }, []);
+
+  /* ========================================================
+     RENDER
+  ======================================================== */
+
+  const [targetLine, setTargetLine] = useState<number | null>(null);
+
+  if (consoleProblem) {
+    return (
+      <LogExplorer
+        file={file}
+        formatId={result.format}
+        format={result.detection.name ?? result.format}
+        problem={consoleProblem}
+        totalRecords={result.parsedLines}
+        onBack={() => setConsoleProblem(null)}
+      />
+    );
+  }
+
+  return (
+    <>
+      <DashboardLayout>
+        {/* HEADER */}
+
+        <DashboardHeader onNewFile={onNewFile} />
+
+        {/* FILE INFORMATION */}
+
+        <section className="ll-dash-intro">
+          <div>
+            <p className="ll-dash-eyebrow">ANÁLISIS COMPLETADO</p>
+
+            <h1>Nginx Error Log</h1>
+
+            <p>Diagnóstico de errores, advertencias y eventos del servidor.</p>
+          </div>
+
+          <div className="ll-dash-file">
+            <strong>{file.name}</strong>
+
+            <span>
+              {formatFileSize(file.size)}
+              {' · '}
+              {result.detection.name ?? 'Nginx Error Log'}
+            </span>
+
+            <span>{formatter.format(result.invalidLines)} líneas sin interpretar</span>
+          </div>
+        </section>
+
+        {/* METRICS */}
+
+        <NginxErrorMetrics result={result} />
+
+        {/* CHARTS */}
+
+        <section className="ll-dash-visuals" aria-label="Gráficos de análisis">
+          {/* FULL FILE TEMPORAL ANALYSIS */}
+
+          <NginxErrorTimeline temporal={result.temporal} />
+
+          {/* SEVERITY DISTRIBUTION */}
+
+          <NginxSeverityChart
+            result={result}
+            selectedSeverities={selectedSeverities}
+            onToggleSeverity={toggleSeverity}
+            onClearFilters={clearSeverityFilters}
+          />
+        </section>
+
+        {/* FREQUENT ERRORS — FULL FILE */}
+
+        <NginxFrequentErrors result={result} onExplore={setConsoleProblem} />
+
+        {/* LOG EXPLORER */}
+
+        <NginxErrorTable
+            session={session}
+            file={file}
+            onOpenInEditor={(_, line) => setTargetLine(line)}
+          result={result}
+          selectedSeverities={selectedSeverities}
+          onSelectSeverity={selectSeverity}
+          onClearSeverityFilters={clearSeverityFilters}
+        />
+      </DashboardLayout>
+      {targetLine !== null && <LogExplorer file={file} formatId={result.format} format={result.detection.name ?? result.format} problem={null} initialLine={targetLine} totalRecords={result.parsedLines} onBack={() => setTargetLine(null)} />}
+    </>
+  );
+}
