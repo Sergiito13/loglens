@@ -581,56 +581,185 @@
    RECORD DETAILS
 ========================================================== */
 
-.ll-nginx-detail {
+#ll-nginx-records .ll-dash-table-scroller table {
+  table-layout: fixed;
+  min-width: 470px;
+}
+
+#ll-nginx-records th:first-child {
+  width: 168px;
+}
+
+#ll-nginx-records th:nth-child(2) {
+  width: 94px;
+}
+
+.ll-nginx-record-row {
+  cursor: pointer;
+}
+
+#ll-nginx-records .ll-nginx-record-row--expanded {
+  background: rgba(139, 53, 245, 0.13);
+}
+
+.ll-nginx-record-row--expanded td:first-child {
+  box-shadow: inset 2px 0 #ad79f6;
+}
+
+#ll-nginx-records .ll-nginx-record-row td:last-child {
+  padding: 0;
+  font-variant-numeric: normal;
+}
+
+.ll-nginx-record-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   width: 100%;
   min-width: 0;
-  padding: 20px;
-  border-top: 1px solid rgba(119, 106, 181, 0.24);
+  padding: 12px 17px;
+  color: #dfe6f8;
   text-align: left;
+  cursor: pointer;
+}
+
+.ll-nginx-record-message {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ll-nginx-record-toggle svg {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  color: #a9a0c9;
+}
+
+.ll-nginx-record-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+  color: #d5b6ff;
+}
+
+#ll-nginx-records .ll-nginx-record-detail-row > td {
+  padding: 0;
+  background: #10152e;
+}
+
+.ll-nginx-detail {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(119, 106, 181, 0.24);
 }
 
 .ll-nginx-detail-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .ll-nginx-detail-heading h3 {
   margin: 0;
   color: #f6f7ff;
   font-size: 15px;
-  overflow-wrap: anywhere;
 }
 
-.ll-nginx-detail p {
-  margin: 8px 0;
-  color: #b9c5e5;
+.ll-nginx-record-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0 0 12px;
+  color: #c9d1e9;
   font-size: 12px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
 }
 
-.ll-nginx-detail p strong {
-  color: #e0e5f5;
+.ll-nginx-record-metadata > div {
+  display: flex;
+  gap: 6px;
+}
+
+.ll-nginx-record-metadata dt {
+  color: #a3adcd;
+}
+
+.ll-nginx-record-metadata dd {
+  margin: 0;
+  font-family: monospace;
+}
+
+.ll-nginx-record-raw {
+  position: relative;
 }
 
 .ll-nginx-detail pre {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  margin: 14px 0 0;
-  padding: 14px;
-  overflow-x: auto;
-  border: 1px solid rgba(119, 106, 181, 0.15);
+  min-height: 48px;
+  margin: 0;
+  padding: 13px 52px 13px 14px;
+  border: 1px solid rgba(119, 106, 181, 0.25);
   border-radius: 9px;
   background: #080d25;
   color: #e7eafd;
   font: 11px/1.7 monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.ll-nginx-detail .ll-nginx-record-action {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 1px solid rgba(170, 142, 225, 0.32);
+  border-radius: 7px;
+  background: #191c37;
+  color: #d9c9f8;
+  cursor: pointer;
+}
+
+.ll-nginx-detail .ll-nginx-record-action:hover {
+  background: #28224a;
+  color: #f0e5ff;
+}
+
+.ll-nginx-detail .ll-nginx-record-action svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ll-nginx-detail .ll-nginx-record-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.ll-nginx-record-action[data-tooltip]::after {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 4px);
+  right: 0;
+  display: none;
+  padding: 4px 8px;
+  border: 1px solid #554675;
+  border-radius: 5px;
+  background: #202341;
+  color: #f6f7ff;
+  font:
+    11px/1.5 system-ui,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  content: attr(data-tooltip);
+}
+
+.ll-nginx-record-action[data-tooltip]:hover::after,
+.ll-nginx-record-action[data-tooltip]:focus-visible::after {
+  display: block;
 }
 
 /* ==========================================================
@@ -643,7 +772,9 @@
 .ll-nginx-breakdown-item:focus-visible,
 .ll-nginx-filter-chip:focus-visible,
 .ll-nginx-table-active-filter button:focus-visible,
-.ll-nginx-detail-button:focus-visible {
+.ll-nginx-detail-button:focus-visible,
+.ll-nginx-record-toggle:focus-visible,
+.ll-nginx-record-action:focus-visible {
   outline: 2px solid #ee8fff;
   outline-offset: 2px;
 }
@@ -750,13 +881,9 @@
     padding: 15px;
   }
 
-  .ll-nginx-detail p {
-    font-size: 11px;
-  }
-
   .ll-nginx-detail pre {
     font-size: 10px;
-    padding: 11px;
+    padding: 11px 50px 11px 11px;
   }
 }
 

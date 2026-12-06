@@ -1,5 +1,6 @@
 import type { TableSession } from '../../../../../core/logs/processing/tableSession';
 import { Fragment, useEffect, useMemo, useState } from 'react';
+import { NginxCopyButton } from './NginxCopyButton';
 
 import type { LogEntry } from '../../../../../core/logs/parsers/types';
 
@@ -179,7 +180,10 @@ function Results({
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [reply, setReply] = useState<Answer | null>(null);
-  useEffect(() => session.query({text, levels}, page, response => setReply({...response, id: page})), [session, text, levels, page]);
+  useEffect(
+    () => session.query({ text, levels }, page, (response) => setReply({ ...response, id: page })),
+    [session, text, levels, page],
+  );
   const answer = reply?.id === page || reply?.id === -1 ? reply : null;
   const rows = answer?.rows ?? [];
   const pages = Math.ceil((answer?.total ?? 0) / 25);
@@ -207,87 +211,119 @@ function Results({
               <th>FECHA Y HORA</th>
               <th>NIVEL</th>
               <th>MENSAJE</th>
-              <th>PID</th>
-              <th>DETALLE</th>
             </tr>
           </thead>
 
           <tbody>
-            {rows.map((entry) => (
-              <Fragment key={entry.lineNumber}>
-                <tr onClick={() => toggle(entry.lineNumber)}>
-                  <td className="ll-dash-nowrap">{entry.timestamp?.replace('T', ' ') ?? '—'}</td>
+            {rows.map((entry) => {
+              const expanded = selected === entry.lineNumber;
+              const detailId = `nginx-record-${entry.lineNumber}`;
+              const metadata = [
+                ['PID', entry.metadata.processId],
+                ['Hilo', entry.metadata.threadId],
+                ['Conexión', entry.metadata.connectionId],
+              ].filter(([, value]) => value != null);
 
-                  <td>
-                    <span className={`ll-dash-severity ll-dash-severity--${badge(entry.level)}`}>
-                      {entry.level}
-                    </span>
-                  </td>
-
-                  <td className="ll-dash-message">{entry.message}</td>
-
-                  <td>{entry.metadata.processId ?? '—'}</td>
-
-                  <td>
-                    <button
-                      type="button"
-                      className="ll-nginx-detail-button"
-                      aria-expanded={selected === entry.lineNumber}
-                    >
-                      {selected === entry.lineNumber ? 'Plegar' : 'Ver'}
-                    </button>
-                  </td>
-                </tr>
-                {selected === entry.lineNumber && (
-                  <tr>
-                    <td colSpan={5}>
-                      <div
-                        className="ll-nginx-detail"
-                        role="region"
-                        aria-label="Detalle del registro seleccionado"
+              return (
+                <Fragment key={entry.lineNumber}>
+                  <tr
+                    className={`ll-nginx-record-row${expanded ? ' ll-nginx-record-row--expanded' : ''}`}
+                    onClick={() => toggle(entry.lineNumber)}
+                  >
+                    <td className="ll-dash-nowrap">{entry.timestamp?.replace('T', ' ') ?? '-'}</td>
+                    <td>
+                      <span className={`ll-dash-severity ll-dash-severity--${badge(entry.level)}`}>
+                        {entry.level}
+                      </span>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        className="ll-nginx-record-toggle"
+                        aria-expanded={expanded}
+                        aria-controls={expanded ? detailId : undefined}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          toggle(entry.lineNumber);
+                        }}
                       >
-                        <div className="ll-nginx-detail-heading">
-                          <h3>Registro — línea {entry.lineNumber}</h3>
-
-                          <button
-                            type="button"
-                            className="ll-nginx-detail-button"
-                            onClick={() => setSelected(null)}
-                          >
-                            Cerrar
-                          </button>
-                        </div>
-
-                        <p>
-                          <strong>Fecha:</strong> {entry.timestamp?.replace('T', ' ') ?? '—'}
-                          {' · '}
-                          <strong>Nivel:</strong> {entry.level}
-                        </p>
-
-                        <p>
-                          <strong>PID:</strong> {entry.metadata.processId ?? '—'}
-                          {' · '}
-                          <strong>Hilo:</strong> {entry.metadata.threadId ?? '—'}
-                          {' · '}
-                          <strong>Conexión:</strong> {entry.metadata.connectionId ?? '—'}
-                        </p>
-
-                        {onOpenInEditor && (
-                          <button
-                            type="button"
-                            className="ll-nginx-detail-button"
-                            onClick={() => onOpenInEditor(file, entry.lineNumber)}
-                          >
-                            Abrir en el editor
-                          </button>
-                        )}
-                        <pre>{entry.raw}</pre>
-                      </div>
+                        <span className="ll-nginx-record-message">{entry.message}</span>
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </button>
                     </td>
                   </tr>
-                )}
-              </Fragment>
-            ))}
+                  {expanded && (
+                    <tr className="ll-nginx-record-detail-row">
+                      <td colSpan={3}>
+                        <div
+                          className="ll-nginx-detail"
+                          id={detailId}
+                          role="region"
+                          aria-labelledby={`${detailId}-title`}
+                        >
+                          <div className="ll-nginx-detail-heading">
+                            <h3 id={`${detailId}-title`}>
+                              Registro · línea {nf.format(entry.lineNumber)}
+                            </h3>
+                            {onOpenInEditor && (
+                              <button
+                                type="button"
+                                className="ll-nginx-record-action"
+                                aria-label="Abrir en el editor"
+                                data-tooltip="Abrir en el editor"
+                                onClick={() => onOpenInEditor(file, entry.lineNumber)}
+                              >
+                                <svg
+                                  aria-hidden="true"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="1.6"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                >
+                                  <path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm7 0v5h4M10 11l-2 2 2 2m4-4 2 2-2 2" />
+                                </svg>
+                              </button>
+                            )}
+                          </div>
+                          {metadata.length > 0 && (
+                            <dl className="ll-nginx-record-metadata">
+                              {metadata.map(([label, value]) => (
+                                <div key={String(label)}>
+                                  <dt>{label}</dt>
+                                  <dd>{value}</dd>
+                                </div>
+                              ))}
+                            </dl>
+                          )}
+                          <div className="ll-nginx-record-raw">
+                            <pre>{entry.raw}</pre>
+                            <NginxCopyButton
+                              value={entry.raw}
+                              label="Copiar registro"
+                              compact
+                              transientTooltip
+                              className="ll-nginx-record-action ll-nginx-record-copy"
+                            />
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
 

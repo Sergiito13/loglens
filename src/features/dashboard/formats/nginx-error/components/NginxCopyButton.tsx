@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface Props {
   value: string;
   label?: string;
   compact?: boolean;
+  transientTooltip?: boolean;
   className?: string;
 }
 
@@ -11,9 +12,16 @@ export function NginxCopyButton({
   value,
   label = 'Copiar',
   compact = false,
+  transientTooltip = false,
   className = '',
 }: Props) {
   const [state, setState] = useState<'idle' | 'copied' | 'error'>('idle');
+
+  useEffect(() => {
+    if (!transientTooltip || state === 'idle') return;
+    const timeout = window.setTimeout(() => setState('idle'), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [state, transientTooltip]);
 
   async function copy(): Promise<void> {
     try {
@@ -35,7 +43,8 @@ export function NginxCopyButton({
       className={`ll-problem-copy ${compact ? 'll-problem-copy--compact' : ''} ${className}`.trim()}
       onClick={() => void copy()}
       aria-label={`${label}${state === 'copied' ? ': copiado' : ''}`}
-      title={text}
+      title={transientTooltip ? undefined : text}
+      data-tooltip={transientTooltip ? text : undefined}
     >
       <svg
         aria-hidden="true"
