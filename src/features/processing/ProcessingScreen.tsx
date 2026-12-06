@@ -1,3 +1,4 @@
+import type { TableSession } from '../../core/logs/processing/tableSession';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { AmbientBackground } from '../../components/ui/AmbientBackground';
@@ -10,7 +11,7 @@ import './ProcessingScreen.css';
 interface ProcessingScreenProps {
   file: File;
   onBack: () => void;
-  onComplete: (result: LogProcessingResult) => void;
+  onComplete: (result: LogProcessingResult, session: TableSession) => void;
 }
 
 type IconName = 'file' | 'search' | 'chart' | 'check' | 'clock';
@@ -149,14 +150,15 @@ export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenP
       if (active) setDurationMs(performance.now() - startedAt);
     }, 100);
 
-    void processLogFileInWorker(file, {
+    let session: TableSession | undefined;
+    void Promise.resolve().then(() => processLogFileInWorker(file, {
       signal: controller.signal,
       onProgress(update) {
         if (active && update.stage !== 'completed') setProgress(update);
       },
-    })
+    }, ready => { session = ready; }))
       .then((processed) => {
-        if (!active) return;
+        if (!active || !session) { session?.close(); return; }
         window.clearInterval(clockTimer);
         setDurationMs(performance.now() - startedAt);
         setResult(processed);
@@ -173,7 +175,7 @@ export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenP
         // Sin espera artificial: la vista de progreso solo se muestra
         // cuando el archivo tarda mas de 300 ms en procesarse.
         // El dashboard recibe los resultados en cuanto estan listos.
-        onCompleteRef.current(processed);
+        onCompleteRef.current(processed, session);
       })
       .catch((caught: unknown) => {
         if (!active) return;

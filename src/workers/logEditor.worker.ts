@@ -8,7 +8,7 @@ import type { EditorRequest, EditorResponse, EditorBlock, ExplorerLine } from '.
 
 let file: File | undefined;
 let index: LineIndex | undefined;
-let problem: string;
+let problem: string | null;
 let adapter: EditorAdapter | undefined;
 let base: number[] = [];
 let cached: { key: string; matches: number[]; density: number[] } | undefined;
@@ -31,7 +31,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       file = request.file;
       problem = request.problem;
       index = await buildLineIndex(file, reporter('index', file.size));
-      base = await scanMatches(file, { problem, text: '', filters: {} }, adapter, reporter('matches', file.size));
+      base = problem === null ? [] : await scanMatches(file, { problem, text: '', filters: {} }, adapter, reporter('matches', file.size));
       send({ type: 'ready', lineCount: index.lineCount, matchCount: base.length, density: matchDensity(base, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) });
       return;
     }

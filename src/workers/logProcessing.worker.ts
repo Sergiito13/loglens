@@ -1,3 +1,12 @@
+import type { TableRequest, TableResponse } from '../core/logs/processing/tableSession';
+import type { LogProcessingResult } from '../core/logs/processing/types';
+import {
+  recordMatch,
+  readPage,
+  indexQuery,
+  PAGE_SIZE,
+  type Index,
+} from '../core/logs/processing/nginxTableQuery';
 import { processLogFile } from '../core/logs/processing/processLogFile';
 
 import type { WorkerRequest, WorkerResponse } from './logProcessing.types';
@@ -18,6 +27,45 @@ const PROGRESS_INTERVAL_MS = 50;
  * Each Worker instance processes one file.
  */
 let started = false;
+
+let source: Blob;
+const base: Index = { total: 0, pages: [] };
+let firstPage: LogProcessingResult['entries'] = [];
+let cached: { key: string; index: Index } | undefined;
+let current: { id: number; controller: AbortController } | undefined;
+
+async function queryPage(request: Extract<TableRequest, { type: 'query' }>) {
+  current?.controller.abort();
+  const controller = new AbortController();
+  current = { id: request.id, controller };
+  const { query, page, id } = request;
+  try {
+    const filtered = Boolean(query.text.trim() || query.levels.length);
+    let index = base;
+    if (filtered) {
+      const key = JSON.stringify([query.text, query.levels]);
+      if (cached?.key !== key) {
+        const found = await indexQuery(source, query, controller.signal);
+        controller.signal.throwIfAborted();
+        cached = { key, index: found };
+      }
+      index = cached.index;
+    }
+    const rows =
+      !filtered && page === 0 && firstPage.length === Math.min(PAGE_SIZE, base.total)
+        ? firstPage
+        : await readPage(source, query, index, page, controller.signal);
+    if (!controller.signal.aborted)
+      self.postMessage({ type: 'page', id, rows, total: index.total } satisfies TableResponse);
+  } catch (error) {
+    if (!controller.signal.aborted)
+      self.postMessage({
+        type: 'page',
+        id,
+        error: error instanceof Error ? error.message : String(error),
+      } satisfies TableResponse);
+  }
+}
 
 /* ==========================================================
    MESSAGE SENDER
@@ -41,40 +89,46 @@ async function runProcessing(request: WorkerRequest): Promise<void> {
   let lastProgressTime = -Infinity;
 
   try {
-    const result = await processLogFile(request.file, {
-      ...request.options,
+    source = request.file;
+    const result = await processLogFile(
+      request.file,
+      {
+        ...request.options,
 
-      onProgress(progress) {
-        const now = performance.now();
+        onProgress(progress) {
+          const now = performance.now();
 
-        /*
-         * Always report important processing stages.
-         */
-        const isImportantStage = progress.stage !== 'parsing';
+          /*
+           * Always report important processing stages.
+           */
+          const isImportantStage = progress.stage !== 'parsing';
 
-        /*
-         * Always report the final parsed chunk.
-         */
-        const isFinalChunk = progress.bytesRead === progress.totalBytes;
+          /*
+           * Always report the final parsed chunk.
+           */
+          const isFinalChunk = progress.bytesRead === progress.totalBytes;
 
-        /*
-         * Throttle regular progress messages.
-         */
-        const shouldReport =
-          isImportantStage || isFinalChunk || now - lastProgressTime >= PROGRESS_INTERVAL_MS;
+          /*
+           * Throttle regular progress messages.
+           */
+          const shouldReport =
+            isImportantStage || isFinalChunk || now - lastProgressTime >= PROGRESS_INTERVAL_MS;
 
-        if (!shouldReport) {
-          return;
-        }
+          if (!shouldReport) {
+            return;
+          }
 
-        lastProgressTime = now;
+          lastProgressTime = now;
 
-        sendMessage({
-          type: 'progress',
-          progress,
-        });
+          sendMessage({
+            type: 'progress',
+            progress,
+          });
+        },
       },
-    });
+      (line, byte) => recordMatch(base, line, byte),
+    );
+    firstPage = result.entries.slice(0, PAGE_SIZE);
 
     /* ------------------------------------------------------
        PROCESSING COMPLETED
@@ -112,13 +166,21 @@ async function runProcessing(request: WorkerRequest): Promise<void> {
 /**
  * Receive processing requests from the main thread.
  */
-self.onmessage = (event: MessageEvent<WorkerRequest>): void => {
+self.onmessage = (event: MessageEvent<WorkerRequest | TableRequest>): void => {
   const message = event.data;
 
   /*
    * Prevent multiple jobs from running
    * inside the same Worker instance.
    */
+  if (message.type === 'query') {
+    void queryPage(message);
+    return;
+  }
+  if (message.type === 'cancelQuery') {
+    if (current?.id === message.id) current.controller.abort();
+    return;
+  }
   if (started) {
     return;
   }

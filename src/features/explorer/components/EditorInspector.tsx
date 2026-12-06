@@ -5,7 +5,7 @@ import type { EditorProblemSummary, ExplorerLine } from '../../../core/editor/ty
 interface Props {
   adapter?: EditorAdapter;
   row: ExplorerLine | null;
-  problem: EditorProblemSummary;
+  problem: EditorProblemSummary | null;
   onCopy: (row: ExplorerLine) => void;
   onClose: () => void;
   onSearch: (text: string) => void;
@@ -30,7 +30,7 @@ export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSear
         <button type="button" disabled={row.truncated} onClick={() => onCopy(row)}>Copiar registro</button>
         {inspection?.actions.map((action) => <button key={action.id} type="button" onClick={() => onSearch(action.query)}>{action.label}</button>)}
       </> : <p className="ll-editor__muted">Selecciona una línea para consultar sus metadatos.</p>}
-      <div className="ll-editor__problem-info"><h3>Problema investigado</h3><span>{nf.format(problem.count)} coincidencias en el análisis</span><span>Primera: {problem.firstSeen?.replace('T', ' ') ?? '—'}</span><span>Última: {problem.lastSeen?.replace('T', ' ') ?? '—'}</span></div>
+      {problem && <div className="ll-editor__problem-info"><h3>Problema investigado</h3><span>{nf.format(problem.count)} coincidencias en el análisis</span><span>Primera: {problem.firstSeen?.replace('T', ' ') ?? '—'}</span><span>Última: {problem.lastSeen?.replace('T', ' ') ?? '—'}</span></div>}
     </div>
   </aside>;
 }

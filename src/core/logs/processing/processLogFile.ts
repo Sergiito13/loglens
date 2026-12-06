@@ -1,3 +1,4 @@
+import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
 import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
@@ -21,7 +22,6 @@ const DEFAULT_CHUNK_BYTES = 256 * 1024;
 
 const MAX_CHUNK_BYTES = 1024 * 1024;
 
-const MAX_LINE_CHARACTERS = 1024 * 1024;
 
 const DEFAULT_STORED_ENTRIES = 10_000;
 
@@ -62,6 +62,7 @@ function checkAborted(signal?: AbortSignal): void {
 export async function processLogFile(
   file: Blob,
   options: ProcessLogFileOptions = {},
+  onValidLine?: (line: number, byte: number) => void,
 ): Promise<LogProcessingResult> {
   /* ========================================================
      1. CONFIGURATION
@@ -99,10 +100,6 @@ export async function processLogFile(
   let invalidLines = 0;
 
   let bytesRead = 0;
-
-  let lineNumber = 0;
-
-  let pending = '';
 
   const entries: LogEntry[] = [];
 
@@ -171,8 +168,7 @@ export async function processLogFile(
      6. PROCESS A SINGLE LINE
   ======================================================== */
 
-  const handleLine = (raw: string): void => {
-    lineNumber++;
+  const handleLine = (raw: string, lineNumber: number, byte: number): void => {
 
     if (!raw.trim()) {
       return;
@@ -184,6 +180,7 @@ export async function processLogFile(
 
     if (entry) {
       parsedLines++;
+      onValidLine?.(lineNumber, byte);
 
       /* ====================================================
          SEVERITY COUNTERS
@@ -231,84 +228,12 @@ export async function processLogFile(
      7. HANDLE TEXT AND LINE BOUNDARIES
   ======================================================== */
 
-  const consume = (decoded: string, final = false): void => {
-    const text = pending + decoded;
-
-    let start = 0;
-
-    for (let i = 0; i < text.length; i++) {
-      const character = text[i];
-
-      if (character !== '\r' && character !== '\n') {
-        continue;
-      }
-
-      if (character === '\r' && i === text.length - 1 && !final) {
-        break;
-      }
-
-      const line = text.slice(start, i);
-
-      if (line.length > MAX_LINE_CHARACTERS) {
-        throw new RangeError('A log line exceeds the maximum supported length (1 MiB).');
-      }
-
-      handleLine(line);
-
-      if (character === '\r' && text[i + 1] === '\n') {
-        i++;
-      }
-
-      start = i + 1;
-    }
-
-    pending = text.slice(start);
-
-    if (pending.length > MAX_LINE_CHARACTERS) {
-      throw new RangeError('A log line exceeds the maximum supported length (1 MiB).');
-    }
-
-    if (final && pending.length > 0) {
-      handleLine(pending);
-
-      pending = '';
-    }
-  };
-
-  /* ========================================================
-     8. CHUNK-BASED FILE READING
-  ======================================================== */
-
   report('parsing');
-
-  const decoder = new TextDecoder('utf-8');
-
-  for (let offset = 0; offset < file.size; offset += chunkSize) {
-    checkAborted(options.signal);
-
-    const end = Math.min(offset + chunkSize, file.size);
-
-    const chunk = await file.slice(offset, end).arrayBuffer();
-
-    checkAborted(options.signal);
-
-    consume(decoder.decode(new Uint8Array(chunk), { stream: true }));
-
-    bytesRead = end;
-
-    report('parsing');
-
-    checkAborted(options.signal);
-  }
-
-  /* ========================================================
-     9. FINALIZE DECODING
-  ======================================================== */
-
-  consume(decoder.decode(), true);
-
+  await scanLines(file, handleLine, {
+    chunkSize, signal: options.signal,
+    progress(end) { bytesRead = end; report('parsing'); },
+  });
   checkAborted(options.signal);
-
   report('completed');
 
   /* ========================================================

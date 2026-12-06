@@ -33,7 +33,7 @@ const formatter = new Intl.NumberFormat('es-ES');
    COMPONENT
 ========================================================== */
 
-export function NginxErrorDashboard({ file, result, onNewFile }: DashboardProps) {
+export function NginxErrorDashboard({ file, result, session, onNewFile }: DashboardProps) {
   /* ========================================================
      SHARED SEVERITY FILTERS
   ======================================================== */
@@ -72,6 +72,8 @@ export function NginxErrorDashboard({ file, result, onNewFile }: DashboardProps)
   /* ========================================================
      RENDER
   ======================================================== */
+
+  const [targetLine, setTargetLine] = useState<number | null>(null);
 
   if (consoleProblem) {
     return (
@@ -145,12 +147,16 @@ export function NginxErrorDashboard({ file, result, onNewFile }: DashboardProps)
         {/* LOG EXPLORER */}
 
         <NginxErrorTable
+            session={session}
+            file={file}
+            onOpenInEditor={(_, line) => setTargetLine(line)}
           result={result}
           selectedSeverities={selectedSeverities}
           onSelectSeverity={selectSeverity}
           onClearSeverityFilters={clearSeverityFilters}
         />
       </DashboardLayout>
+      {targetLine !== null && <LogExplorer file={file} formatId={result.format} format={result.detection.name ?? result.format} problem={null} initialLine={targetLine} totalRecords={result.parsedLines} onBack={() => setTargetLine(null)} />}
     </>
   );
 }

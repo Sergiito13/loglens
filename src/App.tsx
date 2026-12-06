@@ -1,3 +1,4 @@
+import type { TableSession } from './core/logs/processing/tableSession';
 import { useEffect, useState } from 'react';
 
 import type { LogProcessingResult } from './core/logs/processing/types';
@@ -14,7 +15,7 @@ const PROGRESS_REVEAL_DELAY_MS = 300;
 type AppView =
   | { screen: 'upload' }
   | { screen: 'processing'; file: File }
-  | { screen: 'dashboard'; file: File; result: LogProcessingResult };
+  | { screen: 'dashboard'; file: File; result: LogProcessingResult; session: TableSession };
 
 export default function App() {
   const [view, setView] = useState<AppView>({ screen: 'upload' });
@@ -30,10 +31,14 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [view]);
 
+  const session = view.screen === 'dashboard' ? view.session : null;
+  useEffect(() => () => session?.close(), [session]);
+
   if (view.screen === 'dashboard') {
     return (
       <DashboardScreen
         file={view.file}
+        session={view.session}
         result={view.result}
         onNewFile={() => setView({ screen: 'upload' })}
       />
@@ -70,8 +75,8 @@ export default function App() {
           <ProcessingScreen
             file={processingFile}
             onBack={() => setView({ screen: 'upload' })}
-            onComplete={(result) =>
-              setView({ screen: 'dashboard', file: processingFile, result })
+            onComplete={(result, session) =>
+              setView({ screen: 'dashboard', file: processingFile, result, session })
             }
           />
         </div>

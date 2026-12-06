@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import type { TableSession } from '../../../../../core/logs/processing/tableSession';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 
 import type { LogEntry } from '../../../../../core/logs/parsers/types';
 
@@ -9,6 +10,9 @@ import type { LogProcessingResult } from '../../../../../core/logs/processing/ty
 ========================================================== */
 
 interface NginxErrorTableProps {
+  session: TableSession;
+  file: File;
+  onOpenInEditor?: (file: File, line: number) => void;
   result: LogProcessingResult;
 
   selectedSeverities: readonly string[];
@@ -45,52 +49,20 @@ function badge(level: string) {
 ========================================================== */
 
 export function NginxErrorTable({
+  session,
+  file,
+  onOpenInEditor,
   result,
   selectedSeverities,
   onSelectSeverity,
   onClearSeverityFilters,
 }: NginxErrorTableProps) {
   const [search, setSearch] = useState('');
-
-  const [limit, setLimit] = useState(25);
-
-  const [selected, setSelected] = useState<LogEntry | null>(null);
-
-  /* ========================================================
-     AVAILABLE LEVELS
-  ======================================================== */
-
   const levels = useMemo(() => {
     return Object.keys(result.levelCounts)
       .filter((level) => result.levelCounts[level] > 0)
       .sort((a, b) => result.levelCounts[b] - result.levelCounts[a]);
   }, [result.levelCounts]);
-
-  /* ========================================================
-     FILTERED ROWS
-  ======================================================== */
-
-  const rows = useMemo(() => {
-    const text = search.trim().toLocaleLowerCase('es');
-
-    const activeLevels = new Set(selectedSeverities);
-
-    return result.entries.filter((entry) => {
-      const matchesSeverity = activeLevels.size === 0 || activeLevels.has(entry.level);
-
-      const matchesText =
-        !text ||
-        `${entry.message} ${entry.raw} ${entry.timestamp ?? ''}`
-          .toLocaleLowerCase('es')
-          .includes(text);
-
-      return matchesSeverity && matchesText;
-    });
-  }, [result.entries, selectedSeverities, search]);
-
-  /* ========================================================
-     SELECT VALUE
-  ======================================================== */
 
   const selectValue =
     selectedSeverities.length === 0
@@ -111,19 +83,6 @@ export function NginxErrorTable({
           0,
         );
 
-  /* ========================================================
-     SELECTED ROW DETAILS
-  ======================================================== */
-
-  const visibleSelected =
-    selected !== null && rows.some((entry) => entry.lineNumber === selected.lineNumber)
-      ? selected
-      : null;
-
-  /* ========================================================
-     RENDER
-  ======================================================== */
-
   return (
     <section className="ll-dash-panel ll-dash-table-panel" id="ll-nginx-records">
       {/* HEADER */}
@@ -131,11 +90,6 @@ export function NginxErrorTable({
       <div className="ll-dash-table-heading">
         <div>
           <h2>Explorador de registros</h2>
-
-          <p>
-            {nf.format(rows.length)} coincidencias entre {nf.format(result.entries.length)}{' '}
-            registros conservados
-          </p>
         </div>
 
         {/* FILTERS */}
@@ -148,8 +102,6 @@ export function NginxErrorTable({
             aria-label="Buscar registros"
             onChange={(event) => {
               setSearch(event.target.value);
-              setLimit(25);
-              setSelected(null);
             }}
           />
 
@@ -164,9 +116,6 @@ export function NginxErrorTable({
               } else {
                 onSelectSeverity(value);
               }
-
-              setLimit(25);
-              setSelected(null);
             }}
           >
             <option value="all">Todas las severidades</option>
@@ -203,6 +152,52 @@ export function NginxErrorTable({
         </div>
       )}
 
+      <Results
+        session={session}
+        key={JSON.stringify([search, selectedSeverities])}
+        file={file}
+        text={search}
+        levels={selectedSeverities}
+        onOpenInEditor={onOpenInEditor}
+      />
+    </section>
+  );
+}
+
+type Answer = { id: number; rows?: LogEntry[]; total?: number; error?: string };
+
+function Results({
+  session,
+  file,
+  text,
+  levels,
+  onOpenInEditor,
+}: Pick<NginxErrorTableProps, 'file' | 'onOpenInEditor' | 'session'> & {
+  text: string;
+  levels: readonly string[];
+}) {
+  const [page, setPage] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [reply, setReply] = useState<Answer | null>(null);
+  useEffect(() => session.query({text, levels}, page, response => setReply({...response, id: page})), [session, text, levels, page]);
+  const answer = reply?.id === page || reply?.id === -1 ? reply : null;
+  const rows = answer?.rows ?? [];
+  const pages = Math.ceil((answer?.total ?? 0) / 25);
+  function go(next: number) {
+    setSelected(null);
+    setPage(next);
+  }
+  function toggle(line: number) {
+    setSelected((old) => (old === line ? null : line));
+  }
+  return (
+    <>
+      <p role="status" className="ll-dash-note">
+        {answer
+          ? (answer.error ??
+            `${nf.format(answer.total ?? 0)} ${answer.total === 1 ? 'coincidencia' : 'coincidencias'}`)
+          : 'Buscando registros…'}
+      </p>
       {/* TABLE */}
 
       <div className="ll-dash-table-scroller">
@@ -218,98 +213,128 @@ export function NginxErrorTable({
           </thead>
 
           <tbody>
-            {rows.slice(0, limit).map((entry) => (
-              <tr key={entry.lineNumber}>
-                <td className="ll-dash-nowrap">{entry.timestamp?.replace('T', ' ') ?? '—'}</td>
+            {rows.map((entry) => (
+              <Fragment key={entry.lineNumber}>
+                <tr onClick={() => toggle(entry.lineNumber)}>
+                  <td className="ll-dash-nowrap">{entry.timestamp?.replace('T', ' ') ?? '—'}</td>
 
-                <td>
-                  <span className={`ll-dash-severity ll-dash-severity--${badge(entry.level)}`}>
-                    {entry.level}
-                  </span>
-                </td>
+                  <td>
+                    <span className={`ll-dash-severity ll-dash-severity--${badge(entry.level)}`}>
+                      {entry.level}
+                    </span>
+                  </td>
 
-                <td className="ll-dash-message">{entry.message}</td>
+                  <td className="ll-dash-message">{entry.message}</td>
 
-                <td>{entry.metadata.processId ?? '—'}</td>
+                  <td>{entry.metadata.processId ?? '—'}</td>
 
-                <td>
-                  <button
-                    type="button"
-                    className="ll-nginx-detail-button"
-                    onClick={() => setSelected(entry)}
-                  >
-                    Ver
-                  </button>
-                </td>
-              </tr>
+                  <td>
+                    <button
+                      type="button"
+                      className="ll-nginx-detail-button"
+                      aria-expanded={selected === entry.lineNumber}
+                    >
+                      {selected === entry.lineNumber ? 'Plegar' : 'Ver'}
+                    </button>
+                  </td>
+                </tr>
+                {selected === entry.lineNumber && (
+                  <tr>
+                    <td colSpan={5}>
+                      <div
+                        className="ll-nginx-detail"
+                        role="region"
+                        aria-label="Detalle del registro seleccionado"
+                      >
+                        <div className="ll-nginx-detail-heading">
+                          <h3>Registro — línea {entry.lineNumber}</h3>
+
+                          <button
+                            type="button"
+                            className="ll-nginx-detail-button"
+                            onClick={() => setSelected(null)}
+                          >
+                            Cerrar
+                          </button>
+                        </div>
+
+                        <p>
+                          <strong>Fecha:</strong> {entry.timestamp?.replace('T', ' ') ?? '—'}
+                          {' · '}
+                          <strong>Nivel:</strong> {entry.level}
+                        </p>
+
+                        <p>
+                          <strong>PID:</strong> {entry.metadata.processId ?? '—'}
+                          {' · '}
+                          <strong>Hilo:</strong> {entry.metadata.threadId ?? '—'}
+                          {' · '}
+                          <strong>Conexión:</strong> {entry.metadata.connectionId ?? '—'}
+                        </p>
+
+                        {onOpenInEditor && (
+                          <button
+                            type="button"
+                            className="ll-nginx-detail-button"
+                            onClick={() => onOpenInEditor(file, entry.lineNumber)}
+                          >
+                            Abrir en el editor
+                          </button>
+                        )}
+                        <pre>{entry.raw}</pre>
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </Fragment>
             ))}
           </tbody>
         </table>
 
-        {rows.length === 0 && (
+        {answer && !answer.error && rows.length === 0 && (
           <p className="ll-dash-empty">No se encontraron registros con estos filtros.</p>
         )}
       </div>
 
-      {/* LOAD MORE */}
-
-      {rows.length > limit && (
-        <button
-          type="button"
-          className="ll-dash-showmore"
-          onClick={() => setLimit((previous) => previous + 25)}
-        >
-          Mostrar más registros
-        </button>
+      {pages > 1 && (
+        <nav aria-label="Páginas de registros" className="ll-dash-controls">
+          <button
+            type="button"
+            className="ll-nginx-detail-button"
+            disabled={!page}
+            onClick={() => go(0)}
+          >
+            Primera
+          </button>
+          <button
+            type="button"
+            className="ll-nginx-detail-button"
+            disabled={!page}
+            onClick={() => go(page - 1)}
+          >
+            Anterior
+          </button>
+          <span>
+            Página {nf.format(page + 1)} de {nf.format(pages)}
+          </span>
+          <button
+            type="button"
+            className="ll-nginx-detail-button"
+            disabled={page + 1 >= pages}
+            onClick={() => go(page + 1)}
+          >
+            Siguiente
+          </button>
+          <button
+            type="button"
+            className="ll-nginx-detail-button"
+            disabled={page + 1 >= pages}
+            onClick={() => go(pages - 1)}
+          >
+            Última
+          </button>
+        </nav>
       )}
-
-      {/* RECORD DETAILS */}
-
-      {visibleSelected && (
-        <div
-          className="ll-nginx-detail"
-          role="region"
-          aria-label="Detalle del registro seleccionado"
-        >
-          <div className="ll-nginx-detail-heading">
-            <h3>Registro — línea {visibleSelected.lineNumber}</h3>
-
-            <button
-              type="button"
-              className="ll-nginx-detail-button"
-              onClick={() => setSelected(null)}
-            >
-              Cerrar
-            </button>
-          </div>
-
-          <p>
-            <strong>Fecha:</strong> {visibleSelected.timestamp?.replace('T', ' ') ?? '—'}
-            {' · '}
-            <strong>Nivel:</strong> {visibleSelected.level}
-          </p>
-
-          <p>
-            <strong>PID:</strong> {visibleSelected.metadata.processId ?? '—'}
-            {' · '}
-            <strong>Hilo:</strong> {visibleSelected.metadata.threadId ?? '—'}
-            {' · '}
-            <strong>Conexión:</strong> {visibleSelected.metadata.connectionId ?? '—'}
-          </p>
-
-          <pre>{visibleSelected.raw}</pre>
-        </div>
-      )}
-
-      {/* RETENTION LIMIT */}
-
-      {(result.truncatedEntries || result.truncatedIssues) && (
-        <p className="ll-dash-note">
-          El archivo completo se procesó, pero la búsqueda y los filtros de esta tabla solo incluyen{' '}
-          {nf.format(result.entries.length)} registros conservados. Los contadores y el gráfico de
-          severidades representan el archivo completo.
-        </p>
-      )}
-    </section>
+    </>
   );
 }
