@@ -299,6 +299,46 @@ export function buildTimelineView(
    SUMMARIZE ZOOM WINDOW
 ========================================================== */
 
+function visibleBucketIndices(view: TimelineView, zoom: ZoomWindow) {
+  const maxIndex = view.bins.length - 1;
+
+  const from = Math.max(0, Math.min(maxIndex, Math.ceil((zoom.start / 100) * maxIndex - 1e-6)));
+
+  const to = Math.max(from, Math.min(maxIndex, Math.floor((zoom.end / 100) * maxIndex + 1e-6)));
+
+  return { from, to };
+}
+
+export interface TimelineErrorPeak {
+  index: number;
+  start: number;
+  end: number;
+  count: number;
+}
+
+/** All ties, most recent first. Bounds are inclusive in the clock of the log. */
+export function findVisibleErrorPeaks(view: TimelineView, zoom: ZoomWindow): TimelineErrorPeak[] {
+  const { from, to } = visibleBucketIndices(view, zoom);
+  let max = 0;
+  let peaks: TimelineErrorPeak[] = [];
+  for (let index = to; index >= from; index--) {
+    const count = view.bins[index]?.error ?? 0;
+    if (count === 0 || count < max) continue;
+    if (count > max) {
+      max = count;
+      peaks = [];
+    }
+    const bucket = view.times[index];
+    peaks.push({
+      index,
+      start: Math.max(view.start, bucket),
+      end: Math.min(view.end, bucket + view.stepMs - 1000),
+      count,
+    });
+  }
+  return peaks;
+}
+
 export function summarizeTimelineView(
   view: TimelineView,
   zoom: ZoomWindow,
@@ -307,12 +347,8 @@ export function summarizeTimelineView(
   first: number;
   last: number;
 } {
+  const { from, to } = visibleBucketIndices(view, zoom);
   const maxIndex = view.bins.length - 1;
-
-  const from = Math.max(0, Math.min(maxIndex, Math.ceil((zoom.start / 100) * maxIndex - 1e-6)));
-
-  const to = Math.max(from, Math.min(maxIndex, Math.floor((zoom.end / 100) * maxIndex + 1e-6)));
-
   const counts = empty();
 
   for (let index = from; index <= to; index++) {

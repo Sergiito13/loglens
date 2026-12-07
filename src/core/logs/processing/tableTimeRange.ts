@@ -1,4 +1,13 @@
-export type TableTimeRange = Readonly<{ from: string; through: string }>;
+export type TableTimeRange = Readonly<{
+  from: string;
+  through: string;
+  kind?: 'error-peak';
+}>;
+
+export function createErrorPeakRange(start: number, end: number): TableTimeRange {
+  const second = (time: number) => new Date(time).toISOString().slice(0, 19);
+  return { kind: 'error-peak', from: second(start), through: second(end) };
+}
 
 function isLogMinute(value: string) {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return false;

@@ -47,8 +47,8 @@ export function NginxTableTimeFilter({ value, firstTime, lastTime, onChange }: P
       return;
     }
     setCustom(value !== null);
-    setFrom(value?.from ?? logMinute(firstTime));
-    setThrough(value?.through ?? logMinute(lastTime));
+    setFrom(value?.from.slice(0, 16) ?? logMinute(firstTime));
+    setThrough(value?.through.slice(0, 16) ?? logMinute(lastTime));
     setError('');
     setOpen(true);
   }
@@ -75,7 +75,7 @@ export function NginxTableTimeFilter({ value, firstTime, lastTime, onChange }: P
 
   const label = value ? formatTableTimeRange(value) : 'Rango de tiempo';
   const fullRange = value
-    ? `${value.from.replace('T', ' ')} a ${value.through.replace('T', ' ')}`
+    ? `${value.kind === 'error-peak' ? 'Pico de errores: ' : ''}${value.from.replace('T', ' ')} a ${value.through.replace('T', ' ')}`
     : undefined;
 
   return (
@@ -114,7 +114,7 @@ export function NginxTableTimeFilter({ value, firstTime, lastTime, onChange }: P
               <path d="M12 7v5l3 2" />
             </svg>
           )}
-          <span>{label}</span>
+          <span>{value?.kind === 'error-peak' ? 'Pico: ' : ''}{label}</span>
         </button>
         {value && (
           <button

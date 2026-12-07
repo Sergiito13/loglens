@@ -21,6 +21,8 @@ import type { NginxRouteSummary } from '../../../../core/logs/analysis/nginxRout
 import type { NginxProblemSummary } from '../../../../core/logs/analysis/nginxProblemPatterns';
 
 import { NginxErrorTable } from './components/NginxErrorTable';
+import { createErrorPeakRange, type TableTimeRange } from '../../../../core/logs/processing/tableTimeRange';
+import type { TimelineErrorPeak } from '../../../../core/logs/aggregation/temporalView';
 
 import './NginxErrorDashboard.css';
 
@@ -76,6 +78,17 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
 
   const [routeView, setRouteView] = useState<{ route: NginxRouteSummary; trigger: HTMLButtonElement | null } | null>(null);
   const [targetLine, setTargetLine] = useState<number | null>(null);
+  const [tableRange, setTableRange] = useState<TableTimeRange | null>(null);
+
+  function showPeak(peak: TimelineErrorPeak) {
+    setTableRange(createErrorPeakRange(peak.start, peak.end));
+    const section = document.getElementById('ll-nginx-records');
+    document.getElementById('ll-nginx-records-title')?.focus({ preventScroll: true });
+    section?.scrollIntoView({
+      block: 'start',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }
 
   if (consoleProblem) {
     return (
@@ -130,7 +143,7 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
         <section className="ll-dash-visuals" aria-label="Gráficos de análisis">
           {/* FULL FILE TEMPORAL ANALYSIS */}
 
-          <NginxErrorTimeline temporal={result.temporal} />
+          <NginxErrorTimeline temporal={result.temporal} onShowPeak={showPeak} />
 
           {/* SEVERITY DISTRIBUTION */}
 
@@ -153,6 +166,8 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
             file={file}
             onOpenInEditor={(_, line) => setTargetLine(line)}
           result={result}
+          range={tableRange}
+          onChangeRange={setTableRange}
           selectedSeverities={selectedSeverities}
           onSelectSeverity={selectSeverity}
           onClearSeverityFilters={clearSeverityFilters}
