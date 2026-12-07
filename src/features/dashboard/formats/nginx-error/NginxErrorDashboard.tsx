@@ -16,7 +16,8 @@ import { NginxErrorTimeline } from './components/NginxErrorTimeline';
 
 import { NginxSeverityChart } from './components/NginxSeverityChart';
 
-import { NginxFrequentErrors } from './components/NginxFrequentErrors';
+import { NginxInsights } from './components/NginxInsights';
+import type { NginxRouteSummary } from '../../../../core/logs/analysis/nginxRoutes';
 import type { NginxProblemSummary } from '../../../../core/logs/analysis/nginxProblemPatterns';
 
 import { NginxErrorTable } from './components/NginxErrorTable';
@@ -73,6 +74,7 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
      RENDER
   ======================================================== */
 
+  const [routeView, setRouteView] = useState<{ route: NginxRouteSummary; trigger: HTMLButtonElement | null } | null>(null);
   const [targetLine, setTargetLine] = useState<number | null>(null);
 
   if (consoleProblem) {
@@ -142,7 +144,7 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
 
         {/* FREQUENT ERRORS — FULL FILE */}
 
-        <NginxFrequentErrors result={result} onExplore={setConsoleProblem} />
+        <NginxInsights result={result} onExploreProblem={setConsoleProblem} onExploreRoute={(route, trigger) => setRouteView({ route, trigger })} />
 
         {/* LOG EXPLORER */}
 
@@ -156,6 +158,20 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
           onClearSeverityFilters={clearSeverityFilters}
         />
       </DashboardLayout>
+      {routeView && (
+        <LogExplorer
+          file={file}
+          formatId={result.format}
+          format={result.detection.name ?? result.format}
+          problem={null}
+          route={routeView.route}
+          totalRecords={result.parsedLines}
+          onBack={() => {
+            setRouteView(null);
+            requestAnimationFrame(() => routeView.trigger?.focus({ preventScroll: true }));
+          }}
+        />
+      )}
       {targetLine !== null && <LogExplorer file={file} formatId={result.format} format={result.detection.name ?? result.format} problem={null} initialLine={targetLine} totalRecords={result.parsedLines} onBack={() => setTargetLine(null)} />}
     </>
   );

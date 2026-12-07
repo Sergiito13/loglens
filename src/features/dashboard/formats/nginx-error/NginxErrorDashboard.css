@@ -517,6 +517,103 @@
   margin-top: 16px;
 }
 
+.ll-nginx-insights {
+  --ll-insights-bg: #0c1230;
+  --ll-insights-border: rgba(153, 106, 217, 0.4);
+}
+.ll-nginx-insights-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.ll-nginx-insights-tabs button {
+  position: relative;
+  cursor: pointer;
+  min-width: 0;
+  margin-bottom: -1px;
+  padding: 9px clamp(8px, 2vw, 15px);
+  border: 1px solid transparent;
+  border-radius: 9px 9px 0 0;
+  color: #aaa4bf;
+  font-size: 13px;
+  text-align: left;
+}
+/* Keep the inactive hover inside the tab, clear of the panel seam. */
+.ll-nginx-insights-tabs button::after {
+  position: absolute;
+  inset: 3px 4px 5px;
+  border-radius: 6px;
+  content: "";
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .ll-nginx-insights-tabs button[aria-selected="false"]:hover {
+    color: #f0e9fb;
+  }
+  .ll-nginx-insights-tabs button[aria-selected="false"]:hover::after {
+    background: rgba(153, 106, 217, 0.09);
+  }
+}
+.ll-nginx-insights-tabs button[aria-selected="true"] {
+  z-index: 1;
+  border-color: var(--ll-insights-border);
+  border-bottom-color: var(--ll-insights-bg);
+  background: var(--ll-insights-bg);
+  color: #f0e9fb;
+}
+.ll-nginx-insights .ll-nginx-insights-content {
+  border-color: var(--ll-insights-border);
+  background: var(--ll-insights-bg);
+}
+/* The first pane meets the tab flush at the panel's left edge. */
+.ll-nginx-insights .ll-nginx-insights-tabs + .ll-nginx-insights-content {
+  border-start-start-radius: 0;
+}
+.ll-nginx-insights button.ll-nginx-frequent-item {
+  cursor: pointer;
+}
+.ll-nginx-insights :is(button.ll-nginx-frequent-item, [role="tabpanel"]):focus-visible {
+  outline: 2px solid #bba8f1;
+  outline-offset: -2px;
+}
+.ll-nginx-insights-tabs button:focus-visible {
+  outline: none;
+}
+.ll-nginx-insights-tabs button:focus-visible::after {
+  outline: 2px solid #bba8f1;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ll-nginx-insights-tabs button {
+    transition: color 160ms ease;
+  }
+  .ll-nginx-insights-tabs button::after {
+    transition: background-color 160ms ease;
+  }
+  .ll-nginx-insights-content {
+    --ll-insights-enter-offset: 6px;
+  }
+  .ll-nginx-insights-tabs + .ll-nginx-insights-content {
+    --ll-insights-enter-offset: -6px;
+  }
+  .ll-nginx-insights-content:not([hidden]) > :is(.ll-dash-panel-heading, .ll-nginx-frequent-list, .ll-dash-muted),
+  .ll-nginx-insights-content:not([hidden]) > div > :is(.ll-dash-panel-heading, .ll-nginx-frequent-list, .ll-dash-muted) {
+    animation: ll-nginx-insights-enter 200ms ease-out;
+  }
+}
+
+@keyframes ll-nginx-insights-enter {
+  from {
+    opacity: 0.55;
+    translate: var(--ll-insights-enter-offset) 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 .ll-nginx-frequent-list {
   display: grid;
   min-width: 0;

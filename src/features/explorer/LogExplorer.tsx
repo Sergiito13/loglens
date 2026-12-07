@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AmbientBackground } from '../../components/ui/AmbientBackground';
 import type { EditorRequest, EditorResponse, EditorPage, EditorQuery, ExplorerLine, EditorProblemSummary } from '../../core/editor/types';
+import type { NginxRouteSummary } from '../../core/logs/analysis/nginxRoutes';
 import { findEditorAdapter } from '../../core/editor/adapters/registry';
 import { hasEditorFilters, updateEditorFilter } from '../../core/editor/filters';
 import { formatFileSize } from '../../core/utils/formatFileSize';
@@ -18,7 +19,7 @@ import { EditorGlobalScrollbar } from './components/EditorGlobalScrollbar';
 import type { VisibleLines } from './components/EditorMinimap';
 import './LogExplorer.css';
 
-interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; initialLine?: number; totalRecords: number; onBack: () => void }
+interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; route?: NginxRouteSummary; initialLine?: number; totalRecords: number; onBack: () => void }
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', filters: {} };
 const allLinesQuery: EditorQuery = { mode: 'all', text: '', filters: {} };
@@ -38,7 +39,7 @@ const emptyPage: EditorPage = { blocks: [], offset: 0, totalItems: 0, pageSize: 
 
 function CopyIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>; }
 
-export function LogExplorer({ file, formatId, format, problem, initialLine, totalRecords, onBack }: Props) {
+export function LogExplorer({ file, formatId, format, problem, route, initialLine, totalRecords, onBack }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -57,7 +58,7 @@ export function LogExplorer({ file, formatId, format, problem, initialLine, tota
   const [density, setDensity] = useState<number[]>([]);
   const [progress, setProgress] = useState<{ stage: EditorProgressStage; percent: number }>({ stage: 'index', percent: 0 });
   const [page, setPage] = useState<EditorPage>(emptyPage);
-  const [query, setQuery] = useState<EditorQuery>(problem ? initialQuery : allLinesQuery);
+  const [query, setQuery] = useState<EditorQuery>(problem || route ? initialQuery : allLinesQuery);
   const [search, setSearch] = useState('');
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState('');
@@ -70,8 +71,9 @@ export function LogExplorer({ file, formatId, format, problem, initialLine, tota
   const [visibleItem, setVisibleItem] = useState(0);
   const [gaps, setGaps] = useState<Record<string, ExplorerLine[]>>({});
   const adapter = findEditorAdapter(formatId);
-  const name = adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
-  const count = matchCount ?? problem?.count ?? 0;
+  const name = route ? route.method + ' ' + route.path : adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
+  const related = Boolean(problem || route);
+  const count = matchCount ?? route?.count ?? problem?.count ?? 0;
   const percentage = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 }).format(totalRecords ? count / totalRecords : 0);
 
   useEffect(() => {
@@ -150,11 +152,11 @@ export function LogExplorer({ file, formatId, format, problem, initialLine, tota
       };
       instance.onerror = () => fail('No se pudo ejecutar el motor del editor.');
       instance.onmessageerror = () => fail('No se pudo leer la respuesta del motor.');
-      const request: EditorRequest = { type: 'open', file, formatId, problem: problem?.id ?? null };
+      const request: EditorRequest = { type: 'open', file, formatId, problem: problem?.id ?? null, route: route && { method: route.method, path: route.path } };
       instance.postMessage(request);
     } catch (cause) { fail(cause instanceof Error ? cause.message : String(cause)); }
     return () => { instance?.terminate(); worker.current = null; };
-  }, [file, formatId, problem?.id, initialLine]);
+  }, [file, formatId, problem?.id, route, initialLine]);
 
   // Compensate for inserted/evicted blocks using actual DOM heights, including wrapped lines.
   useLayoutEffect(() => {
@@ -331,10 +333,10 @@ export function LogExplorer({ file, formatId, format, problem, initialLine, tota
           </button>
         </div>
       </header>
-      <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div>{problem && <div className="ll-editor__summary"><div><small>Problema seleccionado</small><strong className="ll-editor__problem">{name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{nf.format(count)}</strong></div><div><small>De registros válidos</small><strong>{percentage}</strong></div></div>}</div>
+      <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div>{related && <div className="ll-editor__summary"><div><small>{route ? 'Ruta seleccionada' : 'Problema seleccionado'}</small><strong className="ll-editor__problem">{name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{nf.format(count)}</strong></div>{!route && <div><small>De registros válidos</small><strong>{percentage}</strong></div>}</div>}</div>
       <div className={`ll-editor__layout${inspector ? '' : ' ll-editor__layout--wide'}`}>
         <main className="ll-editor__workspace">
-          <div className="ll-editor__tabs">{problem && <button type="button" aria-pressed={query.mode === 'related'} disabled={disabled} onClick={() => { setSearch(''); navigate(initialQuery); }}>Registros relacionados</button>}<button type="button" aria-pressed={query.mode === 'all'} disabled={disabled} onClick={() => { setSearch(''); navigate({ mode: 'all', text: '', filters: {} }); }}>Archivo completo</button>{!inspector && <button className="ll-editor__show-inspector" type="button" onClick={() => setInspector(true)}>Mostrar inspector</button>}</div>
+          <div className="ll-editor__tabs">{related && <button type="button" aria-pressed={query.mode === 'related'} disabled={disabled} onClick={() => { setSearch(''); navigate(initialQuery); }}>Registros relacionados</button>}<button type="button" aria-pressed={query.mode === 'all'} disabled={disabled} onClick={() => { setSearch(''); navigate({ mode: 'all', text: '', filters: {} }); }}>Archivo completo</button>{!inspector && <button className="ll-editor__show-inspector" type="button" onClick={() => setInspector(true)}>Mostrar inspector</button>}</div>
           <div className="ll-editor__toolbar">
             <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder="Buscar IP, mensaje, ruta…" value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
             {adapter?.filters.map((filter) => (
@@ -408,7 +410,7 @@ export function LogExplorer({ file, formatId, format, problem, initialLine, tota
           element?.scrollIntoView({ block: 'center', inline: 'nearest' });
         }}/></div>}
       </div>
-      <footer className="ll-editor__status"><span>UTF-8 · {format} · {selected ? `Ln ${nf.format(selected.number)}` : 'Sin selección'}</span>{problem && <span className="ll-editor__status-count">{nf.format(count)} coincidencias ({percentage})</span>}<span role="status">{notice}</span><span>Lectura local · Ajuste {wrap ? 'activo' : 'inactivo'}</span></footer>
+      <footer className="ll-editor__status"><span>UTF-8 · {format} · {selected ? `Ln ${nf.format(selected.number)}` : 'Sin selección'}</span>{related && <span className="ll-editor__status-count">{nf.format(count)} coincidencias{!route && ` (${percentage})`}</span>}<span role="status">{notice}</span><span>Lectura local · Ajuste {wrap ? 'activo' : 'inactivo'}</span></footer>
     </div>
   </dialog>;
 }
