@@ -40,6 +40,8 @@ interface NginxErrorTableProps {
   file: File;
   onOpenInEditor?: (file: File, line: number) => void;
   result: LogProcessingResult;
+  range: TableTimeRange | null;
+  onChangeRange: (range: TableTimeRange | null) => void;
 
   selectedSeverities: readonly string[];
 
@@ -79,12 +81,13 @@ export function NginxErrorTable({
   file,
   onOpenInEditor,
   result,
+  range,
+  onChangeRange,
   selectedSeverities,
   onSelectSeverity,
   onClearSeverityFilters,
 }: NginxErrorTableProps) {
   const [search, setSearch] = useState('');
-  const [range, setRange] = useState<TableTimeRange | null>(null);
   const levels = useMemo(() => {
     return Object.keys(result.levelCounts)
       .filter((level) => result.levelCounts[level] > 0)
@@ -116,7 +119,7 @@ export function NginxErrorTable({
 
       <div className="ll-dash-table-heading">
         <div>
-          <h2>Explorador de registros</h2>
+          <h2 tabIndex={-1} id="ll-nginx-records-title">Explorador de registros</h2>
         </div>
 
         {/* FILTERS */}
@@ -161,7 +164,7 @@ export function NginxErrorTable({
           </select>
           <NginxTableTimeFilter
             value={range}
-            onChange={setRange}
+            onChange={onChangeRange}
             firstTime={result.temporal?.firstTime}
             lastTime={result.temporal?.lastTime}
           />

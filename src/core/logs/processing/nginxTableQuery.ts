@@ -11,7 +11,7 @@ export function hasTableFilters({ text, levels, range }: Query) {
 }
 
 export function tableQueryKey({ text, levels, range }: Query) {
-  return JSON.stringify([text, levels, range?.from, range?.through]);
+  return JSON.stringify([text, levels, range?.from, range?.through, range?.kind]);
 }
 
 export type Index = { total: number; pages: Anchor[] };
@@ -25,9 +25,11 @@ function matchQuery(query: Query) {
   const needle = query.text.trim().toLocaleLowerCase('es');
   const levels = new Set(query.levels);
   // Nginx writes no offset; lexical order matches the clock fields in the file.
-  const from = query.range && `${query.range.from}:00`;
-  const through = query.range && `${query.range.through}:59`;
+  const peak = query.range?.kind === 'error-peak';
+  const from = query.range && (peak ? query.range.from : `${query.range.from}:00`);
+  const through = query.range && (peak ? query.range.through : `${query.range.through}:59`);
   return (entry: LogEntry) =>
+    (!peak || entry.level === 'error') &&
     (!levels.size || levels.has(entry.level)) &&
     (!from ||
       !through ||

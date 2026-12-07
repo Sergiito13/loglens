@@ -6,6 +6,66 @@
    PANEL
 ========================================================== */
 
+/* Peak drill-down, inside the existing chart panel. */
+.ll-nginx-timeline__peak {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  padding-block: 8px;
+  font-size: 11px;
+}
+
+.ll-nginx-timeline__peak-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 9px;
+  color: #aebad8;
+  font-variant-numeric: tabular-nums;
+}
+
+.ll-nginx-timeline__peak-info strong {
+  color: #f5e4fa;
+}
+
+.ll-nginx-timeline__peak-actions,
+.ll-nginx-timeline__peak-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ll-nginx-timeline__peak-nav {
+  color: #aebad8;
+  font-variant-numeric: tabular-nums;
+}
+
+.ll-nginx-timeline__peak button {
+  min-height: 28px;
+  padding-inline: 8px;
+  border: 1px solid rgba(185, 91, 255, 0.35);
+  border-radius: 6px;
+  color: #f4e5fc;
+  cursor: pointer;
+}
+
+.ll-nginx-timeline__peak-nav button {
+  min-width: 28px;
+  font-size: 15px;
+}
+
+.ll-nginx-timeline__show-peak {
+  background: rgba(139, 53, 245, 0.19);
+  font-weight: 650;
+}
+
+.ll-nginx-timeline__peak button:hover {
+  background: rgba(139, 53, 245, 0.3);
+}
+
 .ll-nginx-timeline {
   display: flex;
   flex-direction: column;
@@ -293,6 +353,52 @@
    ECHARTS
 ========================================================== */
 
+.ll-nginx-timeline__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.ll-nginx-timeline__peak-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.ll-nginx-timeline__peak-overlay[data-ready="true"] {
+  visibility: visible;
+}
+
+.ll-nginx-timeline__peak-cap {
+  position: absolute;
+  top: calc(var(--peak-height) - 4px);
+  left: var(--peak-center);
+  width: 20px;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: #e6b9ff;
+}
+
+.ll-nginx-timeline__peak-tag {
+  position: absolute;
+  top: calc(var(--peak-height) - 7px);
+  left: clamp(75px, var(--peak-center), calc(100% - 75px));
+  transform: translate(-50%, -100%);
+  color: #c9aedf;
+  font-size: 11px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px #0b1129;
+  white-space: nowrap;
+}
+
+.ll-nginx-timeline__peak-tag strong {
+  color: #f0d7ff;
+  font-weight: 650;
+}
+
 .ll-nginx-timeline__chart {
   position: relative;
 
@@ -309,21 +415,25 @@
 ========================================================== */
 
 .ll-nginx-timeline__footer {
+  min-width: 0;
+  margin-top: auto;
+  padding-inline: 12px;
+  border: 1px solid rgba(153, 106, 217, 0.25);
+  border-radius: 10px;
+  background: rgba(16, 23, 53, 0.62);
+}
+
+.ll-nginx-timeline__footer-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+  gap: 8px 12px;
+  padding-block: 8px;
+}
 
-  gap: 12px;
-
-  margin-top: auto;
-
-  padding: 12px;
-
-  border: 1px solid rgba(153, 106, 217, 0.25);
-  border-radius: 10px;
-
-  background: rgba(16, 23, 53, 0.62);
+.ll-nginx-timeline__peak + .ll-nginx-timeline__footer-summary {
+  border-top: 1px solid rgba(153, 106, 217, 0.22);
 }
 
 .ll-nginx-timeline__summary,
@@ -522,7 +632,7 @@
   }
 
   .ll-nginx-timeline__footer {
-    padding: 10px;
+    padding-inline: 10px;
   }
 
   .ll-nginx-timeline__footer-right {

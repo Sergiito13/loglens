@@ -8,16 +8,20 @@ import type { LogTimeData, LogTimeCounts } from '../../../../../core/logs/proces
 import {
   TEMPORAL_RANGES as RANGES,
   buildTimelineView,
+  findVisibleErrorPeaks,
   isRangeAvailable,
   summarizeTimelineView,
 } from '../../../../../core/logs/aggregation/temporalView';
 import type {
   TemporalRange as Range,
+  TimelineErrorPeak,
   ZoomWindow as Window,
 } from '../../../../../core/logs/aggregation/temporalView';
 import './NginxErrorTimeline.css';
 echarts.use([LineChart, DataZoomComponent, GridComponent, TooltipComponent, CanvasRenderer]);
 type Group = keyof LogTimeCounts;
+const TIMELINE_GRID = { top: 31, right: 42, left: 46 };
+const plotBottom = (hasZoom: boolean) => hasZoom ? 84 : 38;
 const SERIES: {
   key: Group;
   name: string;
@@ -49,7 +53,7 @@ const SERIES: {
     color: '#ffc448',
   },
 ];
-const numberFormat = new Intl.NumberFormat('es-ES');
+const numberFormat = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
 const percentageFormat = new Intl.NumberFormat('es-ES', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
@@ -124,11 +128,22 @@ function describePartialIntervals(
   return notes;
 }
 
+function peakInterval({ start, end }: TimelineErrorPeak, showDate = true) {
+  const first = fullTime(start);
+  const last = fullTime(end);
+  const sameDay = first.slice(0, 10) === last.slice(0, 10);
+  const from = !showDate && sameDay ? first.slice(11) : first;
+  if (start === end) return from;
+  return from + (sameDay ? '–' + last.slice(11) : ' – ' + last);
+}
+
 interface Props {
   temporal?: LogTimeData;
+  onShowPeak: (peak: TimelineErrorPeak) => void;
 }
-export function NginxErrorTimeline({ temporal }: Props) {
+export function NginxErrorTimeline({ temporal, onShowPeak }: Props) {
   const chartRef = useRef<HTMLDivElement>(null);
+  const peakMarkerRef = useRef<HTMLDivElement>(null);
   const instanceRef = useRef<ReturnType<typeof echarts.init> | null>(null);
   const [range, setRange] = useState<Range>('all');
   // Al abrir el dashboard, activar solo las severidades presentes en el archivo.
@@ -156,6 +171,19 @@ export function NginxErrorTimeline({ temporal }: Props) {
     ? summarizeTimelineView(view, hasZoom ? window : { start: 0, end: 100 })
     : null;
   const isZoomed = hasZoom && (window.start > 0.1 || window.end < 99.9);
+  const [pickedPeakTime, setPickedPeakTime] = useState<number | null>(null);
+  const errorVisible = visible.includes('error');
+  const peaks = useMemo(
+    () => view && errorVisible ? findVisibleErrorPeaks(view, hasZoom ? window : { start: 0, end: 100 }) : [],
+    [view, errorVisible, hasZoom, window],
+  );
+  const peakIndex = Math.max(0, peaks.findIndex((item) => item.start === pickedPeakTime));
+  const peak = peaks[peakIndex];
+
+  function browsePeaks(offset: number) {
+    const next = (peakIndex + offset + peaks.length) % peaks.length;
+    setPickedPeakTime(peaks[next].start);
+  }
 
   // Display edge-bucket coverage; never change the underlying event counts.
   const partialIntervals = useMemo(
@@ -198,13 +226,7 @@ export function NginxErrorTimeline({ temporal }: Props) {
     chart.setOption({
       backgroundColor: 'transparent',
       animationDuration: 250,
-      grid: {
-        top: 18,
-        // Dejamos espacio para que no se corte la última fecha real.
-        right: 42,
-        bottom: hasZoom ? 84 : 38,
-        left: 46,
-      },
+      grid: { ...TIMELINE_GRID, bottom: plotBottom(hasZoom) },
       tooltip: {
         trigger: 'axis',
         confine: true,
@@ -384,6 +406,35 @@ export function NginxErrorTimeline({ temporal }: Props) {
       })),
     });
   }, [view, visible, showArea]);
+
+  useEffect(() => {
+    const chart = instanceRef.current;
+    const marker = peakMarkerRef.current;
+    if (!chart || !marker || !peak) return;
+
+    // The marker is independent of the tooltip and never intercepts input.
+    const syncMarker = () => {
+      if (chart.isDisposed()) return;
+      const center = chart.convertToPixel({ xAxisIndex: 0 }, peak.index);
+      const height = chart.convertToPixel({ yAxisIndex: 0 }, peak.count);
+      const right = chart.getWidth() - TIMELINE_GRID.right;
+      if (!Number.isFinite(center) || !Number.isFinite(height) ||
+          center < TIMELINE_GRID.left - 0.5 || center > right + 0.5) {
+        delete marker.dataset.ready;
+        return;
+      }
+      marker.style.setProperty('--peak-center', center + 'px');
+      marker.style.setProperty('--peak-height', height + 'px');
+      marker.dataset.ready = 'true';
+    };
+
+    chart.on('finished', syncMarker);
+    syncMarker();
+    return () => {
+      if (!chart.isDisposed()) chart.off('finished', syncMarker);
+      delete marker.dataset.ready;
+    };
+  }, [view, hasZoom, peak]);
   return (
     <article className="ll-dash-panel ll-dash-panel--chart ll-nginx-timeline">
       {/* ====================================================
@@ -511,12 +562,27 @@ export function NginxErrorTimeline({ temporal }: Props) {
           CHART
       ==================================================== */}
       {view ? (
-        <div
-          ref={chartRef}
-          className="ll-nginx-timeline__chart"
-          role="img"
-          aria-label="Evolución de eventos con zoom temporal"
-        />
+        <div className="ll-nginx-timeline__chart">
+          <div
+            ref={chartRef}
+            className="ll-nginx-timeline__canvas"
+            role="img"
+            aria-label="Evolución de eventos con zoom temporal"
+          />
+          {peak && (
+            <div
+              ref={peakMarkerRef}
+              className="ll-nginx-timeline__peak-overlay"
+              aria-hidden="true"
+            >
+              <span className="ll-nginx-timeline__peak-cap" />
+              <span className="ll-nginx-timeline__peak-tag">
+                <strong>{numberFormat.format(peak.count)} {peak.count === 1 ? 'error' : 'errores'}</strong>
+                {peaks.length > 1 && <span> · {peakIndex + 1} de {peaks.length}</span>}
+              </span>
+            </div>
+          )}
+        </div>
       ) : (
         <p className="ll-dash-muted">No hay eventos con fechas válidas.</p>
       )}
@@ -525,36 +591,63 @@ export function NginxErrorTimeline({ temporal }: Props) {
       ==================================================== */}
       {view && stats && (
         <footer className="ll-nginx-timeline__footer">
-          <div className="ll-nginx-timeline__summary">
-            <span>
-              Total en el período:
-              <strong>{numberFormat.format(stats.total)}</strong>
-            </span>
-            {SERIES.map((item) => (
-              <span
-                key={item.key}
-                className="ll-nginx-timeline__badge"
-                style={
-                  {
-                    '--line-color': item.color,
-                  } as CSSProperties
-                }
-              >
-                {percentageFormat.format(stats.total ? (stats[item.key] / stats.total) * 100 : 0)}%{' '}
-                {item.short}
+          {peak && (
+            <div className="ll-nginx-timeline__peak">
+              <div className="ll-nginx-timeline__peak-info" role="status">
+                <strong>Pico seleccionado</strong>
+                <span title={peakInterval(peak)}>
+                  {peakInterval(peak, fullTime(view.start).slice(0, 10) !== fullTime(view.end).slice(0, 10))}
+                </span>
+                <span className="sr-only">
+                  {numberFormat.format(peak.count)} {peak.count === 1 ? 'error' : 'errores'}
+                </span>
+              </div>
+              <div className="ll-nginx-timeline__peak-actions">
+                {peaks.length > 1 && (
+                  <div className="ll-nginx-timeline__peak-nav" role="group" aria-label="Picos empatados">
+                    <button type="button" aria-label="Pico anterior" onClick={() => browsePeaks(-1)}>‹</button>
+                    <span aria-live="polite" aria-label={peaks.length + ' tramos empatados'}>{peakIndex + 1} de {peaks.length}</span>
+                    <button type="button" aria-label="Siguiente pico" onClick={() => browsePeaks(1)}>›</button>
+                  </div>
+                )}
+                <button type="button" className="ll-nginx-timeline__show-peak" onClick={() => onShowPeak(peak)}>
+                  Ver registros
+                </button>
+              </div>
+            </div>
+          )}
+          <div className="ll-nginx-timeline__footer-summary">
+            <div className="ll-nginx-timeline__summary">
+              <span>
+                Total del período:
+                <strong>{numberFormat.format(stats.total)}</strong>
               </span>
-            ))}
-          </div>
-          <div className="ll-nginx-timeline__footer-right">
-            <button
-              type="button"
-              role="switch"
-              aria-checked={showArea}
-              onClick={() => setShowArea((value) => !value)}
-            >
-              <i className={showArea ? 'is-on' : ''} />
-              Mostrar área
-            </button>
+              {SERIES.map((item) => (
+                <span
+                  key={item.key}
+                  className="ll-nginx-timeline__badge"
+                  style={
+                    {
+                      '--line-color': item.color,
+                    } as CSSProperties
+                  }
+                >
+                  {percentageFormat.format(stats.total ? (stats[item.key] / stats.total) * 100 : 0)}%{' '}
+                  {item.short}
+                </span>
+              ))}
+            </div>
+            <div className="ll-nginx-timeline__footer-right">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={showArea}
+                onClick={() => setShowArea((value) => !value)}
+              >
+                <i className={showArea ? 'is-on' : ''} />
+                Mostrar área
+              </button>
+            </div>
           </div>
         </footer>
       )}
