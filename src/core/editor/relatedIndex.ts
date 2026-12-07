@@ -1,8 +1,10 @@
+import { matchesNginxRoute, type NginxRoute } from '../logs/analysis/nginxRoutes';
 import type { EditorAdapter, EditorFilterValues } from './adapters/types';
 import { compileEditorFilters } from './filters';
 
 export interface MatchQuery {
   problem: string | null;
+  route?: NginxRoute;
   text: string;
   filters: EditorFilterValues;
 }
@@ -27,9 +29,10 @@ export async function scanMatches(
   const visit = (raw: string) => {
     number++;
     if (needle && !raw.toLowerCase().includes(needle)) return;
-    if (query.problem !== null || activeFilters.length > 0) {
+    if (query.problem !== null || query.route || activeFilters.length > 0) {
       const entry = adapter.parser.parseLine(raw, number);
       if (!entry || !activeFilters.every((matches) => matches(entry))) return;
+      if (query.route && !matchesNginxRoute(entry, query.route)) return;
       if (query.problem !== null && adapter.classifyProblem(entry) !== query.problem) return;
     }
     matches.push(number);

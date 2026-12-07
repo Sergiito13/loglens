@@ -35,7 +35,7 @@ export function NginxFrequentErrors({ result, onExplore }: Props) {
   const selected = selectedId ? (frequent.find((item) => item.id === selectedId) ?? null) : null;
 
   return (
-    <section className="ll-dash-panel ll-nginx-frequent">
+    <div>
       <div className="ll-dash-panel-heading">
         <div>
           <h2>Problemas frecuentes</h2>
@@ -84,6 +84,6 @@ export function NginxFrequentErrors({ result, onExplore }: Props) {
           }}
         />
       )}
-    </section>
+    </div>
   );
 }

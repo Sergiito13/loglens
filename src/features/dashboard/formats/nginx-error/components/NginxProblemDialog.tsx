@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { NGINX_PROBLEM_GUIDES } from '../../../../../core/logs/analysis/nginxProblemGuides';
 import type { NginxProblemSummary } from '../../../../../core/logs/analysis/nginxProblemPatterns';
+import type { NginxRouteSummary } from '../../../../../core/logs/analysis/nginxRoutes';
 import { NginxCopyButton } from './NginxCopyButton';
 import './NginxProblemDialog.css';
 import './NginxProblemDialog.scroll.css';
@@ -9,23 +10,28 @@ const numberFormat = new Intl.NumberFormat('es-ES');
 const percentageFormat = new Intl.NumberFormat('es-ES', {
   style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1,
 });
-interface Props {
-  problem: NginxProblemSummary;
-  totalRecords: number;
-  complete: boolean;
+type Props = ({ problem: NginxProblemSummary; totalRecords: number; complete: boolean } |
+  { route: NginxRouteSummary; patterns: { label: string; count: number }[] }) & {
   onClose: () => void;
   onExplore: () => void;
-}
+};
 function formatTime(time: string | null): string {
   return time?.replace('T', ' ') ?? 'Sin fecha';
 }
 
-export function NginxProblemDialog({ problem, totalRecords, complete, onClose, onExplore }: Props) {
+export function NginxProblemDialog(props: Props) {
+  const { onClose, onExplore } = props;
+  const isProblem = 'problem' in props;
+  const subject = isProblem ? props.problem : props.route;
+  const guide = isProblem ? NGINX_PROBLEM_GUIDES[props.problem.id] : undefined;
+  const complete = !isProblem || props.complete;
+  const example = isProblem ? props.problem.exampleMessage : props.route.example;
+  const title = isProblem ? guide?.title : props.route.method + ' ' + props.route.path;
+  const summary = guide?.summary ?? 'Registros de error y críticos para esta solicitud.';
   const ref = useRef<HTMLDialogElement>(null);
-  const guide = NGINX_PROBLEM_GUIDES[problem.id];
-  const severityEntries = Object.entries(problem.levelCounts).sort((a, b) => b[1] - a[1]);
+  const severityEntries = Object.entries(subject.levelCounts).sort((a, b) => b[1] - a[1]);
   const mainSeverity = severityEntries[0]?.[0] ?? '—';
-  const percentage = totalRecords ? problem.count / totalRecords : 0;
+  const percentage = isProblem && props.totalRecords ? subject.count / props.totalRecords : 0;
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -57,10 +63,10 @@ export function NginxProblemDialog({ problem, totalRecords, complete, onClose, o
             </span>
             <div>
               <div className="ll-problem-dialog__titleline">
-                <h2 id="ll-problem-dialog-title">{guide.title}</h2>
+                <h2 id="ll-problem-dialog-title">{title}</h2>
                 <span className="ll-problem-dialog__level">{mainSeverity.toUpperCase()}</span>
               </div>
-              <p id="ll-problem-dialog-summary">{guide.summary}</p>
+              <p id="ll-problem-dialog-summary">{summary}</p>
             </div>
           </div>
           <button type="button" className="ll-problem-dialog__close" onClick={onClose} aria-label="Cerrar diagnóstico" title="Cerrar diagnóstico">
@@ -69,6 +75,7 @@ export function NginxProblemDialog({ problem, totalRecords, complete, onClose, o
         </header>
         <div className="ll-problem-dialog__layout">
           <div className="ll-problem-dialog__content">
+            {guide ? <>
             <section>
               <div className="ll-problem-dialog__section-heading">
                 <span className="ll-problem-dialog__section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg></span>
@@ -90,19 +97,31 @@ export function NginxProblemDialog({ problem, totalRecords, complete, onClose, o
               </div>
               <div className="ll-problem-dialog__section-body"><ul>{guide.checks.map((check) => <li key={check}>{check}</li>)}</ul></div>
             </section>
+            </> : !isProblem && (
+              <section>
+                <div className="ll-problem-dialog__section-heading"><h3>Patrones detectados</h3></div>
+                <div className="ll-problem-dialog__section-body">
+                  {props.patterns.length ? (
+                    <ul>{props.patterns.map(({ label, count }) => <li key={label}>{label}: {numberFormat.format(count)}</li>)}</ul>
+                  ) : <p>No se reconocieron patrones conocidos en estos registros.</p>}
+                </div>
+              </section>
+            )}
           </div>
-          <aside className="ll-problem-dialog__stats" aria-label="Estadísticas del patrón">
+          <aside className="ll-problem-dialog__stats" aria-label="Estadísticas">
             <span className="ll-problem-dialog__stat-label">Coincidencias</span>
-            <strong className="ll-problem-dialog__count">{numberFormat.format(problem.count)}</strong>
+            <strong className="ll-problem-dialog__count">{numberFormat.format(subject.count)}</strong>
             <span className="ll-problem-dialog__source">{complete ? 'Archivo completo' : 'Registros conservados'}</span>
-            <div className="ll-problem-dialog__stat-divider" />
-            <span className="ll-problem-dialog__stat-label">De los registros válidos</span>
-            <strong>{percentageFormat.format(percentage)}</strong>
+            {isProblem && <>
+              <div className="ll-problem-dialog__stat-divider" />
+              <span className="ll-problem-dialog__stat-label">De los registros válidos</span>
+              <strong>{percentageFormat.format(percentage)}</strong>
+            </>}
             <div className="ll-problem-dialog__stat-divider" />
             <span className="ll-problem-dialog__stat-label">Primera aparición</span>
-            <span className="ll-problem-dialog__time">{formatTime(problem.firstSeen)}</span>
+            <span className="ll-problem-dialog__time">{formatTime(subject.firstSeen)}</span>
             <span className="ll-problem-dialog__stat-label">Última aparición</span>
-            <span className="ll-problem-dialog__time">{formatTime(problem.lastSeen)}</span>
+            <span className="ll-problem-dialog__time">{formatTime(subject.lastSeen)}</span>
             <div className="ll-problem-dialog__stat-divider" />
             <span className="ll-problem-dialog__stat-label">Niveles registrados</span>
             <div className="ll-problem-dialog__levels">{severityEntries.map(([level, count]) => <span key={level}><small>{level.toUpperCase()}</small><strong>{numberFormat.format(count)}</strong></span>)}</div>
@@ -115,7 +134,8 @@ export function NginxProblemDialog({ problem, totalRecords, complete, onClose, o
               <h3>Ejemplo real del archivo</h3>
             </div>
           </div>
-          <div className="ll-problem-dialog__code"><NginxCopyButton value={problem.exampleMessage} label="Copiar ejemplo" compact/><pre>{problem.exampleMessage}</pre></div>
+          {!isProblem && props.route.exampleTruncated && <p>Vista parcial del registro original.</p>}
+          <div className="ll-problem-dialog__code"><NginxCopyButton value={example} label="Copiar ejemplo" compact/><pre>{example}</pre></div>
         </section>
         <footer className="ll-problem-dialog__footer">
           <button type="button" className="ll-problem-dialog__investigate" onClick={onExplore}>

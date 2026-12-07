@@ -4,6 +4,8 @@ import {
   recordMatch,
   readPage,
   indexQuery,
+  hasTableFilters,
+  tableQueryKey,
   PAGE_SIZE,
   type Index,
 } from '../core/logs/processing/nginxTableQuery';
@@ -40,10 +42,10 @@ async function queryPage(request: Extract<TableRequest, { type: 'query' }>) {
   current = { id: request.id, controller };
   const { query, page, id } = request;
   try {
-    const filtered = Boolean(query.text.trim() || query.levels.length);
+    const filtered = hasTableFilters(query);
     let index = base;
     if (filtered) {
-      const key = JSON.stringify([query.text, query.levels]);
+      const key = tableQueryKey(query);
       if (cached?.key !== key) {
         const found = await indexQuery(source, query, controller.signal);
         controller.signal.throwIfAborted();

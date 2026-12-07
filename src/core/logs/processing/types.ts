@@ -1,5 +1,6 @@
 import type { LogDetectionResult } from '../detection/types';
 import type { LogEntry, LogParseIssue } from '../parsers/types';
+import type { NginxRouteRanking } from '../analysis/nginxRoutes';
 import type { NginxProblemSummary } from '../analysis/nginxProblemPatterns';
 
 /* ==========================================================
@@ -94,6 +95,7 @@ export interface LogProcessingResult {
 
   /** Recuentos para TODO el archivo Nginx (no solo las entradas retenidas). */
   nginxProblems?: NginxProblemSummary[];
+  nginxRoutes?: NginxRouteRanking;
 
   truncatedEntries: boolean;
   truncatedIssues: boolean;

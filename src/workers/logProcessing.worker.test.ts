@@ -4,7 +4,13 @@ import type { TableRequest, TableResponse } from '../core/logs/processing/tableS
 
 it('serves unfiltered pages from the import index in the same worker', async () => {
   const lines = Array.from({ length: 603 }, (_, i) =>
-    i === 50 ? 'invalid' : `2026/11/13 08:15:32 [warn] 12#0: año 🔍 ${i + 1}`,
+    i === 601
+      ? '2026/11/13 08:16:00 [warn] 12#0: first'
+      : i === 602
+        ? '2026/11/13 08:17:00 [warn] 12#0: second'
+        : i === 50
+          ? 'invalid'
+          : `2026/11/13 08:15:32 [warn] 12#0: año 🔍 ${i + 1}`,
   );
   const file = new Blob([
     '\uFEFF',
@@ -56,6 +62,34 @@ it('serves unfiltered pages from the import index in the same worker', async () 
     expect(slices.mock.calls).toEqual([
       [file.size - new Blob([lines[601] + '\r' + lines[602]]).size, file.size],
     ]);
+
+    const from = '2026-11-13T08:16';
+    const end = '2026-11-13T08:17';
+    const one = await send({
+      type: 'query',
+      id: 3,
+      query: { ...query, range: { from, through: from } },
+      page: 0,
+    });
+    expect(one).toMatchObject({ type: 'page', total: 1, rows: [{ lineNumber: 602 }] });
+    const two = await send({
+      type: 'query',
+      id: 4,
+      query: { ...query, range: { from, through: end } },
+      page: 0,
+    });
+    expect(two).toMatchObject({
+      type: 'page',
+      total: 2,
+      rows: [{ lineNumber: 602 }, { lineNumber: 603 }],
+    });
+    const shifted = await send({
+      type: 'query',
+      id: 5,
+      query: { ...query, range: { from: end, through: end } },
+      page: 0,
+    });
+    expect(shifted).toMatchObject({ type: 'page', total: 1, rows: [{ lineNumber: 603 }] });
   } finally {
     vi.unstubAllGlobals();
   }

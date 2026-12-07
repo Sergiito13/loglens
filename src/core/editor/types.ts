@@ -1,3 +1,4 @@
+import type { NginxRoute } from '../logs/analysis/nginxRoutes';
 import type { EditorLine } from './lineIndex';
 import type { EditorFilterValues } from './adapters/types';
 
@@ -16,7 +17,7 @@ export type EditorBlock = { kind: 'line'; row: ExplorerLine } | { kind: 'gap'; f
 export interface EditorPage { blocks: EditorBlock[]; offset: number; totalItems: number; pageSize: number; filtered: boolean; queryDensity: number[] | null }
 
 export type EditorRequest =
-  | { type: 'open'; file: File; formatId: string; problem: string | null }
+  | { type: 'open'; file: File; formatId: string; problem: string | null; route?: NginxRoute }
   | { type: 'page'; id: number; query: EditorQuery; offset: number }
   | { type: 'context'; id: number; first: number; count: number };
 
