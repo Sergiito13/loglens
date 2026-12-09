@@ -10,6 +10,7 @@ let file: File | undefined;
 let index: LineIndex | undefined;
 let problem: string | null;
 let route: Extract<EditorRequest, { type: 'open' }>['route'];
+let backend: Extract<EditorRequest, { type: 'open' }>['backend'];
 let adapter: EditorAdapter | undefined;
 let base: number[] = [];
 let cached: { key: string; matches: number[]; density: number[] } | undefined;
@@ -32,8 +33,9 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       file = request.file;
       problem = request.problem;
       route = request.route;
+      backend = request.backend;
       index = await buildLineIndex(file, reporter('index', file.size));
-      base = problem === null && !route ? [] : await scanMatches(file, { problem, route, text: '', filters: {} }, adapter, reporter('matches', file.size));
+      base = problem === null && !route && !backend ? [] : await scanMatches(file, { problem, route, backend, text: '', filters: {} }, adapter, reporter('matches', file.size));
       send({ type: 'ready', lineCount: index.lineCount, matchCount: base.length, density: matchDensity(base, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) });
       return;
     }
@@ -53,7 +55,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       else {
         const key = editorQueryKey(query);
         if (cached?.key !== key) {
-          const found = await scanMatches(file, { problem: query.mode === 'related' ? problem : null, route: query.mode === 'related' ? route : undefined, text: query.text, filters: query.filters }, adapter, reporter('search', file.size));
+          const found = await scanMatches(file, { problem: query.mode === 'related' ? problem : null, route: query.mode === 'related' ? route : undefined, backend: query.mode === 'related' ? backend : undefined, text: query.text, filters: query.filters }, adapter, reporter('search', file.size));
           cached = { key, matches: found, density: matchDensity(found, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) };
         }
         matches = cached.matches;

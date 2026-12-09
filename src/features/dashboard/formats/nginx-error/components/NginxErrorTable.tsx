@@ -40,6 +40,8 @@ interface NginxErrorTableProps {
   file: File;
   onOpenInEditor?: (file: File, line: number) => void;
   result: LogProcessingResult;
+  search: string;
+  onChangeSearch: (search: string) => void;
   range: TableTimeRange | null;
   onChangeRange: (range: TableTimeRange | null) => void;
 
@@ -81,13 +83,14 @@ export function NginxErrorTable({
   file,
   onOpenInEditor,
   result,
+  search,
+  onChangeSearch,
   range,
   onChangeRange,
   selectedSeverities,
   onSelectSeverity,
   onClearSeverityFilters,
 }: NginxErrorTableProps) {
-  const [search, setSearch] = useState('');
   const levels = useMemo(() => {
     return Object.keys(result.levelCounts)
       .filter((level) => result.levelCounts[level] > 0)
@@ -130,9 +133,7 @@ export function NginxErrorTable({
             value={search}
             placeholder="Buscar mensaje..."
             aria-label="Buscar registros"
-            onChange={(event) => {
-              setSearch(event.target.value);
-            }}
+            onChange={(event) => onChangeSearch(event.target.value)}
           />
 
           <select

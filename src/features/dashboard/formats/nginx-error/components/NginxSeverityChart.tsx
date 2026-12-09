@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import * as echarts from 'echarts/core';
 
@@ -9,6 +9,10 @@ import { TooltipComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 
 import type { LogProcessingResult } from '../../../../../core/logs/processing/types';
+
+import { isNginxCriticalLevel } from '../../../../../core/logs/aggregation/nginxSeverity';
+import { NginxSeverityActivity } from './NginxSeverityActivity';
+import { formatLogClock } from './nginxSeverityClock';
 
 echarts.use([PieChart, TooltipComponent, CanvasRenderer]);
 
@@ -24,6 +28,9 @@ interface NginxSeverityChartProps {
   onToggleSeverity: (severity: string) => void;
 
   onClearFilters: () => void;
+  onShowRecords: (levels: string[]) => void;
+  onOpenCritical: (line: number, trigger: HTMLButtonElement) => void;
+  onOpenBackend: (level: string, backend: string, count: number, trigger: HTMLButtonElement) => void;
 }
 
 type ViewMode = 'distribution' | 'details';
@@ -79,7 +86,7 @@ const severityLevels = [
    FORMATTERS
 ========================================================== */
 
-const numberFormatter = new Intl.NumberFormat('es-ES');
+const numberFormatter = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
 
 const percentageFormatter = new Intl.NumberFormat('es-ES', {
   minimumFractionDigits: 1,
@@ -95,12 +102,19 @@ export function NginxSeverityChart({
   selectedSeverities,
   onToggleSeverity,
   onClearFilters,
+  onShowRecords,
+  onOpenCritical,
+  onOpenBackend,
 }: NginxSeverityChartProps) {
   const chartRef = useRef<HTMLDivElement>(null);
 
   const chartInstance = useRef<ReturnType<typeof echarts.init> | null>(null);
 
   const [viewMode, setViewMode] = useState<ViewMode>('distribution');
+  const [openLevel, setOpenLevel] = useState<string | null>(null);
+  const detailsId = useId();
+  const activity = result.nginxSeverity;
+  const latestCritical = activity?.latestCritical[0];
 
   /* ========================================================
      SEVERITY DATA
@@ -119,6 +133,9 @@ export function NginxSeverityChart({
   /* ========================================================
      SELECTED SEVERITIES
   ======================================================== */
+
+  const criticalLevels = severityData.filter((level) => isNginxCriticalLevel(level.id));
+  const criticalTotal = criticalLevels.reduce((sum, level) => sum + level.value, 0);
 
   const selectedSet = useMemo(() => new Set(selectedSeverities), [selectedSeverities]);
 
@@ -369,86 +386,115 @@ export function NginxSeverityChart({
           {/* DISTRIBUTION VIEW */}
 
           {viewMode === 'distribution' && (
-            <div className="ll-nginx-severity-layout">
-              {/* DONUT */}
+            <div className="ll-nginx-severity-distribution">
+              <div className="ll-nginx-severity-layout">
+                {/* DONUT */}
 
-              <div className="ll-nginx-severity-donut">
-                <div
-                  ref={chartRef}
-                  className="ll-nginx-severity-canvas"
-                  role="img"
-                  aria-label="Gráfico interactivo de distribución por severidad"
-                />
+                <div className="ll-nginx-severity-donut">
+                  <div
+                    ref={chartRef}
+                    className="ll-nginx-severity-canvas"
+                    role="img"
+                    aria-label="Gráfico interactivo de distribución por severidad"
+                  />
 
-                {/* DYNAMIC CENTER */}
+                  {/* DYNAMIC CENTER */}
 
-                <div className="ll-nginx-severity-center">
-                  <strong>{numberFormatter.format(selectedTotal)}</strong>
+                  <div className="ll-nginx-severity-center">
+                    <strong>{numberFormatter.format(selectedTotal)}</strong>
 
-                  <span>
-                    {hasFilters
-                      ? selectedSeverities.length === 1
-                        ? selectedSeverities[0].toUpperCase()
-                        : `${selectedSeverities.length} seleccionadas`
-                      : 'Registros válidos'}
-                  </span>
+                    <span>
+                      {hasFilters
+                        ? selectedSeverities.length === 1
+                          ? selectedSeverities[0].toUpperCase()
+                          : `${selectedSeverities.length} seleccionadas`
+                        : 'Registros válidos'}
+                    </span>
 
-                  {hasFilters && <small>{percentageFormatter.format(selectedPercentage)} %</small>}
-                </div>
-              </div>
-
-              {/* INTERACTIVE LEGEND */}
-
-              <div className="ll-nginx-severity-legend">
-                <div className="ll-nginx-severity-columns">
-                  <span>SEVERIDAD</span>
-                  <span>EVENTOS</span>
-                  <span>%</span>
+                    {hasFilters && (
+                      <small>{percentageFormatter.format(selectedPercentage)} %</small>
+                    )}
+                  </div>
                 </div>
 
-                {severityData.map((level) => {
-                  const percentage =
-                    result.parsedLines > 0 ? (level.value / result.parsedLines) * 100 : 0;
+                {/* INTERACTIVE LEGEND */}
 
-                  const isSelected = selectedSet.has(level.id);
+                <div className="ll-nginx-severity-legend">
+                  <div className="ll-nginx-severity-columns">
+                    <span>SEVERIDAD</span>
+                    <span>EVENTOS</span>
+                    <span>%</span>
+                  </div>
 
-                  const isMuted = hasFilters && !isSelected;
+                  {severityData.map((level) => {
+                    const percentage =
+                      result.parsedLines > 0 ? (level.value / result.parsedLines) * 100 : 0;
 
-                  return (
-                    <button
-                      key={level.id}
-                      type="button"
-                      className={`ll-nginx-severity-item ${
-                        isSelected ? 'is-selected' : ''
-                      } ${isMuted ? 'is-muted' : ''}`}
-                      aria-pressed={isSelected}
-                      onClick={() => onToggleSeverity(level.id)}
-                    >
-                      <span className="ll-nginx-severity-name">
-                        <span
-                          className="ll-nginx-severity-dot"
-                          style={{
-                            backgroundColor: level.color,
-                          }}
-                        />
+                    const isSelected = selectedSet.has(level.id);
 
-                        {level.name}
-                      </span>
+                    const isMuted = hasFilters && !isSelected;
 
-                      <strong>{numberFormatter.format(level.value)}</strong>
-
-                      <small>{percentageFormatter.format(percentage)}%</small>
-
-                      <span
-                        className={`ll-nginx-severity-check ${isSelected ? 'is-checked' : ''}`}
-                        aria-hidden="true"
+                    return (
+                      <button
+                        key={level.id}
+                        type="button"
+                        className={`ll-nginx-severity-item ${
+                          isSelected ? 'is-selected' : ''
+                        } ${isMuted ? 'is-muted' : ''}`}
+                        aria-pressed={isSelected}
+                        onClick={() => onToggleSeverity(level.id)}
                       >
-                        {isSelected ? '✓' : ''}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span className="ll-nginx-severity-name">
+                          <span
+                            className="ll-nginx-severity-dot"
+                            style={{
+                              backgroundColor: level.color,
+                            }}
+                          />
+
+                          {level.name}
+                        </span>
+
+                        <strong>{numberFormatter.format(level.value)}</strong>
+
+                        <small>{percentageFormatter.format(percentage)}%</small>
+
+                        <span
+                          className={`ll-nginx-severity-check ${isSelected ? 'is-checked' : ''}`}
+                          aria-hidden="true"
+                        >
+                          {isSelected ? '✓' : ''}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+              {latestCritical && (
+                <section className="ll-nginx-severity-preview" aria-label="Último crítico">
+                  <div className="ll-nginx-severity-preview-heading"><h3>Último crítico</h3></div>
+                  <div className="ll-nginx-critical-row">
+                    <span className="ll-nginx-severity-preview-level">{latestCritical.level.toUpperCase()}</span>
+                    <span className="ll-nginx-severity-preview-time">{formatLogClock(latestCritical.time, true)}</span>
+                    <span className="ll-nginx-severity-preview-message" title={latestCritical.message}>
+                      {latestCritical.message.startsWith('SSL_do_handshake() failed') ? 'Fallo en el handshake SSL' : latestCritical.message.split(/, (?:client|server|request|upstream|host|referrer): /, 1)[0]}
+                    </span>
+                    <button type="button" className="ll-nginx-critical-open"
+                      title="Abrir el último crítico en el editor"
+                      aria-label="Abrir el último crítico en el editor"
+                      onClick={(event) => onOpenCritical(latestCritical.line, event.currentTarget)}>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7M9 12l-2 2 2 2m6-4 2 2-2 2" />
+                      </svg>
+                    </button>
+                  </div>
+                  <button type="button" className="ll-nginx-critical-all"
+                    title={`${numberFormatter.format(criticalTotal)} registros críticos`}
+                    onClick={() => onShowRecords(criticalLevels.map((level) => level.id))}>
+                    Ver todos los críticos <span aria-hidden="true">→</span>
+                  </button>
+                </section>
+              )}
             </div>
           )}
 
@@ -460,43 +506,80 @@ export function NginxSeverityChart({
                 const percentage =
                   result.parsedLines > 0 ? (level.value / result.parsedLines) * 100 : 0;
 
-                const isSelected = selectedSet.has(level.id);
+                const isOpen = openLevel === level.id;
+                const details = activity?.levels[level.id];
+                const panelId = `${detailsId}-${level.id}`;
 
                 return (
-                  <button
+                  <div
                     key={level.id}
-                    type="button"
-                    className={`ll-nginx-breakdown-item ${isSelected ? 'is-selected' : ''}`}
-                    aria-pressed={isSelected}
-                    onClick={() => onToggleSeverity(level.id)}
+                    className={`ll-nginx-breakdown-card ${isOpen ? 'is-open' : ''}`}
                   >
-                    <span className="ll-nginx-breakdown-heading">
-                      <span>
-                        <i
+                    <button
+                      type="button"
+                      className="ll-nginx-breakdown-item"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenLevel(isOpen ? null : level.id)}
+                    >
+                      <span className="ll-nginx-breakdown-heading">
+                        <span>
+                          <i
+                            style={{
+                              backgroundColor: level.color,
+                            }}
+                          />
+
+                          {level.name}
+                        </span>
+
+                        <span>
+                          {numberFormatter.format(level.value)}
+                          {' · '}
+                          {percentageFormatter.format(percentage)} %
+                          <span className="ll-nginx-severity-chevron" aria-hidden="true" />
+                        </span>
+                      </span>
+
+                      <span className="ll-nginx-breakdown-track">
+                        <span
                           style={{
+                            width: `${percentage}%`,
                             backgroundColor: level.color,
                           }}
                         />
-
-                        {level.name}
                       </span>
-
-                      <span>
-                        {numberFormatter.format(level.value)}
-                        {' · '}
-                        {percentageFormatter.format(percentage)} %
-                      </span>
-                    </span>
-
-                    <span className="ll-nginx-breakdown-track">
-                      <span
-                        style={{
-                          width: `${percentage}%`,
-                          backgroundColor: level.color,
-                        }}
-                      />
-                    </span>
-                  </button>
+                    </button>
+                    <div id={panelId} className="ll-nginx-severity-expanded" hidden={!isOpen}>
+                      {isOpen && (
+                        <>
+                          {activity && details ? (
+                            <NginxSeverityActivity
+                              analysis={activity}
+                              details={details}
+                              onOpenBackend={(backend, count, trigger) => onOpenBackend(level.id, backend, count, trigger)}
+                            />
+                          ) : (
+                            <p className="ll-dash-muted">
+                              No hay información temporal para este nivel.
+                            </p>
+                          )}
+                          <button
+                            type="button"
+                            className="ll-nginx-severity-open"
+                            title="Muestra todos los registros de este nivel del archivo"
+                            onClick={() => onShowRecords([level.id])}
+                          >
+                            Ver{' '}
+                            {level.value === 1
+                              ? 'el registro'
+                              : `los ${numberFormatter.format(level.value)} registros`}
+                            <span aria-hidden="true"> →</span>
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </div>
                 );
               })}
             </div>
@@ -533,7 +616,9 @@ export function NginxSeverityChart({
               </>
             ) : (
               <span className="ll-nginx-filter-hint">
-                Selecciona una o varias severidades para filtrar el explorador de registros.
+                {viewMode === 'details'
+                  ? 'Abre una severidad para ver sus fechas y los backends mencionados.'
+                  : 'Selecciona una o varias severidades para filtrar el explorador de registros.'}
               </span>
             )}
           </div>

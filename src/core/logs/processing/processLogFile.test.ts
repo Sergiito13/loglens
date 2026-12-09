@@ -43,6 +43,40 @@ describe('processLogFile', () => {
     });
   });
 
+  it('builds exact, bounded severity timelines and previews beyond the retained entries', async () => {
+    const filler = Array(10_001).fill(ERROR_LINE);
+    const later = '2026/11/13 08:19:45 [crit] 1234#0: *18 later critical';
+    const latest = '2026/11/14 09:00:00 [emerg] 1234#0: *19 latest emergency';
+    const older = '2026/11/01 04:00:00 [crit] 1234#0: *20 earlier critical';
+    const alert = '2026/11/14 09:00:00 [alert] 1234#0: *21 latest alert';
+    const result = await processLogFile(new Blob([[...filler, later, latest, older, alert].join('\n')]));
+    expect(result.entries).toHaveLength(10_000);
+    const severity = result.nginxSeverity!;
+    expect(severity.firstTime).toBe(Date.UTC(2026, 10, 1, 4));
+    expect(severity.lastTime).toBe(Date.UTC(2026, 10, 14, 9));
+    const crit = severity.levels.crit!;
+    expect(crit.firstTime).toBe(Date.UTC(2026, 10, 1, 4));
+    expect(crit.lastTime).toBe(Date.UTC(2026, 10, 13, 8, 19, 45));
+    expect(crit.counts.length).toBeLessThanOrEqual(64);
+    expect(crit.counts.filter(Boolean)).toEqual([1, 1]);
+    for (const [level, count] of Object.entries(result.levelCounts)) {
+      expect(severity.levels[level]?.counts.reduce((sum, value) => sum + value, 0)).toBe(count);
+    }
+    expect(severity.latestCritical.map(({ level, line }) => [level, line])).toEqual([
+      ['alert', 10_005], ['emerg', 10_003],
+    ]);
+  });
+
+  it('preserves empty intervals and separates severities in the same interval', async () => {
+    const result = await processLogFile(new Blob([
+      [ERROR_LINE, ERROR_LINE.replace('08:15:32', '08:15:35'),
+        ERROR_LINE.replace('[error]', '[warn]')].join('\n'),
+    ]));
+    expect(result.nginxSeverity?.levels.error?.counts).toEqual([1, 0, 0, 1]);
+    expect(result.nginxSeverity?.levels.warn?.counts).toEqual([1, 0, 0, 0]);
+    expect(result.nginxSeverity?.latestCritical).toEqual([]);
+  });
+
   it('processes the last line without a newline', async () => {
     const file = new Blob([ERROR_LINE]);
 
