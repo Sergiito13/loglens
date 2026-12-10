@@ -1,3 +1,5 @@
+import type { LogEntry } from '../parsers/types';
+
 export type TableTimeRange = Readonly<{
   from: string;
   through: string;
@@ -7,6 +9,11 @@ export type TableTimeRange = Readonly<{
 export function createErrorPeakRange(start: number, end: number): TableTimeRange {
   const second = (time: number) => new Date(time).toISOString().slice(0, 19);
   return { kind: 'error-peak', from: second(start), through: second(end) };
+}
+
+export function isWithinErrorPeak(entry: LogEntry, { from, through }: TableTimeRange) {
+  return entry.level === 'error' && entry.timestamp !== null &&
+    entry.timestamp >= from && entry.timestamp <= through;
 }
 
 function isLogMinute(value: string) {

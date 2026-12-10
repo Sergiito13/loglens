@@ -1,7 +1,7 @@
 import { parseNginxErrorLine } from '../parsers/nginxError.parser';
 import type { LogEntry } from '../parsers/types';
 import { scanLines, type Anchor } from './scanLines';
-import type { TableTimeRange } from './tableTimeRange';
+import { isWithinErrorPeak, type TableTimeRange } from './tableTimeRange';
 
 export const PAGE_SIZE = 25;
 export type Query = { text: string; levels: readonly string[]; range?: TableTimeRange | null };
@@ -25,11 +25,11 @@ function matchQuery(query: Query) {
   const needle = query.text.trim().toLocaleLowerCase('es');
   const levels = new Set(query.levels);
   // Nginx writes no offset; lexical order matches the clock fields in the file.
-  const peak = query.range?.kind === 'error-peak';
-  const from = query.range && (peak ? query.range.from : `${query.range.from}:00`);
-  const through = query.range && (peak ? query.range.through : `${query.range.through}:59`);
+  const peak = query.range?.kind === 'error-peak' ? query.range : null;
+  const from = !peak && query.range ? `${query.range.from}:00` : null;
+  const through = !peak && query.range ? `${query.range.through}:59` : null;
   return (entry: LogEntry) =>
-    (!peak || entry.level === 'error') &&
+    (!peak || isWithinErrorPeak(entry, peak)) &&
     (!levels.size || levels.has(entry.level)) &&
     (!from ||
       !through ||

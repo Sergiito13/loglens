@@ -1,4 +1,5 @@
-import type { TableRequest, TableResponse } from '../core/logs/processing/tableSession';
+import { compareNginxPeak } from '../core/logs/processing/nginxPeakComparison';
+import type { CompareRequest, CompareResponse, TableRequest, TableResponse } from '../core/logs/processing/tableSession';
 import type { LogProcessingResult } from '../core/logs/processing/types';
 import {
   recordMatch,
@@ -35,6 +36,24 @@ const base: Index = { total: 0, pages: [] };
 let firstPage: LogProcessingResult['entries'] = [];
 let cached: { key: string; index: Index } | undefined;
 let current: { id: number; controller: AbortController } | undefined;
+
+let comparison: { id: number; controller: AbortController } | undefined;
+
+async function queryComparison({ id, window }: Extract<CompareRequest, { type: 'comparePeak' }>) {
+  comparison?.controller.abort();
+  const controller = new AbortController();
+  comparison = { id, controller };
+  try {
+    const result = await compareNginxPeak(source, window, controller.signal);
+    if (!controller.signal.aborted)
+      self.postMessage({ type: 'comparison', id, result } satisfies CompareResponse);
+  } catch {
+    if (!controller.signal.aborted)
+      self.postMessage({ type: 'comparison', id, error: 'No se pudo comparar el archivo.' } satisfies CompareResponse);
+  } finally {
+    if (comparison?.controller === controller) comparison = undefined;
+  }
+}
 
 async function queryPage(request: Extract<TableRequest, { type: 'query' }>) {
   current?.controller.abort();
@@ -168,13 +187,21 @@ async function runProcessing(request: WorkerRequest): Promise<void> {
 /**
  * Receive processing requests from the main thread.
  */
-self.onmessage = (event: MessageEvent<WorkerRequest | TableRequest>): void => {
+self.onmessage = (event: MessageEvent<WorkerRequest | TableRequest | CompareRequest>): void => {
   const message = event.data;
 
   /*
    * Prevent multiple jobs from running
    * inside the same Worker instance.
    */
+  if (message.type === 'comparePeak') {
+    void queryComparison(message);
+    return;
+  }
+  if (message.type === 'cancelComparison') {
+    if (comparison?.id === message.id) comparison.controller.abort();
+    return;
+  }
   if (message.type === 'query') {
     void queryPage(message);
     return;
