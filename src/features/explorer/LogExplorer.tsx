@@ -42,10 +42,19 @@ const emptyPage: EditorPage = { blocks: [], offset: 0, totalItems: 0, pageSize: 
 
 function CopyIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>; }
 
+function InspectorIcon({ open }: { open: boolean }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+    <path d="M16 5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3z" fill="currentColor" fillOpacity={open ? .35 : .18} stroke="none" />
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M15.5 5v14" />
+  </svg>;
+}
+
 export function LogExplorer({ file, formatId, format, problem, peakRange, route, backend, initialLine, totalRecords, onBack }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
+  const inspectorToggle = useRef<HTMLButtonElement>(null);
   const worker = useRef<Worker | null>(null);
   const requestId = useRef(0);
   const pendingGap = useRef<string | null>(null);
@@ -311,6 +320,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
   const loading = busy && !error && progress.stage !== 'context';
   const lastItem = Math.min(page.totalItems, page.offset + page.pageSize);
   const label = page.filtered ? 'coincidencias' : 'líneas';
+  const inspectorAction = inspector ? 'Ocultar inspector' : 'Mostrar inspector';
   const disabled = busy || streaming || total === null;
   const hasPrevious = page.offset > 0;
   const hasNext = lastItem < page.totalItems;
@@ -340,7 +350,27 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
       <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div>{related && <div className="ll-editor__summary"><div><small>{backend ? 'Backend seleccionado' : route ? 'Ruta seleccionada' : 'Problema seleccionado'}</small><strong className="ll-editor__problem">{name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{nf.format(count)}</strong></div>{!route && !backend && !peakRange && <div><small>De registros válidos</small><strong>{percentage}</strong></div>}</div>}</div>
       <div className={`ll-editor__layout${inspector ? '' : ' ll-editor__layout--wide'}`}>
         <main className="ll-editor__workspace">
-          <div className="ll-editor__tabs">{related && <button type="button" aria-pressed={query.mode === 'related'} disabled={disabled} onClick={() => { setSearch(''); navigate(initialQuery); }}>Registros relacionados</button>}<button type="button" aria-pressed={query.mode === 'all'} disabled={disabled} onClick={() => { setSearch(''); navigate({ mode: 'all', text: '', filters: {} }); }}>Archivo completo</button>{!inspector && <button className="ll-editor__show-inspector" type="button" onClick={() => setInspector(true)}>Mostrar inspector</button>}</div>
+          <div className="ll-editor__view-bar">
+            {related && <div className="ll-editor__view-switch" role="group" aria-label="Vista de registros">
+              <button type="button" aria-pressed={query.mode === 'related'} disabled={disabled}
+                onClick={() => { if (query.mode === 'all') { setSearch(''); navigate(initialQuery); } }}>
+                Relacionados
+              </button>
+              <button type="button" aria-pressed={query.mode === 'all'} disabled={disabled}
+                onClick={() => {
+                  if (query.mode === 'all') return;
+                  if (selected) jump(selected.number);
+                  else { setSearch(''); navigate(allLinesQuery); }
+                }}>
+                Archivo completo
+              </button>
+            </div>}
+            <button type="button" className="ll-editor__inspector-toggle" ref={inspectorToggle}
+              aria-label={inspectorAction} aria-expanded={inspector} aria-controls="ll-editor-side" title={inspectorAction}
+              onClick={() => setInspector((open) => !open)}>
+              <InspectorIcon open={inspector} />
+            </button>
+          </div>
           <div className="ll-editor__toolbar">
             <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder="Buscar IP, mensaje, ruta…" value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
             {adapter?.filters.map((filter) => (
@@ -359,7 +389,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
             <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
             <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportWindow}>Exportar tramo</button>
           </div>
-          <div className="ll-editor__scope"><span>{query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Cargando registros…' : `${nf.format(page.totalItems)} ${label} · archivo completo`}</span></div>
+          <div className="ll-editor__scope"><span>{query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Cargando registros…' : `${nf.format(page.totalItems)} ${label}`}</span></div>
           <div className={`ll-editor__scroll-area${page.totalItems > 1 ? ' ll-editor__scroll-area--global' : ''}`}>
           <div id="ll-editor-viewport" className={`ll-editor__viewport${wrap ? ' ll-editor__viewport--wrap' : ''}`} ref={viewport} tabIndex={0} aria-label="Registros originales" aria-busy={busy || streaming}
             onScroll={(event) => handleScroll(event.currentTarget)}
@@ -407,12 +437,12 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
             )}
           </div>
         </main>
-        {inspector && <div className="ll-editor__side"><EditorInspector adapter={adapter} row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => setInspector(false)} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} page={loading ? emptyPage : page} gaps={gaps} onJump={jump} onSelect={(row) => {
+        <div id="ll-editor-side" className="ll-editor__side" hidden={!inspector}>{inspector && <><EditorInspector adapter={adapter} row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => { setInspector(false); inspectorToggle.current?.focus(); }} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} page={loading ? emptyPage : page} gaps={gaps} onJump={jump} onSelect={(row) => {
           if (disabled) return;
           setSelected(row);
           const element = viewport.current?.querySelector<HTMLElement>(`[data-editor-line="${row.number}"]`);
           element?.scrollIntoView({ block: 'center', inline: 'nearest' });
-        }}/></div>}
+        }}/></>}</div>
       </div>
       <footer className="ll-editor__status"><span>UTF-8 · {format} · {selected ? `Ln ${nf.format(selected.number)}` : 'Sin selección'}</span>{related && <span className="ll-editor__status-count">{nf.format(count)} coincidencias{!route && !backend && !peakRange && ` (${percentage})`}</span>}<span role="status">{notice}</span><span>Lectura local · Ajuste {wrap ? 'activo' : 'inactivo'}</span></footer>
     </div>
