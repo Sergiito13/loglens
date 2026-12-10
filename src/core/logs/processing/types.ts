@@ -1,3 +1,4 @@
+import type { NginxSeverityAnalysis } from '../aggregation/nginxSeverity';
 import type { LogDetectionResult } from '../detection/types';
 import type { LogEntry, LogParseIssue } from '../parsers/types';
 import type { NginxRouteRanking } from '../analysis/nginxRoutes';
@@ -96,6 +97,7 @@ export interface LogProcessingResult {
   /** Recuentos para TODO el archivo Nginx (no solo las entradas retenidas). */
   nginxProblems?: NginxProblemSummary[];
   nginxRoutes?: NginxRouteRanking;
+  nginxSeverity?: NginxSeverityAnalysis;
 
   truncatedEntries: boolean;
   truncatedIssues: boolean;

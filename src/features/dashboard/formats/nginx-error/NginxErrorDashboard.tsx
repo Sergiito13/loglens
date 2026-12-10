@@ -17,6 +17,7 @@ import { NginxErrorTimeline } from './components/NginxErrorTimeline';
 import { NginxSeverityChart } from './components/NginxSeverityChart';
 
 import { NginxInsights } from './components/NginxInsights';
+import type { NginxBackendFilter } from '../../../../core/logs/analysis/nginxBackends';
 import type { NginxRouteSummary } from '../../../../core/logs/analysis/nginxRoutes';
 import type { NginxProblemSummary } from '../../../../core/logs/analysis/nginxProblemPatterns';
 
@@ -77,8 +78,11 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
   ======================================================== */
 
   const [routeView, setRouteView] = useState<{ route: NginxRouteSummary; trigger: HTMLButtonElement | null } | null>(null);
+  const [backendView, setBackendView] = useState<{ filter: NginxBackendFilter & { count: number }; trigger: HTMLButtonElement } | null>(null);
+  const [criticalTrigger, setCriticalTrigger] = useState<HTMLButtonElement | null>(null);
   const [targetLine, setTargetLine] = useState<number | null>(null);
   const [tableRange, setTableRange] = useState<TableTimeRange | null>(null);
+  const [tableSearch, setTableSearch] = useState('');
 
   const [peakRecords, setPeakRecords] = useState<{
     problem: { id: string; count: number; firstSeen: null; lastSeen: null };
@@ -86,14 +90,25 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
     trigger: HTMLButtonElement;
   } | null>(null);
 
-  function showPeak(peak: TimelineErrorPeak) {
-    setTableRange(createErrorPeakRange(peak.start, peak.end));
+  function focusRecords() {
     const section = document.getElementById('ll-nginx-records');
     document.getElementById('ll-nginx-records-title')?.focus({ preventScroll: true });
     section?.scrollIntoView({
       block: 'start',
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
+  }
+
+  function showPeak(peak: TimelineErrorPeak) {
+    setTableRange(createErrorPeakRange(peak.start, peak.end));
+    focusRecords();
+  }
+
+  function showSeverityRecords(levels: string[]) {
+    setSelectedSeverities(levels);
+    setTableRange(null);
+    setTableSearch('');
+    focusRecords();
   }
 
   if (consoleProblem) {
@@ -163,6 +178,9 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
             selectedSeverities={selectedSeverities}
             onToggleSeverity={toggleSeverity}
             onClearFilters={clearSeverityFilters}
+            onShowRecords={showSeverityRecords}
+            onOpenCritical={(line, trigger) => { setCriticalTrigger(trigger); setTargetLine(line); }}
+            onOpenBackend={(level, backend, count, trigger) => setBackendView({ filter: { level, backend, count }, trigger })}
           />
         </section>
 
@@ -177,6 +195,8 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
             file={file}
             onOpenInEditor={(_, line) => setTargetLine(line)}
           result={result}
+          search={tableSearch}
+          onChangeSearch={setTableSearch}
           range={tableRange}
           onChangeRange={setTableRange}
           selectedSeverities={selectedSeverities}
@@ -212,7 +232,14 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
           }}
         />
       )}
-      {targetLine !== null && <LogExplorer file={file} formatId={result.format} format={result.detection.name ?? result.format} problem={null} initialLine={targetLine} totalRecords={result.parsedLines} onBack={() => setTargetLine(null)} />}
+      {backendView && <LogExplorer file={file} formatId={result.format} format={result.detection.name ?? result.format}
+        problem={null} backend={backendView.filter} totalRecords={result.parsedLines}
+        onBack={() => {
+          setBackendView(null);
+          requestAnimationFrame(() => backendView.trigger.focus({ preventScroll: true }));
+        }}
+      />}
+      {targetLine !== null && <LogExplorer file={file} formatId={result.format} format={result.detection.name ?? result.format} problem={null} initialLine={targetLine} totalRecords={result.parsedLines} onBack={() => { setTargetLine(null); setCriticalTrigger(null); requestAnimationFrame(() => criticalTrigger?.focus({ preventScroll: true })); }} />}
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
+import { NginxSeverityAggregator } from '../aggregation/nginxSeverity';
 import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
 import { NginxRouteAggregator } from '../analysis/nginxRoutes';
 import { NginxProblemAggregator } from '../analysis/nginxProblemPatterns';
@@ -115,6 +116,7 @@ export async function processLogFile(
   const timeAggregator = new LogTimeAggregator();
   const problemAggregator = new NginxProblemAggregator();
   const routeAggregator = new NginxRouteAggregator();
+  const severityAggregator = new NginxSeverityAggregator();
 
   /* ========================================================
      3. PROGRESS REPORTING
@@ -203,6 +205,7 @@ export async function processLogFile(
       if (detection.format === 'nginx-error') {
         problemAggregator.add(entry);
         routeAggregator.add(entry);
+        severityAggregator.add(entry);
       }
 
       /* ====================================================
@@ -265,6 +268,7 @@ export async function processLogFile(
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
     nginxRoutes: detection.format === 'nginx-error' ? routeAggregator.result() : undefined,
+    nginxSeverity: severityAggregator.result(),
     truncatedEntries: entries.length < parsedLines,
 
     truncatedIssues: issues.length < invalidLines,

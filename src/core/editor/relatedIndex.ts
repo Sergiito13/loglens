@@ -1,3 +1,4 @@
+import { matchesNginxBackend, type NginxBackendFilter } from '../logs/analysis/nginxBackends';
 import { isWithinErrorPeak, type TableTimeRange } from '../logs/processing/tableTimeRange';
 import { matchesNginxRoute, type NginxRoute } from '../logs/analysis/nginxRoutes';
 import type { EditorAdapter, EditorFilterValues } from './adapters/types';
@@ -6,6 +7,7 @@ import { compileEditorFilters } from './filters';
 export interface MatchQuery {
   problem: string | null;
   route?: NginxRoute;
+  backend?: NginxBackendFilter;
   peakRange?: TableTimeRange;
   text: string;
   filters: EditorFilterValues;
@@ -31,10 +33,11 @@ export async function scanMatches(
   const visit = (raw: string) => {
     number++;
     if (needle && !raw.toLowerCase().includes(needle)) return;
-    if (query.problem !== null || query.route || query.peakRange || activeFilters.length > 0) {
+    if (query.problem !== null || query.route || query.backend || query.peakRange || activeFilters.length > 0) {
       const entry = adapter.parser.parseLine(raw, number);
       if (!entry || !activeFilters.every((matches) => matches(entry))) return;
       if (query.peakRange && !isWithinErrorPeak(entry, query.peakRange)) return;
+      if (query.backend && !matchesNginxBackend(entry, query.backend)) return;
       if (query.route && !matchesNginxRoute(entry, query.route)) return;
       if (query.problem !== null && adapter.classifyProblem(entry) !== query.problem) return;
     }
