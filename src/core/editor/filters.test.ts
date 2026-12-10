@@ -63,6 +63,7 @@ describe('format-specific editor filters', () => {
   it('separates cache entries for different modes, searches or filter selections', () => {
     const query: EditorQuery = { mode: 'all', text: 'error', filters: { status: '5xx', cache: 'miss' } };
     const keys = [query, { ...query, mode: 'related' as const }, { ...query, text: 'warn' }, { ...query, filters: { status: '2xx', cache: 'miss' } }, { ...query, filters: {} }].map(editorQueryKey);
+    keys.push(editorQueryKey({ ...query, backendEndpoint: 'api.example.com:8080' }), editorQueryKey({ ...query, backendEndpoint: 'api.example.com:8081' }));
     expect(new Set(keys).size).toBe(keys.length);
   });
 });

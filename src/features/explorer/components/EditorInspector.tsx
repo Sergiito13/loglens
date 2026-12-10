@@ -9,11 +9,14 @@ interface Props {
   onCopy: (row: ExplorerLine) => void;
   onClose: () => void;
   onSearch: (text: string) => void;
+  onFilterBackend: (endpoint: string) => void;
+  backendEndpoint?: string;
+  filterDisabled: boolean;
 }
 
 const nf = new Intl.NumberFormat('es-ES');
 
-export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSearch }: Props) {
+export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSearch, onFilterBackend, backendEndpoint, filterDisabled }: Props) {
   const inspection = inspectLogLine(row, adapter);
   return <aside className="ll-editor__inspector" aria-label="Inspector de registros">
     <div className="ll-editor__panel-head"><strong>ⓘ Inspector</strong><button type="button" title="Ocultar inspector" aria-label="Ocultar inspector" onClick={onClose}>×</button></div>
@@ -22,7 +25,20 @@ export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSear
       {row ? <>
         <div className="ll-editor__line-badges"><strong>Ln {nf.format(row.number)}</strong>{inspection?.badge && <span className={`ll-editor-token--${inspection.badge.kind}`}>{inspection.badge.label}</span>}</div>
         {inspection ? (
-          inspection.fields.length > 0 && <dl>{inspection.fields.map(({ id, label, value }) => <div key={id}><dt>{label}</dt><dd>{value == null ? '—' : String(value)}</dd></div>)}</dl>
+          inspection.fields.length > 0 && <dl>{inspection.fields.map((field) => <div key={field.id}>
+            <dt>{field.label}</dt>
+            {field.backendEndpoint ? <dd className="ll-editor__upstream">
+              <span title={String(field.value ?? field.backendEndpoint)}>{field.backendEndpoint}</span>
+              <button type="button" className="ll-editor__backend-filter" title={field.backendEndpoint === backendEndpoint ? 'Quitar filtro de backend' : 'Ver registros de este backend'}
+                aria-label={`Ver registros del backend ${field.backendEndpoint}`}
+                aria-pressed={field.backendEndpoint === backendEndpoint} disabled={filterDisabled}
+                onClick={() => { if (field.backendEndpoint) onFilterBackend(field.backendEndpoint); }}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 5h16l-6 7v5l-4 2v-7z"/>
+                </svg>
+              </button>
+            </dd> : <dd>{field.value == null ? '—' : String(field.value)}</dd>}
+          </div>)}</dl>
         ) : <p className="ll-editor__muted">{row.truncated ? 'Vista parcial: metadatos no disponibles.' : 'Línea sin formato reconocido.'}</p>}
         <h3>Mensaje {row.truncated ? 'parcial' : 'original'}</h3>
         <pre>{inspection?.message ?? row.text}</pre>

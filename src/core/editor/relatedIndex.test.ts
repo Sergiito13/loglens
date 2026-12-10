@@ -30,6 +30,21 @@ describe('full-file related editor', () => {
     expect(await scanMatches(file, { ...query, text: '192.0.2.1', filters: { severity: 'warn' } }, adapter)).toEqual([2]);
     expect(await scanMatches(file, { problem: null, text: 'NEEDLE', filters: {} }, adapter)).toEqual([3]);
   });
+  it('filters the entire file by the exact upstream endpoint, across paths and levels', async () => {
+    const withBackend = (target: string) => connect + ', upstream: "' + target + '"';
+    const file = new Blob([
+      withBackend('http://API.EXAMPLE.COM:8080/orders') + '\n',
+      withBackend('http://api.example.com:80800/orders') + '\n',
+      withBackend('http://api.example.com:8081/orders') + '\n',
+      denied + ', referrer: "http://api.example.com:8080/orders"\n',
+      (denied + '\n').repeat(10000),
+      withBackend('http://api.example.com:8080/health?probe=1').replace('[error]', '[warn]'),
+    ]);
+    const backendQuery = { problem: null, text: '', filters: {}, backendEndpoint: 'api.example.com:8080' };
+    expect(await scanMatches(file, backendQuery, adapter)).toEqual([1, 10005]);
+    expect(await scanMatches(file, { ...backendQuery, filters: { severity: 'warn' } }, adapter)).toEqual([10005]);
+    expect(await scanMatches(file, { ...backendQuery, backend: { backend: 'api.example.com:8080', level: 'error' } }, adapter)).toEqual([1]);
+  });
   it('covers all physical lines across match pages without duplicates', () => {
     const matches = Array.from({ length: 41 }, (_, i) => 2 * i + 2);
     const blocks = [...buildMatchPage(matches, 0, 85), ...buildMatchPage(matches, 40, 85)];
