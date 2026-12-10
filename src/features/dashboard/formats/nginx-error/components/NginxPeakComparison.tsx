@@ -1,19 +1,16 @@
-import { useEffect, useState } from 'react';
 import { peakComparisonRanges, type PeakChange, type PeakWindow } from '../../../../../core/logs/processing/nginxPeakComparison';
 import { formatTableTimeRange, type TableTimeRange } from '../../../../../core/logs/processing/tableTimeRange';
-import type { CompareResponse, TableSession } from '../../../../../core/logs/processing/tableSession';
+import type { CompareResponse } from '../../../../../core/logs/processing/tableSession';
 
 const nf = new Intl.NumberFormat('es-ES');
 
 export type OpenPeakRecords = (row: PeakChange, range: TableTimeRange, trigger: HTMLButtonElement) => void;
 
-export function NginxPeakComparison({ peak: { start, end }, session, onOpenRecords }: {
+export function NginxPeakComparison({ peak: { start, end }, response, onOpenRecords }: {
   peak: PeakWindow;
-  session: TableSession;
+  response?: CompareResponse;
   onOpenRecords: OpenPeakRecords;
 }) {
-  const [response, setResponse] = useState<CompareResponse>();
-  useEffect(() => session.compare({ start, end }, setResponse), [session, start, end]);
   const { current, previous } = peakComparisonRanges({ start, end });
   const result = response?.result;
 

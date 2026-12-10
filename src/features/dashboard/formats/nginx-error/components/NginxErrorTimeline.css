@@ -414,6 +414,24 @@
    FOOTER
 ========================================================== */
 
+.ll-nginx-timeline__peak-actions .ll-nginx-timeline__copy-summary {
+  gap: 5px;
+  padding: 0 7px;
+  border-color: rgba(185, 91, 255, 0.22);
+  background: transparent;
+}
+
+.ll-nginx-timeline__peak-actions .ll-nginx-timeline__copy-summary:hover {
+  border-color: rgba(185, 91, 255, 0.45);
+  background: rgba(139, 53, 245, 0.14);
+}
+
+.ll-nginx-timeline__peak-actions .ll-nginx-timeline__copy-summary svg {
+  inline-size: 13px;
+  block-size: 13px;
+  flex: none;
+}
+
 .ll-peak-comparison {
   padding: 0.75rem 0.85rem;
   border-block-start: 1px solid rgba(151, 129, 255, 0.21);

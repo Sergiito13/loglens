@@ -17,7 +17,9 @@ import type {
   TimelineErrorPeak,
   ZoomWindow as Window,
 } from '../../../../../core/logs/aggregation/temporalView';
-import type { TableSession } from '../../../../../core/logs/processing/tableSession';
+import { formatNginxPeakSummary } from '../../../../../core/logs/processing/nginxPeakSummary';
+import type { CompareResponse, TableSession } from '../../../../../core/logs/processing/tableSession';
+import { NginxCopyButton } from './NginxCopyButton';
 import { NginxPeakComparison, type OpenPeakRecords } from './NginxPeakComparison';
 import './NginxErrorTimeline.css';
 echarts.use([LineChart, DataZoomComponent, GridComponent, TooltipComponent, CanvasRenderer]);
@@ -184,6 +186,20 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
   );
   const peakIndex = Math.max(0, peaks.findIndex((item) => item.start === pickedPeakTime));
   const peak = peaks[peakIndex];
+  const peakStart = peak?.start;
+  const peakEnd = peak?.end;
+  const comparisonKey = `${peakStart}:${peakEnd}`;
+  const [comparison, setComparison] = useState<{ key: string; response: CompareResponse }>();
+  const comparisonResponse = showComparison && comparison?.key === comparisonKey
+    ? comparison.response
+    : undefined;
+
+  useEffect(() => {
+    if (!showComparison || peakStart === undefined || peakEnd === undefined) return;
+    return session.compare({ start: peakStart, end: peakEnd }, response =>
+      setComparison({ key: comparisonKey, response }),
+    );
+  }, [showComparison, peakStart, peakEnd, comparisonKey, session]);
 
   function browsePeaks(offset: number) {
     const next = (peakIndex + offset + peaks.length) % peaks.length;
@@ -617,17 +633,23 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
                 )}
                 <button type="button" className="ll-nginx-timeline__show-peak ll-peak-comparison__toggle"
                   aria-expanded={showComparison} aria-controls={showComparison ? 'll-peak-comparison' : undefined}
-                  onClick={() => setShowComparison(open => !open)}>
+                  onClick={() => {
+                    setComparison(undefined);
+                    setShowComparison(open => !open);
+                  }}>
                   Comparar
                 </button>
                 <button type="button" className="ll-nginx-timeline__show-peak" onClick={() => onShowPeak(peak)}>
                   Ver registros
                 </button>
+                <NginxCopyButton key={comparisonKey} className="ll-nginx-timeline__copy-summary"
+                  label="Copiar resumen" value={formatNginxPeakSummary(peak, comparisonResponse?.result)}
+                  transientTooltip />
               </div>
             </div>
           )}
           {peak && showComparison && <NginxPeakComparison key={`${peak.start}:${peak.end}`}
-            peak={peak} session={session} onOpenRecords={onOpenPeakRecords} />}
+            peak={peak} response={comparisonResponse} onOpenRecords={onOpenPeakRecords} />}
           <div className="ll-nginx-timeline__footer-summary">
             <div className="ll-nginx-timeline__summary">
               <span>
