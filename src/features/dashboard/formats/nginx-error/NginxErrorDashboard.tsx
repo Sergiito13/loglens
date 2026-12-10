@@ -80,6 +80,12 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
   const [targetLine, setTargetLine] = useState<number | null>(null);
   const [tableRange, setTableRange] = useState<TableTimeRange | null>(null);
 
+  const [peakRecords, setPeakRecords] = useState<{
+    problem: { id: string; count: number; firstSeen: null; lastSeen: null };
+    range: TableTimeRange;
+    trigger: HTMLButtonElement;
+  } | null>(null);
+
   function showPeak(peak: TimelineErrorPeak) {
     setTableRange(createErrorPeakRange(peak.start, peak.end));
     const section = document.getElementById('ll-nginx-records');
@@ -143,7 +149,12 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
         <section className="ll-dash-visuals" aria-label="Gráficos de análisis">
           {/* FULL FILE TEMPORAL ANALYSIS */}
 
-          <NginxErrorTimeline temporal={result.temporal} onShowPeak={showPeak} />
+          <NginxErrorTimeline temporal={result.temporal} onShowPeak={showPeak} session={session}
+            onOpenPeakRecords={(row, range, trigger) => setPeakRecords({
+              problem: { id: row.id, count: row.current, firstSeen: null, lastSeen: null },
+              range,
+              trigger,
+            })} />
 
           {/* SEVERITY DISTRIBUTION */}
 
@@ -173,6 +184,20 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
           onClearSeverityFilters={clearSeverityFilters}
         />
       </DashboardLayout>
+      {peakRecords && (
+        <LogExplorer
+          file={file}
+          formatId={result.format}
+          format={result.detection.name ?? result.format}
+          problem={peakRecords.problem}
+          peakRange={peakRecords.range}
+          totalRecords={result.parsedLines}
+          onBack={() => {
+            setPeakRecords(null);
+            requestAnimationFrame(() => peakRecords.trigger.focus({ preventScroll: true }));
+          }}
+        />
+      )}
       {routeView && (
         <LogExplorer
           file={file}

@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import type { WorkerRequest, WorkerResponse } from './logProcessing.types';
-import type { TableRequest, TableResponse } from '../core/logs/processing/tableSession';
+import type { CompareRequest, CompareResponse, TableRequest, TableResponse } from '../core/logs/processing/tableSession';
 
 it('serves unfiltered pages from the import index in the same worker', async () => {
   const lines = Array.from({ length: 603 }, (_, i) =>
@@ -17,16 +17,16 @@ it('serves unfiltered pages from the import index in the same worker', async () 
     ...lines.map((line, i) => line + (i === lines.length - 1 ? '' : ['\r\n', '\r', '\n'][i % 3])),
   ]);
   const slices = vi.spyOn(file, 'slice');
-  let finish: (message: WorkerResponse | TableResponse) => void;
+  let finish: (message: WorkerResponse | TableResponse | CompareResponse) => void;
   const scope = {
-    onmessage: undefined as undefined | ((event: { data: WorkerRequest | TableRequest }) => void),
-    postMessage(message: WorkerResponse | TableResponse) {
+    onmessage: undefined as undefined | ((event: { data: WorkerRequest | TableRequest | CompareRequest }) => void),
+    postMessage(message: WorkerResponse | TableResponse | CompareResponse) {
       if (message.type !== 'progress') finish(message);
     },
   };
   vi.stubGlobal('self', scope);
-  const send = (data: WorkerRequest | TableRequest) =>
-    new Promise<WorkerResponse | TableResponse>((resolve) => {
+  const send = (data: WorkerRequest | TableRequest | CompareRequest) =>
+    new Promise<WorkerResponse | TableResponse | CompareResponse>((resolve) => {
       finish = resolve;
       scope.onmessage!({ data });
     });
@@ -90,6 +90,10 @@ it('serves unfiltered pages from the import index in the same worker', async () 
       page: 0,
     });
     expect(shifted).toMatchObject({ type: 'page', total: 1, rows: [{ lineNumber: 603 }] });
+    const start = Date.parse('2026-11-13T08:16:00Z');
+    expect(await send({ type: 'comparePeak', id: 5, window: { start, end: start } })).toMatchObject({
+      type: 'comparison', id: 5, result: { covered: true, changes: [] },
+    });
   } finally {
     vi.unstubAllGlobals();
   }

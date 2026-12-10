@@ -414,6 +414,30 @@
    FOOTER
 ========================================================== */
 
+.ll-peak-comparison {
+  padding: 0.75rem 0.85rem;
+  border-block-start: 1px solid rgba(151, 129, 255, 0.21);
+  font-size: 0.8rem;
+}
+
+.ll-peak-comparison h3 { margin: 0 0 0.25rem; font-size: 0.84rem; font-weight: 650; }
+.ll-peak-comparison p { margin: 0 0 0.4rem; opacity: 0.77; }
+.ll-peak-comparison ul { list-style: none; margin: 0; padding: 0; }
+.ll-peak-comparison li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content max-content max-content;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 0.26rem;
+  border-block-start: 1px solid rgba(151, 129, 255, 0.13);
+  font-variant-numeric: tabular-nums;
+}
+
+.ll-peak-comparison li code { overflow-wrap: anywhere; }
+.ll-peak-comparison__delta { color: #f1a4d3; }
+.ll-peak-comparison__toggle[aria-expanded='true'] { box-shadow: inset 0 0 0 1px #b69aff; }
+.ll-peak-comparison__editor { min-inline-size: 2rem; }
+
 .ll-nginx-timeline__footer {
   min-width: 0;
   margin-top: auto;
@@ -432,7 +456,8 @@
   padding-block: 8px;
 }
 
-.ll-nginx-timeline__peak + .ll-nginx-timeline__footer-summary {
+.ll-nginx-timeline__peak + .ll-nginx-timeline__footer-summary,
+.ll-peak-comparison + .ll-nginx-timeline__footer-summary {
   border-top: 1px solid rgba(153, 106, 217, 0.22);
 }
 
