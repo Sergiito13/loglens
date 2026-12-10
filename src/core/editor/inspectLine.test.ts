@@ -41,16 +41,18 @@ describe('format-independent log inspector', () => {
       ['Upstream', 'http://127.0.0.1:8080/api/users'], ['Host', 'example.com'], ['Servidor', 'example.com'],
     ]);
   });
-  it('provides the existing Nginx quick searches', () => {
-    expect(inspectLogLine(row(prefix + message), nginx)?.actions).toEqual([
+  it('exposes an exact backend filter beside Upstream without duplicating text search', () => {
+    const data = inspectLogLine(row(prefix + message), nginx);
+    expect(data?.fields.find((field) => field.id === 'upstream')?.backendEndpoint).toBe('127.0.0.1:8080');
+    expect(data?.actions).toEqual([
       { id: 'client', label: 'Buscar IP en el archivo', query: '192.0.2.1' },
-      { id: 'upstream', label: 'Buscar upstream en el archivo', query: 'http://127.0.0.1:8080/api/users' },
     ]);
   });
   it('keeps missing metadata and avoids empty search actions', () => {
     const data = inspectLogLine(row('2026/11/04 09:00:11 [notice] 1500#0: worker exited'), nginx);
     expect(data?.fields.find((field) => field.id === 'connection')?.value).toBeNull();
     expect(data?.fields.find((field) => field.id === 'client')?.value).toBeUndefined();
+    expect(data?.fields.find((field) => field.id === 'upstream')?.backendEndpoint).toBeUndefined();
     expect(data?.actions).toEqual([]);
     expect(data?.badge?.label).toBe('NOTICE');
   });

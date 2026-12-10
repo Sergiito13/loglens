@@ -13,7 +13,7 @@ export interface EditorProblemSummary {
 }
 
 export type EditorMode = 'related' | 'all';
-export interface EditorQuery { mode: EditorMode; text: string; filters: EditorFilterValues }
+export interface EditorQuery { mode: EditorMode; text: string; filters: EditorFilterValues; backendEndpoint?: string }
 export interface ExplorerLine extends EditorLine { related: boolean }
 export type EditorBlock = { kind: 'line'; row: ExplorerLine } | { kind: 'gap'; first: number; last: number };
 export interface EditorPage { blocks: EditorBlock[]; offset: number; totalItems: number; pageSize: number; filtered: boolean; queryDensity: number[] | null }

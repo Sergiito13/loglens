@@ -18,6 +18,7 @@ export interface EditorInspectorField {
   readonly id: string;
   readonly label: string;
   readonly value: LogMetadataValue | undefined;
+  readonly backendEndpoint?: string;
 }
 
 export interface EditorInspectorAction {

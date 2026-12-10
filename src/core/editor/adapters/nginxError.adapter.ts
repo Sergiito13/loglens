@@ -1,5 +1,6 @@
 import { nginxErrorParser } from '../../logs/parsers/nginxError.parser';
 import { NGINX_PROBLEM_PATTERNS } from '../../logs/analysis/nginxProblemPatterns';
+import { nginxBackend } from '../../logs/analysis/nginxBackends';
 import type { EditorAdapter, EditorInspectorAction } from './types';
 
 export const nginxErrorEditorAdapter: EditorAdapter = {
@@ -27,9 +28,10 @@ export const nginxErrorEditorAdapter: EditorAdapter = {
     const field = (name: string) => entry.message.match(new RegExp(`(?:^|,\\s*)${name}:\\s*(?:"([^"]*)"|([^,]*))`, 'i'))?.slice(1).find((value) => value !== undefined)?.trim();
     const client = field('client');
     const upstream = field('upstream');
+    const backendEndpoint = nginxBackend(entry) ?? undefined;
     const actions: EditorInspectorAction[] = [];
     if (client) actions.push({ id: 'client', label: 'Buscar IP en el archivo', query: client });
-    if (upstream) actions.push({ id: 'upstream', label: 'Buscar upstream en el archivo', query: upstream });
+    if (upstream && !backendEndpoint) actions.push({ id: 'upstream', label: 'Buscar upstream en el archivo', query: upstream });
     return {
       badge: { label: entry.level.toUpperCase(), kind: `level-${entry.level}` },
       message: entry.message,
@@ -40,7 +42,7 @@ export const nginxErrorEditorAdapter: EditorAdapter = {
         { id: 'connection', label: 'Conexión', value: entry.metadata.connectionId },
         { id: 'client', label: 'Cliente', value: client },
         { id: 'request', label: 'Solicitud', value: field('request') },
-        { id: 'upstream', label: 'Upstream', value: upstream },
+        { id: 'upstream', label: 'Upstream', value: upstream, backendEndpoint },
         { id: 'host', label: 'Host', value: field('host') },
         { id: 'server', label: 'Servidor', value: field('server') },
       ],

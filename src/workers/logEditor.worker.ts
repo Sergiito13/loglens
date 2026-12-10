@@ -49,15 +49,15 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
     }
     const { query } = request;
     const activeFilters = hasEditorFilters(query.filters);
-    const filtered = query.mode === 'related' || !!query.text.trim() || activeFilters;
+    const filtered = query.mode === 'related' || !!query.text.trim() || activeFilters || !!query.backendEndpoint;
     let matches: number[] | undefined;
     let queryDensity: number[] | null = null;
     if (filtered) {
-      if (query.mode === 'related' && !query.text.trim() && !activeFilters) matches = base;
+      if (query.mode === 'related' && !query.text.trim() && !activeFilters && !query.backendEndpoint) matches = base;
       else {
         const key = editorQueryKey(query);
         if (cached?.key !== key) {
-          const found = await scanMatches(file, { problem: query.mode === 'related' ? problem : null, route: query.mode === 'related' ? route : undefined, peakRange: query.mode === 'related' ? peakRange : undefined, backend: query.mode === 'related' ? backend : undefined, text: query.text, filters: query.filters }, adapter, reporter('search', file.size));
+          const found = await scanMatches(file, { problem: query.mode === 'related' ? problem : null, route: query.mode === 'related' ? route : undefined, peakRange: query.mode === 'related' ? peakRange : undefined, backend: query.mode === 'related' ? backend : undefined, text: query.text, filters: query.filters, backendEndpoint: query.backendEndpoint }, adapter, reporter('search', file.size));
           cached = { key, matches: found, density: matchDensity(found, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) };
         }
         matches = cached.matches;

@@ -86,6 +86,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
   const problemName = route ? route.method + ' ' + route.path : adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
   const name = backend ? `${backend.backend} · ${backend.level.toUpperCase()}` : peakRange ? `${problemName} · ${formatTableTimeRange(peakRange)}` : problemName;
   const related = Boolean(problem || route || backend || peakRange);
+  const activeEndpoint = query.backendEndpoint;
   const count = matchCount ?? backend?.count ?? route?.count ?? problem?.count ?? 0;
   const percentage = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 }).format(totalRecords ? count / totalRecords : 0);
 
@@ -263,6 +264,11 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
     }
     navigate(query, itemPageOffset(item, page.totalItems, size), { item, end, preserveSelection: true });
   };
+  const clearBackend = () => {
+    if (selected && !query.text && !hasEditorFilters(query.filters)) jump(selected.number);
+    else navigate({ mode: 'all', text: query.text, filters: query.filters });
+    viewport.current?.focus({ preventScroll: true });
+  };
   const goTo = (event: FormEvent) => { event.preventDefault(); jump(Number(target)); };
   const requestWindow = (direction: WindowDirection) => {
     if (!worker.current || total === null || busy || pendingNavigation.current || pendingWindow.current || pendingGap.current || scrollAction.current) return;
@@ -347,7 +353,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
           </button>
         </div>
       </header>
-      <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div>{related && <div className="ll-editor__summary"><div><small>{backend ? 'Backend seleccionado' : route ? 'Ruta seleccionada' : 'Problema seleccionado'}</small><strong className="ll-editor__problem">{name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{nf.format(count)}</strong></div>{!route && !backend && !peakRange && <div><small>De registros válidos</small><strong>{percentage}</strong></div>}</div>}</div>
+      <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div>{(related || activeEndpoint) && <div className="ll-editor__summary"><div><small>{backend || activeEndpoint ? 'Backend seleccionado' : route ? 'Ruta seleccionada' : 'Problema seleccionado'}</small><strong className="ll-editor__problem">{activeEndpoint ?? name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{activeEndpoint ? (busy || error ? '…' : nf.format(page.totalItems)) : nf.format(count)}</strong></div>{!activeEndpoint && !route && !backend && !peakRange && <div><small>De registros válidos</small><strong>{percentage}</strong></div>}</div>}</div>
       <div className={`ll-editor__layout${inspector ? '' : ' ll-editor__layout--wide'}`}>
         <main className="ll-editor__workspace">
           <div className="ll-editor__view-bar">
@@ -356,9 +362,9 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
                 onClick={() => { if (query.mode === 'all') { setSearch(''); navigate(initialQuery); } }}>
                 Relacionados
               </button>
-              <button type="button" aria-pressed={query.mode === 'all'} disabled={disabled}
+              <button type="button" aria-pressed={query.mode === 'all' && !activeEndpoint} disabled={disabled}
                 onClick={() => {
-                  if (query.mode === 'all') return;
+                  if (query.mode === 'all' && !activeEndpoint) return;
                   if (selected) jump(selected.number);
                   else { setSearch(''); navigate(allLinesQuery); }
                 }}>
@@ -389,7 +395,11 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
             <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
             <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportWindow}>Exportar tramo</button>
           </div>
-          <div className="ll-editor__scope"><span>{query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Cargando registros…' : `${nf.format(page.totalItems)} ${label}`}</span></div>
+          <div className="ll-editor__scope"><span>{activeEndpoint ? 'Filtrado por backend' : query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Cargando registros…' : `${nf.format(page.totalItems)} ${label}`}</span></div>
+          {activeEndpoint && <div className="ll-editor__backend-scope">
+            <span>Backend: <strong>{activeEndpoint}</strong></span>
+            <button type="button" disabled={disabled} aria-label="Quitar filtro de backend" title="Quitar filtro de backend" onClick={clearBackend}>×</button>
+          </div>}
           <div className={`ll-editor__scroll-area${page.totalItems > 1 ? ' ll-editor__scroll-area--global' : ''}`}>
           <div id="ll-editor-viewport" className={`ll-editor__viewport${wrap ? ' ll-editor__viewport--wrap' : ''}`} ref={viewport} tabIndex={0} aria-label="Registros originales" aria-busy={busy || streaming}
             onScroll={(event) => handleScroll(event.currentTarget)}
@@ -437,14 +447,21 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
             )}
           </div>
         </main>
-        <div id="ll-editor-side" className="ll-editor__side" hidden={!inspector}>{inspector && <><EditorInspector adapter={adapter} row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => { setInspector(false); inspectorToggle.current?.focus(); }} onSearch={(text) => { if (!disabled) findAll(text); }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} page={loading ? emptyPage : page} gaps={gaps} onJump={jump} onSelect={(row) => {
+        <div id="ll-editor-side" className="ll-editor__side" hidden={!inspector}>{inspector && <><EditorInspector adapter={adapter} row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => { setInspector(false); inspectorToggle.current?.focus(); }} onSearch={(text) => { if (!disabled) findAll(text); }}
+          backendEndpoint={activeEndpoint} filterDisabled={disabled} onFilterBackend={(endpoint) => {
+            if (disabled) return;
+            if (endpoint === activeEndpoint) { clearBackend(); return; }
+            setSearch('');
+            navigate({ ...allLinesQuery, backendEndpoint: endpoint });
+            viewport.current?.focus({ preventScroll: true });
+          }}/><EditorMinimap density={density} queryDensity={loading ? null : page.queryDensity} total={total ?? 0} selected={loading ? null : selected?.number ?? null} visible={loading ? null : visible} disabled={disabled} page={loading ? emptyPage : page} gaps={gaps} onJump={jump} onSelect={(row) => {
           if (disabled) return;
           setSelected(row);
           const element = viewport.current?.querySelector<HTMLElement>(`[data-editor-line="${row.number}"]`);
           element?.scrollIntoView({ block: 'center', inline: 'nearest' });
         }}/></>}</div>
       </div>
-      <footer className="ll-editor__status"><span>UTF-8 · {format} · {selected ? `Ln ${nf.format(selected.number)}` : 'Sin selección'}</span>{related && <span className="ll-editor__status-count">{nf.format(count)} coincidencias{!route && !backend && !peakRange && ` (${percentage})`}</span>}<span role="status">{notice}</span><span>Lectura local · Ajuste {wrap ? 'activo' : 'inactivo'}</span></footer>
+      <footer className="ll-editor__status"><span>UTF-8 · {format} · {selected ? `Ln ${nf.format(selected.number)}` : 'Sin selección'}</span>{activeEndpoint ? <span className="ll-editor__status-count">{busy || error ? '—' : `${nf.format(page.totalItems)} coincidencias`}</span> : related && <span className="ll-editor__status-count">{nf.format(count)} coincidencias{!route && !backend && !peakRange && ` (${percentage})`}</span>}<span role="status">{notice}</span><span>Lectura local · Ajuste {wrap ? 'activo' : 'inactivo'}</span></footer>
     </div>
   </dialog>;
 }

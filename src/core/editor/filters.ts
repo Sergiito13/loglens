@@ -32,5 +32,5 @@ export function compileEditorFilters(
 /** Identical queries reuse the worker cache regardless of filter selection order. */
 export function editorQueryKey(query: EditorQuery): string {
   const filters = Object.keys(query.filters).sort().map((id) => [id, query.filters[id]]);
-  return JSON.stringify([query.mode, query.text.trim().toLowerCase(), filters]);
+  return JSON.stringify([query.mode, query.text.trim().toLowerCase(), filters, query.backendEndpoint ?? null]);
 }

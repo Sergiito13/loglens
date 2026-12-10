@@ -126,6 +126,7 @@
   pointer-events: none;
   transition: transform 180ms cubic-bezier(.2, .75, .25, 1);
 }
+.ll-editor__view-switch:not(:has(> button[aria-pressed='true']))::before { opacity: 0; }
 .ll-editor__view-switch:has(> button:nth-child(2)[aria-pressed='true'])::before {
   transform: translateX(calc(100% + 2px));
 }
@@ -224,6 +225,16 @@
 .ll-editor__inspector dl > div { display: grid; grid-template-columns: 67px minmax(0, 1fr); gap: 5px; padding: 7px 0; border-bottom: 1px solid rgba(136,115,190,.15); font-size: 11px; }
 .ll-editor__inspector dt { color: var(--ll-editor-muted); }
 .ll-editor__inspector dd { margin: 0; overflow-wrap: anywhere; }
+.ll-editor__upstream { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.ll-editor .ll-editor__backend-filter {
+  display: inline-grid; place-items: center; flex: 0 0 26px; width: 26px; height: 26px;
+  padding: 0; color: #d7baff; background: #231b3b; border-color: #76569d;
+}
+.ll-editor .ll-editor__backend-filter:not(:disabled):hover,
+.ll-editor .ll-editor__backend-filter[aria-pressed='true'] { background: #3c2863; border-color: #b98aef; }
+.ll-editor__backend-filter svg { width: 16px; height: 16px; }
+.ll-editor__backend-scope { display: flex; align-items: center; gap: 8px; padding: 5px 12px; font-size: 11px; color: #dcc8f9; background: rgba(41,32,71,.65); overflow-wrap: anywhere; }
+.ll-editor .ll-editor__backend-scope button { flex-shrink: 0; padding: 0 6px; }
 .ll-editor__inspector h3 { font-weight: 650; font-size: 12px; margin: 13px 0 7px; }
 .ll-editor__inspector pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow: auto; padding: 9px; background: rgba(9, 15, 39, .48); border: 1px solid var(--ll-editor-border); border-radius: 6px; font: 11px/1.6 ui-monospace, Consolas, monospace; }
 .ll-editor__inspector-body > button { display: block; width: 100%; margin-top: 6px; font-size: 11px; white-space: normal; }
