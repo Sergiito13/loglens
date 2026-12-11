@@ -1,4 +1,4 @@
-import { logDetectors, previewHttpAccessDetectors } from './detectors';
+import { logDetectors } from './detectors';
 
 import type {
   LogDetectionResult,
@@ -32,10 +32,6 @@ const MIN_SCORE_MARGIN = 0.15;
 /* ==========================================================
    INTERNAL TYPES
 ========================================================== */
-
-interface DetectionOptions {
-  readonly previewHttpAccess?: boolean;
-}
 
 interface DetectorScore {
   detector: LogDetector;
@@ -95,7 +91,6 @@ function evaluateDetector(
  */
 export function detectLogFormat(
   content: string,
-  { previewHttpAccess = false }: DetectionOptions = {},
 ): LogDetectionResult {
   const lines = getSampleLines(content);
 
@@ -119,7 +114,7 @@ export function detectLogFormat(
      EVALUATE REGISTERED DETECTORS
   -------------------------------------------------------- */
 
-  const scores = (previewHttpAccess ? previewHttpAccessDetectors : logDetectors)
+  const scores = logDetectors
     .map((detector) => evaluateDetector(detector, lines))
     .sort((a, b) => b.confidence - a.confidence);
 
@@ -156,9 +151,10 @@ export function detectLogFormat(
      UNKNOWN OR AMBIGUOUS FORMAT
   -------------------------------------------------------- */
 
-  const mixedPreview = previewHttpAccess && scores.filter((score) => score.matchedLines > 0).length > 1;
+  // A file with two recognized formats in the sample has no single dashboard.
+  const mixedFormats = scores.filter((score) => score.matchedLines > 0).length > 1;
 
-  if (belowThreshold || ambiguous || mixedPreview) {
+  if (belowThreshold || ambiguous || mixedFormats) {
     return {
       format: 'unknown',
       name: null,
@@ -193,10 +189,9 @@ export function detectLogFormat(
  */
 export async function detectFileFormat(
   file: Blob,
-  options: DetectionOptions = {},
 ): Promise<LogDetectionResult> {
   if (file.size === 0) {
-    return detectLogFormat('', options);
+    return detectLogFormat('');
   }
 
   let sample = await file
@@ -220,5 +215,5 @@ export async function detectFileFormat(
     }
   }
 
-  return detectLogFormat(sample, options);
+  return detectLogFormat(sample);
 }

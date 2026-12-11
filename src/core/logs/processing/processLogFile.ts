@@ -153,7 +153,7 @@ export async function processLogFile(
 
   report('detecting');
 
-  const detection = await detectFileFormat(file, { previewHttpAccess: options.previewHttpAccess });
+  const detection = await detectFileFormat(file);
 
   checkAborted(options.signal);
 
