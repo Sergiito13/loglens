@@ -210,6 +210,7 @@ export function processLogFileInWorker(
       file,
 
       options: {
+        ...(options.previewHttpAccess ? { previewHttpAccess: true } : {}),
         chunkSizeBytes: options.chunkSizeBytes,
 
         maxStoredEntries: options.maxStoredEntries,

@@ -1,15 +1,17 @@
+import { HTTP_ACCESS_FORMAT } from '../core/logs/parsers/httpAccess.parser';
+import {
+  hasHttpAccessFilters, httpAccessQueryKey, indexHttpAccessQuery, readHttpAccessPage,
+} from '../core/logs/processing/httpAccessTableQuery';
 import { compareNginxPeak } from '../core/logs/processing/nginxPeakComparison';
 import type { CompareRequest, CompareResponse, TableRequest, TableResponse } from '../core/logs/processing/tableSession';
 import type { LogProcessingResult } from '../core/logs/processing/types';
 import {
-  recordMatch,
   readPage,
   indexQuery,
   hasTableFilters,
   tableQueryKey,
-  PAGE_SIZE,
-  type Index,
 } from '../core/logs/processing/nginxTableQuery';
+import { PAGE_SIZE, recordMatch, type Index } from '../core/logs/processing/tableIndex';
 import { processLogFile } from '../core/logs/processing/processLogFile';
 
 import type { WorkerRequest, WorkerResponse } from './logProcessing.types';
@@ -32,6 +34,7 @@ const PROGRESS_INTERVAL_MS = 50;
 let started = false;
 
 let source: Blob;
+let format: string | undefined;
 const base: Index = { total: 0, pages: [] };
 let firstPage: LogProcessingResult['entries'] = [];
 let cached: { key: string; index: Index } | undefined;
@@ -44,6 +47,7 @@ async function queryComparison({ id, window }: Extract<CompareRequest, { type: '
   const controller = new AbortController();
   comparison = { id, controller };
   try {
+    if (format !== 'nginx-error') throw new Error('Expected Nginx Error log');
     const result = await compareNginxPeak(source, window, controller.signal);
     if (!controller.signal.aborted)
       self.postMessage({ type: 'comparison', id, result } satisfies CompareResponse);
@@ -55,18 +59,23 @@ async function queryComparison({ id, window }: Extract<CompareRequest, { type: '
   }
 }
 
-async function queryPage(request: Extract<TableRequest, { type: 'query' }>) {
+async function queryPage(request: Extract<TableRequest, { type: 'query' | 'queryAccess' }>) {
   current?.controller.abort();
   const controller = new AbortController();
   current = { id: request.id, controller };
-  const { query, page, id } = request;
+  const { page, id } = request;
   try {
-    const filtered = hasTableFilters(query);
+    if (!format || (request.type === 'queryAccess' ? format !== HTTP_ACCESS_FORMAT : format !== 'nginx-error'))
+      throw new Error('La consulta no corresponde al formato de este archivo.');
+    const filtered = request.type === 'queryAccess'
+      ? hasHttpAccessFilters(request.query) : hasTableFilters(request.query);
     let index = base;
     if (filtered) {
-      const key = tableQueryKey(query);
+      const key = request.type === 'queryAccess' ? httpAccessQueryKey(request.query) : tableQueryKey(request.query);
       if (cached?.key !== key) {
-        const found = await indexQuery(source, query, controller.signal);
+        const found = await (request.type === 'queryAccess'
+          ? indexHttpAccessQuery(source, request.query, controller.signal)
+          : indexQuery(source, request.query, controller.signal));
         controller.signal.throwIfAborted();
         cached = { key, index: found };
       }
@@ -75,7 +84,9 @@ async function queryPage(request: Extract<TableRequest, { type: 'query' }>) {
     const rows =
       !filtered && page === 0 && firstPage.length === Math.min(PAGE_SIZE, base.total)
         ? firstPage
-        : await readPage(source, query, index, page, controller.signal);
+        : await (request.type === 'queryAccess'
+          ? readHttpAccessPage(source, request.query, index, page, controller.signal)
+          : readPage(source, request.query, index, page, controller.signal));
     if (!controller.signal.aborted)
       self.postMessage({ type: 'page', id, rows, total: index.total } satisfies TableResponse);
   } catch (error) {
@@ -149,6 +160,7 @@ async function runProcessing(request: WorkerRequest): Promise<void> {
       },
       (line, byte) => recordMatch(base, line, byte),
     );
+    format = result.format;
     firstPage = result.entries.slice(0, PAGE_SIZE);
 
     /* ------------------------------------------------------
@@ -202,7 +214,7 @@ self.onmessage = (event: MessageEvent<WorkerRequest | TableRequest | CompareRequ
     if (comparison?.id === message.id) comparison.controller.abort();
     return;
   }
-  if (message.type === 'query') {
+  if (message.type === 'query' || message.type === 'queryAccess') {
     void queryPage(message);
     return;
   }
