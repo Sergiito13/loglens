@@ -1,3 +1,4 @@
+import { HttpAccessDashboard } from './formats/http-access/HttpAccessDashboard';
 import type { DashboardProps } from './types';
 
 import { NginxErrorDashboard } from './formats/nginx-error/NginxErrorDashboard';
@@ -10,11 +11,14 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case 'http-access':
+      if (props.result.httpAccess) return <HttpAccessDashboard {...props} summary={props.result.httpAccess} />;
+      break;
     case 'nginx-error':
       return <NginxErrorDashboard {...props} />;
 
-    default:
-      return (
+  }
+  return (
         <main className="ll-dash-page">
           <div className="ll-dash-container">
             <h1>Formato sin dashboard</h1>
@@ -26,6 +30,5 @@ export function DashboardScreen(props: DashboardProps) {
             </button>
           </div>
         </main>
-      );
-  }
+  );
 }

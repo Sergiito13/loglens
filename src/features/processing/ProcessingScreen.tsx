@@ -19,7 +19,7 @@ type IconName = 'file' | 'search' | 'chart' | 'check' | 'clock';
 const phases: ReadonlyArray<{ title: string; description: string; icon: IconName }> = [
   { title: 'Preparando archivo', description: 'Detectando formato', icon: 'file' },
   { title: 'Leyendo registros', description: 'Interpretando líneas', icon: 'search' },
-  { title: 'Clasificando eventos', description: 'Agrupando severidades', icon: 'chart' },
+  { title: 'Clasificando eventos', description: 'Calculando métricas', icon: 'chart' },
   { title: 'Finalizando', description: 'Abriendo resultados', icon: 'check' },
 ];
 
@@ -153,6 +153,7 @@ export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenP
     let session: TableSession | undefined;
     void Promise.resolve().then(() => processLogFileInWorker(file, {
       signal: controller.signal,
+      previewHttpAccess: import.meta.env.DEV,
       onProgress(update) {
         if (active && update.stage !== 'completed') setProgress(update);
       },
@@ -300,7 +301,7 @@ export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenP
 
         {failed && (
           <p role="alert" className="ll-p-error">
-            {error} Actualmente se admite Nginx Error Log.
+            {error} {import.meta.env.DEV ? 'Formatos: Nginx Error y HTTP Access (Common o Combined).' : 'Actualmente se admite Nginx Error Log.'}
           </p>
         )}
 
