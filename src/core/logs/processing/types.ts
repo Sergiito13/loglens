@@ -1,3 +1,4 @@
+import type { HttpAccessSummary } from '../analysis/httpAccessSummary';
 import type { NginxSeverityAnalysis } from '../aggregation/nginxSeverity';
 import type { LogDetectionResult } from '../detection/types';
 import type { LogEntry, LogParseIssue } from '../parsers/types';
@@ -30,6 +31,9 @@ export interface ProcessLogFileOptions {
   signal?: AbortSignal;
 
   onProgress?: (progress: LogProcessingProgress) => void;
+
+  /** Opt-in until the HTTP Access dashboard is available. */
+  previewHttpAccess?: boolean;
 
   chunkSizeBytes?: number;
 
@@ -98,6 +102,7 @@ export interface LogProcessingResult {
   nginxProblems?: NginxProblemSummary[];
   nginxRoutes?: NginxRouteRanking;
   nginxSeverity?: NginxSeverityAnalysis;
+  httpAccess?: HttpAccessSummary;
 
   truncatedEntries: boolean;
   truncatedIssues: boolean;

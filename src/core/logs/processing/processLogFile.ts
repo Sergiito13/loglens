@@ -1,3 +1,6 @@
+import { PAGE_SIZE } from './tableIndex';
+import { HttpAccessAggregator } from '../analysis/httpAccessSummary';
+import { HTTP_ACCESS_FORMAT } from '../parsers/httpAccess.parser';
 import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
@@ -150,7 +153,7 @@ export async function processLogFile(
 
   report('detecting');
 
-  const detection = await detectFileFormat(file);
+  const detection = await detectFileFormat(file, { previewHttpAccess: options.previewHttpAccess });
 
   checkAborted(options.signal);
 
@@ -172,6 +175,11 @@ export async function processLogFile(
      6. PROCESS A SINGLE LINE
   ======================================================== */
 
+  const access = detection.format === HTTP_ACCESS_FORMAT ? new HttpAccessAggregator() : undefined;
+
+  // Access uses the streaming page index; there is no consumer of a larger preview.
+  const retainedEntriesLimit = access ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+
   const handleLine = (raw: string, lineNumber: number, byte: number): void => {
 
     if (!raw.trim()) {
@@ -190,13 +198,14 @@ export async function processLogFile(
          SEVERITY COUNTERS
       ==================================================== */
 
-      levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
+      if (access) access.add(entry);
+      else levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
 
       /* ====================================================
          TEMPORAL AGGREGATION
       ==================================================== */
 
-      timeAggregator.add(entry);
+      if (!access) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -212,7 +221,7 @@ export async function processLogFile(
          RETAIN ENTRIES
       ==================================================== */
 
-      if (entries.length < maxEntries) {
+      if (entries.length < retainedEntriesLimit) {
         entries.push(entry);
       }
     } else {
@@ -263,12 +272,13 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: timeAggregator.result(),
+    temporal: access ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
     nginxRoutes: detection.format === 'nginx-error' ? routeAggregator.result() : undefined,
     nginxSeverity: severityAggregator.result(),
+    ...(access ? { httpAccess: access.result() } : {}),
     truncatedEntries: entries.length < parsedLines,
 
     truncatedIssues: issues.length < invalidLines,

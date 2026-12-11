@@ -1,9 +1,9 @@
-import { parseNginxErrorLine } from '../parsers/nginxError.parser';
+import { nginxErrorParser } from '../parsers/nginxError.parser';
 import type { LogEntry } from '../parsers/types';
-import { scanLines, type Anchor } from './scanLines';
+import { buildTableIndex, readTablePage, type Index } from './tableIndex';
 import { isWithinErrorPeak, type TableTimeRange } from './tableTimeRange';
 
-export const PAGE_SIZE = 25;
+export { PAGE_SIZE, recordMatch, type Index } from './tableIndex';
 export type Query = { text: string; levels: readonly string[]; range?: TableTimeRange | null };
 
 export function hasTableFilters({ text, levels, range }: Query) {
@@ -12,13 +12,6 @@ export function hasTableFilters({ text, levels, range }: Query) {
 
 export function tableQueryKey({ text, levels, range }: Query) {
   return JSON.stringify([text, levels, range?.from, range?.through, range?.kind]);
-}
-
-export type Index = { total: number; pages: Anchor[] };
-
-export function recordMatch(index: Index, line: number, byte: number) {
-  if (index.total % PAGE_SIZE === 0) index.pages.push({ line, byte });
-  index.total++;
 }
 
 function matchQuery(query: Query) {
@@ -41,40 +34,10 @@ function matchQuery(query: Query) {
         .includes(needle));
 }
 
-export async function indexQuery(file: Blob, query: Query, signal?: AbortSignal): Promise<Index> {
-  const index: Index = { total: 0, pages: [] };
-  const matches = matchQuery(query);
-  await scanLines(
-    file,
-    (raw, line, byte) => {
-      const entry = parseNginxErrorLine(raw, line);
-      if (entry && matches(entry)) recordMatch(index, line, byte);
-    },
-    { signal },
-  );
-  return index;
+export function indexQuery(file: Blob, query: Query, signal?: AbortSignal): Promise<Index> {
+  return buildTableIndex(file, nginxErrorParser, matchQuery(query), signal);
 }
 
-export async function readPage(
-  file: Blob,
-  query: Query,
-  index: Index,
-  page: number,
-  signal?: AbortSignal,
-) {
-  const rows: LogEntry[] = [];
-  const start = index.pages[page];
-  if (!start) return rows;
-  const matches = matchQuery(query);
-  const count = Math.min(PAGE_SIZE, index.total - page * PAGE_SIZE);
-  await scanLines(
-    file,
-    (raw, line) => {
-      const entry = parseNginxErrorLine(raw, line);
-      if (entry && matches(entry)) rows.push(entry);
-      return rows.length < count;
-    },
-    { start, end: index.pages[page + 1]?.byte, signal },
-  );
-  return rows;
+export function readPage(file: Blob, query: Query, index: Index, page: number, signal?: AbortSignal) {
+  return readTablePage(file, nginxErrorParser, matchQuery(query), index, page, signal);
 }
