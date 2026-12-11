@@ -27,6 +27,9 @@ export interface LogDetector {
    * Check whether a line matches this log format.
    */
   matches(line: string): boolean;
+
+  /** Count matching physical lines when the format can span multiple lines. */
+  countSampleMatches?(lines: readonly string[]): number;
 }
 
 /**

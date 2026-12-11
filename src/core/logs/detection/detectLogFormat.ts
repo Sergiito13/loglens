@@ -69,9 +69,8 @@ function evaluateDetector(
   detector: LogDetector,
   lines: readonly string[],
 ): DetectorScore {
-  const matchedLines = lines.filter((line) =>
-    detector.matches(line),
-  ).length;
+  const matchedLines = detector.countSampleMatches?.(lines)
+    ?? lines.filter((line) => detector.matches(line)).length;
 
   return {
     detector,

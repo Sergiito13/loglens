@@ -1,6 +1,7 @@
 import type { LogDetector } from '../types';
 
 import { httpAccessDetector } from './httpAccess.detector';
+import { laravelDetector } from './laravel.detector';
 import { nginxErrorDetector } from './nginxError.detector';
 
 /* ==========================================================
@@ -21,4 +22,5 @@ import { nginxErrorDetector } from './nginxError.detector';
 export const logDetectors: readonly LogDetector[] = [
   nginxErrorDetector,
   httpAccessDetector,
+  laravelDetector,
 ];

@@ -20,4 +20,6 @@ import { nginxErrorParser } from './nginxError.parser';
 
 import { httpAccessParser } from './httpAccess.parser';
 
-export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser];
+import { laravelParser } from './laravel.parser';
+
+export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser, laravelParser];
