@@ -44,7 +44,7 @@ it('processes the entire Access file and filters beyond the retained preview in 
   const file = new Blob(['\uFEFF', lines.map((row, i) => row + (i === lines.length - 1 ? '' : ['\r\n', '\r', '\n'][i % 3])).join('')]);
   const slices = vi.spyOn(file, 'slice');
   await withWorker(async (send) => {
-    const ready = await send({ type: 'start', file, options: { previewHttpAccess: true } });
+    const ready = await send({ type: 'start', file, options: {} });
     expect(ready).toMatchObject({
       type: 'completed', result: {
         format: 'http-access', totalNonEmptyLines: 12_007, parsedLines: 12_006, invalidLines: 1, truncatedEntries: true,
@@ -78,15 +78,22 @@ it('processes the entire Access file and filters beyond the retained preview in 
   });
 });
 
-it('does not enable Access on the default upload flow', async () => {
+it.each([common, access('health', 200)])('imports single-format Access with default Worker options: %s', async (line) => {
   await withWorker(async (send) => {
-    expect(await send({ type: 'start', file: new Blob([common]), options: {} })).toMatchObject({ type: 'error' });
+    expect(await send({ type: 'start', file: new Blob([line]), options: {} }))
+      .toMatchObject({ type: 'completed', result: { format: 'http-access', parsedLines: 1 } });
   });
 });
 
-it('preserves Nginx Error behavior when the preview flag is enabled', async () => {
+it.each(['{"status":200}', common + '\n' + nginx])('rejects unsupported or mixed samples: %s', async (text) => {
   await withWorker(async (send) => {
-    const result = await send({ type: 'start', file: new Blob([nginx]), options: { previewHttpAccess: true } });
+    expect(await send({ type: 'start', file: new Blob([text]), options: {} })).toMatchObject({ type: 'error', error: { message: expect.stringContaining('no reconoce el formato') } });
+  });
+});
+
+it('preserves Nginx Error behavior with both detectors enabled', async () => {
+  await withWorker(async (send) => {
+    const result = await send({ type: 'start', file: new Blob([nginx]), options: {} });
     expect(result).toMatchObject({ type: 'completed', result: { format: 'nginx-error', levelCounts: { error: 1 } } });
     expect(await send({ type: 'query', id: 1, query: { text: 'failed', levels: ['error'] }, page: 0 }))
       .toMatchObject({ type: 'page', total: 1, rows: [{ raw: nginx }] });

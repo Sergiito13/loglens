@@ -20,6 +20,5 @@ import { nginxErrorDetector } from './nginxError.detector';
  */
 export const logDetectors: readonly LogDetector[] = [
   nginxErrorDetector,
+  httpAccessDetector,
 ];
-/** Candidate formats are opt-in until their processing and UI are ready. */
-export const previewHttpAccessDetectors = [...logDetectors, httpAccessDetector] as const;

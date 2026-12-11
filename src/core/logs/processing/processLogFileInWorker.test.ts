@@ -154,14 +154,6 @@ describe('processLogFileInWorker', () => {
      TEST 2 — PROCESSING OPTIONS
   -------------------------------------------------------- */
 
-  it('only forwards the HTTP Access preview flag when explicitly enabled', async () => {
-    const promise = processLogFileInWorker(TEST_FILE, { previewHttpAccess: true });
-    const worker = MockWorker.instances[0];
-    expect(worker.messages[0].options.previewHttpAccess).toBe(true);
-    worker.emit({ type: 'completed', result: TEST_RESULT });
-    await expect(promise).resolves.toEqual(TEST_RESULT);
-  });
-
   it('forwards processing options to the Worker', async () => {
     const promise = processLogFileInWorker(TEST_FILE, {
       chunkSizeBytes: 1024,

@@ -153,7 +153,6 @@ export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenP
     let session: TableSession | undefined;
     void Promise.resolve().then(() => processLogFileInWorker(file, {
       signal: controller.signal,
-      previewHttpAccess: import.meta.env.DEV,
       onProgress(update) {
         if (active && update.stage !== 'completed') setProgress(update);
       },
@@ -301,7 +300,7 @@ export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenP
 
         {failed && (
           <p role="alert" className="ll-p-error">
-            {error} {import.meta.env.DEV ? 'Formatos: Nginx Error y HTTP Access (Common o Combined).' : 'Actualmente se admite Nginx Error Log.'}
+            {error} Formatos admitidos: Nginx Error y HTTP Access (Common o Combined).
           </p>
         )}
 

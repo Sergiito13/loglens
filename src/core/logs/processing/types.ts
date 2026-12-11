@@ -32,9 +32,6 @@ export interface ProcessLogFileOptions {
 
   onProgress?: (progress: LogProcessingProgress) => void;
 
-  /** Opt-in until the HTTP Access dashboard is available. */
-  previewHttpAccess?: boolean;
-
   chunkSizeBytes?: number;
 
   maxStoredEntries?: number;
