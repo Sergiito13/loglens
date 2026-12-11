@@ -22,7 +22,7 @@ import './LogExplorer.css';
 
 import { formatTableTimeRange, type TableTimeRange } from '../../core/logs/processing/tableTimeRange';
 
-interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; totalRecords: number; onBack: () => void }
+interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; totalRecords: number; onBack: () => void }
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', filters: {} };
 const allLinesQuery: EditorQuery = { mode: 'all', text: '', filters: {} };
@@ -50,7 +50,9 @@ function InspectorIcon({ open }: { open: boolean }) {
   </svg>;
 }
 
-export function LogExplorer({ file, formatId, format, problem, peakRange, route, backend, initialLine, totalRecords, onBack }: Props) {
+export function LogExplorer({ file, formatId, format, problem, peakRange, route, backend, initialLine, filterOptions, totalRecords, onBack }: Props) {
+  const related = Boolean(problem || route || backend || peakRange);
+  const openingQuery = related && initialLine === undefined ? initialQuery : allLinesQuery;
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -70,7 +72,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
   const [density, setDensity] = useState<number[]>([]);
   const [progress, setProgress] = useState<{ stage: EditorProgressStage; percent: number }>({ stage: 'index', percent: 0 });
   const [page, setPage] = useState<EditorPage>(emptyPage);
-  const [query, setQuery] = useState<EditorQuery>(problem || route || backend ? initialQuery : allLinesQuery);
+  const [query, setQuery] = useState<EditorQuery>(openingQuery);
   const [search, setSearch] = useState('');
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState('');
@@ -85,7 +87,6 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
   const adapter = findEditorAdapter(formatId);
   const problemName = route ? route.method + ' ' + route.path : adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
   const name = backend ? `${backend.backend} · ${backend.level.toUpperCase()}` : peakRange ? `${problemName} · ${formatTableTimeRange(peakRange)}` : problemName;
-  const related = Boolean(problem || route || backend || peakRange);
   const activeEndpoint = query.backendEndpoint;
   const count = matchCount ?? backend?.count ?? route?.count ?? problem?.count ?? 0;
   const percentage = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 }).format(totalRecords ? count / totalRecords : 0);
@@ -124,7 +125,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
         } else if (message.type === 'ready') {
           setTotal(message.lineCount); setMatchCount(message.matchCount); setDensity(message.density);
           setProgress({ stage: 'page', percent: 0 });
-          const request: EditorRequest = { type: 'page', id: ++requestId.current, query: initialLine === undefined ? initialQuery : allLinesQuery, offset: initialLine === undefined ? 0 : Math.floor((initialLine - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES };
+          const request: EditorRequest = { type: 'page', id: ++requestId.current, query: openingQuery, offset: initialLine === undefined ? 0 : Math.floor((initialLine - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES };
           nextSelection.current = { line: initialLine };
           instance?.postMessage(request);
         } else if (message.type === 'page' && message.id === requestId.current) {
@@ -170,7 +171,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
       instance.postMessage(request);
     } catch (cause) { fail(cause instanceof Error ? cause.message : String(cause)); }
     return () => { instance?.terminate(); worker.current = null; };
-  }, [file, formatId, problem?.id, peakRange, route, backend, initialLine]);
+  }, [file, formatId, problem?.id, peakRange, route, backend, initialLine, openingQuery]);
 
   // Compensate for inserted/evicted blocks using actual DOM heights, including wrapped lines.
   useLayoutEffect(() => {
@@ -388,7 +389,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
                 onChange={(event) => navigate({ ...query, filters: updateEditorFilter(query.filters, filter.id, event.target.value) })}
               >
                 <option value="">{filter.allLabel}</option>
-                {filter.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                {filter.options.filter((option) => !filterOptions?.[filter.id] || filterOptions[filter.id].has(option.value)).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             ))}
             {(query.text || hasEditorFilters(query.filters)) && <button type="button" disabled={disabled} onClick={() => { setSearch(''); navigate({ ...query, text: '', filters: {} }); }}>Limpiar</button>}

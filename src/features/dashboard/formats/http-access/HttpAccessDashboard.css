@@ -21,6 +21,12 @@
 .ll-http-track--4xx i { background: #e5a165; }
 .ll-http-track--5xx i { background: #e677b3; }
 .ll-http-records { margin-top: 16px; }
+.ll-http-records .ll-dash-panel-heading { flex-wrap: wrap; gap: 8px; }
+.ll-http-open-editor, .ll-http-open-line { cursor: pointer; color: #ddd0fc; border: 1px solid #5b497d; border-radius: 7px; background: #231b3e; }
+.ll-http-open-editor { min-height: 34px; padding: 6px 10px; white-space: nowrap; }
+.ll-http-open-line { min-height: 28px; padding: 3px 7px; font: inherit; font-variant-numeric: tabular-nums; background: transparent; border-color: transparent; }
+.ll-http-open-editor:hover, .ll-http-open-line:hover { border-color: #b98aef; background: #31234c; }
+.ll-http-open-editor:focus-visible, .ll-http-open-line:focus-visible { outline: 2px solid #c5a5f8; outline-offset: 2px; }
 .ll-http-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-bottom: 12px; }
 .ll-http-toolbar label { min-width: 0; display: grid; gap: 4px; color: #bfc9e8; font-size: 12px; }
 .ll-http-toolbar label:first-child { flex: 1 1 180px; }
