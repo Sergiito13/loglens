@@ -1,0 +1,45 @@
+
+.ll-http-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ll-http-grid .ll-dash-panel, .ll-http-records { min-width: 0; }
+.ll-http-period, .ll-http-empty, .ll-http-pager { color: #aab4d6; font-size: 13px; }
+.ll-http-period { margin: 0 0 16px; }
+.ll-http-list { list-style: none; display: grid; gap: 5px; padding: 0; margin: 0; }
+.ll-http-stat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(38px, 1fr) max-content; align-items: center; gap: 10px; text-align: left; width: 100%; }
+.ll-http-stat-label { min-width: 0; }
+.ll-http-stat strong, .ll-http-table td:last-child { font-variant-numeric: tabular-nums; }
+.ll-http-route { grid-template-columns: minmax(0, 1fr) max-content; }
+.ll-http-route code, .ll-http-active code, .ll-http-target { overflow-wrap: anywhere; }
+.ll-http-code { display: inline-flex; min-width: 37px; justify-content: center; padding: 3px 6px; border-radius: 6px; background: #222640; color: #cbd4f5; font: 600 12px ui-monospace, monospace; }
+.ll-http-code--2xx { color: #acf0cd; background: #173c38; }
+.ll-http-code--3xx { color: #b7ceff; background: #26375c; }
+.ll-http-code--4xx { color: #ffd1a1; background: #4a2d32; }
+.ll-http-code--5xx { color: #ffacd6; background: #46243f; }
+.ll-http-track { display: block; min-width: 0; height: 7px; border-radius: 99px; overflow: hidden; background: #252943; }
+.ll-http-track i { display: block; height: 100%; border-radius: inherit; background: #bda1ed; }
+.ll-http-track--2xx i { background: #6acaa3; }
+.ll-http-track--3xx i { background: #89aaf5; }
+.ll-http-track--4xx i { background: #e5a165; }
+.ll-http-track--5xx i { background: #e677b3; }
+.ll-http-records { margin-top: 16px; }
+.ll-http-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-bottom: 12px; }
+.ll-http-toolbar label { min-width: 0; display: grid; gap: 4px; color: #bfc9e8; font-size: 12px; }
+.ll-http-toolbar label:first-child { flex: 1 1 180px; }
+.ll-http-toolbar input { width: 100%; }
+.ll-http-toolbar input, .ll-http-toolbar select, .ll-http-toolbar button, .ll-http-stat, .ll-http-pager button, .ll-http-active button {
+  min-height: 34px; padding: 6px 10px; color: #e5e9fb; background: #141a35; border: 1px solid #363658;
+  border-radius: 7px; font: inherit; color-scheme: dark;
+}
+.ll-http-toolbar button, .ll-http-stat, .ll-http-pager button, .ll-http-active button { cursor: pointer; }
+.ll-http-stat:hover:not(:disabled), .ll-http-stat[aria-pressed='true'], .ll-http-toolbar button:hover, .ll-http-pager button:hover:not(:disabled), .ll-http-active button:hover { border-color: #9869bc; background: #262044; }
+.ll-http-stat:disabled, .ll-http-pager button:disabled { opacity: .48; cursor: default; }
+.ll-http-active { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #d3b5f7; }
+.ll-http-active button { min-height: 25px; padding: 2px 6px; }
+.ll-http-scroll { overflow-x: auto; border: 1px solid #303456; border-radius: 8px; }
+.ll-http-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; font-size: 13px; }
+.ll-http-table th, .ll-http-table td { padding: 8px 10px; border-bottom: 1px solid #272b46; }
+.ll-http-table th { background: #181d38; }
+.ll-http-table td:not(.ll-http-target) { white-space: nowrap; }
+.ll-http-table tbody tr:nth-child(even) { background: rgba(96, 78, 140, .08); }
+.ll-http-pager, .ll-http-pager div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ll-http-pager { justify-content: space-between; margin-top: 12px; }
+@media (max-width: 760px) { .ll-http-grid { grid-template-columns: minmax(0, 1fr); } }
