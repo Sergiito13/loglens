@@ -1,4 +1,4 @@
-import { logDetectors } from './detectors';
+import { logDetectors, previewHttpAccessDetectors } from './detectors';
 
 import type {
   LogDetectionResult,
@@ -32,6 +32,10 @@ const MIN_SCORE_MARGIN = 0.15;
 /* ==========================================================
    INTERNAL TYPES
 ========================================================== */
+
+interface DetectionOptions {
+  readonly previewHttpAccess?: boolean;
+}
 
 interface DetectorScore {
   detector: LogDetector;
@@ -91,6 +95,7 @@ function evaluateDetector(
  */
 export function detectLogFormat(
   content: string,
+  { previewHttpAccess = false }: DetectionOptions = {},
 ): LogDetectionResult {
   const lines = getSampleLines(content);
 
@@ -114,7 +119,7 @@ export function detectLogFormat(
      EVALUATE REGISTERED DETECTORS
   -------------------------------------------------------- */
 
-  const scores = logDetectors
+  const scores = (previewHttpAccess ? previewHttpAccessDetectors : logDetectors)
     .map((detector) => evaluateDetector(detector, lines))
     .sort((a, b) => b.confidence - a.confidence);
 
@@ -151,7 +156,9 @@ export function detectLogFormat(
      UNKNOWN OR AMBIGUOUS FORMAT
   -------------------------------------------------------- */
 
-  if (belowThreshold || ambiguous) {
+  const mixedPreview = previewHttpAccess && scores.filter((score) => score.matchedLines > 0).length > 1;
+
+  if (belowThreshold || ambiguous || mixedPreview) {
     return {
       format: 'unknown',
       name: null,
@@ -186,9 +193,10 @@ export function detectLogFormat(
  */
 export async function detectFileFormat(
   file: Blob,
+  options: DetectionOptions = {},
 ): Promise<LogDetectionResult> {
   if (file.size === 0) {
-    return detectLogFormat('');
+    return detectLogFormat('', options);
   }
 
   let sample = await file
@@ -212,5 +220,5 @@ export async function detectFileFormat(
     }
   }
 
-  return detectLogFormat(sample);
+  return detectLogFormat(sample, options);
 }

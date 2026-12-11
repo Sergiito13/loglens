@@ -18,4 +18,6 @@ import { nginxErrorParser } from './nginxError.parser';
  * No changes to the parsing engine are required.
  */
 
-export const logParsers: readonly LogParser[] = [nginxErrorParser];
+import { httpAccessParser } from './httpAccess.parser';
+
+export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser];
