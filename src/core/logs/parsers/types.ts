@@ -25,7 +25,7 @@ export interface LogEntry {
   format: string;
 
   /**
-   * Timestamp without an assumed timezone.
+   * Timestamp: preserve wall time when the log has no timezone; normalize explicit offsets to UTC.
    *
    * Example: 2026-11-13T08:15:32
    */

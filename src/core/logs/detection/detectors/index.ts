@@ -1,5 +1,6 @@
 import type { LogDetector } from '../types';
 
+import { httpAccessDetector } from './httpAccess.detector';
 import { nginxErrorDetector } from './nginxError.detector';
 
 /* ==========================================================
@@ -20,3 +21,5 @@ import { nginxErrorDetector } from './nginxError.detector';
 export const logDetectors: readonly LogDetector[] = [
   nginxErrorDetector,
 ];
+/** Candidate formats are opt-in until their processing and UI are ready. */
+export const previewHttpAccessDetectors = [...logDetectors, httpAccessDetector] as const;
