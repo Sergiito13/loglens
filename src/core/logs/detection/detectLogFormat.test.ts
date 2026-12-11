@@ -45,10 +45,10 @@ describe('detectLogFormat', () => {
     expect(result.confidence).toBe(1);
   });
 
-  it('returns unknown for unsupported formats', () => {
+  it('returns unknown for unsupported JSON formats', () => {
     const content = `
-[2026-11-13 08:15:32] production.ERROR: Database connection failed
-[2026-11-13 08:15:35] production.WARNING: Slow query
+{"timestamp":"2026-11-13T08:15:32","level":"error","message":"Database connection failed"}
+{"timestamp":"2026-11-13T08:15:35","level":"warning","message":"Slow query"}
 `;
 
     const result = detectLogFormat(content);

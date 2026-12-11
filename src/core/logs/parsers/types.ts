@@ -76,6 +76,9 @@ export interface LogParser {
    * or does not match the expected format.
    */
   parseLine(line: string, lineNumber: number): LogEntry | null;
+
+  /** Optional whole-text parser for formats whose events span multiple lines. */
+  parseText?(content: string): LogParseResult;
 }
 
 /**

@@ -23,6 +23,7 @@ export function parseLogText(content: string, format: string): LogParseResult {
   if (!parser) {
     throw new Error(`Unsupported log format: ${format}`);
   }
+  if (parser.parseText) return parser.parseText(content);
 
   /* --------------------------------------------------------
      PREPARE RESULT

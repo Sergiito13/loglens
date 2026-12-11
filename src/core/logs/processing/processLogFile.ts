@@ -1,6 +1,7 @@
 import { PAGE_SIZE } from './tableIndex';
 import { HttpAccessAggregator } from '../analysis/httpAccessSummary';
 import { HTTP_ACCESS_FORMAT } from '../parsers/httpAccess.parser';
+import { LARAVEL_FORMAT } from '../parsers/laravel.parser';
 import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
@@ -157,7 +158,8 @@ export async function processLogFile(
 
   checkAborted(options.signal);
 
-  if (detection.format === 'unknown') {
+  // Laravel's core parser is available for tests; file processing still uses one line per event.
+  if (detection.format === 'unknown' || detection.format === LARAVEL_FORMAT) {
     throw new Error('LogLens no reconoce el formato de este archivo.');
   }
 
