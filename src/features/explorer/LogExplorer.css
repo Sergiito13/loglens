@@ -193,6 +193,11 @@
 .ll-editor__copy svg { width: 15px; height: 15px; }
 .ll-editor__row:hover .ll-editor__copy, .ll-editor__copy:focus-visible { opacity: 1; }
 .ll-editor-token--date { color: #81cddc; }
+.ll-editor-token--http-1xx { color: #cbd4f5; }
+.ll-editor-token--http-2xx { color: #acf0cd; }
+.ll-editor-token--http-3xx { color: #b7ceff; }
+.ll-editor-token--http-4xx { color: #ffd1a1; }
+.ll-editor-token--http-5xx { color: #ffacd6; }
 .ll-editor-token--level-error { color: #ff84b4; font-weight: 700; }
 .ll-editor-token--level-warn { color: #ffc274; font-weight: 700; }
 .ll-editor-token--level-crit, .ll-editor-token--level-alert, .ll-editor-token--level-emerg { color: #ff8588; font-weight: 700; }

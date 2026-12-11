@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { HTTP_ACCESS_METHODS } from '../../../../core/logs/parsers/httpAccess.parser';
+import { LogExplorer } from '../../../explorer/LogExplorer';
 import { httpStatusFamily, type HttpAccessSummary } from '../../../../core/logs/analysis/httpAccessSummary';
 import type { HttpAccessQuery } from '../../../../core/logs/processing/httpAccessTableQuery';
 import type { TableResponse } from '../../../../core/logs/processing/tableSession';
@@ -17,13 +19,13 @@ const families = [
   ['4xx', 'Errores de cliente'], ['5xx', 'Errores de servidor'],
 ] as const;
 const initialQuery: HttpAccessQuery = { text: '' };
-const methods = ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS', 'CONNECT', 'TRACE'];
 const bytes = (value: unknown) => typeof value === 'number' ? number.format(value) : '—';
 
 type Props = DashboardProps & { summary: HttpAccessSummary };
 type PageState = { query: HttpAccessQuery; page: number; response: TableResponse };
 
 export function HttpAccessDashboard({ file, result, summary, session, onNewFile }: Props) {
+  const [editor, setEditor] = useState<{ line?: number; trigger: HTMLButtonElement }>();
   const [query, setQuery] = useState(initialQuery);
   const [input, setInput] = useState('');
   const [page, setPage] = useState(0);
@@ -44,7 +46,7 @@ export function HttpAccessDashboard({ file, result, summary, session, onNewFile 
     refine(next);
     document.getElementById('ll-http-records-title')?.focus();
   };
-  return <DashboardLayout>
+  return <><DashboardLayout>
     <DashboardHeader onNewFile={onNewFile} />
     <section className="ll-dash-intro">
       <div>
@@ -101,13 +103,15 @@ export function HttpAccessDashboard({ file, result, summary, session, onNewFile 
     </div>
     <section className="ll-dash-panel ll-http-records" aria-labelledby="ll-http-records-title">
       <div className="ll-dash-panel-heading"><div><h2 id="ll-http-records-title" tabIndex={-1}>Peticiones del archivo</h2>
-        <p>Busca o filtra sobre todo el archivo, no solo sobre esta página.</p></div></div>
+        <p>Busca o filtra sobre todo el archivo, no solo sobre esta página.</p></div>
+        <button type="button" className="ll-http-open-editor" onClick={(event) => setEditor({ trigger: event.currentTarget })}>Abrir en el editor</button>
+      </div>
       <form className="ll-http-toolbar" onSubmit={(event) => { event.preventDefault(); refine({ ...query, text: input }); }}>
         <label><span>Buscar</span><input type="search" value={input} placeholder="IP, ruta o User-Agent"
           onChange={(event) => setInput(event.target.value)} /></label>
         <button type="submit">Buscar</button>
         <label><span>Método</span><select value={query.method ?? ''} onChange={(event) => refine({ ...query, method: event.target.value || undefined })}>
-          <option value="">Todos</option>{methods.map((method) => <option key={method}>{method}</option>)}
+          <option value="">Todos</option>{HTTP_ACCESS_METHODS.map((method) => <option key={method}>{method}</option>)}
         </select></label>
         <label><span>Código HTTP</span><select value={query.status ?? ''} onChange={(event) => {
           const value = event.target.value;
@@ -128,7 +132,8 @@ export function HttpAccessDashboard({ file, result, summary, session, onNewFile 
           <tbody>{actual?.rows?.map((row) => {
             const { client, method, target, request, status, bytes: size } = row.metadata;
             return <tr key={row.lineNumber}>
-              <td>{number.format(row.lineNumber)}</td><td>{row.timestamp ? date.format(Date.parse(row.timestamp)) : '—'}</td>
+              <td><button type="button" className="ll-http-open-line" aria-label={`Abrir línea ${row.lineNumber} en el editor`}
+                onClick={(event) => setEditor({ line: row.lineNumber, trigger: event.currentTarget })}>{number.format(row.lineNumber)}</button></td><td>{row.timestamp ? date.format(Date.parse(row.timestamp)) : '—'}</td>
               <td><code>{String(client ?? '—')}</code></td><td>{String(method ?? '—')}</td>
               <td className="ll-http-target"><code>{String(target ?? request ?? '—')}</code></td>
               <td>{typeof status === 'number' && <b className={`ll-http-code ll-http-code--${httpStatusFamily(status)}`}>{status}</b>}</td>
@@ -149,5 +154,13 @@ export function HttpAccessDashboard({ file, result, summary, session, onNewFile 
         </div>
       </div>
     </section>
-  </DashboardLayout>;
+  </DashboardLayout>
+    {editor && <LogExplorer file={file} formatId={result.format} format="HTTP Access" problem={null}
+      initialLine={editor.line} totalRecords={result.parsedLines}
+      filterOptions={{ status: new Set([...families.map(([family]) => family), ...codes.map(String)]) }}
+      onBack={() => {
+        setEditor(undefined);
+        requestAnimationFrame(() => editor.trigger.focus({ preventScroll: true }));
+      }} />}
+  </>;
 }

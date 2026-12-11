@@ -1,6 +1,7 @@
 import type { LogEntry, LogParser } from './types';
 
 export const HTTP_ACCESS_FORMAT = 'http-access';
+export const HTTP_ACCESS_METHODS = ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS', 'CONNECT', 'TRACE'] as const;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DATE = /^(?<day>\d{2})\/(?<month>[A-Za-z]{3})\/(?<year>\d{4}):(?<time>\d{2}:\d{2}:\d{2}) (?<sign>[+-])(?<hours>\d{2})(?<minutes>\d{2})$/;
