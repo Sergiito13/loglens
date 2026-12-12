@@ -12,6 +12,26 @@ const query = { problem: null, text: '', filters: {} };
 const frame = '#0 /app/Jobs/Invoice.php(42): Illuminate\\Queue\\Worker->process()';
 
 describe('Laravel editor', () => {
+  it('scopes related entries by exact class, source path, line and optional level', async () => {
+    const make = (path: string, level = 'ERROR', name = 'App\\InvoiceException') =>
+      header('Invoice failed', level, name).replace('/app/Jobs/Invoice.php:42', path);
+    const file = new Blob([[
+      make('C:\\\\work\\\\Invoice.php:42'), '[stacktrace]', frame, '"}',
+      make('C:/work/Invoice.php:42', 'WARNING'),
+      make('C:/work/Invoice.php:43'),
+      make('C:/other/Invoice.php:42'),
+      make('C:/work/Invoice.php:42', 'ERROR', 'App\\InvoiceExceptionOld'),
+      make('Invoice.php:42'), '[stacktrace]', frame,
+    ].join('\r\n')]);
+    const exceptionClass = 'App\\InvoiceException';
+    const location = { path: 'C:/work/Invoice.php', line: 42 };
+    expect(await scanMatches(file, { ...query, laravelException: { exceptionClass, location } }, adapter, undefined, 73))
+      .toEqual([1, 5]);
+    expect(await scanMatches(file, { ...query, laravelException: { exceptionClass, location, level: 'ERROR' } }, adapter))
+      .toEqual([1]);
+    expect(await scanMatches(file, { ...query, laravelException: { exceptionClass, location: null } }, adapter))
+      .toEqual([9]);
+  });
   it('combines exact level and exception with case-insensitive message search, not context or frames', async () => {
     const file = new Blob([
       '\uFEFF', header('Invoice failed', 'ERROR', 'App\\\\InvoiceException'), '\r\n',

@@ -10,6 +10,7 @@ import './ProcessingScreen.css';
 
 interface ProcessingScreenProps {
   file: File;
+  enableLaravel?: boolean;
   onBack: () => void;
   onComplete: (result: LogProcessingResult, session: TableSession) => void;
 }
@@ -127,7 +128,7 @@ function initialProgress(fileSize: number): LogProcessingProgress {
   };
 }
 
-export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenProps) {
+export function ProcessingScreen({ file, enableLaravel, onBack, onComplete }: ProcessingScreenProps) {
   const abortRef = useRef<AbortController | null>(null);
   const onCompleteRef = useRef(onComplete);
 
@@ -153,6 +154,7 @@ export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenP
     let session: TableSession | undefined;
     void Promise.resolve().then(() => processLogFileInWorker(file, {
       signal: controller.signal,
+      enableLaravel,
       onProgress(update) {
         if (active && update.stage !== 'completed') setProgress(update);
       },
@@ -191,7 +193,7 @@ export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenP
       controller.abort();
       if (abortRef.current === controller) abortRef.current = null;
     };
-  }, [file]);
+  }, [file, enableLaravel]);
 
   const finished = result !== null;
   const failed = error !== null;
@@ -300,7 +302,7 @@ export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenP
 
         {failed && (
           <p role="alert" className="ll-p-error">
-            {error} Formatos admitidos: Nginx Error y HTTP Access (Common o Combined).
+            {error} Formatos admitidos: Nginx Error, HTTP Access (Common o Combined){enableLaravel ? ' y Laravel / Monolog' : ''}.
           </p>
         )}
 

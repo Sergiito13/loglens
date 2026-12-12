@@ -4,6 +4,8 @@ import { AmbientBackground } from '../../components/ui/AmbientBackground';
 import type { EditorRequest, EditorResponse, EditorPage, EditorQuery, ExplorerLine, EditorProblemSummary } from '../../core/editor/types';
 import type { NginxBackendFilter } from '../../core/logs/analysis/nginxBackends';
 import type { NginxRouteSummary } from '../../core/logs/analysis/nginxRoutes';
+import type { LaravelExceptionScope } from '../../core/editor/types';
+import { laravelExceptionLabel } from '../../core/logs/parsers/laravelException';
 import type { LaravelTrace } from '../../core/editor/laravelTrace';
 import { LARAVEL_FORMAT } from '../../core/logs/parsers/laravel.parser';
 import { findEditorAdapter } from '../../core/editor/adapters/registry';
@@ -24,7 +26,7 @@ import './LogExplorer.css';
 
 import { formatTableTimeRange, type TableTimeRange } from '../../core/logs/processing/tableTimeRange';
 
-interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; totalRecords: number; onBack: () => void; backLabel?: string }
+interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; laravelException?: LaravelExceptionScope; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; totalRecords: number; onBack: () => void; backLabel?: string }
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', filters: {} };
 const allLinesQuery: EditorQuery = { mode: 'all', text: '', filters: {} };
@@ -52,8 +54,8 @@ function InspectorIcon({ open }: { open: boolean }) {
   </svg>;
 }
 
-export function LogExplorer({ file, formatId, format, problem, peakRange, route, backend, initialLine, filterOptions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
-  const related = Boolean(problem || route || backend || peakRange);
+export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, filterOptions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
+  const related = Boolean(problem || route || backend || peakRange || laravelException);
   const openingQuery = related && initialLine === undefined ? initialQuery : allLinesQuery;
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
@@ -92,12 +94,12 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
   const [gaps, setGaps] = useState<Record<string, ExplorerLine[]>>({});
   const adapter = findEditorAdapter(formatId);
   const isLaravel = formatId === LARAVEL_FORMAT;
-  const isLaravelFiltered = isLaravel && (!!query.text || hasEditorFilters(query.filters));
+  const isLaravelFiltered = isLaravel && !laravelException && (!!query.text || hasEditorFilters(query.filters));
   const traceLine = isLaravel && inspector && selected && !selected.truncated && adapter?.parser.parseLine(selected.text, selected.number)
     ? selected.number : undefined;
   const currentTrace = traceLine !== undefined && traceResult?.line === traceLine && traceResult.file === file ? traceResult : null;
   const problemName = route ? route.method + ' ' + route.path : adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
-  const name = backend ? `${backend.backend} · ${backend.level.toUpperCase()}` : peakRange ? `${problemName} · ${formatTableTimeRange(peakRange)}` : problemName;
+  const name = laravelException ? laravelException.exceptionClass + ' · ' + laravelExceptionLabel(laravelException) : backend ? `${backend.backend} · ${backend.level.toUpperCase()}` : peakRange ? `${problemName} · ${formatTableTimeRange(peakRange)}` : problemName;
   const activeEndpoint = query.backendEndpoint;
   const count = matchCount ?? backend?.count ?? route?.count ?? problem?.count ?? 0;
   const percentage = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 }).format(totalRecords ? count / totalRecords : 0);
@@ -181,11 +183,11 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
       };
       instance.onerror = () => fail('No se pudo ejecutar el motor del editor.');
       instance.onmessageerror = () => fail('No se pudo leer la respuesta del motor.');
-      const request: EditorRequest = { type: 'open', file, formatId, problem: problem?.id ?? null, peakRange, backend, route: route && { method: route.method, path: route.path } };
+      const request: EditorRequest = { type: 'open', file, formatId, problem: problem?.id ?? null, laravelException, peakRange, backend, route: route && { method: route.method, path: route.path } };
       instance.postMessage(request);
     } catch (cause) { fail(cause instanceof Error ? cause.message : String(cause)); }
     return () => { instance?.terminate(); worker.current = null; };
-  }, [file, formatId, problem?.id, peakRange, route, backend, initialLine, openingQuery]);
+  }, [file, formatId, problem?.id, laravelException, peakRange, route, backend, initialLine, openingQuery]);
 
   useEffect(() => {
     const id = ++traceId.current;
@@ -376,7 +378,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
           </button>
         </div>
       </header>
-      <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div>{(related || activeEndpoint) && <div className="ll-editor__summary"><div><small>{backend || activeEndpoint ? 'Backend seleccionado' : route ? 'Ruta seleccionada' : 'Problema seleccionado'}</small><strong className="ll-editor__problem">{activeEndpoint ?? name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{activeEndpoint ? (busy || error ? '…' : nf.format(page.totalItems)) : nf.format(count)}</strong></div>{!activeEndpoint && !route && !backend && !peakRange && <div><small>De registros válidos</small><strong>{percentage}</strong></div>}</div>}</div>
+      <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div>{(related || activeEndpoint) && <div className="ll-editor__summary"><div><small>{backend || activeEndpoint ? 'Backend seleccionado' : route ? 'Ruta seleccionada' : laravelException ? 'Excepción seleccionada' : 'Problema seleccionado'}</small><strong className="ll-editor__problem">{activeEndpoint ?? name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{activeEndpoint ? (busy || error ? '…' : nf.format(page.totalItems)) : nf.format(count)}</strong></div>{!activeEndpoint && !route && !backend && !peakRange && !laravelException && <div><small>De registros válidos</small><strong>{percentage}</strong></div>}</div>}</div>
       <div className={`ll-editor__layout${inspector ? '' : ' ll-editor__layout--wide'}`}>
         <main className="ll-editor__workspace">
           <div className="ll-editor__view-bar">
@@ -509,7 +511,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
           element?.scrollIntoView({ block: 'center', inline: 'nearest' });
         }}/></>}</div>
       </div>
-      <footer className="ll-editor__status"><span>UTF-8 · {format} · {selected ? `Ln ${nf.format(selected.number)}` : 'Sin selección'}</span>{activeEndpoint ? <span className="ll-editor__status-count">{busy || error ? '—' : `${nf.format(page.totalItems)} coincidencias`}</span> : related && <span className="ll-editor__status-count">{nf.format(count)} coincidencias{!route && !backend && !peakRange && ` (${percentage})`}</span>}<span role="status">{notice}</span><span>Lectura local · Ajuste {wrap ? 'activo' : 'inactivo'}</span></footer>
+      <footer className="ll-editor__status"><span>UTF-8 · {format} · {selected ? `Ln ${nf.format(selected.number)}` : 'Sin selección'}</span>{activeEndpoint ? <span className="ll-editor__status-count">{busy || error ? '—' : `${nf.format(page.totalItems)} coincidencias`}</span> : related && <span className="ll-editor__status-count">{nf.format(count)} coincidencias{!route && !backend && !peakRange && !laravelException && ` (${percentage})`}</span>}<span role="status">{notice}</span><span>Lectura local · Ajuste {wrap ? 'activo' : 'inactivo'}</span></footer>
     </div>
   </dialog>;
 }

@@ -1,4 +1,5 @@
 import type { LogEntry, LogParser, LogParseResult } from './types';
+import { extractLaravelException } from './laravelException';
 
 export const LARAVEL_FORMAT = 'laravel';
 export const LARAVEL_NAME = 'Laravel / Monolog';
@@ -25,7 +26,7 @@ export function parseLaravelLine(line: string, lineNumber: number): LogEntry | n
   }
 
   const contextStart = body.indexOf(' {"exception":"[object] ');
-  const exception = /\[object\] \(([A-Za-z_][\w\\]*)(?=\(code:|\s*:)/u.exec(body)?.[1];
+  const exception = extractLaravelException(contextStart === -1 ? body : body.slice(contextStart));
   return {
     format: LARAVEL_FORMAT,
     lineNumber,
@@ -35,7 +36,10 @@ export function parseLaravelLine(line: string, lineNumber: number): LogEntry | n
     raw: line,
     metadata: {
       channel,
-      ...(exception ? { exceptionClass: exception.replace(/\\+/gu, '\\') } : {}),
+      ...(exception ? { exceptionClass: exception.exceptionClass } : {}),
+      ...(exception?.location ? {
+        exceptionPath: exception.location.path, exceptionLine: exception.location.line,
+      } : {}),
     },
   };
 }
