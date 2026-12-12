@@ -1,3 +1,4 @@
+import type { DockerComposeSummary } from '../analysis/dockerComposeSummary';
 import type { HttpAccessSummary } from '../analysis/httpAccessSummary';
 import type { LaravelExceptionRanking } from '../analysis/laravelExceptionRanking';
 import type { NginxSeverityAnalysis } from '../aggregation/nginxSeverity';
@@ -109,6 +110,8 @@ export interface LogProcessingResult {
   nginxRoutes?: NginxRouteRanking;
   nginxSeverity?: NginxSeverityAnalysis;
   httpAccess?: HttpAccessSummary;
+  /** Physical lines in the Compose export, not inferred application events. */
+  dockerCompose?: DockerComposeSummary;
   /** Event totals for the whole Laravel file, not just the retained preview. */
   laravel?: LaravelProcessingSummary & { exceptionRanking: ReturnType<LaravelExceptionRanking['result']> };
 
