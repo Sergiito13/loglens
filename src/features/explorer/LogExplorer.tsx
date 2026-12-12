@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AmbientBackground } from '../../components/ui/AmbientBackground';
 import type { EditorRequest, EditorResponse, EditorPage, EditorQuery, ExplorerLine, EditorProblemSummary } from '../../core/editor/types';
@@ -27,7 +27,7 @@ import './LogExplorer.css';
 
 import { formatTableTimeRange, type TableTimeRange } from '../../core/logs/processing/tableTimeRange';
 
-interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; laravelException?: LaravelExceptionScope; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; containerSuggestions?: readonly string[]; totalRecords: number; onBack: () => void; backLabel?: string }
+interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; laravelException?: LaravelExceptionScope; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; initialContainer?: string; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; containerSuggestions?: readonly string[]; totalRecords: number; onBack: () => void; backLabel?: string }
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', filters: {} };
 const allLinesQuery: EditorQuery = { mode: 'all', text: '', filters: {} };
@@ -55,9 +55,13 @@ function InspectorIcon({ open }: { open: boolean }) {
   </svg>;
 }
 
-export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, filterOptions, containerSuggestions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
+export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, initialContainer, filterOptions, containerSuggestions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
   const related = Boolean(problem || route || backend || peakRange || laravelException);
-  const openingQuery = related && initialLine === undefined ? initialQuery : allLinesQuery;
+  const composeContainer = formatId === DOCKER_COMPOSE_FORMAT ? initialContainer : undefined;
+  const openingQuery = useMemo<EditorQuery>(() => {
+    if (related && initialLine === undefined) return initialQuery;
+    return composeContainer ? { ...allLinesQuery, filters: { container: composeContainer } } : allLinesQuery;
+  }, [related, initialLine, composeContainer]);
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -67,7 +71,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   const traceId = useRef(0);
   const [traceResult, setTraceResult] = useState<{ file: File; line: number; trace: LaravelTrace | null; error?: string } | null>(null);
   const [exceptionText, setExceptionText] = useState('');
-  const [containerText, setContainerText] = useState('');
+  const [containerText, setContainerText] = useState(composeContainer ?? '');
   const [savedLaravel, setSavedLaravel] = useState<{ query: EditorQuery; line?: number } | null>(null);
   const pendingGap = useRef<string | null>(null);
   const windowPages = useRef<EditorPage[]>([]);
@@ -354,7 +358,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   </div>;
   const loading = busy && !error && progress.stage !== 'context';
   const lastItem = Math.min(page.totalItems, page.offset + page.pageSize);
-  const label = page.filtered ? 'coincidencias' : 'líneas';
+  const label = page.filtered ? (page.totalItems === 1 ? 'coincidencia' : 'coincidencias') : (page.totalItems === 1 ? 'línea' : 'líneas');
   const inspectorAction = inspector ? 'Ocultar inspector' : 'Mostrar inspector';
   const disabled = busy || streaming || total === null;
   const hasPrevious = page.offset > 0;

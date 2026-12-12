@@ -1,0 +1,51 @@
+.ll-compose-stats, .ll-compose-range {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.ll-compose-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.ll-compose-range { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 12px; }
+.ll-compose-stats > div, .ll-compose-range > div {
+  padding: 12px 14px;
+  border: 1px solid rgba(171, 117, 241, .2);
+  border-radius: 12px;
+  background: rgba(144, 98, 212, .06);
+}
+.ll-compose-stats dt, .ll-compose-range dt { color: #bdb1d8; font-size: .82rem; }
+.ll-compose-stats dd, .ll-compose-range dd { margin: 4px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ll-compose-stats dd { font-size: 1.35rem; }
+.ll-compose-range dd { overflow-wrap: anywhere; }
+
+.ll-compose-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ll-compose-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, .43fr) minmax(220px, .9fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid rgba(171, 117, 241, .22);
+  border-radius: 12px;
+  background: rgba(144, 98, 212, .06);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ll-compose-row:hover { border-color: #ad7fee; background: rgba(144, 98, 212, .16); }
+.ll-compose-row:focus-visible, .ll-compose-pages button:focus-visible { outline: 2px solid #d5abff; outline-offset: 2px; }
+.ll-compose-name { font-weight: 700; overflow-wrap: anywhere; }
+.ll-compose-volume, .ll-compose-times { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.ll-compose-volume small, .ll-compose-times { color: #c8bce1; font-size: .79rem; overflow-wrap: anywhere; }
+.ll-compose-arrow { color: #dbb8fa; }
+.ll-compose-pages { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.ll-compose-pages button:disabled { opacity: .48; cursor: default; }
+
+@media (max-width: 760px) {
+  .ll-compose-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; }
+  .ll-compose-name { grid-row: 1; grid-column: 1; }
+  .ll-compose-arrow { grid-row: 1; grid-column: 2; }
+  .ll-compose-volume, .ll-compose-times { grid-column: 1 / -1; }
+}

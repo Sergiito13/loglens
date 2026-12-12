@@ -1,4 +1,4 @@
-import { DockerComposeEditorEntry } from './formats/docker-compose/DockerComposeEditorEntry';
+import { DockerComposeDashboard } from './formats/docker-compose/DockerComposeDashboard';
 import { HttpAccessDashboard } from './formats/http-access/HttpAccessDashboard';
 import { LaravelDashboard } from './formats/laravel/LaravelDashboard';
 import type { DashboardProps } from './types';
@@ -14,7 +14,8 @@ import './DashboardScreen.css';
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
     case 'docker-compose':
-      return <DockerComposeEditorEntry {...props} />;
+      if (props.result.dockerCompose) return <DockerComposeDashboard {...props} summary={props.result.dockerCompose} />;
+      break;
     case 'laravel':
       if (props.result.laravel) return <LaravelDashboard {...props} summary={props.result.laravel} />;
       break;
