@@ -22,7 +22,7 @@ export function compileEditorFilters(
   return Object.entries(values).map(([id, value]) => {
     const definition = definitions.find((filter) => filter.id === id);
     if (!definition) throw new Error(`Filtro no disponible para este formato: ${id}`);
-    if (!definition.options.some((option) => option.value === value)) {
+    if (!(definition.acceptsText?.(value) ?? definition.options.some((option) => option.value === value))) {
       throw new Error(`Valor no válido para el filtro ${id}: ${value}`);
     }
     return (entry) => definition.matches(entry, value);

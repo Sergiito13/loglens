@@ -2,6 +2,7 @@ import type { NginxBackendFilter } from '../logs/analysis/nginxBackends';
 import type { TableTimeRange } from '../logs/processing/tableTimeRange';
 import type { NginxRoute } from '../logs/analysis/nginxRoutes';
 import type { EditorLine } from './lineIndex';
+import type { LaravelTrace } from './laravelTrace';
 import type { EditorFilterValues } from './adapters/types';
 
 /** Shared diagnostic context required by the explorer, regardless of format. */
@@ -20,12 +21,14 @@ export interface EditorPage { blocks: EditorBlock[]; offset: number; totalItems:
 
 export type EditorRequest =
   | { type: 'open'; file: File; formatId: string; problem: string | null; route?: NginxRoute; backend?: NginxBackendFilter; peakRange?: TableTimeRange }
-  | { type: 'page'; id: number; query: EditorQuery; offset: number }
-  | { type: 'context'; id: number; first: number; count: number };
+  | { type: 'page'; id: number; query: EditorQuery; offset: number; focusLine?: number }
+  | { type: 'context'; id: number; first: number; count: number }
+  | { type: 'trace'; id: number; line: number };
 
 export type EditorResponse =
   | { type: 'progress'; stage: 'index' | 'matches' | 'search'; bytes: number }
   | { type: 'ready'; lineCount: number; matchCount: number; density: number[] }
   | { type: 'page'; id: number; page: EditorPage }
   | { type: 'context'; id: number; lines: ExplorerLine[] }
+  | { type: 'trace'; id: number; line: number; trace: LaravelTrace | null; error?: string }
   | { type: 'error'; id?: number; message: string };

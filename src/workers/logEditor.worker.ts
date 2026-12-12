@@ -2,10 +2,13 @@ import { buildLineIndex, readLinePage, readSelectedLines, MAX_PAGE_LINES } from 
 import type { LineIndex, EditorLine } from '../core/editor/lineIndex';
 import { buildMatchPage, containsLine, matchDensity, MATCH_PAGE_SIZE, scanMatches } from '../core/editor/relatedIndex';
 import { getEditorAdapter } from '../core/editor/adapters/registry';
+import { readLaravelTrace } from '../core/editor/laravelTrace';
+import { LARAVEL_FORMAT } from '../core/logs/parsers/laravel.parser';
 import { hasEditorFilters, editorQueryKey } from '../core/editor/filters';
 import type { EditorAdapter } from '../core/editor/adapters/types';
 import type { EditorRequest, EditorResponse, EditorBlock, ExplorerLine } from '../core/editor/types';
 
+let traceController: AbortController | undefined;
 let file: File | undefined;
 let index: LineIndex | undefined;
 let problem: string | null;
@@ -42,6 +45,19 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       return;
     }
     if (!file || !index || !adapter) throw new Error('Editor index not ready');
+    if (request.type === 'trace') {
+      if (adapter.format !== LARAVEL_FORMAT) return;
+      traceController?.abort();
+      const controller = new AbortController();
+      traceController = controller;
+      try {
+        const trace = await readLaravelTrace(file, index, request.line, controller.signal);
+        if (!controller.signal.aborted) send({ type: 'trace', id: request.id, line: request.line, trace });
+      } catch {
+        if (!controller.signal.aborted) send({ type: 'trace', id: request.id, line: request.line, trace: null, error: 'No se pudo leer la traza.' });
+      }
+      return;
+    }
     if (request.type === 'context') {
       const lines = await readLinePage(file, index, request.first, request.count);
       send({ type: 'context', id: request.id, lines: lines.map(mark) });
@@ -66,7 +82,9 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
     }
     const totalItems = matches?.length ?? index.lineCount;
     const pageSize = filtered ? MATCH_PAGE_SIZE : MAX_PAGE_LINES;
-    const offset = Math.max(0, Math.min(request.offset, Math.max(0, totalItems - 1)));
+    const focus = request.focusLine === undefined ? -1 : matches ? matches.indexOf(request.focusLine) : request.focusLine - 1;
+    const requestedOffset = focus >= 0 ? Math.floor(focus / pageSize) * pageSize : request.offset;
+    const offset = Math.max(0, Math.min(requestedOffset, Math.max(0, totalItems - 1)));
     let blocks: EditorBlock[];
     if (matches) {
       const layout = buildMatchPage(matches, offset, index.lineCount);

@@ -1,10 +1,12 @@
 import { httpAccessEditorAdapter } from './httpAccess.adapter';
 import { nginxErrorEditorAdapter } from './nginxError.adapter';
+import { laravelEditorAdapter } from './laravel.adapter';
 import type { EditorAdapter } from './types';
 
 const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [nginxErrorEditorAdapter.format, nginxErrorEditorAdapter],
   [httpAccessEditorAdapter.format, httpAccessEditorAdapter],
+  [laravelEditorAdapter.format, laravelEditorAdapter],
 ]);
 
 /** Non-throwing lookup for the UI, which must be able to display worker errors. */
