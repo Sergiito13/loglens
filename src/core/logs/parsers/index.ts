@@ -1,5 +1,6 @@
 import type { LogParser } from './types';
 
+import { cloudflareHttpParser } from './cloudflareHttp.parser';
 import { dockerComposeParser } from './dockerCompose.parser';
 import { nginxErrorParser } from './nginxError.parser';
 
@@ -23,4 +24,4 @@ import { httpAccessParser } from './httpAccess.parser';
 
 import { laravelParser } from './laravel.parser';
 
-export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser];
+export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser];
