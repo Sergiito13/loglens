@@ -300,7 +300,7 @@ export function ProcessingScreen({ file, onBack, onComplete }: ProcessingScreenP
 
         {failed && (
           <p role="alert" className="ll-p-error">
-            {error} Formatos admitidos: Nginx Error, HTTP Access (Common o Combined) y Laravel / Monolog.
+            {error} Formatos admitidos: Nginx Error, HTTP Access (Common o Combined), Laravel / Monolog y Docker Compose. Para Compose, exporta con docker compose logs --timestamps --no-color.
           </p>
         )}
 
