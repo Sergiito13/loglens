@@ -1,4 +1,5 @@
 import type { HttpAccessSummary } from '../analysis/httpAccessSummary';
+import type { LaravelExceptionRanking } from '../analysis/laravelExceptionRanking';
 import type { NginxSeverityAnalysis } from '../aggregation/nginxSeverity';
 import type { LogDetectionResult } from '../detection/types';
 import type { LogEntry, LogParseIssue } from '../parsers/types';
@@ -111,7 +112,7 @@ export interface LogProcessingResult {
   nginxSeverity?: NginxSeverityAnalysis;
   httpAccess?: HttpAccessSummary;
   /** Event totals for the whole Laravel file, not just the retained preview. */
-  laravel?: LaravelProcessingSummary;
+  laravel?: LaravelProcessingSummary & { exceptionRanking: ReturnType<LaravelExceptionRanking['result']> };
 
   truncatedEntries: boolean;
   truncatedIssues: boolean;

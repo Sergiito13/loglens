@@ -1,4 +1,5 @@
 import { HttpAccessDashboard } from './formats/http-access/HttpAccessDashboard';
+import { LaravelDashboard } from './formats/laravel/LaravelDashboard';
 import type { DashboardProps } from './types';
 
 import { NginxErrorDashboard } from './formats/nginx-error/NginxErrorDashboard';
@@ -11,6 +12,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case 'laravel':
+      if (props.result.laravel) return <LaravelDashboard {...props} summary={props.result.laravel} />;
+      break;
     case 'http-access':
       if (props.result.httpAccess) return <HttpAccessDashboard {...props} summary={props.result.httpAccess} />;
       break;

@@ -4,6 +4,9 @@ import type { NginxRoute } from '../logs/analysis/nginxRoutes';
 import type { EditorLine } from './lineIndex';
 import type { LaravelTrace } from './laravelTrace';
 import type { EditorFilterValues } from './adapters/types';
+import type { LaravelExceptionIdentity } from '../logs/parsers/laravelException';
+
+export type LaravelExceptionScope = LaravelExceptionIdentity & { level?: string };
 
 /** Shared diagnostic context required by the explorer, regardless of format. */
 export interface EditorProblemSummary {
@@ -20,7 +23,7 @@ export type EditorBlock = { kind: 'line'; row: ExplorerLine } | { kind: 'gap'; f
 export interface EditorPage { blocks: EditorBlock[]; offset: number; totalItems: number; pageSize: number; filtered: boolean; queryDensity: number[] | null }
 
 export type EditorRequest =
-  | { type: 'open'; file: File; formatId: string; problem: string | null; route?: NginxRoute; backend?: NginxBackendFilter; peakRange?: TableTimeRange }
+  | { type: 'open'; file: File; formatId: string; problem: string | null; route?: NginxRoute; backend?: NginxBackendFilter; peakRange?: TableTimeRange; laravelException?: LaravelExceptionScope }
   | { type: 'page'; id: number; query: EditorQuery; offset: number; focusLine?: number }
   | { type: 'context'; id: number; first: number; count: number }
   | { type: 'trace'; id: number; line: number };

@@ -1,10 +1,9 @@
 import { laravelParser } from '../../logs/parsers/laravel.parser';
+import { LARAVEL_LEVELS, normalizeExceptionClass } from '../../logs/parsers/laravelException';
 import type { EditorAdapter } from './types';
 
-const levels = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL', 'ALERT', 'EMERGENCY'];
 const levelKind = (level: string) => ['CRITICAL', 'ALERT', 'EMERGENCY'].includes(level)
   ? 'level-crit' : level === 'WARNING' ? 'level-warn' : 'level-' + level.toLowerCase();
-export const normalizeExceptionClass = (value: string) => value.trim().replace(/^\\+/u, '').replace(/\\+/gu, '\\');
 const isExceptionClass = (value: string) => /^[A-Za-z_]\w*(?:\\[A-Za-z_]\w*)*$/u.test(value);
 
 export const laravelEditorAdapter: EditorAdapter = {
@@ -15,7 +14,7 @@ export const laravelEditorAdapter: EditorAdapter = {
   filters: [
     {
       id: 'level', label: 'Nivel', allLabel: 'Nivel: todos',
-      options: levels.map((value) => ({ value, label: value })),
+      options: LARAVEL_LEVELS.map((value) => ({ value, label: value })),
       matches: (entry, value) => entry.level === value,
     },
     {

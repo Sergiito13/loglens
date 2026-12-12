@@ -2,6 +2,8 @@ import { PAGE_SIZE } from './tableIndex';
 import { HttpAccessAggregator } from '../analysis/httpAccessSummary';
 import { HTTP_ACCESS_FORMAT } from '../parsers/httpAccess.parser';
 import { createLaravelRecordReader, LARAVEL_FORMAT } from '../parsers/laravel.parser';
+import { laravelExceptionIdentity } from '../parsers/laravelException';
+import { LaravelExceptionRanking } from '../analysis/laravelExceptionRanking';
 import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
@@ -187,13 +189,18 @@ export async function processLogFile(
   const laravel: LaravelProcessingSummary | undefined = isLaravel ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
-  const laravelReader = laravel && createLaravelRecordReader({
+  const exceptionRanking = isLaravel ? new LaravelExceptionRanking() : undefined;
+  const laravelReader = laravel && exceptionRanking && createLaravelRecordReader({
     maxTraceChars: LARAVEL_TRACE_PREVIEW_CHARS,
     onRecord({ entry, byte, nonEmptyLines }) {
       parsedLines += nonEmptyLines;
       laravel.events++;
       if (nonEmptyLines > 1) laravel.eventsWithTrace++;
-      if (entry.metadata.exceptionClass) laravel.eventsWithExceptionClass++;
+      const exception = laravelExceptionIdentity(entry);
+      if (exception) {
+        laravel.eventsWithExceptionClass++;
+        exceptionRanking.add(exception, entry.level);
+      }
       if (entry.metadata.traceTruncated) laravel.truncatedTraceEvents++;
       levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
       onValidLine?.(entry.lineNumber, byte);
@@ -312,7 +319,7 @@ export async function processLogFile(
     nginxRoutes: detection.format === 'nginx-error' ? routeAggregator.result() : undefined,
     nginxSeverity: severityAggregator.result(),
     ...(access ? { httpAccess: access.result() } : {}),
-    ...(laravel ? { laravel } : {}),
+    ...(laravel && exceptionRanking ? { laravel: { ...laravel, exceptionRanking: exceptionRanking.result() } } : {}),
     truncatedEntries: entries.length < (laravel?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,

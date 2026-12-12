@@ -3,6 +3,9 @@ import { isWithinErrorPeak, type TableTimeRange } from '../logs/processing/table
 import { matchesNginxRoute, type NginxRoute } from '../logs/analysis/nginxRoutes';
 import type { EditorAdapter, EditorFilterValues } from './adapters/types';
 import { compileEditorFilters } from './filters';
+import { laravelExceptionIdentity, laravelExceptionKey } from '../logs/parsers/laravelException';
+import { scanLines } from '../logs/processing/scanLines';
+import type { LaravelExceptionScope } from './types';
 
 export interface MatchQuery {
   problem: string | null;
@@ -10,6 +13,7 @@ export interface MatchQuery {
   backend?: NginxBackendFilter;
   backendEndpoint?: string;
   peakRange?: TableTimeRange;
+  laravelException?: LaravelExceptionScope;
   text: string;
   filters: EditorFilterValues;
 }
@@ -29,14 +33,20 @@ export async function scanMatches(
   const matches: number[] = [];
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
+  const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
   let pending = '';
   let number = 0;
   const visit = (raw: string) => {
     number++;
     if (needle && !adapter.searchParsedMessage && !raw.toLowerCase().includes(needle)) return;
-    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || activeFilters.length > 0 || (needle && adapter.searchParsedMessage)) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey || activeFilters.length > 0 || (needle && adapter.searchParsedMessage)) {
       const entry = adapter.parser.parseLine(raw, number);
       if (!entry || !activeFilters.every((matches) => matches(entry))) return;
+      if (exceptionKey) {
+        const identity = laravelExceptionIdentity(entry);
+        if (!identity || laravelExceptionKey(identity) !== exceptionKey) return;
+        if (query.laravelException?.level && entry.level !== query.laravelException.level) return;
+      }
       if (needle && adapter.searchParsedMessage && !entry.message.toLowerCase().includes(needle)) return;
       if (query.peakRange && !isWithinErrorPeak(entry, query.peakRange)) return;
       if (query.backend && !matchesNginxBackend(entry, query.backend)) return;
@@ -46,6 +56,10 @@ export async function scanMatches(
     }
     matches.push(number);
   };
+  if (exceptionKey) {
+    await scanLines(file, visit, { chunkSize: chunkBytes, progress });
+    return matches;
+  }
   const consume = (decoded: string, final = false) => {
     const text = pending + decoded;
     let start = 0;

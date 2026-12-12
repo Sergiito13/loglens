@@ -17,7 +17,7 @@ const PROGRESS_REVEAL_DELAY_MS = 300;
 type AppView =
   | { screen: 'upload' }
   | { screen: 'laravel-editor'; file: File }
-  | { screen: 'processing'; file: File }
+  | { screen: 'processing'; file: File; enableLaravel: boolean }
   | { screen: 'dashboard'; file: File; result: LogProcessingResult; session: TableSession };
 
 export default function App() {
@@ -70,12 +70,13 @@ export default function App() {
           <UploadScreen
             onAnalyze={(file) => {
               if (processing) return;
-              if (import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'laravel-editor') {
+              const preview = import.meta.env.DEV ? new URLSearchParams(location.search).get('preview') : null;
+              if (preview === 'laravel-editor') {
                 setView({ screen: 'laravel-editor', file });
                 return;
               }
               setShowProcessing(false);
-              setView({ screen: 'processing', file });
+              setView({ screen: 'processing', file, enableLaravel: preview === 'laravel-dashboard' });
             }}
           />
         </div>
@@ -87,6 +88,7 @@ export default function App() {
         <div style={{ display: showProcessing ? 'block' : 'none' }}>
           <ProcessingScreen
             file={processingFile}
+            enableLaravel={view.screen === 'processing' && view.enableLaravel}
             onBack={() => setView({ screen: 'upload' })}
             onComplete={(result, session) =>
               setView({ screen: 'dashboard', file: processingFile, result, session })
