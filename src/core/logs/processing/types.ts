@@ -1,3 +1,4 @@
+import type { CloudflareHttpSummary } from '../analysis/cloudflareHttpSummary';
 import type { DockerComposeSummary } from '../analysis/dockerComposeSummary';
 import type { HttpAccessSummary } from '../analysis/httpAccessSummary';
 import type { LaravelExceptionRanking } from '../analysis/laravelExceptionRanking';
@@ -110,6 +111,8 @@ export interface LogProcessingResult {
   nginxRoutes?: NginxRouteRanking;
   nginxSeverity?: NginxSeverityAnalysis;
   httpAccess?: HttpAccessSummary;
+  /** Full-file request counts, kept separate from origin access logs. */
+  cloudflareHttp?: CloudflareHttpSummary;
   /** Physical lines in the Compose export, not inferred application events. */
   dockerCompose?: DockerComposeSummary;
   /** Event totals for the whole Laravel file, not just the retained preview. */

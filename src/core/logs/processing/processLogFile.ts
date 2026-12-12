@@ -1,3 +1,5 @@
+import { CloudflareHttpAggregator } from '../analysis/cloudflareHttpSummary';
+import { CLOUDFLARE_HTTP_FORMAT } from '../parsers/cloudflareHttp.parser';
 import { DockerComposeAggregator } from '../analysis/dockerComposeSummary';
 import { DOCKER_COMPOSE_FORMAT } from '../parsers/dockerCompose.parser';
 import { PAGE_SIZE } from './tableIndex';
@@ -37,7 +39,7 @@ const MAX_CHUNK_BYTES = 1024 * 1024;
 const DEFAULT_STORED_ENTRIES = 10_000;
 
 const DEFAULT_STORED_ISSUES = 250;
-const COMPOSE_PREVIEW_CHARS = 4 * 1024;
+const LINE_PREVIEW_CHARS = 4 * 1024;
 const LARAVEL_TRACE_PREVIEW_CHARS = 32 * 1024;
 const LARAVEL_ISSUE_PREVIEW_CHARS = 4 * 1024;
 
@@ -189,8 +191,11 @@ export async function processLogFile(
 
   const compose = detection.format === DOCKER_COMPOSE_FORMAT ? new DockerComposeAggregator() : undefined;
 
+  const cloudflare = detection.format === CLOUDFLARE_HTTP_FORMAT ? new CloudflareHttpAggregator() : undefined;
+  const boundLinePreview = Boolean(compose || cloudflare);
+
   // These formats only need a bounded preview in the processing result.
-  const retainedEntriesLimit = access || isLaravel || compose ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+  const retainedEntriesLimit = access || isLaravel || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
   const laravel: LaravelProcessingSummary | undefined = isLaravel ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
@@ -243,6 +248,7 @@ export async function processLogFile(
       ==================================================== */
 
       compose?.add(entry);
+      cloudflare?.add(entry);
       if (access) access.add(entry);
       else levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
 
@@ -250,7 +256,7 @@ export async function processLogFile(
          TEMPORAL AGGREGATION
       ==================================================== */
 
-      if (!access && !compose) timeAggregator.add(entry);
+      if (!access && !compose && !cloudflare) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -267,13 +273,14 @@ export async function processLogFile(
       ==================================================== */
 
       if (entries.length < retainedEntriesLimit) {
-        entries.push(compose && entry.raw.length > COMPOSE_PREVIEW_CHARS ? {
+        entries.push(boundLinePreview && entry.raw.length > LINE_PREVIEW_CHARS ? {
           ...entry,
-          message: entry.message.slice(0, COMPOSE_PREVIEW_CHARS),
-          raw: entry.raw.slice(0, COMPOSE_PREVIEW_CHARS),
+          message: entry.message.slice(0, LINE_PREVIEW_CHARS),
+          raw: entry.raw.slice(0, LINE_PREVIEW_CHARS),
           metadata: {
-            ...entry.metadata,
-            container: String(entry.metadata.container).slice(0, COMPOSE_PREVIEW_CHARS),
+            ...Object.fromEntries(Object.entries(entry.metadata).map(([key, value]) => [
+              key, typeof value === 'string' ? value.slice(0, LINE_PREVIEW_CHARS) : value,
+            ])),
             previewTruncated: true,
           },
         } : entry);
@@ -285,7 +292,7 @@ export async function processLogFile(
         issues.push({
           lineNumber,
 
-          raw: compose ? raw.slice(0, COMPOSE_PREVIEW_CHARS) : raw,
+          raw: boundLinePreview ? raw.slice(0, LINE_PREVIEW_CHARS) : raw,
 
           reason: 'Unrecognized or invalid log entry',
         });
@@ -327,7 +334,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || compose ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || compose || cloudflare ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -335,6 +342,7 @@ export async function processLogFile(
     nginxSeverity: severityAggregator.result(),
     ...(access ? { httpAccess: access.result() } : {}),
     ...(compose ? { dockerCompose: compose.result() } : {}),
+    ...(cloudflare ? { cloudflareHttp: cloudflare.result() } : {}),
     ...(laravel && exceptionRanking ? { laravel: { ...laravel, exceptionRanking: exceptionRanking.result() } } : {}),
     truncatedEntries: entries.length < (laravel?.events ?? parsedLines),
 
