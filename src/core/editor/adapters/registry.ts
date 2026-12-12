@@ -1,3 +1,4 @@
+import { cloudflareHttpEditorAdapter } from './cloudflareHttp.adapter';
 import { dockerComposeEditorAdapter } from './dockerCompose.adapter';
 import { httpAccessEditorAdapter } from './httpAccess.adapter';
 import { nginxErrorEditorAdapter } from './nginxError.adapter';
@@ -9,6 +10,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [httpAccessEditorAdapter.format, httpAccessEditorAdapter],
   [laravelEditorAdapter.format, laravelEditorAdapter],
   [dockerComposeEditorAdapter.format, dockerComposeEditorAdapter],
+  [cloudflareHttpEditorAdapter.format, cloudflareHttpEditorAdapter],
 ]);
 
 /** Non-throwing lookup for the UI, which must be able to display worker errors. */
