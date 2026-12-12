@@ -1,3 +1,4 @@
+import { dockerComposeEditorAdapter } from './dockerCompose.adapter';
 import { httpAccessEditorAdapter } from './httpAccess.adapter';
 import { nginxErrorEditorAdapter } from './nginxError.adapter';
 import { laravelEditorAdapter } from './laravel.adapter';
@@ -7,6 +8,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [nginxErrorEditorAdapter.format, nginxErrorEditorAdapter],
   [httpAccessEditorAdapter.format, httpAccessEditorAdapter],
   [laravelEditorAdapter.format, laravelEditorAdapter],
+  [dockerComposeEditorAdapter.format, dockerComposeEditorAdapter],
 ]);
 
 /** Non-throwing lookup for the UI, which must be able to display worker errors. */

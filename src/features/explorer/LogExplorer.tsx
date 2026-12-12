@@ -7,6 +7,7 @@ import type { NginxRouteSummary } from '../../core/logs/analysis/nginxRoutes';
 import type { LaravelExceptionScope } from '../../core/editor/types';
 import { laravelExceptionLabel } from '../../core/logs/parsers/laravelException';
 import type { LaravelTrace } from '../../core/editor/laravelTrace';
+import { DOCKER_COMPOSE_FORMAT } from '../../core/logs/parsers/dockerCompose.parser';
 import { LARAVEL_FORMAT } from '../../core/logs/parsers/laravel.parser';
 import { findEditorAdapter } from '../../core/editor/adapters/registry';
 import { hasEditorFilters, updateEditorFilter } from '../../core/editor/filters';
@@ -26,7 +27,7 @@ import './LogExplorer.css';
 
 import { formatTableTimeRange, type TableTimeRange } from '../../core/logs/processing/tableTimeRange';
 
-interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; laravelException?: LaravelExceptionScope; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; totalRecords: number; onBack: () => void; backLabel?: string }
+interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; laravelException?: LaravelExceptionScope; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; containerSuggestions?: readonly string[]; totalRecords: number; onBack: () => void; backLabel?: string }
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', filters: {} };
 const allLinesQuery: EditorQuery = { mode: 'all', text: '', filters: {} };
@@ -54,7 +55,7 @@ function InspectorIcon({ open }: { open: boolean }) {
   </svg>;
 }
 
-export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, filterOptions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
+export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, filterOptions, containerSuggestions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
   const related = Boolean(problem || route || backend || peakRange || laravelException);
   const openingQuery = related && initialLine === undefined ? initialQuery : allLinesQuery;
   const dialog = useRef<HTMLDialogElement>(null);
@@ -66,6 +67,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   const traceId = useRef(0);
   const [traceResult, setTraceResult] = useState<{ file: File; line: number; trace: LaravelTrace | null; error?: string } | null>(null);
   const [exceptionText, setExceptionText] = useState('');
+  const [containerText, setContainerText] = useState('');
   const [savedLaravel, setSavedLaravel] = useState<{ query: EditorQuery; line?: number } | null>(null);
   const pendingGap = useRef<string | null>(null);
   const windowPages = useRef<EditorPage[]>([]);
@@ -94,6 +96,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   const [gaps, setGaps] = useState<Record<string, ExplorerLine[]>>({});
   const adapter = findEditorAdapter(formatId);
   const isLaravel = formatId === LARAVEL_FORMAT;
+  const isCompose = formatId === DOCKER_COMPOSE_FORMAT;
   const isLaravelFiltered = isLaravel && !laravelException && (!!query.text || hasEditorFilters(query.filters));
   const traceLine = isLaravel && inspector && selected && !selected.truncated && adapter?.parser.parseLine(selected.text, selected.number)
     ? selected.number : undefined;
@@ -270,6 +273,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     if (total === null || !Number.isSafeInteger(line) || line < 1 || line > total) { setNotice('Introduce un número de línea válido.'); return; }
     if (isLaravelFiltered) setSavedLaravel({ query, line: selected?.number });
     if (isLaravel) setExceptionText('');
+    if (isCompose) setContainerText('');
     setSearch(''); navigate({ mode: 'all', text: '', filters: {} }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
   };
   const navigateGlobal = (requested: number) => {
@@ -414,7 +418,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
             </button>
           </div>
           <div className="ll-editor__toolbar">
-            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
+            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={isCompose ? 'Buscar en la línea original.' : isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
             {adapter?.filters.filter((filter) => !filter.acceptsText).map((filter) => (
               <select
                 key={filter.id}
@@ -440,11 +444,29 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               disabled={disabled} onChange={(event) => setExceptionText(event.target.value)} />
               <button type="submit" disabled={disabled}>Aplicar</button>
             </form>}
-            {(query.text || hasEditorFilters(query.filters)) && <button type="button" disabled={disabled} onClick={() => { setSearch(''); setExceptionText(''); setSavedLaravel(null); navigate({ ...query, text: '', filters: {} }); }}>Limpiar</button>}
+            {isCompose && <form className="ll-editor__search" onSubmit={(event) => {
+              event.preventDefault();
+              const value = containerText.trim();
+              const definition = adapter?.filters.find((filter) => filter.id === 'container');
+              if (value && !definition?.acceptsText?.(value)) {
+                setNotice('Introduce el nombre exacto de un contenedor, por ejemplo web-1.');
+                return;
+              }
+              setContainerText(value);
+              navigate({ ...query, filters: updateEditorFilter(query.filters, 'container', value) });
+            }}><input type="text" list="ll-editor-compose-containers" autoComplete="off"
+              aria-label="Nombre exacto del contenedor" placeholder="Contenedor exacto" value={containerText}
+              disabled={disabled} onChange={(event) => setContainerText(event.target.value)} />
+              <datalist id="ll-editor-compose-containers">
+                {containerSuggestions?.map((name) => <option key={name} value={name} />)}
+              </datalist>
+              <button type="submit" disabled={disabled}>Filtrar</button>
+            </form>}
+            {(query.text || hasEditorFilters(query.filters)) && <button type="button" disabled={disabled} onClick={() => { setSearch(''); setExceptionText(''); setContainerText(''); setSavedLaravel(null); navigate({ ...query, text: '', filters: {} }); }}>Limpiar</button>}
             <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
             <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportWindow}>Exportar tramo</button>
           </div>
-          <div className="ll-editor__scope"><span>{activeEndpoint ? 'Filtrado por backend' : query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Cargando registros…' : `${nf.format(page.totalItems)} ${label}`}</span></div>
+          <div className="ll-editor__scope"><span>{activeEndpoint ? 'Filtrado por backend' : isCompose && query.filters.container ? ('Contenedor: ' + query.filters.container) : query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Cargando registros…' : `${nf.format(page.totalItems)} ${label}`}</span></div>
           {activeEndpoint && <div className="ll-editor__backend-scope">
             <span>Backend: <strong>{activeEndpoint}</strong></span>
             <button type="button" disabled={disabled} aria-label="Quitar filtro de backend" title="Quitar filtro de backend" onClick={clearBackend}>×</button>
