@@ -1,3 +1,5 @@
+import { DockerComposeAggregator } from '../analysis/dockerComposeSummary';
+import { DOCKER_COMPOSE_FORMAT } from '../parsers/dockerCompose.parser';
 import { PAGE_SIZE } from './tableIndex';
 import { HttpAccessAggregator } from '../analysis/httpAccessSummary';
 import { HTTP_ACCESS_FORMAT } from '../parsers/httpAccess.parser';
@@ -35,6 +37,7 @@ const MAX_CHUNK_BYTES = 1024 * 1024;
 const DEFAULT_STORED_ENTRIES = 10_000;
 
 const DEFAULT_STORED_ISSUES = 250;
+const COMPOSE_PREVIEW_CHARS = 4 * 1024;
 const LARAVEL_TRACE_PREVIEW_CHARS = 32 * 1024;
 const LARAVEL_ISSUE_PREVIEW_CHARS = 4 * 1024;
 
@@ -184,8 +187,10 @@ export async function processLogFile(
 
   const access = detection.format === HTTP_ACCESS_FORMAT ? new HttpAccessAggregator() : undefined;
 
-  // Access uses the streaming page index; there is no consumer of a larger preview.
-  const retainedEntriesLimit = access || isLaravel ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+  const compose = detection.format === DOCKER_COMPOSE_FORMAT ? new DockerComposeAggregator() : undefined;
+
+  // These formats only need a bounded preview in the processing result.
+  const retainedEntriesLimit = access || isLaravel || compose ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
   const laravel: LaravelProcessingSummary | undefined = isLaravel ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
@@ -237,6 +242,7 @@ export async function processLogFile(
          SEVERITY COUNTERS
       ==================================================== */
 
+      compose?.add(entry);
       if (access) access.add(entry);
       else levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
 
@@ -244,7 +250,7 @@ export async function processLogFile(
          TEMPORAL AGGREGATION
       ==================================================== */
 
-      if (!access) timeAggregator.add(entry);
+      if (!access && !compose) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -261,7 +267,16 @@ export async function processLogFile(
       ==================================================== */
 
       if (entries.length < retainedEntriesLimit) {
-        entries.push(entry);
+        entries.push(compose && entry.raw.length > COMPOSE_PREVIEW_CHARS ? {
+          ...entry,
+          message: entry.message.slice(0, COMPOSE_PREVIEW_CHARS),
+          raw: entry.raw.slice(0, COMPOSE_PREVIEW_CHARS),
+          metadata: {
+            ...entry.metadata,
+            container: String(entry.metadata.container).slice(0, COMPOSE_PREVIEW_CHARS),
+            previewTruncated: true,
+          },
+        } : entry);
       }
     } else {
       invalidLines++;
@@ -270,7 +285,7 @@ export async function processLogFile(
         issues.push({
           lineNumber,
 
-          raw,
+          raw: compose ? raw.slice(0, COMPOSE_PREVIEW_CHARS) : raw,
 
           reason: 'Unrecognized or invalid log entry',
         });
@@ -312,13 +327,14 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || compose ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
     nginxRoutes: detection.format === 'nginx-error' ? routeAggregator.result() : undefined,
     nginxSeverity: severityAggregator.result(),
     ...(access ? { httpAccess: access.result() } : {}),
+    ...(compose ? { dockerCompose: compose.result() } : {}),
     ...(laravel && exceptionRanking ? { laravel: { ...laravel, exceptionRanking: exceptionRanking.result() } } : {}),
     truncatedEntries: entries.length < (laravel?.events ?? parsedLines),
 
