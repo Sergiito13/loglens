@@ -1,3 +1,5 @@
+import { CloudflareEditorEntry } from './CloudflareEditorEntry';
+import { CLOUDFLARE_HTTP_FORMAT } from '../../core/logs/parsers/cloudflareHttp.parser';
 import { DockerComposeDashboard } from './formats/docker-compose/DockerComposeDashboard';
 import { HttpAccessDashboard } from './formats/http-access/HttpAccessDashboard';
 import { LaravelDashboard } from './formats/laravel/LaravelDashboard';
@@ -13,6 +15,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case CLOUDFLARE_HTTP_FORMAT:
+      if (props.result.cloudflareHttp) return <CloudflareEditorEntry file={props.file} summary={props.result.cloudflareHttp} onNewFile={props.onNewFile} />;
+      break;
     case 'docker-compose':
       if (props.result.dockerCompose) return <DockerComposeDashboard {...props} summary={props.result.dockerCompose} />;
       break;
