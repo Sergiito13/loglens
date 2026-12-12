@@ -1,7 +1,7 @@
 import { PAGE_SIZE } from './tableIndex';
 import { HttpAccessAggregator } from '../analysis/httpAccessSummary';
 import { HTTP_ACCESS_FORMAT } from '../parsers/httpAccess.parser';
-import { LARAVEL_FORMAT } from '../parsers/laravel.parser';
+import { createLaravelRecordReader, LARAVEL_FORMAT } from '../parsers/laravel.parser';
 import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
@@ -13,6 +13,7 @@ import { NginxProblemAggregator } from '../analysis/nginxProblemPatterns';
 import type { LogEntry, LogParseIssue } from '../parsers/types';
 
 import type {
+  LaravelProcessingSummary,
   LogProcessingProgress,
   LogProcessingResult,
   ProcessLogFileOptions,
@@ -32,6 +33,8 @@ const MAX_CHUNK_BYTES = 1024 * 1024;
 const DEFAULT_STORED_ENTRIES = 10_000;
 
 const DEFAULT_STORED_ISSUES = 250;
+const LARAVEL_TRACE_PREVIEW_CHARS = 32 * 1024;
+const LARAVEL_ISSUE_PREVIEW_CHARS = 4 * 1024;
 
 /* ==========================================================
    OPTION VALIDATION
@@ -158,8 +161,8 @@ export async function processLogFile(
 
   checkAborted(options.signal);
 
-  // Laravel's core parser is available for tests; file processing still uses one line per event.
-  if (detection.format === 'unknown' || detection.format === LARAVEL_FORMAT) {
+  const isLaravel = detection.format === LARAVEL_FORMAT;
+  if (detection.format === 'unknown' || (isLaravel && options.enableLaravel !== true)) {
     throw new Error('LogLens no reconoce el formato de este archivo.');
   }
 
@@ -180,9 +183,36 @@ export async function processLogFile(
   const access = detection.format === HTTP_ACCESS_FORMAT ? new HttpAccessAggregator() : undefined;
 
   // Access uses the streaming page index; there is no consumer of a larger preview.
-  const retainedEntriesLimit = access ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+  const retainedEntriesLimit = access || isLaravel ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+  const laravel: LaravelProcessingSummary | undefined = isLaravel ? {
+    events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
+  } : undefined;
+  const laravelReader = laravel && createLaravelRecordReader({
+    maxTraceChars: LARAVEL_TRACE_PREVIEW_CHARS,
+    onRecord({ entry, byte, nonEmptyLines }) {
+      parsedLines += nonEmptyLines;
+      laravel.events++;
+      if (nonEmptyLines > 1) laravel.eventsWithTrace++;
+      if (entry.metadata.exceptionClass) laravel.eventsWithExceptionClass++;
+      if (entry.metadata.traceTruncated) laravel.truncatedTraceEvents++;
+      levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
+      onValidLine?.(entry.lineNumber, byte);
+      if (entries.length < retainedEntriesLimit) entries.push(entry);
+    },
+    onIssue(issue) {
+      invalidLines++;
+      if (issues.length < maxIssues) {
+        issues.push({ ...issue, raw: issue.raw.slice(0, LARAVEL_ISSUE_PREVIEW_CHARS) });
+      }
+    },
+  });
 
   const handleLine = (raw: string, lineNumber: number, byte: number): void => {
+    if (laravelReader) {
+      if (raw.trim()) totalNonEmptyLines++;
+      laravelReader.push(raw, lineNumber, byte);
+      return;
+    }
 
     if (!raw.trim()) {
       return;
@@ -251,6 +281,7 @@ export async function processLogFile(
     progress(end) { bytesRead = end; report('parsing'); },
   });
   checkAborted(options.signal);
+  laravelReader?.finish();
   report('completed');
 
   /* ========================================================
@@ -274,14 +305,15 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
     nginxRoutes: detection.format === 'nginx-error' ? routeAggregator.result() : undefined,
     nginxSeverity: severityAggregator.result(),
     ...(access ? { httpAccess: access.result() } : {}),
-    truncatedEntries: entries.length < parsedLines,
+    ...(laravel ? { laravel } : {}),
+    truncatedEntries: entries.length < (laravel?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
   };
