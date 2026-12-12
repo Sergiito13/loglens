@@ -38,8 +38,6 @@ export interface ProcessLogFileOptions {
   maxStoredEntries?: number;
   maxStoredIssues?: number;
 
-  /** Internal rollout flag: standard uploads do not enable Laravel yet. */
-  enableLaravel?: boolean;
 }
 
 /* ==========================================================

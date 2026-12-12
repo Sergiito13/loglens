@@ -16,7 +16,7 @@ import type {
  */
 export type WorkerProcessingOptions = Pick<
   ProcessLogFileOptions,
-  'chunkSizeBytes' | 'maxStoredEntries' | 'maxStoredIssues' | 'enableLaravel'
+  'chunkSizeBytes' | 'maxStoredEntries' | 'maxStoredIssues'
 >;
 
 /* ==========================================================

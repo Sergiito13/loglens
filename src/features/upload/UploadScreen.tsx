@@ -287,7 +287,7 @@ export function UploadScreen({ onAnalyze }: UploadScreenProps) {
                 <FolderIcon />
                 <span>Seleccionar archivo</span>
               </button>
-              <p className="ll-upload-formats">Archivos .log y .txt · Nginx Error o HTTP Access (Common / Combined)</p>
+              <p className="ll-upload-formats">Archivos .log y .txt · Nginx Error, HTTP Access (Common / Combined) o Laravel / Monolog</p>
               <p className="ll-upload-privacy">Tu archivo permanece en el navegador</p>
               {isDragging && (
                 <div className="ll-dropzone-message" aria-hidden="true">

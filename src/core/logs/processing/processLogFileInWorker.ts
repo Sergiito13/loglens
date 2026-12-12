@@ -215,7 +215,6 @@ export function processLogFileInWorker(
         maxStoredEntries: options.maxStoredEntries,
 
         maxStoredIssues: options.maxStoredIssues,
-        ...(options.enableLaravel === true ? { enableLaravel: true } : {}),
       },
     };
 
