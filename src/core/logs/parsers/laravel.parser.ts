@@ -75,52 +75,111 @@ export function countLaravelSampleMatches(lines: readonly string[]): number {
   return hasIdentity ? matches : 0;
 }
 
-export function parseLaravelText(content: string): LogParseResult {
-  const entries: LogEntry[] = [];
-  const issues: LogParseResult['issues'] = [];
-  let totalNonEmptyLines = 0;
-  let pending: LogEntry | undefined;
-  let trace: string[] = [];
+type LaravelRecord = {
+  entry: LogEntry;
+  byte: number;
+  nonEmptyLines: number;
+};
+
+type LaravelReaderOptions = {
+  onRecord(record: LaravelRecord): void;
+  onIssue(issue: LogParseResult['issues'][number]): void;
+  maxTraceChars?: number;
+};
+
+/** One pending record; a bounded trace preview never affects event or line counts. */
+export function createLaravelRecordReader({
+  onRecord, onIssue, maxTraceChars = Infinity,
+}: LaravelReaderOptions) {
+  let pending: LaravelRecord | undefined;
   let endLine = 0;
-  let blankLines: string[] = [];
+  let hasTrace = false;
+  let traceTruncated = false;
+  let trace: string[] = [];
+  let traceChars = 0;
+  let gap: string[] = [];
+  let gapChars = 0;
+  let gapTruncated = false;
+
+  function append(raw: string) {
+    if (traceTruncated || traceChars + raw.length + 1 > maxTraceChars) {
+      traceTruncated = true;
+      return;
+    }
+    trace.push(raw);
+    traceChars += raw.length + 1;
+  }
 
   function flush() {
     if (!pending) return;
-    if (trace.length > 0) pending.metadata.trace = trace.join('\n');
-    pending.metadata.endLineNumber = endLine;
-    entries.push(pending);
+    if (trace.length > 0) pending.entry.metadata.trace = trace.join('\n');
+    if (traceTruncated) pending.entry.metadata.traceTruncated = true;
+    pending.entry.metadata.endLineNumber = endLine;
+    onRecord(pending);
     pending = undefined;
     trace = [];
-    blankLines = [];
+    gap = [];
+    traceChars = gapChars = 0;
+    hasTrace = traceTruncated = gapTruncated = false;
   }
 
-  const lines = content.replace(/^\uFEFF/u, '').split(/\r\n|\n|\r/u);
-  for (const [index, raw] of lines.entries()) {
-    const lineNumber = index + 1;
+  function push(raw: string, lineNumber: number, byte = 0) {
     if (!raw.trim()) {
-      if (pending) blankLines.push(raw);
-      continue;
+      if (pending && !traceTruncated && !gapTruncated) {
+        const chars = raw.length + 1;
+        if (traceChars + gapChars + chars <= maxTraceChars) {
+          gap.push(raw);
+          gapChars += chars;
+        } else {
+          gapTruncated = true;
+        }
+      }
+      return;
     }
-    totalNonEmptyLines++;
+
     const header = parseLaravelLine(raw, lineNumber);
     if (header) {
       flush();
-      pending = header;
+      pending = { entry: header, byte, nonEmptyLines: 1 };
       endLine = lineNumber;
-    } else if (pending && isTraceLine(raw, trace.length > 0)) {
-      // A blank line belongs to the event only if followed by a recognized continuation.
-      for (const blank of blankLines) trace.push(blank);
-      blankLines = [];
-      trace.push(raw);
+    } else if (pending && isTraceLine(raw, hasTrace)) {
+      // Only include a blank gap if a recognized continuation follows it.
+      for (const blank of gap) append(blank);
+      traceTruncated ||= gapTruncated;
+      gap = [];
+      gapChars = 0;
+      gapTruncated = false;
+      append(raw);
+      hasTrace = true;
+      pending.nonEmptyLines++;
       endLine = lineNumber;
       if (traceEnd.test(raw.trim())) flush();
     } else {
       flush();
-      issues.push({ lineNumber, raw, reason: 'Unrecognized or invalid log entry' });
+      onIssue({ lineNumber, raw, reason: 'Unrecognized or invalid log entry' });
     }
   }
-  flush();
 
+  return { push, finish: flush };
+}
+
+export function parseLaravelText(content: string): LogParseResult {
+  const entries: LogEntry[] = [];
+  const issues: LogParseResult['issues'] = [];
+  let totalNonEmptyLines = 0;
+  const reader = createLaravelRecordReader({
+    onRecord({ entry, nonEmptyLines }) {
+      entries.push(entry);
+      totalNonEmptyLines += nonEmptyLines;
+    },
+    onIssue(issue) {
+      issues.push(issue);
+      totalNonEmptyLines++;
+    },
+  });
+  const lines = content.replace(/^\uFEFF/u, '').split(/\r\n|\n|\r/u);
+  for (const [index, raw] of lines.entries()) reader.push(raw, index + 1);
+  reader.finish();
   return { format: LARAVEL_FORMAT, entries, issues, totalNonEmptyLines };
 }
 

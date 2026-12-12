@@ -36,6 +36,9 @@ export interface ProcessLogFileOptions {
 
   maxStoredEntries?: number;
   maxStoredIssues?: number;
+
+  /** Internal rollout flag: standard uploads do not enable Laravel yet. */
+  enableLaravel?: boolean;
 }
 
 /* ==========================================================
@@ -78,6 +81,13 @@ export interface LogTimeData {
    PROCESSING RESULT
 ========================================================== */
 
+export interface LaravelProcessingSummary {
+  events: number;
+  eventsWithTrace: number;
+  eventsWithExceptionClass: number;
+  truncatedTraceEvents: number;
+}
+
 export interface LogProcessingResult {
   detection: LogDetectionResult;
 
@@ -100,6 +110,8 @@ export interface LogProcessingResult {
   nginxRoutes?: NginxRouteRanking;
   nginxSeverity?: NginxSeverityAnalysis;
   httpAccess?: HttpAccessSummary;
+  /** Event totals for the whole Laravel file, not just the retained preview. */
+  laravel?: LaravelProcessingSummary;
 
   truncatedEntries: boolean;
   truncatedIssues: boolean;

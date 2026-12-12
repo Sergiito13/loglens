@@ -71,7 +71,7 @@ describe('Laravel log detection', () => {
     expect(detectLogFormat([prod, line, prod].join('\n')).format).toBe('unknown');
   });
 
-  it('does not activate line-based production processing before phase two', async () => {
+  it('only enables internal processing with an explicit Laravel opt-in', async () => {
     await expect(processLogFile(new Blob([prod]))).rejects.toThrow('LogLens no reconoce el formato');
   });
 });

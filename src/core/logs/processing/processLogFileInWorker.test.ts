@@ -159,6 +159,7 @@ describe('processLogFileInWorker', () => {
       chunkSizeBytes: 1024,
       maxStoredEntries: 500,
       maxStoredIssues: 25,
+      enableLaravel: true,
     });
 
     const worker = MockWorker.instances[0];
@@ -167,6 +168,7 @@ describe('processLogFileInWorker', () => {
       chunkSizeBytes: 1024,
       maxStoredEntries: 500,
       maxStoredIssues: 25,
+      enableLaravel: true,
     });
 
     worker.emit({
