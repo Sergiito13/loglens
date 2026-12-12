@@ -164,7 +164,7 @@ export async function processLogFile(
   checkAborted(options.signal);
 
   const isLaravel = detection.format === LARAVEL_FORMAT;
-  if (detection.format === 'unknown' || (isLaravel && options.enableLaravel !== true)) {
+  if (detection.format === 'unknown') {
     throw new Error('LogLens no reconoce el formato de este archivo.');
   }
 

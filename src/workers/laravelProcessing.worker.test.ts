@@ -5,11 +5,11 @@ const info = '[2026-12-11 08:15:32] production.INFO: Healthy';
 const exception = '[2026-12-11 08:15:33] production.ERROR: Failed {"exception":"[object] (Illuminate\\Database\\QueryException(code: HY000): Database unavailable at /srv/shop/app/Service.php:22)';
 const frame = '#0 /srv/shop/app/Service.php(22): run()';
 
-it('counts Laravel events beyond line 10,000 in the same worker without retaining the file', async () => {
+it('recognizes Laravel without a flag and counts events beyond line 10,000', async () => {
   const request: WorkerRequest = {
     type: 'start',
     file: new Blob([Array<string>(12_000).fill(info).join('\n'), '\nnoise\n', exception, '\n[stacktrace]\n', frame]),
-    options: { enableLaravel: true, chunkSizeBytes: 2048 },
+    options: { chunkSizeBytes: 2048 },
   };
   vi.resetModules();
   try {

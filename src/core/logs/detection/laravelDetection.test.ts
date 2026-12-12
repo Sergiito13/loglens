@@ -71,7 +71,11 @@ describe('Laravel log detection', () => {
     expect(detectLogFormat([prod, line, prod].join('\n')).format).toBe('unknown');
   });
 
-  it('only enables internal processing with an explicit Laravel opt-in', async () => {
-    await expect(processLogFile(new Blob([prod]))).rejects.toThrow('LogLens no reconoce el formato');
+  it.each([
+    '{"message":"Failed"}',
+    prod.replace('production.', 'orders.worker.'),
+    [prod, nginx, prod].join('\n'),
+  ])('does not process unsupported or mixed logs as Laravel', async (content) => {
+    await expect(processLogFile(new File([content], 'laravel.log'))).rejects.toThrow('LogLens no reconoce el formato');
   });
 });

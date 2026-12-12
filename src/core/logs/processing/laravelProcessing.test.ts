@@ -6,6 +6,11 @@ const error = '[2026-12-11 08:15:33] production.ERROR: No se pudo guardar';
 const frame = '#0 /srv/shop/app/Service.php(22): conexión()';
 
 describe('Laravel streaming processing', () => {
+  it('accepts a standard single-entry Laravel file without options', async () => {
+    const result = await processLogFile(new Blob([info]));
+    expect(result).toMatchObject({ format: 'laravel', levelCounts: { INFO: 1 }, laravel: { events: 1 } });
+  });
+
   it.each([1, 23, 4096])('preserves event boundaries and UTF-8 byte offsets with %s-byte chunks', async (chunkSizeBytes) => {
     const prefix = '\uFEFF' + info + '\r\n';
     const failure = [error, '[stacktrace]', frame, '', '#1 {main}', '"}'].join('\r\n');
@@ -13,7 +18,7 @@ describe('Laravel streaming processing', () => {
     const progress = vi.fn();
     const file = new Blob([prefix, failure, '\r\nunrecognized\r\n', info]);
     const result = await processLogFile(file, {
-      enableLaravel: true, chunkSizeBytes, onProgress: progress,
+      chunkSizeBytes, onProgress: progress,
     }, onValidLine);
 
     expect(result).toMatchObject({
@@ -37,7 +42,7 @@ describe('Laravel streaming processing', () => {
   it('limits a long preview without dropping frames from the counts or the original range', async () => {
     const many = Array.from({ length: 1_200 }, () => frame);
     const input = [error, '[stacktrace]', ...many, '"}', info].join('\n');
-    const result = await processLogFile(new Blob([input]), { enableLaravel: true, chunkSizeBytes: 127 });
+    const result = await processLogFile(new Blob([input]), { chunkSizeBytes: 127 });
     expect(result).toMatchObject({
       parsedLines: 1_204, totalNonEmptyLines: 1_204, invalidLines: 0, truncatedEntries: false,
       laravel: { events: 2, eventsWithTrace: 1, truncatedTraceEvents: 1 },
@@ -49,7 +54,7 @@ describe('Laravel streaming processing', () => {
 
   it('flushes the final open trace at EOF even when entries and issues are not retained', async () => {
     const result = await processLogFile(new Blob([info, '\nmalformed\n', error, '\r[stacktrace]\r', frame]), {
-      enableLaravel: true, maxStoredEntries: 0, maxStoredIssues: 0, chunkSizeBytes: 5,
+      maxStoredEntries: 0, maxStoredIssues: 0, chunkSizeBytes: 5,
     });
     expect(result).toMatchObject({
       parsedLines: 4, invalidLines: 1, totalNonEmptyLines: 5, truncatedEntries: true,

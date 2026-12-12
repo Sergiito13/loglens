@@ -17,7 +17,7 @@ type Props = DashboardProps & { summary: NonNullable<LogProcessingResult['larave
 export function LaravelDashboard({ file, result, summary, onNewFile }: Props) {
   const [level, setLevel] = useState('');
   const [search, setSearch] = useState('');
-  const [selected, setSelected] = useState<LaravelExceptionScope | null>(null);
+  const [selected, setSelected] = useState<LaravelExceptionScope | 'all' | null>(null);
   const { groups, omittedEvents } = summary.exceptionRanking;
   const needle = search.trim().toLowerCase();
   const ranking = groups.flatMap((group) => {
@@ -38,6 +38,9 @@ export function LaravelDashboard({ file, result, summary, onNewFile }: Props) {
         <div className="ll-dash-file">
           <strong>{file.name}</strong>
           <span>{formatFileSize(file.size)}</span>
+          <button type="button" className="ll-dash-new" onClick={() => setSelected('all')}>
+            Abrir en el editor
+          </button>
         </div>
       </section>
       <section className="ll-dash-panel" aria-labelledby="laravel-levels">
@@ -95,7 +98,7 @@ export function LaravelDashboard({ file, result, summary, onNewFile }: Props) {
       </section>
       {selected && (
         <LogExplorer file={file} formatId={LARAVEL_FORMAT} format={LARAVEL_NAME} problem={null}
-          totalRecords={summary.events} laravelException={selected} onBack={() => setSelected(null)} />
+          totalRecords={summary.events} laravelException={selected === 'all' ? undefined : selected} onBack={() => setSelected(null)} />
       )}
     </DashboardLayout>
   );
