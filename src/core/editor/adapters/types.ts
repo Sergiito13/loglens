@@ -42,6 +42,8 @@ export interface EditorFilterDefinition {
   readonly label: string;
   readonly allLabel: string;
   readonly options: readonly { readonly value: string; readonly label: string }[];
+  /** Validate additional options populated by the analyzed file. */
+  readonly acceptsOption?: (value: string) => boolean;
   /** Text filters accept validated user input instead of a fixed list. */
   readonly acceptsText?: (value: string) => boolean;
   /** Evaluate an allowed option against an entry parsed by this adapter. */

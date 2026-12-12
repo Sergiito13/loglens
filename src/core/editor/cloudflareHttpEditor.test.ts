@@ -35,7 +35,7 @@ describe('Cloudflare editor', () => {
     expect(await scanMatches(file, query, adapter)).toEqual([1, 4, 5]);
     expect(await scanMatches(file, { ...query, filters: { ...query.filters, originStatus: 'missing' } }, adapter)).toEqual([2]);
     expect(await scanMatches(file, { ...query, filters: { ...query.filters, cacheStatus: 'missing' } }, adapter)).toEqual([4]);
-    expect(await scanMatches(file, { ...query, text: 'currency=EUR', filters: { ...query.filters, cacheStatus: 'dynamic' } }, adapter)).toEqual([1]);
+    expect(await scanMatches(file, { ...query, text: 'currency=EUR', filters: { ...query.filters, cacheStatus: 'reported:dynamic' } }, adapter)).toEqual([1]);
     expect(await scanMatches(file, { ...query, filters: { originStatus: '5xx' } }, adapter)).toEqual([3]);
   });
 

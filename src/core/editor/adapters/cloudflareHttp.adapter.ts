@@ -5,8 +5,10 @@ import type { EditorAdapter, EditorFilterDefinition } from './types';
 const families = ['1xx', '2xx', '3xx', '4xx', '5xx'];
 const codes = Array.from({ length: 500 }, (_, i) => String(i + 100));
 const statusOptions = [...families, ...codes].map((value) => ({ value, label: value }));
-const cacheStatuses = ['unknown', 'miss', 'expired', 'updating', 'stale', 'hit', 'ignored',
-  'bypass', 'revalidated', 'dynamic', 'stream_hit', 'deferred'];
+const cachePrefix = 'reported:';
+export function cloudflareCacheOptionValue(status: string): string {
+  return cachePrefix + status;
+}
 const missing = { value: 'missing', label: 'Sin dato' };
 const zero = { value: '0', label: '0 (sin respuesta HTTP)' };
 
@@ -18,12 +20,16 @@ const filters: readonly EditorFilterDefinition[] = [
   { id: 'edgeStatus', label: 'HTTP de Cloudflare', allLabel: 'Edge: todos', options: statusOptions,
     matches: ({ metadata }, value) => statusMatches(metadata.edgeStatus, value) },
   { id: 'originStatus', label: 'HTTP del origen', allLabel: 'Origen: todos',
-    options: [missing, zero, ...statusOptions],
+    options: [missing, zero, { value: 'other-http', label: 'HTTP 1xx–4xx' }, ...statusOptions],
     matches: ({ metadata }, value) => value === missing.value ? metadata.originStatus === undefined :
-      value === zero.value ? metadata.originStatus === 0 : statusMatches(metadata.originStatus, value) },
+      value === zero.value ? metadata.originStatus === 0 : value === 'other-http' ?
+        typeof metadata.originStatus === 'number' && metadata.originStatus >= 100 && metadata.originStatus < 500 :
+        statusMatches(metadata.originStatus, value) },
   { id: 'cacheStatus', label: 'Estado de caché', allLabel: 'Caché: todos',
-    options: [missing, ...cacheStatuses.map((value) => ({ value, label: value }))],
-    matches: ({ metadata }, value) => value === missing.value ? metadata.cacheStatus === undefined : metadata.cacheStatus === value },
+    options: [missing],
+    acceptsOption: (value) => value.startsWith(cachePrefix) && value.length > cachePrefix.length && value.length <= cachePrefix.length + 64,
+    matches: ({ metadata }, value) => value === missing.value ? metadata.cacheStatus === undefined :
+      typeof metadata.cacheStatus === 'string' && cloudflareCacheOptionValue(metadata.cacheStatus) === value },
   { id: 'rayId', label: 'Ray ID', allLabel: 'Todos los Ray ID', options: [],
     acceptsText: (value) => /^[a-fA-F0-9]{16}$/u.test(value),
     matches: ({ metadata }, value) => typeof metadata.rayId === 'string' && metadata.rayId.toLowerCase() === value.toLowerCase() },
