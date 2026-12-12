@@ -42,6 +42,8 @@ export interface EditorFilterDefinition {
   readonly label: string;
   readonly allLabel: string;
   readonly options: readonly { readonly value: string; readonly label: string }[];
+  /** Text filters accept validated user input instead of a fixed list. */
+  readonly acceptsText?: (value: string) => boolean;
   /** Evaluate an allowed option against an entry parsed by this adapter. */
   matches(entry: LogEntry, value: string): boolean;
 }
@@ -53,6 +55,7 @@ export interface EditorAdapter {
   readonly syntax: readonly EditorSyntaxRule[];
   readonly problems: readonly EditorProblemPattern[];
   readonly filters: readonly EditorFilterDefinition[];
+  readonly searchParsedMessage?: boolean;
   /** Return the same primary problem identifier as the format's analysis engine. */
   classifyProblem(entry: LogEntry): string | null;
   inspect(entry: LogEntry): EditorInspection;

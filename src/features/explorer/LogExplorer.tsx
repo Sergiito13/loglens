@@ -4,6 +4,8 @@ import { AmbientBackground } from '../../components/ui/AmbientBackground';
 import type { EditorRequest, EditorResponse, EditorPage, EditorQuery, ExplorerLine, EditorProblemSummary } from '../../core/editor/types';
 import type { NginxBackendFilter } from '../../core/logs/analysis/nginxBackends';
 import type { NginxRouteSummary } from '../../core/logs/analysis/nginxRoutes';
+import type { LaravelTrace } from '../../core/editor/laravelTrace';
+import { LARAVEL_FORMAT } from '../../core/logs/parsers/laravel.parser';
 import { findEditorAdapter } from '../../core/editor/adapters/registry';
 import { hasEditorFilters, updateEditorFilter } from '../../core/editor/filters';
 import { formatFileSize } from '../../core/utils/formatFileSize';
@@ -22,7 +24,7 @@ import './LogExplorer.css';
 
 import { formatTableTimeRange, type TableTimeRange } from '../../core/logs/processing/tableTimeRange';
 
-interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; totalRecords: number; onBack: () => void }
+interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; totalRecords: number; onBack: () => void; backLabel?: string }
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', filters: {} };
 const allLinesQuery: EditorQuery = { mode: 'all', text: '', filters: {} };
@@ -50,7 +52,7 @@ function InspectorIcon({ open }: { open: boolean }) {
   </svg>;
 }
 
-export function LogExplorer({ file, formatId, format, problem, peakRange, route, backend, initialLine, filterOptions, totalRecords, onBack }: Props) {
+export function LogExplorer({ file, formatId, format, problem, peakRange, route, backend, initialLine, filterOptions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
   const related = Boolean(problem || route || backend || peakRange);
   const openingQuery = related && initialLine === undefined ? initialQuery : allLinesQuery;
   const dialog = useRef<HTMLDialogElement>(null);
@@ -59,6 +61,10 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
   const inspectorToggle = useRef<HTMLButtonElement>(null);
   const worker = useRef<Worker | null>(null);
   const requestId = useRef(0);
+  const traceId = useRef(0);
+  const [traceResult, setTraceResult] = useState<{ file: File; line: number; trace: LaravelTrace | null; error?: string } | null>(null);
+  const [exceptionText, setExceptionText] = useState('');
+  const [savedLaravel, setSavedLaravel] = useState<{ query: EditorQuery; line?: number } | null>(null);
   const pendingGap = useRef<string | null>(null);
   const windowPages = useRef<EditorPage[]>([]);
   const pendingWindow = useRef<WindowDirection | null>(null);
@@ -85,6 +91,11 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
   const [visibleItem, setVisibleItem] = useState(0);
   const [gaps, setGaps] = useState<Record<string, ExplorerLine[]>>({});
   const adapter = findEditorAdapter(formatId);
+  const isLaravel = formatId === LARAVEL_FORMAT;
+  const isLaravelFiltered = isLaravel && (!!query.text || hasEditorFilters(query.filters));
+  const traceLine = isLaravel && inspector && selected && !selected.truncated && adapter?.parser.parseLine(selected.text, selected.number)
+    ? selected.number : undefined;
+  const currentTrace = traceLine !== undefined && traceResult?.line === traceLine && traceResult.file === file ? traceResult : null;
   const problemName = route ? route.method + ' ' + route.path : adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
   const name = backend ? `${backend.backend} · ${backend.level.toUpperCase()}` : peakRange ? `${problemName} · ${formatTableTimeRange(peakRange)}` : problemName;
   const activeEndpoint = query.backendEndpoint;
@@ -128,6 +139,8 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
           const request: EditorRequest = { type: 'page', id: ++requestId.current, query: openingQuery, offset: initialLine === undefined ? 0 : Math.floor((initialLine - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES };
           nextSelection.current = { line: initialLine };
           instance?.postMessage(request);
+        } else if (message.type === 'trace') {
+          if (message.id === traceId.current) setTraceResult({ ...message, file });
         } else if (message.type === 'page' && message.id === requestId.current) {
           const direction = pendingWindow.current;
           if (direction) {
@@ -152,6 +165,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
               ? blocks.filter((block) => block.kind === 'line')[item - message.page.offset]
               : line !== undefined
                 ? blocks.find((block) => block.kind === 'line' && block.row.number === line)
+                  ?? (formatId === LARAVEL_FORMAT ? blocks.find((block) => block.kind === 'line') : undefined)
                 : end ? blocks.findLast((block) => block.kind === 'line') : blocks.find((block) => block.kind === 'line');
             if (!preserveSelection) setSelected(firstLine?.kind === 'line' ? firstLine.row : null);
             const anchorLine = item !== undefined && item !== 0 && !end && firstLine?.kind === 'line' ? firstLine.row.number : line;
@@ -172,6 +186,12 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
     } catch (cause) { fail(cause instanceof Error ? cause.message : String(cause)); }
     return () => { instance?.terminate(); worker.current = null; };
   }, [file, formatId, problem?.id, peakRange, route, backend, initialLine, openingQuery]);
+
+  useEffect(() => {
+    const id = ++traceId.current;
+    if (traceLine !== undefined) worker.current?.postMessage({ type: 'trace', id, line: traceLine } satisfies EditorRequest);
+
+  }, [traceLine, file]);
 
   // Compensate for inserted/evicted blocks using actual DOM heights, including wrapped lines.
   useLayoutEffect(() => {
@@ -241,11 +261,13 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
     scrollAction.current = null;
     setQuery(next); setBusy(true); setError(''); setNotice('');
     setProgress({ stage: 'page', percent: 0 });
-    const request: EditorRequest = { type: 'page', id: ++requestId.current, query: next, offset };
+    const request: EditorRequest = { type: 'page', id: ++requestId.current, query: next, offset, ...(isLaravel && selection.line ? { focusLine: selection.line } : {}) };
     worker.current.postMessage(request);
   };
   const jump = (line: number) => {
     if (total === null || !Number.isSafeInteger(line) || line < 1 || line > total) { setNotice('Introduce un número de línea válido.'); return; }
+    if (isLaravelFiltered) setSavedLaravel({ query, line: selected?.number });
+    if (isLaravel) setExceptionText('');
     setSearch(''); navigate({ mode: 'all', text: '', filters: {} }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
   };
   const navigateGlobal = (requested: number) => {
@@ -350,7 +372,7 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="m12 6-6 6 6 6M6 12h14" />
             </svg>
-            Volver al dashboard
+            {backLabel}
           </button>
         </div>
       </header>
@@ -358,6 +380,17 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
       <div className={`ll-editor__layout${inspector ? '' : ' ll-editor__layout--wide'}`}>
         <main className="ll-editor__workspace">
           <div className="ll-editor__view-bar">
+            {isLaravel && (isLaravelFiltered || savedLaravel) && <div className="ll-editor__view-switch" role="group" aria-label="Vista de registros">
+              <button type="button" aria-pressed={isLaravelFiltered} disabled={disabled || (!isLaravelFiltered && !savedLaravel)}
+                onClick={() => {
+                  if (!savedLaravel || isLaravelFiltered) return;
+                  setSearch(savedLaravel.query.text);
+                  setExceptionText(savedLaravel.query.filters.exceptionClass ?? '');
+                  navigate(savedLaravel.query, 0, { line: savedLaravel.line });
+                }}>Resultados</button>
+              <button type="button" aria-pressed={!isLaravelFiltered} disabled={disabled}
+                onClick={() => { if (isLaravelFiltered) jump(selected?.number ?? 1); }}>Archivo completo</button>
+            </div>}
             {related && <div className="ll-editor__view-switch" role="group" aria-label="Vista de registros">
               <button type="button" aria-pressed={query.mode === 'related'} disabled={disabled}
                 onClick={() => { if (query.mode === 'all') { setSearch(''); navigate(initialQuery); } }}>
@@ -379,8 +412,8 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
             </button>
           </div>
           <div className="ll-editor__toolbar">
-            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder="Buscar IP, mensaje, ruta…" value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
-            {adapter?.filters.map((filter) => (
+            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
+            {adapter?.filters.filter((filter) => !filter.acceptsText).map((filter) => (
               <select
                 key={filter.id}
                 aria-label={`Filtrar ${filter.label.toLowerCase()}`}
@@ -392,7 +425,20 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
                 {filter.options.filter((option) => !filterOptions?.[filter.id] || filterOptions[filter.id].has(option.value)).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             ))}
-            {(query.text || hasEditorFilters(query.filters)) && <button type="button" disabled={disabled} onClick={() => { setSearch(''); navigate({ ...query, text: '', filters: {} }); }}>Limpiar</button>}
+            {isLaravel && <form className="ll-editor__search" onSubmit={(event) => {
+              event.preventDefault();
+              const value = exceptionText.trim();
+              const definition = adapter?.filters.find((filter) => filter.id === 'exceptionClass');
+              if (value && !definition?.acceptsText?.(value)) {
+                setNotice('Introduce el nombre exacto de la excepción, incluido su namespace si lo tiene.');
+                return;
+              }
+              navigate({ ...query, filters: updateEditorFilter(query.filters, 'exceptionClass', value) });
+            }}><input type="text" aria-label="Clase de excepción exacta" placeholder="Clase de excepción exacta" value={exceptionText}
+              disabled={disabled} onChange={(event) => setExceptionText(event.target.value)} />
+              <button type="submit" disabled={disabled}>Aplicar</button>
+            </form>}
+            {(query.text || hasEditorFilters(query.filters)) && <button type="button" disabled={disabled} onClick={() => { setSearch(''); setExceptionText(''); setSavedLaravel(null); navigate({ ...query, text: '', filters: {} }); }}>Limpiar</button>}
             <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
             <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportWindow}>Exportar tramo</button>
           </div>
@@ -448,7 +494,8 @@ export function LogExplorer({ file, formatId, format, problem, peakRange, route,
             )}
           </div>
         </main>
-        <div id="ll-editor-side" className="ll-editor__side" hidden={!inspector}>{inspector && <><EditorInspector adapter={adapter} row={selected} problem={problem} onCopy={(row) => void copy(row)} onClose={() => { setInspector(false); inspectorToggle.current?.focus(); }} onSearch={(text) => { if (!disabled) findAll(text); }}
+        <div id="ll-editor-side" className="ll-editor__side" hidden={!inspector}>{inspector && <><EditorInspector adapter={adapter} row={selected} problem={problem}
+          traceResult={currentTrace} tracePending={traceLine !== undefined && !currentTrace} onCopy={(row) => void copy(row)} onClose={() => { setInspector(false); inspectorToggle.current?.focus(); }} onSearch={(text) => { if (!disabled) findAll(text); }}
           backendEndpoint={activeEndpoint} filterDisabled={disabled} onFilterBackend={(endpoint) => {
             if (disabled) return;
             if (endpoint === activeEndpoint) { clearBackend(); return; }

@@ -2,7 +2,11 @@ import { inspectLogLine } from '../../../core/editor/inspectLine';
 import type { EditorAdapter } from '../../../core/editor/adapters/types';
 import type { EditorProblemSummary, ExplorerLine } from '../../../core/editor/types';
 
+import type { LaravelTrace } from '../../../core/editor/laravelTrace';
+
 interface Props {
+  traceResult?: { trace: LaravelTrace | null; error?: string } | null;
+  tracePending?: boolean;
   adapter?: EditorAdapter;
   row: ExplorerLine | null;
   problem: EditorProblemSummary | null;
@@ -16,7 +20,7 @@ interface Props {
 
 const nf = new Intl.NumberFormat('es-ES');
 
-export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSearch, onFilterBackend, backendEndpoint, filterDisabled }: Props) {
+export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSearch, onFilterBackend, backendEndpoint, filterDisabled, traceResult, tracePending }: Props) {
   const inspection = inspectLogLine(row, adapter);
   return <aside className="ll-editor__inspector" aria-label="Inspector de registros">
     <div className="ll-editor__panel-head"><strong>ⓘ Inspector</strong><button type="button" title="Ocultar inspector" aria-label="Ocultar inspector" onClick={onClose}>×</button></div>
@@ -42,6 +46,13 @@ export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSear
         ) : <p className="ll-editor__muted">{row.truncated ? 'Vista parcial: metadatos no disponibles.' : 'Línea sin formato reconocido.'}</p>}
         <h3>Mensaje {row.truncated ? 'parcial' : 'original'}</h3>
         <pre>{inspection?.message ?? row.text}</pre>
+        {tracePending && <p className="ll-editor__muted" role="status">Leyendo traza…</p>}
+        {traceResult?.error && <p className="ll-editor__muted" role="status">{traceResult.error}</p>}
+        {traceResult?.trace && <details className="ll-editor__trace" open key={row.number}>
+          <summary>Traza · Líneas {nf.format(traceResult.trace.firstLine)}–{nf.format(traceResult.trace.lastLine)}</summary>
+          {traceResult.trace.truncated && <p className="ll-editor__muted">Vista parcial. Consulta el archivo completo para ver el resto.</p>}
+          {traceResult.trace.text && <pre>{traceResult.trace.text}</pre>}
+        </details>}
         <h3>Acciones rápidas</h3>
         <button type="button" disabled={row.truncated} onClick={() => onCopy(row)}>Copiar registro</button>
         {inspection?.actions.map((action) => <button key={action.id} type="button" onClick={() => onSearch(action.query)}>{action.label}</button>)}

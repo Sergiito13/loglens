@@ -2,6 +2,8 @@ import type { TableSession } from './core/logs/processing/tableSession';
 import { useEffect, useState } from 'react';
 
 import type { LogProcessingResult } from './core/logs/processing/types';
+import { LogExplorer } from './features/explorer/LogExplorer';
+import { LARAVEL_FORMAT, LARAVEL_NAME } from './core/logs/parsers/laravel.parser';
 import { DashboardScreen } from './features/dashboard/DashboardScreen';
 import { ProcessingScreen } from './features/processing/ProcessingScreen';
 import { UploadScreen } from './features/upload/UploadScreen';
@@ -14,6 +16,7 @@ const PROGRESS_REVEAL_DELAY_MS = 300;
 
 type AppView =
   | { screen: 'upload' }
+  | { screen: 'laravel-editor'; file: File }
   | { screen: 'processing'; file: File }
   | { screen: 'dashboard'; file: File; result: LogProcessingResult; session: TableSession };
 
@@ -33,6 +36,12 @@ export default function App() {
 
   const session = view.screen === 'dashboard' ? view.session : null;
   useEffect(() => () => session?.close(), [session]);
+
+  // Opt-in development preview, without enabling Laravel in the normal upload flow.
+  if (import.meta.env.DEV && view.screen === 'laravel-editor') {
+    return <LogExplorer file={view.file} formatId={LARAVEL_FORMAT} format={LARAVEL_NAME} problem={null}
+      totalRecords={0} backLabel="Volver a la carga" onBack={() => setView({ screen: 'upload' })} />;
+  }
 
   if (view.screen === 'dashboard') {
     return (
@@ -61,6 +70,10 @@ export default function App() {
           <UploadScreen
             onAnalyze={(file) => {
               if (processing) return;
+              if (import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'laravel-editor') {
+                setView({ screen: 'laravel-editor', file });
+                return;
+              }
               setShowProcessing(false);
               setView({ screen: 'processing', file });
             }}
