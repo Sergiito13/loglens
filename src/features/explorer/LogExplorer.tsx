@@ -10,6 +10,7 @@ import type { LaravelTrace } from '../../core/editor/laravelTrace';
 import { CLOUDFLARE_HTTP_FORMAT } from '../../core/logs/parsers/cloudflareHttp.parser';
 import { DOCKER_COMPOSE_FORMAT } from '../../core/logs/parsers/dockerCompose.parser';
 import { LARAVEL_FORMAT } from '../../core/logs/parsers/laravel.parser';
+import type { EditorFilterDefinition, EditorFilterValues } from '../../core/editor/adapters/types';
 import { findEditorAdapter } from '../../core/editor/adapters/registry';
 import { hasEditorFilters, updateEditorFilter } from '../../core/editor/filters';
 import { formatFileSize } from '../../core/utils/formatFileSize';
@@ -28,7 +29,7 @@ import './LogExplorer.css';
 
 import { formatTableTimeRange, type TableTimeRange } from '../../core/logs/processing/tableTimeRange';
 
-interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; laravelException?: LaravelExceptionScope; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; initialContainer?: string; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; containerSuggestions?: readonly string[]; totalRecords: number; onBack: () => void; backLabel?: string }
+interface Props { file: File; formatId: string; format: string; problem: EditorProblemSummary | null; laravelException?: LaravelExceptionScope; peakRange?: TableTimeRange; route?: NginxRouteSummary; backend?: NginxBackendFilter & { count: number }; initialLine?: number; initialContainer?: string; initialFilters?: EditorFilterValues; filterChoices?: Readonly<Record<string, EditorFilterDefinition['options']>>; filterOptions?: Readonly<Record<string, ReadonlySet<string>>>; containerSuggestions?: readonly string[]; totalRecords: number; onBack: () => void; backLabel?: string }
 const nf = new Intl.NumberFormat('es-ES');
 const initialQuery: EditorQuery = { mode: 'related', text: '', filters: {} };
 const allLinesQuery: EditorQuery = { mode: 'all', text: '', filters: {} };
@@ -56,13 +57,14 @@ function InspectorIcon({ open }: { open: boolean }) {
   </svg>;
 }
 
-export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, initialContainer, filterOptions, containerSuggestions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
+export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, initialContainer, initialFilters, filterChoices, filterOptions, containerSuggestions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
   const related = Boolean(problem || route || backend || peakRange || laravelException);
   const composeContainer = formatId === DOCKER_COMPOSE_FORMAT ? initialContainer : undefined;
   const openingQuery = useMemo<EditorQuery>(() => {
     if (related && initialLine === undefined) return initialQuery;
+    if (initialFilters) return { ...allLinesQuery, filters: initialFilters };
     return composeContainer ? { ...allLinesQuery, filters: { container: composeContainer } } : allLinesQuery;
-  }, [related, initialLine, composeContainer]);
+  }, [related, initialLine, composeContainer, initialFilters]);
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -436,7 +438,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
                 onChange={(event) => navigate({ ...query, filters: updateEditorFilter(query.filters, filter.id, event.target.value) })}
               >
                 <option value="">{filter.allLabel}</option>
-                {filter.options.filter((option) => !filterOptions?.[filter.id] || filterOptions[filter.id].has(option.value)).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                {(filterChoices?.[filter.id] ?? filter.options).filter((option) => !filterOptions?.[filter.id] || filterOptions[filter.id].has(option.value)).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             ))}
             {isLaravel && <form className="ll-editor__search" onSubmit={(event) => {
