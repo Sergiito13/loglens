@@ -3,6 +3,8 @@ import { useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { AmbientBackground } from '../../components/ui/AmbientBackground';
 import { formatFileSize } from '../../core/utils/formatFileSize';
 
+import { acceptsLogFilename, LOG_FILE_ACCEPT } from '../../core/logs/processing/logFileExtensions';
+
 import './UploadScreen.css';
 
 type StepIconType = 'file' | 'search' | 'chart';
@@ -182,9 +184,8 @@ export function UploadScreen({ onAnalyze }: UploadScreenProps) {
     setError(null);
     setFile(null);
 
-    const fileName = selectedFile.name.toLowerCase();
-    if (!fileName.endsWith('.log') && !fileName.endsWith('.txt')) {
-      setError('Solo se permiten archivos con extensión .log o .txt.');
+    if (!acceptsLogFilename(selectedFile.name)) {
+      setError('Selecciona un archivo .log, .txt o un .json nativo de PostgreSQL.');
       return;
     }
     if (selectedFile.size === 0) {
@@ -267,7 +268,7 @@ export function UploadScreen({ onAnalyze }: UploadScreenProps) {
           <input
             ref={inputRef}
             type="file"
-            accept=".log,.txt"
+            accept={LOG_FILE_ACCEPT}
             onChange={handleFileChange}
             className="sr-only"
             tabIndex={-1}
@@ -287,7 +288,7 @@ export function UploadScreen({ onAnalyze }: UploadScreenProps) {
                 <FolderIcon />
                 <span>Seleccionar archivo</span>
               </button>
-              <p className="ll-upload-formats">Archivos .log y .txt · Nginx Error, HTTP Access (Common / Combined), Laravel / Monolog o Docker Compose</p>
+              <p className="ll-upload-formats">Archivos .log, .txt o .json de PostgreSQL</p>
               <p className="ll-upload-privacy">Tu archivo permanece en el navegador</p>
               {isDragging && (
                 <div className="ll-dropzone-message" aria-hidden="true">
