@@ -14,7 +14,9 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 - **PostgreSQL / JSON log**: formato nativo `jsonlog`, con dashboard, filtros por base de datos y SQLSTATE y acceso al SQL original.
 
-Importa un archivo de texto plano `.log` o `.txt`, o un `.json` nativo de PostgreSQL. LogLens detecta el formato por el contenido, no por el nombre. Analiza hasta 64 KiB y las primeras 50 líneas no vacías para detectarlo y luego procesa el archivo completo. Common y Combined pueden coexistir. Importa los registros de formatos distintos por separado: una mezcla reconocible en la muestra se rechaza; las líneas no interpretables fuera de la muestra se cuentan aparte. Para JSON, solo se admiten registros de Cloudflare HTTP Requests y PostgreSQL `jsonlog` (un objeto por línea, no un array). El archivo `.json` se reserva para PostgreSQL; Cloudflare se importa como `.log` o `.txt`. Los formatos personalizados y los archivos comprimidos no se admiten.
+- **MySQL / Error log**: registro de errores de MySQL 8.x en texto, con recuentos, rankings por código y subsistema, y acceso a la línea original.
+
+Importa un archivo de texto plano `.log` o `.txt`, un `.err` de MySQL o un `.json` nativo de PostgreSQL. LogLens detecta el formato por el contenido, no por el nombre. Analiza hasta 64 KiB y las primeras 50 líneas no vacías para detectarlo y luego procesa el archivo completo. Common y Combined pueden coexistir. Importa los registros de formatos distintos por separado: una mezcla reconocible en la muestra se rechaza; las líneas no interpretables fuera de la muestra se cuentan aparte. Para JSON, solo se admiten registros de Cloudflare HTTP Requests y PostgreSQL `jsonlog` (un objeto por línea, no un array). El archivo `.json` se reserva para PostgreSQL; Cloudflare se importa como `.log` o `.txt`. Los formatos personalizados y los archivos comprimidos no se admiten.
 
 En HTTP Access puedes buscar y filtrar peticiones, pulsar el número de una fila para abrir su línea original o abrir el archivo completo en el editor. Estos formatos no incluyen por defecto la duración de las peticiones.
 
@@ -121,6 +123,25 @@ Remove-Item Env:LOGLENS_POSTGRESQL_FIXTURES
 ```
 
 Las muestras contienen 200, 15.000 y 1.000.000 eventos válidos, más una línea vacía y una línea dañada cada una. La intermedia usa BOM y CRLF. Busca `LOGLENS_POSTGRESQL_EOF_PROBE` para localizar el último error, incluso en la muestra de carga.
+
+### Importar logs de errores de MySQL
+
+1. Usa el registro de errores **en texto** de MySQL 8.x (`log_sink_internal`). Si tienes acceso al servidor, `SHOW VARIABLES LIKE 'log_error';` indica dónde escribe MySQL. Si el destino es `stderr`, exporta solo las líneas de error nativas del servidor, sin prefijos de Compose ni mensajes del script de arranque.
+2. Importa una copia del registro como `.err`, `.log` o `.txt`. Si está comprimido, descomprímelo primero. Una línea nativa contiene fecha y zona horaria, hilo, nivel, código `MY-…`, subsistema y mensaje.
+3. En el dashboard, pulsa un código o subsistema para abrir los errores correspondientes en el editor. Los últimos errores abren su línea original y el gráfico normaliza las fechas a UTC.
+
+No se admiten el formato legado de MySQL 5.x, MariaDB, el registro de errores JSON, el General Query Log ni el Slow Query Log. Consulta el [formato oficial del registro de errores](https://dev.mysql.com/doc/refman/8.4/en/error-log-format.html).
+
+Para probar sin utilizar datos de un servidor, genera muestras **sintéticas** en un directorio nuevo:
+
+```powershell
+node scripts/generate-mysql-fixtures.mjs ../mysql-fixtures
+$env:LOGLENS_MYSQL_FIXTURES = (Resolve-Path ../mysql-fixtures).Path
+npm run test:run -- scripts/mysql-fixtures.test.mjs
+Remove-Item Env:LOGLENS_MYSQL_FIXTURES
+```
+
+Las muestras incluyen 200, 15.000 y 1.000.000 eventos válidos, más una línea vacía y una línea dañada cada una. La intermedia usa BOM, CRLF y fechas con offset. Busca `LOGLENS_MYSQL_EOF_PROBE` para localizar el último error, en la línea física 1.000.002 de la muestra de carga.
 
 ## Desarrollo
 
