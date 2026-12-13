@@ -5,6 +5,7 @@ import { nginxErrorEditorAdapter } from './nginxError.adapter';
 import { laravelEditorAdapter } from './laravel.adapter';
 import { springBootEditorAdapter } from './springBoot.adapter';
 import { postgresqlJsonEditorAdapter } from './postgresqlJson.adapter';
+import { mysqlErrorEditorAdapter } from './mysqlError.adapter';
 import type { EditorAdapter } from './types';
 
 const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
@@ -15,6 +16,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [cloudflareHttpEditorAdapter.format, cloudflareHttpEditorAdapter],
   [springBootEditorAdapter.format, springBootEditorAdapter],
   [postgresqlJsonEditorAdapter.format, postgresqlJsonEditorAdapter],
+  [mysqlErrorEditorAdapter.format, mysqlErrorEditorAdapter],
 ]);
 
 /** Non-throwing lookup for the UI, which must be able to display worker errors. */

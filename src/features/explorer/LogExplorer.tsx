@@ -10,6 +10,7 @@ import type { LaravelTrace } from '../../core/editor/laravelTrace';
 import { CLOUDFLARE_HTTP_FORMAT } from '../../core/logs/parsers/cloudflareHttp.parser';
 import { DOCKER_COMPOSE_FORMAT } from '../../core/logs/parsers/dockerCompose.parser';
 import { SPRING_BOOT_FORMAT } from '../../core/logs/parsers/springBoot.parser';
+import { MYSQL_ERROR_FORMAT } from '../../core/logs/parsers/mysqlError.parser';
 import { POSTGRESQL_JSON_FORMAT } from '../../core/logs/parsers/postgresqlJson.parser';
 import { LARAVEL_FORMAT } from '../../core/logs/parsers/laravel.parser';
 import type { EditorFilterDefinition, EditorFilterValues } from '../../core/editor/adapters/types';
@@ -77,7 +78,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   const [traceResult, setTraceResult] = useState<{ file: File; line: number; trace: LaravelTrace | null; error?: string } | null>(null);
   const [exceptionText, setExceptionText] = useState(initialFilters?.exceptionClass ?? '');
   const [loggerText, setLoggerText] = useState(initialFilters?.logger ?? '');
-  const [postgresDrafts, setPostgresDrafts] = useState<EditorFilterValues>(initialFilters ?? {});
+  const [textFilterDrafts, setTextFilterDrafts] = useState<EditorFilterValues>(initialFilters ?? {});
   const [rayText, setRayText] = useState('');
   const [containerText, setContainerText] = useState(composeContainer ?? '');
   const [savedLaravel, setSavedLaravel] = useState<{ query: EditorQuery; line?: number } | null>(null);
@@ -109,6 +110,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   const adapter = findEditorAdapter(formatId);
   const isLaravel = formatId === LARAVEL_FORMAT;
   const isPostgresql = formatId === POSTGRESQL_JSON_FORMAT;
+  const isMysql = formatId === MYSQL_ERROR_FORMAT;
   const isSpringBoot = formatId === SPRING_BOOT_FORMAT;
   const isCompose = formatId === DOCKER_COMPOSE_FORMAT;
   const isCloudflare = formatId === CLOUDFLARE_HTTP_FORMAT;
@@ -291,7 +293,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     if (isSpringBoot) setLoggerText('');
     if (isCompose) setContainerText('');
     if (isCloudflare) setRayText('');
-    if (isPostgresql) setPostgresDrafts({});
+    if (isPostgresql || isMysql) setTextFilterDrafts({});
     setSearch(''); navigate({ mode: 'all', text: '', filters: {} }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
   };
   const navigateGlobal = (requested: number) => {
@@ -436,7 +438,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
             </button>
           </div>
           <div className="ll-editor__toolbar">
-            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={isPostgresql ? 'Buscar en mensaje, SQL o detalle.' : isSpringBoot ? 'Buscar en mensaje, logger, hilo o traza.' : isCompose || isCloudflare ? 'Buscar en la línea original.' : isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
+            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={isMysql ? 'Buscar en mensaje, código, subsistema o hilo.' : isPostgresql ? 'Buscar en mensaje, SQL o detalle.' : isSpringBoot ? 'Buscar en mensaje, logger, hilo o traza.' : isCompose || isCloudflare ? 'Buscar en la línea original.' : isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
             {adapter?.filters.filter((filter) => !filter.acceptsText).map((filter) => (
               <select
                 key={filter.id}
@@ -477,22 +479,25 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               spellCheck={false} autoComplete="off" disabled={disabled} onChange={(event) => setLoggerText(event.target.value)} />
               <button type="submit" disabled={disabled}>Filtrar logger</button>
             </form>}
-            {isPostgresql && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
+            {(isPostgresql || isMysql) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
               <form className="ll-editor__search" key={filter.id} onSubmit={(event) => {
                 event.preventDefault();
-                const draft = postgresDrafts[filter.id] ?? '';
-                const value = filter.id === 'sqlState' ? draft.trim().toUpperCase() : draft;
+                const draft = textFilterDrafts[filter.id] ?? '';
+                const value = filter.id === 'sqlState' || filter.id === 'errorCode'
+                  ? draft.trim().toUpperCase() : filter.id === 'subsystem' ? draft.trim() : draft;
                 if (value && !filter.acceptsText?.(value)) {
-                  setNotice(filter.id === 'sqlState' ? 'Introduce un SQLSTATE de 5 caracteres, por ejemplo 23505.' : 'Introduce el nombre exacto de la base de datos.');
+                  setNotice(filter.id === 'errorCode' ? 'Introduce un código MySQL completo, por ejemplo MY-010119.'
+                    : filter.id === 'subsystem' ? 'Introduce un subsistema de MySQL, por ejemplo InnoDB.'
+                    : filter.id === 'sqlState' ? 'Introduce un SQLSTATE de 5 caracteres, por ejemplo 23505.' : 'Introduce el nombre exacto de la base de datos.');
                   return;
                 }
                 setNotice('');
-                setPostgresDrafts((old) => ({ ...old, [filter.id]: value }));
+                setTextFilterDrafts((old) => ({ ...old, [filter.id]: value }));
                 navigate({ ...query, filters: updateEditorFilter(query.filters, filter.id, value) });
               }}>
                 <input type="text" aria-label={filter.label + ' exacto'} placeholder={filter.label}
-                  value={postgresDrafts[filter.id] ?? ''} spellCheck={false} autoComplete="off" disabled={disabled}
-                  onChange={(event) => { const value = event.target.value; setPostgresDrafts((old) => ({ ...old, [filter.id]: value })); }} />
+                  value={textFilterDrafts[filter.id] ?? ''} spellCheck={false} autoComplete="off" disabled={disabled}
+                  onChange={(event) => { const value = event.target.value; setTextFilterDrafts((old) => ({ ...old, [filter.id]: value })); }} />
                 <button type="submit" disabled={disabled}>Filtrar</button>
               </form>
             )}
@@ -529,7 +534,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               </datalist>
               <button type="submit" disabled={disabled}>Filtrar</button>
             </form>}
-            {(query.text || hasEditorFilters(query.filters)) && <button type="button" disabled={disabled} onClick={() => { setSearch(''); setExceptionText(''); setLoggerText(''); setContainerText(''); setRayText(''); setPostgresDrafts({}); setSavedLaravel(null); navigate({ ...query, text: '', filters: {} }); }}>Limpiar</button>}
+            {(query.text || hasEditorFilters(query.filters)) && <button type="button" disabled={disabled} onClick={() => { setSearch(''); setExceptionText(''); setLoggerText(''); setContainerText(''); setRayText(''); setTextFilterDrafts({}); setSavedLaravel(null); navigate({ ...query, text: '', filters: {} }); }}>Limpiar</button>}
             <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
             <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportWindow}>Exportar tramo</button>
           </div>
