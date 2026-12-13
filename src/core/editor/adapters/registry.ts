@@ -3,6 +3,7 @@ import { dockerComposeEditorAdapter } from './dockerCompose.adapter';
 import { httpAccessEditorAdapter } from './httpAccess.adapter';
 import { nginxErrorEditorAdapter } from './nginxError.adapter';
 import { laravelEditorAdapter } from './laravel.adapter';
+import { springBootEditorAdapter } from './springBoot.adapter';
 import type { EditorAdapter } from './types';
 
 const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
@@ -11,6 +12,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [laravelEditorAdapter.format, laravelEditorAdapter],
   [dockerComposeEditorAdapter.format, dockerComposeEditorAdapter],
   [cloudflareHttpEditorAdapter.format, cloudflareHttpEditorAdapter],
+  [springBootEditorAdapter.format, springBootEditorAdapter],
 ]);
 
 /** Non-throwing lookup for the UI, which must be able to display worker errors. */
