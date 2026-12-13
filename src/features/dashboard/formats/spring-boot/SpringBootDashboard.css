@@ -1,0 +1,66 @@
+.ll-spring-rankings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ll-spring-ranking {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ll-spring-ranking button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid rgb(158 148 233 / 23%);
+  border-radius: 12px;
+  background: rgb(109 86 178 / 12%);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ll-spring-ranking button:hover,
+.ll-spring-ranking button:focus-visible {
+  border-color: #b69bff;
+  background: rgb(109 86 178 / 25%);
+}
+
+.ll-spring-ranking button span:first-child { overflow-wrap: anywhere; }
+.ll-spring-ranking button strong { color: #e2d5ff; font-variant-numeric: tabular-nums; }
+.ll-spring-trend + .ll-spring-trend { margin-top: 24px; }
+.ll-spring-trend h3 { margin: 4px 0; }
+.ll-spring-trend p { margin: 4px 0 12px; }
+.ll-spring-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
+.ll-spring-legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.ll-spring-legend > span::before { content: ''; width: 9px; height: 9px; border-radius: 2px; }
+.ll-spring-legend > span:first-child::before, .ll-spring-bar--error { background: #fa788a; }
+.ll-spring-legend > span:last-child::before, .ll-spring-bar--warn { background: #f3bd75; }
+
+.ll-spring-chart {
+  display: flex;
+  gap: clamp(1px, .7vw, 8px);
+  height: 140px;
+  padding: 0 8px;
+  border-bottom: 1px solid rgb(185 175 232 / 25%);
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), rgb(185 175 232 / 12%) calc(25% - 1px) 25%);
+}
+
+.ll-spring-column { display: flex; flex: 1 1 0; flex-direction: column-reverse; align-items: center; }
+.ll-spring-column > span { width: 100%; max-width: 40px; }
+.ll-spring-axis { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0; font-size: .8rem; }
+.ll-spring-data { margin-top: 12px; }
+.ll-spring-data summary { cursor: pointer; }
+.ll-spring-data table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: left; }
+.ll-spring-data th, .ll-spring-data td { padding: 6px; border-bottom: 1px solid rgb(185 175 232 / 18%); }
+
+@media (max-width: 740px) {
+  .ll-spring-rankings { grid-template-columns: minmax(0, 1fr); }
+}

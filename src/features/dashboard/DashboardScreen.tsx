@@ -3,8 +3,8 @@ import { CLOUDFLARE_HTTP_FORMAT } from '../../core/logs/parsers/cloudflareHttp.p
 import { DockerComposeDashboard } from './formats/docker-compose/DockerComposeDashboard';
 import { HttpAccessDashboard } from './formats/http-access/HttpAccessDashboard';
 import { LaravelDashboard } from './formats/laravel/LaravelDashboard';
-import { LogExplorer } from '../explorer/LogExplorer';
-import { SPRING_BOOT_FORMAT, SPRING_BOOT_NAME } from '../../core/logs/parsers/springBoot.parser';
+import { SpringBootDashboard } from './formats/spring-boot/SpringBootDashboard';
+import { SPRING_BOOT_FORMAT } from '../../core/logs/parsers/springBoot.parser';
 import type { DashboardProps } from './types';
 
 import { NginxErrorDashboard } from './formats/nginx-error/NginxErrorDashboard';
@@ -17,15 +17,8 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
-    // Until the dedicated dashboard arrives, imported Spring logs open the editor.
     case SPRING_BOOT_FORMAT:
-      if (props.result.springBoot) {
-        return <LogExplorer
-          file={props.file} formatId={SPRING_BOOT_FORMAT} format={SPRING_BOOT_NAME}
-          problem={null} totalRecords={props.result.springBoot.events}
-          onBack={props.onNewFile} backLabel="Importar otro archivo"
-        />;
-      }
+      if (props.result.springBoot) return <SpringBootDashboard {...props} summary={props.result.springBoot} />;
       break;
     case CLOUDFLARE_HTTP_FORMAT:
       if (props.result.cloudflareHttp) return <CloudflareHttpDashboard {...props} summary={props.result.cloudflareHttp} />;

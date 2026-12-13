@@ -1,3 +1,4 @@
+import type { SpringBootDashboardSummary } from '../analysis/springBootDashboardSummary';
 import type { CloudflareHttpSummary } from '../analysis/cloudflareHttpSummary';
 import type { DockerComposeSummary } from '../analysis/dockerComposeSummary';
 import type { HttpAccessSummary } from '../analysis/httpAccessSummary';
@@ -126,7 +127,7 @@ export interface LogProcessingResult {
   /** Event totals for the whole Laravel file, not just the retained preview. */
   laravel?: LaravelProcessingSummary & { exceptionRanking: ReturnType<LaravelExceptionRanking['result']> };
 
-  springBoot?: SpringBootProcessingSummary;
+  springBoot?: SpringBootProcessingSummary & { dashboard: SpringBootDashboardSummary };
 
   truncatedEntries: boolean;
   truncatedIssues: boolean;
