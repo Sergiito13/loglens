@@ -9,6 +9,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 - **Laravel / Monolog**: logs de texto de Laravel (por ejemplo, `storage/logs/laravel.log`). Cada excepción multilínea cuenta como un evento. El dashboard muestra los niveles y las excepciones agrupadas por clase, ruta y línea, con acceso a los registros y a sus trazas en el editor.
 - **Docker Compose**: salida de Compose con prefijos de contenedor, marcas de tiempo y sin color. El dashboard muestra actividad por contenedor y abre las líneas originales en el editor.
 
+- **Spring Boot / Logback**: formato estándar de texto, con trazas Java multilínea, dashboard de errores y avisos y navegación a las líneas originales.
 - **Cloudflare HTTP Requests**: solicitudes HTTP de una zona exportadas por Logpush (`http_requests`). El dashboard separa los estados del edge y del origen, y permite abrir las solicitudes correspondientes en el editor.
 
 Importa un archivo de texto plano `.log` o `.txt`. LogLens detecta el formato por el contenido, no por el nombre. Analiza hasta 64 KiB y las primeras 50 líneas no vacías para detectarlo y luego procesa el archivo completo. Common y Combined pueden coexistir. Importa los registros de formatos distintos por separado: una mezcla reconocible en la muestra se rechaza; las líneas no interpretables fuera de la muestra se cuentan aparte. Solo se admite JSON en el formato NDJSON de Cloudflare descrito abajo. Los formatos personalizados y los archivos comprimidos no se admiten.
@@ -67,6 +68,34 @@ Para configurar el trabajo mediante la API, este fragmento muestra el conjunto d
 - **Alcance:** no se admiten otros conjuntos de Cloudflare, como los registros de Workers o los eventos de firewall. Antes de compartir un archivo, revisa si la URI contiene datos sensibles. LogLens lee el archivo en el navegador; no necesita tus credenciales de Cloudflare.
 
 Consulta los [campos del conjunto HTTP Requests](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/) y las [opciones de salida de Logpush](https://developers.cloudflare.com/logs/logpush/logpush-job/log-output-options/).
+
+### Importar logs de Spring Boot / Logback
+
+Con el formato de texto estándar de Spring Boot, añade a `application.properties`:
+
+```properties
+logging.file.name=logs/spring.log
+spring.output.ansi.enabled=never
+```
+
+Por defecto Spring Boot escribe en la consola. Si prefieres configurar solo un directorio con `logging.file.path=logs`, el archivo se llama `spring.log`. Consulta la [documentación oficial de logging de Spring Boot](https://docs.spring.io/spring-boot/reference/features/logging.html#features.logging.file-output).
+
+Importa el archivo en UTF-8 como `.log` o `.txt`. Si está rotado y comprimido, descomprímelo primero. No se admiten JSON estructurado ni patrones personalizados; si conservas el prefijo de un contenedor Compose, el archivo se trata como Compose, no como Spring Boot.
+
+- Una traza Java, incluidas sus causas, cuenta como un solo evento; el editor muestra la numeración original.
+- El dashboard distingue avisos y errores, y sus rankings abren el editor filtrado por clase de excepción principal o logger. Las fechas con zona se normalizan a UTC; las que no traen zona se mantienen como hora del registro y se grafican por separado.
+- La vista previa de trazas largas se recorta; usa **Archivo completo** para consultar el resto. La búsqueda también busca dentro de la traza.
+
+Para reproducir el recorrido, genera muestras **sintéticas** en un directorio nuevo fuera del repositorio:
+
+```powershell
+node scripts/generate-spring-boot-fixtures.mjs ../spring-boot-fixtures
+$env:LOGLENS_SPRING_FIXTURES = (Resolve-Path ../spring-boot-fixtures).Path
+npm run test:run -- scripts/spring-boot-fixtures.test.mjs
+Remove-Item Env:LOGLENS_SPRING_FIXTURES
+```
+
+El generador produce 180, 12.000 y 1.000.000 eventos (más líneas por las trazas), con un manifiesto de recuentos. El archivo corto permite revisar el dashboard; el intermedio incluye fechas sin zona, BOM y saltos CRLF; el grande sirve para probar carga y navegación. En cualquiera, busca `LOGLENS_SPRING_EOF_PROBE` para saltar al último error y abrir su causa en el inspector.
 
 ## Desarrollo
 
