@@ -12,6 +12,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 - **Spring Boot / Logback**: formato estándar de texto, con trazas Java multilínea, dashboard de errores y avisos y navegación a las líneas originales.
 - **Cloudflare HTTP Requests**: solicitudes HTTP de una zona exportadas por Logpush (`http_requests`). El dashboard separa los estados del edge y del origen, y permite abrir las solicitudes correspondientes en el editor.
 
+- **PostgreSQL / JSON log**: formato nativo `jsonlog`, con dashboard, filtros por base de datos y SQLSTATE y acceso al SQL original.
+
 Importa un archivo de texto plano `.log` o `.txt`, o un `.json` nativo de PostgreSQL. LogLens detecta el formato por el contenido, no por el nombre. Analiza hasta 64 KiB y las primeras 50 líneas no vacías para detectarlo y luego procesa el archivo completo. Common y Combined pueden coexistir. Importa los registros de formatos distintos por separado: una mezcla reconocible en la muestra se rechaza; las líneas no interpretables fuera de la muestra se cuentan aparte. Para JSON, solo se admiten registros de Cloudflare HTTP Requests y PostgreSQL `jsonlog` (un objeto por línea, no un array). El archivo `.json` se reserva para PostgreSQL; Cloudflare se importa como `.log` o `.txt`. Los formatos personalizados y los archivos comprimidos no se admiten.
 
 En HTTP Access puedes buscar y filtrar peticiones, pulsar el número de una fila para abrir su línea original o abrir el archivo completo en el editor. Estos formatos no incluyen por defecto la duración de las peticiones.
@@ -96,6 +98,29 @@ Remove-Item Env:LOGLENS_SPRING_FIXTURES
 ```
 
 El generador produce 180, 12.000 y 1.000.000 eventos (más líneas por las trazas), con un manifiesto de recuentos. El archivo corto permite revisar el dashboard; el intermedio incluye fechas sin zona, BOM y saltos CRLF; el grande sirve para probar carga y navegación. En cualquiera, busca `LOGLENS_SPRING_EOF_PROBE` para saltar al último error y abrir su causa en el inspector.
+
+### Importar logs de PostgreSQL (`jsonlog`)
+
+1. En PostgreSQL **15 o posterior**, habilita `logging_collector = on` y añade `jsonlog` a `log_destination` (por ejemplo, `log_destination = 'jsonlog'`). Cambiar `logging_collector` requiere reiniciar PostgreSQL; planifica el cambio si es un servidor en uso.
+2. El archivo `current_logfiles` del directorio de datos indica la ruta activa del registro `jsonlog`. Utiliza una copia del registro, preferiblemente ya rotado. Descomprime primero si está comprimido.
+3. Arrastra el archivo `.json` a LogLens. Debe contener **un objeto por línea**, no un array. No se admiten `csvlog`, `stderr` de PostgreSQL ni JSON genérico.
+
+El dashboard distingue errores, avisos y líneas no interpretables. Pulsa una base de datos o un SQLSTATE para abrir los errores correspondientes en el editor. Los mensajes SQL y los diagnósticos conservan su numeración original. Una zona horaria abreviada que no se pueda resolver se muestra por separado, sin asumir que es UTC.
+
+El ranking de consultas solo aparece si el archivo contiene mensajes nativos reconocibles con duración de ejecución. Por ejemplo, `log_min_duration_statement = 250ms` registra sentencias que alcanzan ese umbral; el ranking no representa todas las consultas. Los registros pueden incluir SQL, parámetros y otros datos sensibles. LogLens los procesa en tu equipo: no necesita conectarse a tu base de datos.
+
+Consulta la [documentación oficial de PostgreSQL sobre logging](https://www.postgresql.org/docs/15/runtime-config-logging.html#RUNTIME-CONFIG-LOGGING-JSONLOG).
+
+Para probar sin usar datos de un servidor, genera muestras **sintéticas** en un directorio nuevo:
+
+```powershell
+node scripts/generate-postgresql-fixtures.mjs ../postgresql-fixtures
+$env:LOGLENS_POSTGRESQL_FIXTURES = (Resolve-Path ../postgresql-fixtures).Path
+npm run test:run -- scripts/postgresql-fixtures.test.mjs
+Remove-Item Env:LOGLENS_POSTGRESQL_FIXTURES
+```
+
+Las muestras contienen 200, 15.000 y 1.000.000 eventos válidos, más una línea vacía y una línea dañada cada una. La intermedia usa BOM y CRLF. Busca `LOGLENS_POSTGRESQL_EOF_PROBE` para localizar el último error, incluso en la muestra de carga.
 
 ## Desarrollo
 
