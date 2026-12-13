@@ -13,6 +13,8 @@ import { LaravelExceptionRanking } from '../analysis/laravelExceptionRanking';
 import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
+import { POSTGRESQL_JSON_FORMAT } from '../parsers/postgresqlJson.parser';
+import { isJsonLogFilename } from './logFileExtensions';
 import { NginxSeverityAggregator } from '../aggregation/nginxSeverity';
 import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
 import { NginxRouteAggregator } from '../analysis/nginxRoutes';
@@ -125,7 +127,7 @@ export async function processLogFile(
 
   const issues: LogParseIssue[] = [];
 
-  const levelCounts: Record<string, number> = {};
+  const levelCounts: Record<string, number> = Object.create(null);
 
   /* ========================================================
      AGGREGATIONS
@@ -174,6 +176,10 @@ export async function processLogFile(
 
   const isLaravel = detection.format === LARAVEL_FORMAT;
   const isSpringBoot = detection.format === SPRING_BOOT_FORMAT;
+  const isPostgresql = detection.format === POSTGRESQL_JSON_FORMAT;
+  if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql) {
+    throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL: un evento JSON por línea.');
+  }
   if (detection.format === 'unknown') {
     throw new Error('LogLens no reconoce el formato de este archivo.');
   }
@@ -197,7 +203,7 @@ export async function processLogFile(
   const compose = detection.format === DOCKER_COMPOSE_FORMAT ? new DockerComposeAggregator() : undefined;
 
   const cloudflare = detection.format === CLOUDFLARE_HTTP_FORMAT ? new CloudflareHttpAggregator() : undefined;
-  const boundLinePreview = Boolean(compose || cloudflare);
+  const boundLinePreview = Boolean(compose || cloudflare || isPostgresql);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -300,7 +306,7 @@ export async function processLogFile(
          TEMPORAL AGGREGATION
       ==================================================== */
 
-      if (!access && !compose && !cloudflare) timeAggregator.add(entry);
+      if (!access && !compose && !cloudflare && !isPostgresql) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -379,7 +385,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || isSpringBoot || compose || cloudflare ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
