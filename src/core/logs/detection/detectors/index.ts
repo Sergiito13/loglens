@@ -5,6 +5,7 @@ import { dockerComposeDetector } from './dockerCompose.detector';
 import { httpAccessDetector } from './httpAccess.detector';
 import { laravelDetector } from './laravel.detector';
 import { nginxErrorDetector } from './nginxError.detector';
+import { springBootDetector } from './springBoot.detector';
 
 /* ==========================================================
    LOGLENS — LOG DETECTOR REGISTRY
@@ -27,4 +28,5 @@ export const logDetectors: readonly LogDetector[] = [
   laravelDetector,
   dockerComposeDetector,
   cloudflareHttpDetector,
+  springBootDetector,
 ];

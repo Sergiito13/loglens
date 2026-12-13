@@ -23,5 +23,6 @@ import { nginxErrorParser } from './nginxError.parser';
 import { httpAccessParser } from './httpAccess.parser';
 
 import { laravelParser } from './laravel.parser';
+import { springBootParser } from './springBoot.parser';
 
-export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser];
+export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser];
