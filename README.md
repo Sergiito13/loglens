@@ -9,7 +9,9 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 - **Laravel / Monolog**: logs de texto de Laravel (por ejemplo, `storage/logs/laravel.log`). Cada excepción multilínea cuenta como un evento. El dashboard muestra los niveles y las excepciones agrupadas por clase, ruta y línea, con acceso a los registros y a sus trazas en el editor.
 - **Docker Compose**: salida de Compose con prefijos de contenedor, marcas de tiempo y sin color. El dashboard muestra actividad por contenedor y abre las líneas originales en el editor.
 
-Importa un archivo de texto plano `.log` o `.txt`. LogLens detecta el formato por el contenido, no por el nombre. Analiza hasta 64 KiB y las primeras 50 líneas no vacías para detectarlo y luego procesa el archivo completo. Common y Combined pueden coexistir. Importa los registros de formatos distintos por separado: una mezcla reconocible en la muestra se rechaza; las líneas no interpretables fuera de la muestra se cuentan aparte. Los formatos personalizados, JSON y archivos comprimidos no se admiten.
+- **Cloudflare HTTP Requests**: solicitudes HTTP de una zona exportadas por Logpush (`http_requests`). El dashboard separa los estados del edge y del origen, y permite abrir las solicitudes correspondientes en el editor.
+
+Importa un archivo de texto plano `.log` o `.txt`. LogLens detecta el formato por el contenido, no por el nombre. Analiza hasta 64 KiB y las primeras 50 líneas no vacías para detectarlo y luego procesa el archivo completo. Common y Combined pueden coexistir. Importa los registros de formatos distintos por separado: una mezcla reconocible en la muestra se rechaza; las líneas no interpretables fuera de la muestra se cuentan aparte. Solo se admite JSON en el formato NDJSON de Cloudflare descrito abajo. Los formatos personalizados y los archivos comprimidos no se admiten.
 
 En HTTP Access puedes buscar y filtrar peticiones, pulsar el número de una fila para abrir su línea original o abrir el archivo completo en el editor. Estos formatos no incluyen por defecto la duración de las peticiones.
 
@@ -30,6 +32,41 @@ docker compose logs --timestamps --no-color | Set-Content -Encoding utf8 compose
 Importa `compose.log` en LogLens. No uses `--no-log-prefix`: el nombre del contenedor que aparece antes de `|` se utiliza para agrupar y filtrar. El editor muestra las líneas originales; las muy largas pueden aparecer como vista parcial sin modificar el archivo. Los mensajes de los contenedores pueden contener distintos formatos, pero el análisis se basa en el prefijo y la fecha que aporta Compose, no en esos formatos internos.
 
 El dashboard cuenta líneas válidas, no fallos ni eventos de la aplicación. Muestra las fechas en UTC y detalla hasta 500 contenedores. Si el desglose es parcial, el total incluye las líneas válidas omitidas del listado y puedes buscarlas en el editor por nombre exacto de contenedor. Los archivos JSON del driver Docker `json-file` no son este formato.
+
+### Importar Cloudflare HTTP Requests (Logpush)
+
+1. En un trabajo de Logpush de la **zona**, elige el conjunto **HTTP Requests** (`http_requests`). Exporta un objeto JSON por línea (NDJSON), sin cambiar los nombres de los campos ni envolver los objetos en un array.
+2. Descarga un archivo de la salida configurada. Si termina en `.gz`, descomprímelo primero. Guarda el NDJSON como texto UTF-8 con extensión `.log` o `.txt`; si ya lo tienes como `.ndjson` o `.jsonl`, cambia solo la extensión, no el contenido. Arrastra el archivo resultante a LogLens.
+3. En el dashboard, revisa los estados del edge, el origen y la caché. Pulsa un recuento para abrir el editor filtrado o busca una petición por su Ray ID completo. Puedes cambiar a **Archivo completo** para ver el contexto sin perder la numeración original.
+
+Para configurar el trabajo mediante la API, este fragmento muestra el conjunto de datos y los campos recomendados (no es un trabajo completo):
+
+```json
+{
+  "dataset": "http_requests",
+  "output_options": {
+    "output_type": "ndjson",
+    "timestamp_format": "rfc3339",
+    "field_names": [
+      "RayID",
+      "EdgeStartTimestamp",
+      "ClientRequestHost",
+      "ClientRequestMethod",
+      "ClientRequestURI",
+      "ClientRequestPath",
+      "EdgeResponseStatus",
+      "OriginResponseStatus",
+      "CacheCacheStatus"
+    ]
+  }
+}
+```
+
+- **Campos requeridos:** `RayID`, `EdgeStartTimestamp`, `ClientRequestHost`, `ClientRequestMethod`, `EdgeResponseStatus` y al menos uno entre `ClientRequestURI` y `ClientRequestPath`. Incluye `ClientRequestURI` si necesitas conservar la consulta en el inspector. Se aceptan fechas RFC 3339 o Unix en nanosegundos, no Unix en segundos.
+- **Origen y caché son opcionales:** `OriginResponseStatus: 0` significa que no hay un código HTTP de origen registrado, no que el origen devolviera un HTTP 0. Un campo ausente se muestra como **Sin dato**, separado de un cero explícito. Revisa el estado de caché antes de atribuir un 5xx al origen.
+- **Alcance:** no se admiten otros conjuntos de Cloudflare, como los registros de Workers o los eventos de firewall. Antes de compartir un archivo, revisa si la URI contiene datos sensibles. LogLens lee el archivo en el navegador; no necesita tus credenciales de Cloudflare.
+
+Consulta los [campos del conjunto HTTP Requests](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/) y las [opciones de salida de Logpush](https://developers.cloudflare.com/logs/logpush/logpush-job/log-output-options/).
 
 ## Desarrollo
 
