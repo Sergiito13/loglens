@@ -12,8 +12,8 @@ import { NginxErrorDashboard } from './formats/nginx-error/NginxErrorDashboard';
 import { PostgresqlDashboard } from './formats/postgresql/PostgresqlDashboard';
 import { POSTGRESQL_JSON_FORMAT } from '../../core/logs/parsers/postgresqlJson.parser';
 
-import { MYSQL_ERROR_FORMAT, MYSQL_ERROR_NAME } from '../../core/logs/parsers/mysqlError.parser';
-import { LogExplorer } from '../explorer/LogExplorer';
+import { MYSQL_ERROR_FORMAT } from '../../core/logs/parsers/mysqlError.parser';
+import { MysqlErrorDashboard } from './formats/mysql-error/MysqlErrorDashboard';
 
 import './DashboardScreen.css';
 
@@ -24,8 +24,8 @@ import './DashboardScreen.css';
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
     case MYSQL_ERROR_FORMAT:
-      return <LogExplorer file={props.file} formatId={MYSQL_ERROR_FORMAT} format={MYSQL_ERROR_NAME}
-        problem={null} totalRecords={props.result.parsedLines} onBack={props.onNewFile} backLabel="Importar otro archivo" />;
+      if (props.result.mysqlErrorDashboard) return <MysqlErrorDashboard {...props} summary={props.result.mysqlErrorDashboard} />;
+      break;
     case POSTGRESQL_JSON_FORMAT:
       if (props.result.postgresqlDashboard) return <PostgresqlDashboard {...props} summary={props.result.postgresqlDashboard} />;
       break;

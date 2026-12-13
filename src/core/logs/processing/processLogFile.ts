@@ -1,3 +1,4 @@
+import { MysqlErrorDashboardAggregator } from '../analysis/mysqlErrorDashboardSummary';
 import { PostgresqlDashboardAggregator } from '../analysis/postgresqlDashboardSummary';
 import { SpringBootDashboardAggregator } from '../analysis/springBootDashboardSummary';
 import { CloudflareHttpAggregator } from '../analysis/cloudflareHttpSummary';
@@ -210,6 +211,7 @@ export async function processLogFile(
 
   const cloudflare = detection.format === CLOUDFLARE_HTTP_FORMAT ? new CloudflareHttpAggregator() : undefined;
   const postgresDashboard = isPostgresql ? new PostgresqlDashboardAggregator() : undefined;
+  const mysqlDashboard = isMysql ? new MysqlErrorDashboardAggregator() : undefined;
   const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql);
 
   // These formats only need a bounded preview in the processing result.
@@ -307,6 +309,7 @@ export async function processLogFile(
       compose?.add(entry);
       cloudflare?.add(entry);
       postgresDashboard?.add(entry);
+      mysqlDashboard?.add(entry);
       if (access) access.add(entry);
       else levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
 
@@ -314,7 +317,7 @@ export async function processLogFile(
          TEMPORAL AGGREGATION
       ==================================================== */
 
-      if (!access && !compose && !cloudflare && !isPostgresql) timeAggregator.add(entry);
+      if (!access && !compose && !cloudflare && !isPostgresql && !isMysql) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -393,7 +396,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -405,6 +408,7 @@ export async function processLogFile(
     ...(laravel && exceptionRanking ? { laravel: { ...laravel, exceptionRanking: exceptionRanking.result() } } : {}),
     ...(springBoot && springDashboard ? { springBoot: { ...springBoot, dashboard: springDashboard.result() } } : {}),
     ...(postgresDashboard ? { postgresqlDashboard: postgresDashboard.result() } : {}),
+    ...(mysqlDashboard ? { mysqlErrorDashboard: mysqlDashboard.result() } : {}),
     truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,

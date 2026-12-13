@@ -1,3 +1,4 @@
+import type { MysqlErrorDashboardSummary } from '../analysis/mysqlErrorDashboardSummary';
 import type { PostgresqlDashboardSummary } from '../analysis/postgresqlDashboardSummary';
 import type { SpringBootDashboardSummary } from '../analysis/springBootDashboardSummary';
 import type { CloudflareHttpSummary } from '../analysis/cloudflareHttpSummary';
@@ -131,6 +132,7 @@ export interface LogProcessingResult {
   springBoot?: SpringBootProcessingSummary & { dashboard: SpringBootDashboardSummary };
 
   postgresqlDashboard?: PostgresqlDashboardSummary;
+  mysqlErrorDashboard?: MysqlErrorDashboardSummary;
 
   truncatedEntries: boolean;
   truncatedIssues: boolean;
