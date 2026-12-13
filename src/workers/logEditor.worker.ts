@@ -2,7 +2,8 @@ import { buildLineIndex, readLinePage, readSelectedLines, MAX_PAGE_LINES } from 
 import type { LineIndex, EditorLine } from '../core/editor/lineIndex';
 import { buildMatchPage, containsLine, matchDensity, MATCH_PAGE_SIZE, scanMatches } from '../core/editor/relatedIndex';
 import { getEditorAdapter } from '../core/editor/adapters/registry';
-import { readLaravelTrace } from '../core/editor/laravelTrace';
+import { readLogTrace } from '../core/editor/laravelTrace';
+import { SPRING_BOOT_FORMAT } from '../core/logs/parsers/springBoot.parser';
 import { LARAVEL_FORMAT } from '../core/logs/parsers/laravel.parser';
 import { hasEditorFilters, editorQueryKey } from '../core/editor/filters';
 import type { EditorAdapter } from '../core/editor/adapters/types';
@@ -48,12 +49,12 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
     }
     if (!file || !index || !adapter) throw new Error('Editor index not ready');
     if (request.type === 'trace') {
-      if (adapter.format !== LARAVEL_FORMAT) return;
+      if (adapter.format !== LARAVEL_FORMAT && adapter.format !== SPRING_BOOT_FORMAT) return;
       traceController?.abort();
       const controller = new AbortController();
       traceController = controller;
       try {
-        const trace = await readLaravelTrace(file, index, request.line, controller.signal);
+        const trace = await readLogTrace(file, index, request.line, adapter.format, controller.signal);
         if (!controller.signal.aborted) send({ type: 'trace', id: request.id, line: request.line, trace });
       } catch {
         if (!controller.signal.aborted) send({ type: 'trace', id: request.id, line: request.line, trace: null, error: 'No se pudo leer la traza.' });

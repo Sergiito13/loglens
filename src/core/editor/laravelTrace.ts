@@ -2,6 +2,8 @@ import { createLaravelRecordReader, parseLaravelLine } from '../logs/parsers/lar
 import { scanLines } from '../logs/processing/scanLines';
 import { CHECKPOINT_INTERVAL, type LineIndex } from './lineIndex';
 
+import { createSpringBootRecordReader, parseSpringBootLine, SPRING_BOOT_FORMAT } from '../logs/parsers/springBoot.parser';
+
 export interface LaravelTrace {
   firstLine: number;
   lastLine: number;
@@ -12,13 +14,21 @@ export interface LaravelTrace {
 export const MAX_TRACE_CHARS = 32 * 1024;
 
 /** Read the selected event from the original file, using the editor's sparse index. */
-export async function readLaravelTrace(
-  file: Blob, index: LineIndex, line: number, signal?: AbortSignal,
+export function readLaravelTrace(file: Blob, index: LineIndex, line: number, signal?: AbortSignal): Promise<LaravelTrace | null> {
+  return readLogTrace(file, index, line, 'laravel', signal);
+}
+
+export async function readLogTrace(
+  file: Blob, index: LineIndex, line: number, format: string, signal?: AbortSignal,
 ): Promise<LaravelTrace | null> {
   if (!Number.isSafeInteger(line) || line < 1 || line > index.lineCount) return null;
   let result: LaravelTrace | null = null;
   let finished = false;
-  const reader = createLaravelRecordReader({
+  const spring = format === SPRING_BOOT_FORMAT;
+  if (!spring && format !== 'laravel') return null;
+  const readRecord = spring ? createSpringBootRecordReader : createLaravelRecordReader;
+  const parseHeader = spring ? parseSpringBootLine : parseLaravelLine;
+  const reader = readRecord({
     maxTraceChars: MAX_TRACE_CHARS,
     onIssue: () => { finished = true; },
     onRecord({ entry }) {
@@ -35,7 +45,7 @@ export async function readLaravelTrace(
   const checkpoint = Math.floor((line - 1) / CHECKPOINT_INTERVAL);
   await scanLines(file, (raw, number, byte) => {
     if (number < line) return;
-    if (number === line && !parseLaravelLine(raw, number)) return false;
+    if (number === line && !parseHeader(raw, number)) return false;
     reader.push(raw, number, byte);
     return !finished;
   }, {

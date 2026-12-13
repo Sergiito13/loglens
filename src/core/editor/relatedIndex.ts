@@ -5,6 +5,7 @@ import type { EditorAdapter, EditorFilterValues } from './adapters/types';
 import { compileEditorFilters } from './filters';
 import { laravelExceptionIdentity, laravelExceptionKey } from '../logs/parsers/laravelException';
 import { scanLines } from '../logs/processing/scanLines';
+import { createSpringBootRecordReader, SPRING_BOOT_FORMAT } from '../logs/parsers/springBoot.parser';
 import type { LaravelExceptionScope } from './types';
 
 export interface MatchQuery {
@@ -29,11 +30,33 @@ export async function scanMatches(
   if (!Number.isSafeInteger(chunkBytes) || chunkBytes < 1 || chunkBytes > 1024 * 1024) {
     throw new RangeError('Invalid chunk size');
   }
-  const decoder = new TextDecoder('utf-8');
   const matches: number[] = [];
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
+  if (adapter.format === SPRING_BOOT_FORMAT) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) {
+      return matches;
+    }
+    const traceMatches = new WeakSet();
+    const reader = createSpringBootRecordReader({
+      maxTraceChars: 0,
+      onIssue() { /* Only parsed events can match. */ },
+      onTraceLine(text, entry) {
+        if (needle && text.toLowerCase().includes(needle)) traceMatches.add(entry);
+      },
+      onRecord({ entry }) {
+        if (!activeFilters.every((filter) => filter(entry))) return;
+        const searchable = [entry.message, entry.metadata.logger, entry.metadata.thread];
+        if (needle && !traceMatches.has(entry) && !searchable.some((value) => String(value ?? '').toLowerCase().includes(needle))) return;
+        matches.push(entry.lineNumber);
+      },
+    });
+    await scanLines(file, (raw, line, byte) => { reader.push(raw, line, byte); }, { chunkSize: chunkBytes, progress });
+    reader.finish();
+    return matches;
+  }
+  const decoder = new TextDecoder('utf-8');
   let pending = '';
   let number = 0;
   const visit = (raw: string) => {

@@ -74,12 +74,13 @@ type SpringBootRecord = { entry: LogEntry; byte: number; nonEmptyLines: number }
 interface SpringBootReaderOptions {
   onRecord(record: SpringBootRecord): void;
   onIssue(issue: LogParseResult['issues'][number]): void;
+  onTraceLine?(text: string, entry: LogEntry): void;
   maxTraceChars?: number;
 }
 
 /** One pending event; discarding preview text does not change counts or line ranges. */
 export function createSpringBootRecordReader({
-  onRecord, onIssue, maxTraceChars = Infinity,
+  onRecord, onIssue, onTraceLine, maxTraceChars = Infinity,
 }: SpringBootReaderOptions) {
   let pending: SpringBootRecord | undefined;
   let trace: string[] = [];
@@ -109,6 +110,7 @@ export function createSpringBootRecordReader({
       pending = { entry, byte, nonEmptyLines: 1 };
       endLine = lineNumber;
     } else if (pending && traceLine(text, pending.nonEmptyLines > 1)) {
+      onTraceLine?.(text, pending.entry);
       const match = exceptionHead.exec(text) ?? exceptionHead.exec(nested.exec(text)?.[1] ?? '');
       if (match) pending.entry.metadata.exceptionClass ??= match[1];
       const addedChars = raw.length + (trace.length ? 1 : 0);
