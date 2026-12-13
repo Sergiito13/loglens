@@ -1,3 +1,4 @@
+import type { PostgresqlDashboardSummary } from '../analysis/postgresqlDashboardSummary';
 import type { SpringBootDashboardSummary } from '../analysis/springBootDashboardSummary';
 import type { CloudflareHttpSummary } from '../analysis/cloudflareHttpSummary';
 import type { DockerComposeSummary } from '../analysis/dockerComposeSummary';
@@ -128,6 +129,8 @@ export interface LogProcessingResult {
   laravel?: LaravelProcessingSummary & { exceptionRanking: ReturnType<LaravelExceptionRanking['result']> };
 
   springBoot?: SpringBootProcessingSummary & { dashboard: SpringBootDashboardSummary };
+
+  postgresqlDashboard?: PostgresqlDashboardSummary;
 
   truncatedEntries: boolean;
   truncatedIssues: boolean;

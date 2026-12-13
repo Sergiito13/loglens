@@ -1,7 +1,9 @@
+import { isPostgresqlError } from '../../logs/analysis/postgresqlDashboardSummary';
 import { postgresqlJsonParser } from '../../logs/parsers/postgresqlJson.parser';
 import type { LogEntry } from '../../logs/parsers/types';
 import type { EditorAdapter } from './types';
 
+export const POSTGRESQL_ERROR_FILTER = '@postgres-errors';
 const levels = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'LOG', 'FATAL', 'PANIC'];
 const sqlState = /^[A-Z0-9]{5}$/u;
 const validLevel = /^[\p{L}][\p{L}\p{M}0-9 -]{0,63}$/u;
@@ -18,9 +20,10 @@ export const postgresqlJsonEditorAdapter: EditorAdapter = {
   filters: [
     {
       id: 'level', label: 'Nivel', allLabel: 'Nivel: todos',
-      options: levels.map((value) => ({ value, label: value })),
+      options: [{ value: POSTGRESQL_ERROR_FILTER, label: 'Errores (ERROR, FATAL, PANIC)' },
+        ...levels.map((value) => ({ value, label: value }))],
       acceptsOption: (value) => validLevel.test(value),
-      matches: (entry, value) => entry.level === value,
+      matches: (entry, value) => value === POSTGRESQL_ERROR_FILTER ? isPostgresqlError(entry.level) : entry.level === value,
     },
     {
       id: 'sqlState', label: 'SQLSTATE', allLabel: 'Todos los códigos SQLSTATE', options: [],

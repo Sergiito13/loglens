@@ -1,3 +1,4 @@
+import { PostgresqlDashboardAggregator } from '../analysis/postgresqlDashboardSummary';
 import { SpringBootDashboardAggregator } from '../analysis/springBootDashboardSummary';
 import { CloudflareHttpAggregator } from '../analysis/cloudflareHttpSummary';
 import { CLOUDFLARE_HTTP_FORMAT } from '../parsers/cloudflareHttp.parser';
@@ -203,6 +204,7 @@ export async function processLogFile(
   const compose = detection.format === DOCKER_COMPOSE_FORMAT ? new DockerComposeAggregator() : undefined;
 
   const cloudflare = detection.format === CLOUDFLARE_HTTP_FORMAT ? new CloudflareHttpAggregator() : undefined;
+  const postgresDashboard = isPostgresql ? new PostgresqlDashboardAggregator() : undefined;
   const boundLinePreview = Boolean(compose || cloudflare || isPostgresql);
 
   // These formats only need a bounded preview in the processing result.
@@ -299,6 +301,7 @@ export async function processLogFile(
 
       compose?.add(entry);
       cloudflare?.add(entry);
+      postgresDashboard?.add(entry);
       if (access) access.add(entry);
       else levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
 
@@ -396,6 +399,7 @@ export async function processLogFile(
     ...(cloudflare ? { cloudflareHttp: cloudflare.result() } : {}),
     ...(laravel && exceptionRanking ? { laravel: { ...laravel, exceptionRanking: exceptionRanking.result() } } : {}),
     ...(springBoot && springDashboard ? { springBoot: { ...springBoot, dashboard: springDashboard.result() } } : {}),
+    ...(postgresDashboard ? { postgresqlDashboard: postgresDashboard.result() } : {}),
     truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
