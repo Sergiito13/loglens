@@ -15,7 +15,8 @@ import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
 import { POSTGRESQL_JSON_FORMAT } from '../parsers/postgresqlJson.parser';
-import { isJsonLogFilename } from './logFileExtensions';
+import { MYSQL_ERROR_FORMAT } from '../parsers/mysqlError.parser';
+import { isJsonLogFilename, isMysqlErrorLogFilename } from './logFileExtensions';
 import { NginxSeverityAggregator } from '../aggregation/nginxSeverity';
 import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
 import { NginxRouteAggregator } from '../analysis/nginxRoutes';
@@ -181,6 +182,10 @@ export async function processLogFile(
   if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql) {
     throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL: un evento JSON por línea.');
   }
+  const isMysql = detection.format === MYSQL_ERROR_FORMAT;
+  if ('name' in file && typeof file.name === 'string' && isMysqlErrorLogFilename(file.name) && !isMysql) {
+    throw new Error('El archivo .err debe contener un log de errores de MySQL en texto.');
+  }
   if (detection.format === 'unknown') {
     throw new Error('LogLens no reconoce el formato de este archivo.');
   }
@@ -205,7 +210,7 @@ export async function processLogFile(
 
   const cloudflare = detection.format === CLOUDFLARE_HTTP_FORMAT ? new CloudflareHttpAggregator() : undefined;
   const postgresDashboard = isPostgresql ? new PostgresqlDashboardAggregator() : undefined;
-  const boundLinePreview = Boolean(compose || cloudflare || isPostgresql);
+  const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
