@@ -69,44 +69,79 @@ export function countSpringBootSampleMatches(lines: readonly string[]): number {
   return matches;
 }
 
-export function parseSpringBootText(content: string): LogParseResult {
-  const entries: LogEntry[] = [];
-  const issues: LogParseResult['issues'] = [];
-  let totalNonEmptyLines = 0;
-  let pending: LogEntry | undefined;
+type SpringBootRecord = { entry: LogEntry; byte: number; nonEmptyLines: number };
+
+interface SpringBootReaderOptions {
+  onRecord(record: SpringBootRecord): void;
+  onIssue(issue: LogParseResult['issues'][number]): void;
+  maxTraceChars?: number;
+}
+
+/** One pending event; discarding preview text does not change counts or line ranges. */
+export function createSpringBootRecordReader({
+  onRecord, onIssue, maxTraceChars = Infinity,
+}: SpringBootReaderOptions) {
+  let pending: SpringBootRecord | undefined;
   let trace: string[] = [];
+  let traceChars = 0;
+  let traceTruncated = false;
   let endLine = 0;
 
   function finish() {
     if (!pending) return;
-    if (trace.length) pending.metadata.trace = trace.join('\n');
-    pending.metadata.endLineNumber = endLine;
-    entries.push(pending);
+    if (trace.length) pending.entry.metadata.trace = trace.join('\n');
+    if (traceTruncated) pending.entry.metadata.traceTruncated = true;
+    pending.entry.metadata.endLineNumber = endLine;
+    onRecord(pending);
     pending = undefined;
     trace = [];
+    traceChars = 0;
+    traceTruncated = false;
   }
 
-  for (const [index, raw] of content.split(/\r\n|\n|\r/u).entries()) {
-    const lineNumber = index + 1;
+  /** Return whether the raw line contributes to the nonempty physical-line total. */
+  function push(raw: string, lineNumber: number, byte = 0): boolean {
     const text = clean(raw);
-    if (!text) continue;
-    totalNonEmptyLines++;
+    if (!text) return false;
     const entry = parseSpringBootLine(raw, lineNumber);
     if (entry) {
       finish();
-      pending = entry;
+      pending = { entry, byte, nonEmptyLines: 1 };
       endLine = lineNumber;
-    } else if (pending && traceLine(text, trace.length > 0)) {
+    } else if (pending && traceLine(text, pending.nonEmptyLines > 1)) {
       const match = exceptionHead.exec(text) ?? exceptionHead.exec(nested.exec(text)?.[1] ?? '');
-      if (match) pending.metadata.exceptionClass ??= match[1];
-      trace.push(raw);
+      if (match) pending.entry.metadata.exceptionClass ??= match[1];
+      const addedChars = raw.length + (trace.length ? 1 : 0);
+      if (!traceTruncated && traceChars + addedChars <= maxTraceChars) {
+        trace.push(raw);
+        traceChars += addedChars;
+      } else {
+        traceTruncated = true;
+      }
+      pending.nonEmptyLines++;
       endLine = lineNumber;
     } else {
       finish();
-      issues.push({ raw, lineNumber, reason: 'Unrecognized or invalid log entry' });
+      onIssue({ raw, lineNumber, reason: 'Unrecognized or invalid log entry' });
     }
+    return true;
   }
-  finish();
+
+  return { push, finish };
+}
+
+export function parseSpringBootText(content: string): LogParseResult {
+  const entries: LogEntry[] = [];
+  const issues: LogParseResult['issues'] = [];
+  let totalNonEmptyLines = 0;
+  const reader = createSpringBootRecordReader({
+    onRecord({ entry }) { entries.push(entry); },
+    onIssue(issue) { issues.push(issue); },
+  });
+  for (const [index, raw] of content.split(/\r\n|\n|\r/u).entries()) {
+    if (reader.push(raw, index + 1)) totalNonEmptyLines++;
+  }
+  reader.finish();
   return { format: SPRING_BOOT_FORMAT, entries, issues, totalNonEmptyLines };
 }
 
