@@ -7,6 +7,7 @@ import { laravelDetector } from './laravel.detector';
 import { nginxErrorDetector } from './nginxError.detector';
 import { springBootDetector } from './springBoot.detector';
 import { postgresqlJsonDetector } from './postgresqlJson.detector';
+import { mysqlErrorDetector } from './mysqlError.detector';
 
 /* ==========================================================
    LOGLENS — LOG DETECTOR REGISTRY
@@ -31,4 +32,5 @@ export const logDetectors: readonly LogDetector[] = [
   cloudflareHttpDetector,
   springBootDetector,
   postgresqlJsonDetector,
+  mysqlErrorDetector,
 ];
