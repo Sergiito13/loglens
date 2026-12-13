@@ -1,3 +1,4 @@
+import { SpringBootDashboardAggregator } from '../analysis/springBootDashboardSummary';
 import { CloudflareHttpAggregator } from '../analysis/cloudflareHttpSummary';
 import { CLOUDFLARE_HTTP_FORMAT } from '../parsers/cloudflareHttp.parser';
 import { DockerComposeAggregator } from '../analysis/dockerComposeSummary';
@@ -231,11 +232,13 @@ export async function processLogFile(
   const springBoot: SpringBootProcessingSummary | undefined = isSpringBoot ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
+  const springDashboard = isSpringBoot ? new SpringBootDashboardAggregator() : undefined;
   const springReader = springBoot && createSpringBootRecordReader({
     maxTraceChars: SPRING_BOOT_TRACE_PREVIEW_CHARS,
     onRecord({ entry, byte, nonEmptyLines }) {
       parsedLines += nonEmptyLines;
       springBoot.events++;
+      springDashboard?.add(entry);
       if (nonEmptyLines > 1) springBoot.eventsWithTrace++;
       if (entry.metadata.exceptionClass) springBoot.eventsWithExceptionClass++;
       if (entry.metadata.traceTruncated) springBoot.truncatedTraceEvents++;
@@ -386,7 +389,7 @@ export async function processLogFile(
     ...(compose ? { dockerCompose: compose.result() } : {}),
     ...(cloudflare ? { cloudflareHttp: cloudflare.result() } : {}),
     ...(laravel && exceptionRanking ? { laravel: { ...laravel, exceptionRanking: exceptionRanking.result() } } : {}),
-    ...(springBoot ? { springBoot } : {}),
+    ...(springBoot && springDashboard ? { springBoot: { ...springBoot, dashboard: springDashboard.result() } } : {}),
     truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
