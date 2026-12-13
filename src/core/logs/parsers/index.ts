@@ -24,5 +24,6 @@ import { httpAccessParser } from './httpAccess.parser';
 
 import { laravelParser } from './laravel.parser';
 import { springBootParser } from './springBoot.parser';
+import { postgresqlJsonParser } from './postgresqlJson.parser';
 
-export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser];
+export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser];
