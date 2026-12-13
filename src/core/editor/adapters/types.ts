@@ -32,6 +32,7 @@ export interface EditorInspection {
   readonly message: string;
   readonly fields: readonly EditorInspectorField[];
   readonly actions: readonly EditorInspectorAction[];
+  readonly sections?: readonly { id: string; label: string; text: string }[];
 }
 
 /** Only selected options are serialized to the worker. An absent key means all. */
@@ -58,6 +59,8 @@ export interface EditorAdapter {
   readonly problems: readonly EditorProblemPattern[];
   readonly filters: readonly EditorFilterDefinition[];
   readonly searchParsedMessage?: boolean;
+  /** Optional decoded fields to search instead of the serialized source line. */
+  searchValues?(entry: LogEntry): readonly (LogMetadataValue | undefined)[];
   /** Return the same primary problem identifier as the format's analysis engine. */
   classifyProblem(entry: LogEntry): string | null;
   inspect(entry: LogEntry): EditorInspection;
