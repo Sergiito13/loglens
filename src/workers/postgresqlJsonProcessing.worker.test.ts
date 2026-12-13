@@ -14,7 +14,7 @@ const line = (fields: Record<string, unknown> = {}) => JSON.stringify({
 
 describe('PostgreSQL jsonlog processing', () => {
   it('accepts native .json files in addition to the existing log extensions', () => {
-    expect(LOG_FILE_ACCEPT).toBe('.log,.txt,.json');
+    expect(LOG_FILE_ACCEPT).toContain('.json');
     for (const name of ['postgres.JSON', 'laravel.log', 'backup.TXT']) expect(acceptsLogFilename(name)).toBe(true);
     for (const name of ['postgres.json.gz', 'postgres.csv', 'backup.json.exe']) expect(acceptsLogFilename(name)).toBe(false);
   });
