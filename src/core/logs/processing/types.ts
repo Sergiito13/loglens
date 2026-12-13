@@ -82,6 +82,14 @@ export interface LogTimeData {
    PROCESSING RESULT
 ========================================================== */
 
+/** Full-file event totals; LogProcessingResult still reports physical lines separately. */
+export interface SpringBootProcessingSummary {
+  events: number;
+  eventsWithTrace: number;
+  eventsWithExceptionClass: number;
+  truncatedTraceEvents: number;
+}
+
 export interface LaravelProcessingSummary {
   events: number;
   eventsWithTrace: number;
@@ -117,6 +125,8 @@ export interface LogProcessingResult {
   dockerCompose?: DockerComposeSummary;
   /** Event totals for the whole Laravel file, not just the retained preview. */
   laravel?: LaravelProcessingSummary & { exceptionRanking: ReturnType<LaravelExceptionRanking['result']> };
+
+  springBoot?: SpringBootProcessingSummary;
 
   truncatedEntries: boolean;
   truncatedIssues: boolean;

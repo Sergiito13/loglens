@@ -6,6 +6,7 @@ import { PAGE_SIZE } from './tableIndex';
 import { HttpAccessAggregator } from '../analysis/httpAccessSummary';
 import { HTTP_ACCESS_FORMAT } from '../parsers/httpAccess.parser';
 import { createLaravelRecordReader, LARAVEL_FORMAT } from '../parsers/laravel.parser';
+import { createSpringBootRecordReader, SPRING_BOOT_FORMAT } from '../parsers/springBoot.parser';
 import { laravelExceptionIdentity } from '../parsers/laravelException';
 import { LaravelExceptionRanking } from '../analysis/laravelExceptionRanking';
 import { scanLines } from './scanLines';
@@ -24,6 +25,7 @@ import type {
   LogProcessingResult,
   ProcessLogFileOptions,
   ProcessingStage,
+  SpringBootProcessingSummary,
 } from './types';
 
 /* ==========================================================
@@ -41,6 +43,7 @@ const DEFAULT_STORED_ENTRIES = 10_000;
 const DEFAULT_STORED_ISSUES = 250;
 const LINE_PREVIEW_CHARS = 4 * 1024;
 const LARAVEL_TRACE_PREVIEW_CHARS = 32 * 1024;
+const SPRING_BOOT_TRACE_PREVIEW_CHARS = 32 * 1024;
 const LARAVEL_ISSUE_PREVIEW_CHARS = 4 * 1024;
 
 /* ==========================================================
@@ -169,6 +172,7 @@ export async function processLogFile(
   checkAborted(options.signal);
 
   const isLaravel = detection.format === LARAVEL_FORMAT;
+  const isSpringBoot = detection.format === SPRING_BOOT_FORMAT;
   if (detection.format === 'unknown') {
     throw new Error('LogLens no reconoce el formato de este archivo.');
   }
@@ -195,7 +199,7 @@ export async function processLogFile(
   const boundLinePreview = Boolean(compose || cloudflare);
 
   // These formats only need a bounded preview in the processing result.
-  const retainedEntriesLimit = access || isLaravel || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+  const retainedEntriesLimit = access || isLaravel || isSpringBoot || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
   const laravel: LaravelProcessingSummary | undefined = isLaravel ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
@@ -224,7 +228,44 @@ export async function processLogFile(
     },
   });
 
+  const springBoot: SpringBootProcessingSummary | undefined = isSpringBoot ? {
+    events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
+  } : undefined;
+  const springReader = springBoot && createSpringBootRecordReader({
+    maxTraceChars: SPRING_BOOT_TRACE_PREVIEW_CHARS,
+    onRecord({ entry, byte, nonEmptyLines }) {
+      parsedLines += nonEmptyLines;
+      springBoot.events++;
+      if (nonEmptyLines > 1) springBoot.eventsWithTrace++;
+      if (entry.metadata.exceptionClass) springBoot.eventsWithExceptionClass++;
+      if (entry.metadata.traceTruncated) springBoot.truncatedTraceEvents++;
+      levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
+      onValidLine?.(entry.lineNumber, byte);
+      if (entries.length < retainedEntriesLimit) {
+        entries.push(entry.raw.length > LINE_PREVIEW_CHARS ? {
+          ...entry,
+          raw: entry.raw.slice(0, LINE_PREVIEW_CHARS),
+          message: entry.message.slice(0, LINE_PREVIEW_CHARS),
+          metadata: {
+            ...Object.fromEntries(Object.entries(entry.metadata).map(([key, value]) => [
+              key, key !== 'trace' && typeof value === 'string' ? value.slice(0, LINE_PREVIEW_CHARS) : value,
+            ])),
+            previewTruncated: true,
+          },
+        } : entry);
+      }
+    },
+    onIssue(issue) {
+      invalidLines++;
+      if (issues.length < maxIssues) issues.push({ ...issue, raw: issue.raw.slice(0, LINE_PREVIEW_CHARS) });
+    },
+  });
+
   const handleLine = (raw: string, lineNumber: number, byte: number): void => {
+    if (springReader) {
+      if (springReader.push(raw, lineNumber, byte)) totalNonEmptyLines++;
+      return;
+    }
     if (laravelReader) {
       if (raw.trim()) totalNonEmptyLines++;
       laravelReader.push(raw, lineNumber, byte);
@@ -311,6 +352,7 @@ export async function processLogFile(
   });
   checkAborted(options.signal);
   laravelReader?.finish();
+  springReader?.finish();
   report('completed');
 
   /* ========================================================
@@ -334,7 +376,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || compose || cloudflare ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || isSpringBoot || compose || cloudflare ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -344,7 +386,8 @@ export async function processLogFile(
     ...(compose ? { dockerCompose: compose.result() } : {}),
     ...(cloudflare ? { cloudflareHttp: cloudflare.result() } : {}),
     ...(laravel && exceptionRanking ? { laravel: { ...laravel, exceptionRanking: exceptionRanking.result() } } : {}),
-    truncatedEntries: entries.length < (laravel?.events ?? parsedLines),
+    ...(springBoot ? { springBoot } : {}),
+    truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
   };
