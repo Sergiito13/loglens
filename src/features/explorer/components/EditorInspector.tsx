@@ -46,6 +46,10 @@ export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSear
         ) : <p className="ll-editor__muted">{row.truncated ? 'Vista parcial: metadatos no disponibles.' : 'Línea sin formato reconocido.'}</p>}
         <h3>Mensaje {row.truncated ? 'parcial' : 'original'}</h3>
         <pre>{inspection?.message ?? row.text}</pre>
+        {inspection?.sections?.map(({ id, label, text }) => <details className="ll-editor__trace" key={`${row.number}:${id}`} open={id === 'statement'}>
+          <summary>{label}</summary>
+          <pre>{text}</pre>
+        </details>)}
         {tracePending && <p className="ll-editor__muted" role="status">Leyendo traza…</p>}
         {traceResult?.error && <p className="ll-editor__muted" role="status">{traceResult.error}</p>}
         {traceResult?.trace && <details className="ll-editor__trace" open key={row.number}>

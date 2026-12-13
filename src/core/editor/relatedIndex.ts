@@ -56,13 +56,14 @@ export async function scanMatches(
     reader.finish();
     return matches;
   }
+  const parsedSearch = adapter.searchParsedMessage || adapter.searchValues;
   const decoder = new TextDecoder('utf-8');
   let pending = '';
   let number = 0;
   const visit = (raw: string) => {
     number++;
-    if (needle && !adapter.searchParsedMessage && !raw.toLowerCase().includes(needle)) return;
-    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey || activeFilters.length > 0 || (needle && adapter.searchParsedMessage)) {
+    if (needle && !parsedSearch && !raw.toLowerCase().includes(needle)) return;
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey || activeFilters.length > 0 || (needle && parsedSearch)) {
       const entry = adapter.parser.parseLine(raw, number);
       if (!entry || !activeFilters.every((matches) => matches(entry))) return;
       if (exceptionKey) {
@@ -70,7 +71,8 @@ export async function scanMatches(
         if (!identity || laravelExceptionKey(identity) !== exceptionKey) return;
         if (query.laravelException?.level && entry.level !== query.laravelException.level) return;
       }
-      if (needle && adapter.searchParsedMessage && !entry.message.toLowerCase().includes(needle)) return;
+      if (needle && parsedSearch && !(adapter.searchValues?.(entry) ?? [entry.message])
+        .some((value) => String(value ?? '').toLowerCase().includes(needle))) return;
       if (query.peakRange && !isWithinErrorPeak(entry, query.peakRange)) return;
       if (query.backend && !matchesNginxBackend(entry, query.backend)) return;
       if (query.backendEndpoint && nginxBackend(entry) !== query.backendEndpoint) return;
@@ -79,7 +81,7 @@ export async function scanMatches(
     }
     matches.push(number);
   };
-  if (exceptionKey) {
+  if (exceptionKey || adapter.searchValues) {
     await scanLines(file, visit, { chunkSize: chunkBytes, progress });
     return matches;
   }
