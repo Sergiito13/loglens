@@ -9,8 +9,8 @@ import type { DashboardProps } from './types';
 
 import { NginxErrorDashboard } from './formats/nginx-error/NginxErrorDashboard';
 
-import { POSTGRESQL_JSON_FORMAT, POSTGRESQL_JSON_NAME } from '../../core/logs/parsers/postgresqlJson.parser';
-import { LogExplorer } from '../explorer/LogExplorer';
+import { PostgresqlDashboard } from './formats/postgresql/PostgresqlDashboard';
+import { POSTGRESQL_JSON_FORMAT } from '../../core/logs/parsers/postgresqlJson.parser';
 
 import './DashboardScreen.css';
 
@@ -20,12 +20,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
-    case POSTGRESQL_JSON_FORMAT: {
-      const level = Object.keys(props.result.levelCounts).sort().map((value) => ({ value, label: value }));
-      return <LogExplorer file={props.file} formatId={POSTGRESQL_JSON_FORMAT} format={POSTGRESQL_JSON_NAME}
-        problem={null} totalRecords={props.result.parsedLines} filterChoices={{ level }}
-        onBack={props.onNewFile} backLabel="Importar otro archivo" />;
-    }
+    case POSTGRESQL_JSON_FORMAT:
+      if (props.result.postgresqlDashboard) return <PostgresqlDashboard {...props} summary={props.result.postgresqlDashboard} />;
+      break;
     case SPRING_BOOT_FORMAT:
       if (props.result.springBoot) return <SpringBootDashboard {...props} summary={props.result.springBoot} />;
       break;
