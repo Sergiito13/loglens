@@ -1,3 +1,4 @@
+import { AspnetCoreDashboardAggregator } from '../analysis/aspnetCoreDashboardSummary';
 import { MysqlErrorDashboardAggregator } from '../analysis/mysqlErrorDashboardSummary';
 import { PostgresqlDashboardAggregator } from '../analysis/postgresqlDashboardSummary';
 import { SpringBootDashboardAggregator } from '../analysis/springBootDashboardSummary';
@@ -217,6 +218,7 @@ export async function processLogFile(
   const cloudflare = detection.format === CLOUDFLARE_HTTP_FORMAT ? new CloudflareHttpAggregator() : undefined;
   const postgresDashboard = isPostgresql ? new PostgresqlDashboardAggregator() : undefined;
   const mysqlDashboard = isMysql ? new MysqlErrorDashboardAggregator() : undefined;
+  const aspnetDashboard = isAspnetCore ? new AspnetCoreDashboardAggregator() : undefined;
   const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql || isAspnetCore);
 
   // These formats only need a bounded preview in the processing result.
@@ -315,6 +317,7 @@ export async function processLogFile(
       cloudflare?.add(entry);
       postgresDashboard?.add(entry);
       mysqlDashboard?.add(entry);
+      aspnetDashboard?.add(entry);
       if (access) access.add(entry);
       else levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
 
@@ -414,6 +417,7 @@ export async function processLogFile(
     ...(springBoot && springDashboard ? { springBoot: { ...springBoot, dashboard: springDashboard.result() } } : {}),
     ...(postgresDashboard ? { postgresqlDashboard: postgresDashboard.result() } : {}),
     ...(mysqlDashboard ? { mysqlErrorDashboard: mysqlDashboard.result() } : {}),
+    ...(aspnetDashboard ? { aspnetCoreDashboard: aspnetDashboard.result() } : {}),
     truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
