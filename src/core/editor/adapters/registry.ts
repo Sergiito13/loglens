@@ -6,6 +6,7 @@ import { laravelEditorAdapter } from './laravel.adapter';
 import { springBootEditorAdapter } from './springBoot.adapter';
 import { postgresqlJsonEditorAdapter } from './postgresqlJson.adapter';
 import { mysqlErrorEditorAdapter } from './mysqlError.adapter';
+import { aspnetCoreJsonEditorAdapter } from './aspnetCoreJson.adapter';
 import type { EditorAdapter } from './types';
 
 const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
@@ -17,6 +18,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [springBootEditorAdapter.format, springBootEditorAdapter],
   [postgresqlJsonEditorAdapter.format, postgresqlJsonEditorAdapter],
   [mysqlErrorEditorAdapter.format, mysqlErrorEditorAdapter],
+  [aspnetCoreJsonEditorAdapter.format, aspnetCoreJsonEditorAdapter],
 ]);
 
 /** Non-throwing lookup for the UI, which must be able to display worker errors. */
