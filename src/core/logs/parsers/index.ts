@@ -26,5 +26,6 @@ import { laravelParser } from './laravel.parser';
 import { springBootParser } from './springBoot.parser';
 import { postgresqlJsonParser } from './postgresqlJson.parser';
 import { mysqlErrorParser } from './mysqlError.parser';
+import { aspnetCoreJsonParser } from './aspnetCoreJson.parser';
 
-export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser, mysqlErrorParser];
+export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser];
