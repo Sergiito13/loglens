@@ -2,6 +2,7 @@ import { MysqlErrorDashboardAggregator } from '../analysis/mysqlErrorDashboardSu
 import { PostgresqlDashboardAggregator } from '../analysis/postgresqlDashboardSummary';
 import { SpringBootDashboardAggregator } from '../analysis/springBootDashboardSummary';
 import { CloudflareHttpAggregator } from '../analysis/cloudflareHttpSummary';
+import { ASPNET_CORE_JSON_FORMAT } from '../parsers/aspnetCoreJson.parser';
 import { CLOUDFLARE_HTTP_FORMAT } from '../parsers/cloudflareHttp.parser';
 import { DockerComposeAggregator } from '../analysis/dockerComposeSummary';
 import { DOCKER_COMPOSE_FORMAT } from '../parsers/dockerCompose.parser';
@@ -17,7 +18,7 @@ import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
 import { POSTGRESQL_JSON_FORMAT } from '../parsers/postgresqlJson.parser';
 import { MYSQL_ERROR_FORMAT } from '../parsers/mysqlError.parser';
-import { isJsonLogFilename, isMysqlErrorLogFilename } from './logFileExtensions';
+import { isJsonLogFilename, isMysqlErrorLogFilename, isNdjsonLogFilename } from './logFileExtensions';
 import { NginxSeverityAggregator } from '../aggregation/nginxSeverity';
 import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
 import { NginxRouteAggregator } from '../analysis/nginxRoutes';
@@ -180,6 +181,10 @@ export async function processLogFile(
   const isLaravel = detection.format === LARAVEL_FORMAT;
   const isSpringBoot = detection.format === SPRING_BOOT_FORMAT;
   const isPostgresql = detection.format === POSTGRESQL_JSON_FORMAT;
+  const isAspnetCore = detection.format === ASPNET_CORE_JSON_FORMAT;
+  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isAspnetCore) {
+    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de ASP.NET Core: un evento por línea.');
+  }
   if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql) {
     throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL: un evento JSON por línea.');
   }
@@ -212,7 +217,7 @@ export async function processLogFile(
   const cloudflare = detection.format === CLOUDFLARE_HTTP_FORMAT ? new CloudflareHttpAggregator() : undefined;
   const postgresDashboard = isPostgresql ? new PostgresqlDashboardAggregator() : undefined;
   const mysqlDashboard = isMysql ? new MysqlErrorDashboardAggregator() : undefined;
-  const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql);
+  const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql || isAspnetCore);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -317,7 +322,7 @@ export async function processLogFile(
          TEMPORAL AGGREGATION
       ==================================================== */
 
-      if (!access && !compose && !cloudflare && !isPostgresql && !isMysql) timeAggregator.add(entry);
+      if (!access && !compose && !cloudflare && !isPostgresql && !isMysql && !isAspnetCore) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -396,7 +401,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
