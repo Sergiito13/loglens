@@ -1,0 +1,28 @@
+.ll-aspnet-rankings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ll-aspnet-list { display: grid; list-style: none; padding: 0; margin: 0; gap: 8px; }
+.ll-aspnet-list button {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; width: 100%; gap: 12px;
+  align-items: center; padding: 12px; color: inherit; text-align: left; cursor: pointer;
+  border: 1px solid rgb(158 148 233 / 23%); border-radius: 12px; background: rgb(109 86 178 / 12%);
+}
+.ll-aspnet-list button:hover, .ll-aspnet-list button:focus-visible { border-color: #b69bff; background: rgb(109 86 178 / 25%); }
+.ll-aspnet-list button span:first-child { overflow-wrap: anywhere; }
+.ll-aspnet-list small { display: block; opacity: .8; }
+.ll-aspnet-list strong { color: #e2d5ff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ll-aspnet-chart {
+  height: 136px; display: flex; padding: 0 8px; gap: clamp(1px, .7vw, 8px);
+  border-bottom: 1px solid rgb(185 175 232 / 25%);
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), rgb(185 175 232 / 12%) calc(25% - 1px) 25%);
+}
+.ll-aspnet-column { display: flex; flex: 1 1 0; flex-direction: column-reverse; align-items: center; }
+.ll-aspnet-column span { width: 100%; max-width: 40px; }
+.ll-aspnet-error { background: #fa788a; }
+.ll-aspnet-warning { background: #f3bd75; }
+.ll-aspnet-axis { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0; font-size: .8rem; }
+.ll-aspnet-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 12px; }
+.ll-aspnet-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.ll-aspnet-details table { width: 100%; border-collapse: collapse; text-align: left; }
+.ll-aspnet-details th, .ll-aspnet-details td { padding: 6px; border-bottom: 1px solid rgb(185 175 232 / 18%); }
+@media (max-width: 740px) { .ll-aspnet-rankings { grid-template-columns: minmax(0, 1fr); } }
+.ll-aspnet-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block: 12px; }
+.ll-aspnet-actions .ll-dash-note { margin: 0; }
