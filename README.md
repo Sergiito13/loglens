@@ -153,3 +153,5 @@ npm run lint
 npm run build
 npm run preview
 ```
+
+[Pruebas de volumen de ASP.NET Core JSON Console](docs/aspnet-core-json-validation.md).
