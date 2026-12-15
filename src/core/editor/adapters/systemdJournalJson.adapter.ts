@@ -1,4 +1,4 @@
-import { systemdJournalJsonParser } from '../../logs/parsers/systemdJournalJson.parser';
+import { isSystemdJournalBootId, isSystemdJournalError, isSystemdJournalService, systemdJournalJsonParser } from '../../logs/parsers/systemdJournalJson.parser';
 import type { EditorAdapter } from './types';
 
 export const SYSTEMD_JOURNAL_ERROR_FILTER = '@systemd-journal-errors';
@@ -7,8 +7,6 @@ const levelLabels = ['Emergencia', 'Alerta', 'Crítico', 'Error', 'Aviso', 'Noti
 const critical = new Set<string>(levels.slice(0, 3));
 const kind = (level: string) => critical.has(level) ? 'level-crit'
   : level === 'error' ? 'level-error' : level === 'warn' ? 'level-warn' : 'level-info';
-const validName = (value: string) =>
-  value.length <= 256 && value.trim().length > 0 && !/[\r\n\t]/u.test(value);
 
 export const systemdJournalJsonEditorAdapter: EditorAdapter = {
   format: systemdJournalJsonParser.format,
@@ -22,23 +20,23 @@ export const systemdJournalJsonEditorAdapter: EditorAdapter = {
         ...levels.map((value, i) => ({ value, label: levelLabels[i] })),
       ],
       matches: (entry, value) => value === SYSTEMD_JOURNAL_ERROR_FILTER
-        ? critical.has(entry.level) || entry.level === 'error'
+        ? isSystemdJournalError(entry.level)
         : entry.level === value,
     },
     {
       id: 'service', label: 'Servicio', allLabel: 'Todos los servicios', options: [],
-      acceptsText: validName,
+      acceptsText: isSystemdJournalService,
       matches: (entry, value) => entry.metadata.service === value,
     },
     {
       id: 'hostname', label: 'Host', allLabel: 'Todos los hosts', options: [],
-      acceptsText: validName,
+      acceptsText: isSystemdJournalService,
       matches: (entry, value) => typeof entry.metadata.hostname === 'string'
         && entry.metadata.hostname.toLowerCase() === value.toLowerCase(),
     },
     {
       id: 'bootId', label: 'ID de arranque', allLabel: 'Todos los arranques', options: [],
-      acceptsText: (value) => /^[a-f0-9]{32}$/iu.test(value),
+      acceptsText: isSystemdJournalBootId,
       matches: (entry, value) => typeof entry.metadata.bootId === 'string'
         && entry.metadata.bootId.toLowerCase() === value.toLowerCase(),
     },

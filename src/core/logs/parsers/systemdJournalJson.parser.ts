@@ -8,6 +8,18 @@ const decimal = /^[0-9]{1,20}$/u;
 const bootIdPattern = /^[a-f0-9]{32}$/iu;
 const maxDateMicroseconds = 8_640_000_000_000_000_999n;
 
+export function isSystemdJournalError(level: string): boolean {
+  return level === 'emerg' || level === 'alert' || level === 'crit' || level === 'error';
+}
+
+export function isSystemdJournalService(value: string): boolean {
+  return value.length <= 256 && value.trim().length > 0 && !/[\r\n\t]/u.test(value);
+}
+
+export function isSystemdJournalBootId(value: string): boolean {
+  return bootIdPattern.test(value);
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -34,7 +46,7 @@ function readJournalRecord(raw: string): Record<string, unknown> | null {
   const monotonic = asString(record.__MONOTONIC_TIMESTAMP);
   if (!sourceTimestamp || !decimal.test(sourceTimestamp) ||
       BigInt(sourceTimestamp) > maxDateMicroseconds ||
-      !bootIdPattern.test(asString(record._BOOT_ID) ?? '') ||
+      !isSystemdJournalBootId(asString(record._BOOT_ID) ?? '') ||
       (!asString(record.__CURSOR) && !(monotonic && decimal.test(monotonic)))) return null;
   return record;
 }

@@ -1,4 +1,5 @@
 import type { AspnetCoreDashboardSummary } from '../analysis/aspnetCoreDashboardSummary';
+import type { SystemdJournalDashboardSummary } from '../analysis/systemdJournalDashboardSummary';
 import type { MysqlErrorDashboardSummary } from '../analysis/mysqlErrorDashboardSummary';
 import type { PostgresqlDashboardSummary } from '../analysis/postgresqlDashboardSummary';
 import type { SpringBootDashboardSummary } from '../analysis/springBootDashboardSummary';
@@ -135,6 +136,7 @@ export interface LogProcessingResult {
   postgresqlDashboard?: PostgresqlDashboardSummary;
   mysqlErrorDashboard?: MysqlErrorDashboardSummary;
   aspnetCoreDashboard?: AspnetCoreDashboardSummary;
+  systemdJournalDashboard?: SystemdJournalDashboardSummary;
 
   truncatedEntries: boolean;
   truncatedIssues: boolean;

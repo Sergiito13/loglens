@@ -41,3 +41,17 @@ las prioridades syslog 0–3. La búsqueda usa el mensaje decodificado y los
 metadatos, y consulta el archivo completo, no solo la vista previa.
 El inspector muestra la fecha UTC, los microsegundos originales, la unidad,
 el host, el PID, la prioridad y el cursor cuando están disponibles.
+
+## Fase 4: dashboard
+
+El worker agrega todos los eventos válidos, aunque la vista previa solo
+conserve 25. Distingue errores (prioridades 0–3), avisos (4), eventos sin
+prioridad conocida y líneas inválidas. Los diez servicios y diez arranques
+visibles se ordenan por errores, avisos y volumen. El desglose admite hasta
+512 claves por dimensión; cuando las supera, indica el número de eventos
+omitidos del desglose sin alterar los contadores globales ni el gráfico.
+
+El gráfico agrupa errores y avisos en UTC y ofrece una tabla con los mismos
+datos. Los grupos abren el editor con su filtro, y los seis errores más
+recientes abren su línea original. La recencia se ordena por fecha, no por
+la posición en archivos desordenados.
