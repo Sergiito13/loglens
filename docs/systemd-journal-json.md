@@ -32,3 +32,12 @@ la importación se detiene de forma explícita. Los archivos no salen del navega
 
 La pantalla al terminar muestra los totales; el editor con filtros y los
 gráficos por servicio y arranque siguen fuera de esta fase.
+
+## Fase 3: editor
+
+Tras la importación, **Abrir en el editor** permite combinar prioridad,
+servicio exacto, host e ID de arranque. El filtro **Errores** equivale a
+las prioridades syslog 0–3. La búsqueda usa el mensaje decodificado y los
+metadatos, y consulta el archivo completo, no solo la vista previa.
+El inspector muestra la fecha UTC, los microsegundos originales, la unidad,
+el host, el PID, la prioridad y el cursor cuando están disponibles.
