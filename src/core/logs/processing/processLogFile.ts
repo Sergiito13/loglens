@@ -1,9 +1,11 @@
 import { AspnetCoreDashboardAggregator } from '../analysis/aspnetCoreDashboardSummary';
+import { SystemdJournalDashboardAggregator } from '../analysis/systemdJournalDashboardSummary';
 import { MysqlErrorDashboardAggregator } from '../analysis/mysqlErrorDashboardSummary';
 import { PostgresqlDashboardAggregator } from '../analysis/postgresqlDashboardSummary';
 import { SpringBootDashboardAggregator } from '../analysis/springBootDashboardSummary';
 import { CloudflareHttpAggregator } from '../analysis/cloudflareHttpSummary';
 import { ASPNET_CORE_JSON_FORMAT } from '../parsers/aspnetCoreJson.parser';
+import { SYSTEMD_JOURNAL_FORMAT } from '../parsers/systemdJournalJson.parser';
 import { CLOUDFLARE_HTTP_FORMAT } from '../parsers/cloudflareHttp.parser';
 import { DockerComposeAggregator } from '../analysis/dockerComposeSummary';
 import { DOCKER_COMPOSE_FORMAT } from '../parsers/dockerCompose.parser';
@@ -183,8 +185,9 @@ export async function processLogFile(
   const isSpringBoot = detection.format === SPRING_BOOT_FORMAT;
   const isPostgresql = detection.format === POSTGRESQL_JSON_FORMAT;
   const isAspnetCore = detection.format === ASPNET_CORE_JSON_FORMAT;
-  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isAspnetCore) {
-    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de ASP.NET Core: un evento por línea.');
+  const isSystemdJournal = detection.format === SYSTEMD_JOURNAL_FORMAT;
+  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isAspnetCore && !isSystemdJournal) {
+    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de ASP.NET Core o systemd Journal: un evento por línea.');
   }
   if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql) {
     throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL: un evento JSON por línea.');
@@ -219,7 +222,8 @@ export async function processLogFile(
   const postgresDashboard = isPostgresql ? new PostgresqlDashboardAggregator() : undefined;
   const mysqlDashboard = isMysql ? new MysqlErrorDashboardAggregator() : undefined;
   const aspnetDashboard = isAspnetCore ? new AspnetCoreDashboardAggregator() : undefined;
-  const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql || isAspnetCore);
+  const journalDashboard = isSystemdJournal ? new SystemdJournalDashboardAggregator() : undefined;
+  const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -318,6 +322,7 @@ export async function processLogFile(
       postgresDashboard?.add(entry);
       mysqlDashboard?.add(entry);
       aspnetDashboard?.add(entry);
+      journalDashboard?.add(entry);
       if (access) access.add(entry);
       else levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
 
@@ -325,7 +330,7 @@ export async function processLogFile(
          TEMPORAL AGGREGATION
       ==================================================== */
 
-      if (!access && !compose && !cloudflare && !isPostgresql && !isMysql && !isAspnetCore) timeAggregator.add(entry);
+      if (!access && !compose && !cloudflare && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -404,7 +409,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -418,6 +423,7 @@ export async function processLogFile(
     ...(postgresDashboard ? { postgresqlDashboard: postgresDashboard.result() } : {}),
     ...(mysqlDashboard ? { mysqlErrorDashboard: mysqlDashboard.result() } : {}),
     ...(aspnetDashboard ? { aspnetCoreDashboard: aspnetDashboard.result() } : {}),
+    ...(journalDashboard ? { systemdJournalDashboard: journalDashboard.result() } : {}),
     truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,

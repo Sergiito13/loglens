@@ -1,0 +1,28 @@
+.ll-journal-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ll-journal-list { display: grid; list-style: none; padding: 0; margin: 0; gap: 8px; }
+.ll-journal-list button {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  width: 100%; padding: 12px; color: inherit; text-align: left; cursor: pointer;
+  border: 1px solid rgb(158 148 233 / 23%); border-radius: 12px; background: rgb(109 86 178 / 12%);
+}
+.ll-journal-list button:hover, .ll-journal-list button:focus-visible { border-color: #b69bff; background: rgb(109 86 178 / 25%); }
+.ll-journal-list span { overflow-wrap: anywhere; }
+.ll-journal-list small { display: block; opacity: .8; }
+.ll-journal-list strong { color: #e2d5ff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ll-journal-actions, .ll-journal-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ll-journal-actions:empty { display: none; }
+.ll-journal-legend { margin: 0 0 12px; }
+.ll-journal-chart {
+  height: 128px; display: flex; gap: clamp(1px, .7vw, 8px); padding: 0 8px;
+  border-bottom: 1px solid rgb(185 175 232 / 25%);
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), rgb(185 175 232 / 12%) calc(25% - 1px) 25%);
+}
+.ll-journal-column { display: flex; flex: 1 1 0; flex-direction: column-reverse; align-items: center; }
+.ll-journal-column span { width: 100%; max-width: 40px; }
+.ll-journal-error { background: #fa788a; }
+.ll-journal-warning { background: #f3bd75; }
+.ll-journal-axis { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0; font-size: .8rem; }
+.ll-journal-details table { width: 100%; border-collapse: collapse; text-align: left; }
+.ll-journal-details th, .ll-journal-details td { padding: 6px; border-bottom: 1px solid rgb(185 175 232 / 18%); }
+@media (max-width: 740px) { .ll-journal-groups { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .ll-journal-list button { grid-template-columns: minmax(0, 1fr); gap: 4px; } }

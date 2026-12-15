@@ -9,6 +9,7 @@ import { springBootDetector } from './springBoot.detector';
 import { postgresqlJsonDetector } from './postgresqlJson.detector';
 import { mysqlErrorDetector } from './mysqlError.detector';
 import { aspnetCoreJsonDetector } from './aspnetCoreJson.detector';
+import { systemdJournalJsonDetector } from './systemdJournalJson.detector';
 
 /* ==========================================================
    LOGLENS — LOG DETECTOR REGISTRY
@@ -35,4 +36,5 @@ export const logDetectors: readonly LogDetector[] = [
   postgresqlJsonDetector,
   mysqlErrorDetector,
   aspnetCoreJsonDetector,
+  systemdJournalJsonDetector,
 ];

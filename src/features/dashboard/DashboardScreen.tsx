@@ -17,6 +17,9 @@ import { AspnetCoreDashboard } from './formats/aspnet-core/AspnetCoreDashboard';
 import { MYSQL_ERROR_FORMAT } from '../../core/logs/parsers/mysqlError.parser';
 import { MysqlErrorDashboard } from './formats/mysql-error/MysqlErrorDashboard';
 
+import { SYSTEMD_JOURNAL_FORMAT } from '../../core/logs/parsers/systemdJournalJson.parser';
+import { SystemdJournalDashboard } from './formats/systemd-journal/SystemdJournalDashboard';
+
 import './DashboardScreen.css';
 
 /**
@@ -25,6 +28,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case SYSTEMD_JOURNAL_FORMAT:
+      if (props.result.systemdJournalDashboard) return <SystemdJournalDashboard {...props} summary={props.result.systemdJournalDashboard} />;
+      break;
     case ASPNET_CORE_JSON_FORMAT:
       if (props.result.aspnetCoreDashboard) return <AspnetCoreDashboard {...props} summary={props.result.aspnetCoreDashboard} />;
       break;
