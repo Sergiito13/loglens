@@ -55,3 +55,45 @@ El gráfico agrupa errores y avisos en UTC y ofrece una tabla con los mismos
 datos. Los grupos abren el editor con su filtro, y los seis errores más
 recientes abren su línea original. La recencia se ordena por fecha, no por
 la posición en archivos desordenados.
+
+## Fase 5: pruebas de volumen reproducibles
+
+Los archivos de prueba son **sintéticos**; no contienen logs de un servidor
+real. El generador escribe por lotes y requiere un directorio nuevo. Reserva
+al menos 550 MB de espacio y mantén los resultados fuera de Git.
+
+| Archivo | Eventos válidos | Codificación y saltos |
+| --- | ---: | --- |
+| journal-corto.log | 200 | UTF-8 / LF |
+| journal-intermedio.jsonl | 15.000 | UTF-8 con BOM / CRLF |
+| journal-carga.ndjson | 1.000.000 | UTF-8 con BOM / CRLF |
+
+Cada archivo contiene dos líneas JSON dañadas, una línea en blanco, dos
+arranques y un último evento sin salto final. El manifiesto documenta los
+recuentos, el tamaño y el desplazamiento del evento final.
+
+Desde la raíz del proyecto en PowerShell:
+
+```powershell
+$fixtureDir = Join-Path $env:TEMP ('loglens-systemd-' + [guid]::NewGuid().ToString('N'))
+node scripts/generate-systemd-journal-fixtures.mjs "$fixtureDir"
+$env:LOGLENS_SYSTEMD_FIXTURES = $fixtureDir
+npm run test:run -- scripts/systemd-journal-fixtures.test.mjs
+Remove-Item Env:LOGLENS_SYSTEMD_FIXTURES
+```
+
+La prueba de carga lee el archivo desde disco, pasa por el worker de
+importación, comprueba los datos del dashboard y abre el registro
+`LOGLENS_SYSTEMD_EOF_PROBE` en la línea **1.000.003** del editor.
+También se puede importar el archivo manualmente y abrir ese evento
+desde **Errores más recientes**. Los tiempos automáticos no equivalen a
+una medición de la sesión visual en el navegador.
+
+### Resultado de referencia en Windows
+
+Pasaron los dos casos de disco (35,16 s para la suite de volumen).
+El archivo máximo ocupó 458.329.559 bytes: 1.000.000 eventos válidos,
+10.311 errores, 23.016 avisos, 31.183 eventos de prioridad desconocida y
+dos líneas dañadas. El editor localizó la línea 1.000.003 con filtros
+simultáneos de servicio, arranque y nivel; la importación conservó solo
+25 eventos de vista previa y leyó bloques de hasta 256 KiB.
