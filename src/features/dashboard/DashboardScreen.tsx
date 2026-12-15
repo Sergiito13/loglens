@@ -17,6 +17,8 @@ import { AspnetCoreDashboard } from './formats/aspnet-core/AspnetCoreDashboard';
 import { MYSQL_ERROR_FORMAT } from '../../core/logs/parsers/mysqlError.parser';
 import { MysqlErrorDashboard } from './formats/mysql-error/MysqlErrorDashboard';
 
+import { SYSTEMD_JOURNAL_FORMAT, SYSTEMD_JOURNAL_NAME } from '../../core/logs/parsers/systemdJournalJson.parser';
+
 import './DashboardScreen.css';
 
 /**
@@ -25,6 +27,19 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case SYSTEMD_JOURNAL_FORMAT:
+      return (
+        <main className="ll-dash-page">
+          <div className="ll-dash-container">
+            <h1>{SYSTEMD_JOURNAL_NAME}</h1>
+            <p>Importación completada: {props.result.parsedLines.toLocaleString('es-ES')} eventos válidos
+              y {props.result.invalidLines.toLocaleString('es-ES')} líneas no válidas.</p>
+            <button className="ll-dash-new" type="button" onClick={props.onNewFile}>
+              Importar otro archivo
+            </button>
+          </div>
+        </main>
+      );
     case ASPNET_CORE_JSON_FORMAT:
       if (props.result.aspnetCoreDashboard) return <AspnetCoreDashboard {...props} summary={props.result.aspnetCoreDashboard} />;
       break;

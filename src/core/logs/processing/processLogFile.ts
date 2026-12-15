@@ -327,7 +327,7 @@ export async function processLogFile(
          TEMPORAL AGGREGATION
       ==================================================== */
 
-      if (!access && !compose && !cloudflare && !isPostgresql && !isMysql && !isAspnetCore) timeAggregator.add(entry);
+      if (!access && !compose && !cloudflare && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -406,7 +406,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 

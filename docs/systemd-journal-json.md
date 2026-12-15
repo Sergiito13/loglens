@@ -20,3 +20,15 @@ el dashboard y las pruebas de volumen quedan para fases posteriores. Fuera de
 alcance: .journal binario, syslog de texto, json-pretty, json-seq y Journal Export Format.
 
 Referencia: [Journal JSON Format](https://systemd.io/JOURNAL_EXPORT_FORMATS/).
+
+## Fase 2: importación por bloques
+
+El procesamiento reutiliza el worker y el lector de bloques existente. Cuenta
+todo el archivo, conserva como máximo 25 eventos de vista previa y acota a
+4 Ki caracteres los campos de texto de vistas previas largas. Las líneas
+malformadas dentro del límite del lector se contabilizan sin perder los
+eventos siguientes. Si una línea supera el límite del lector (1 Mi caracteres),
+la importación se detiene de forma explícita. Los archivos no salen del navegador.
+
+La pantalla al terminar muestra los totales; el editor con filtros y los
+gráficos por servicio y arranque siguen fuera de esta fase.
