@@ -1,3 +1,4 @@
+import { apacheErrorEditorAdapter } from './apacheError.adapter';
 import { cloudflareHttpEditorAdapter } from './cloudflareHttp.adapter';
 import { dockerComposeEditorAdapter } from './dockerCompose.adapter';
 import { httpAccessEditorAdapter } from './httpAccess.adapter';
@@ -12,6 +13,7 @@ import { mysqlSlowQueryEditorAdapter } from './mysqlSlowQuery.adapter';
 import type { EditorAdapter } from './types';
 
 const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
+  [apacheErrorEditorAdapter.format, apacheErrorEditorAdapter],
   [nginxErrorEditorAdapter.format, nginxErrorEditorAdapter],
   [httpAccessEditorAdapter.format, httpAccessEditorAdapter],
   [laravelEditorAdapter.format, laravelEditorAdapter],

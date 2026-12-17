@@ -114,6 +114,7 @@ describe('format-independent editor engine', () => {
   });
   it('resolves registered identifiers and rejects unsupported formats explicitly', () => {
     expect(getEditorAdapter('nginx-error').format).toBe('nginx-error');
-    expect(() => getEditorAdapter('apache-error')).toThrow();
+    expect(getEditorAdapter('apache-error').format).toBe('apache-error');
+    expect(() => getEditorAdapter('unsupported-format')).toThrow();
   });
 });
