@@ -3,6 +3,8 @@ import type { LineIndex, EditorLine } from '../core/editor/lineIndex';
 import { buildMatchPage, containsLine, matchDensity, MATCH_PAGE_SIZE, scanMatches } from '../core/editor/relatedIndex';
 import { getEditorAdapter } from '../core/editor/adapters/registry';
 import { readLogTrace } from '../core/editor/laravelTrace';
+import { readMysqlSlowQueryRecord } from '../core/editor/mysqlSlowQueryRecord';
+import { MYSQL_SLOW_QUERY_FORMAT } from '../core/logs/parsers/mysqlSlowQuery.parser';
 import { SPRING_BOOT_FORMAT } from '../core/logs/parsers/springBoot.parser';
 import { LARAVEL_FORMAT } from '../core/logs/parsers/laravel.parser';
 import { hasEditorFilters, editorQueryKey } from '../core/editor/filters';
@@ -48,6 +50,19 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       return;
     }
     if (!file || !index || !adapter) throw new Error('Editor index not ready');
+    if (request.type === 'mysqlRecord') {
+      if (adapter.format !== MYSQL_SLOW_QUERY_FORMAT) return;
+      traceController?.abort();
+      const controller = new AbortController();
+      traceController = controller;
+      try {
+        const record = await readMysqlSlowQueryRecord(file, index, request.line, controller.signal);
+        if (!controller.signal.aborted) send({ type: 'mysqlRecord', id: request.id, line: request.line, record });
+      } catch {
+        if (!controller.signal.aborted) send({ type: 'mysqlRecord', id: request.id, line: request.line, record: null, error: 'No se pudo leer la consulta.' });
+      }
+      return;
+    }
     if (request.type === 'trace') {
       if (adapter.format !== LARAVEL_FORMAT && adapter.format !== SPRING_BOOT_FORMAT) return;
       traceController?.abort();

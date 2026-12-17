@@ -3,10 +3,14 @@ import type { EditorAdapter } from '../../../core/editor/adapters/types';
 import type { EditorProblemSummary, ExplorerLine } from '../../../core/editor/types';
 
 import type { LaravelTrace } from '../../../core/editor/laravelTrace';
+import type { LogEntry } from '../../../core/logs/parsers/types';
 
 interface Props {
   traceResult?: { trace: LaravelTrace | null; error?: string } | null;
   tracePending?: boolean;
+  record?: LogEntry | null;
+  recordPending?: boolean;
+  recordError?: string;
   adapter?: EditorAdapter;
   row: ExplorerLine | null;
   problem: EditorProblemSummary | null;
@@ -20,8 +24,8 @@ interface Props {
 
 const nf = new Intl.NumberFormat('es-ES');
 
-export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSearch, onFilterBackend, backendEndpoint, filterDisabled, traceResult, tracePending }: Props) {
-  const inspection = inspectLogLine(row, adapter);
+export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSearch, onFilterBackend, backendEndpoint, filterDisabled, traceResult, tracePending, record, recordPending, recordError }: Props) {
+  const inspection = record && adapter ? adapter.inspect(record) : inspectLogLine(row, adapter);
   return <aside className="ll-editor__inspector" aria-label="Inspector de registros">
     <div className="ll-editor__panel-head"><strong>ⓘ Inspector</strong><button type="button" title="Ocultar inspector" aria-label="Ocultar inspector" onClick={onClose}>×</button></div>
     <div className="ll-editor__inspector-body">
@@ -50,6 +54,8 @@ export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSear
           <summary>{label}</summary>
           <pre>{text}</pre>
         </details>)}
+        {recordPending && <p className="ll-editor__muted" role="status">Leyendo consulta.</p>}
+        {recordError && <p className="ll-editor__muted" role="status">{recordError}</p>}
         {tracePending && <p className="ll-editor__muted" role="status">Leyendo traza…</p>}
         {traceResult?.error && <p className="ll-editor__muted" role="status">{traceResult.error}</p>}
         {traceResult?.trace && <details className="ll-editor__trace" open key={row.number}>
@@ -58,7 +64,7 @@ export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSear
           {traceResult.trace.text && <pre>{traceResult.trace.text}</pre>}
         </details>}
         <h3>Acciones rápidas</h3>
-        <button type="button" disabled={row.truncated} onClick={() => onCopy(row)}>Copiar registro</button>
+        <button type="button" disabled={row.truncated} onClick={() => onCopy(row)}>{record ? 'Copiar línea' : 'Copiar registro'}</button>
         {inspection?.actions.map((action) => <button key={action.id} type="button" onClick={() => onSearch(action.query)}>{action.label}</button>)}
       </> : <p className="ll-editor__muted">Selecciona una línea para consultar sus metadatos.</p>}
       {problem && <div className="ll-editor__problem-info"><h3>Problema investigado</h3><span>{nf.format(problem.count)} coincidencias en el análisis</span><span>Primera: {problem.firstSeen?.replace('T', ' ') ?? '—'}</span><span>Última: {problem.lastSeen?.replace('T', ' ') ?? '—'}</span></div>}

@@ -3,6 +3,7 @@ import type { TableTimeRange } from '../logs/processing/tableTimeRange';
 import type { NginxRoute } from '../logs/analysis/nginxRoutes';
 import type { EditorLine } from './lineIndex';
 import type { LaravelTrace } from './laravelTrace';
+import type { LogEntry } from '../logs/parsers/types';
 import type { EditorFilterValues } from './adapters/types';
 import type { LaravelExceptionIdentity } from '../logs/parsers/laravelException';
 
@@ -26,7 +27,8 @@ export type EditorRequest =
   | { type: 'open'; file: File; formatId: string; problem: string | null; route?: NginxRoute; backend?: NginxBackendFilter; peakRange?: TableTimeRange; laravelException?: LaravelExceptionScope }
   | { type: 'page'; id: number; query: EditorQuery; offset: number; focusLine?: number }
   | { type: 'context'; id: number; first: number; count: number }
-  | { type: 'trace'; id: number; line: number };
+  | { type: 'trace'; id: number; line: number }
+  | { type: 'mysqlRecord'; id: number; line: number };
 
 export type EditorResponse =
   | { type: 'progress'; stage: 'index' | 'matches' | 'search'; bytes: number }
@@ -34,4 +36,5 @@ export type EditorResponse =
   | { type: 'page'; id: number; page: EditorPage }
   | { type: 'context'; id: number; lines: ExplorerLine[] }
   | { type: 'trace'; id: number; line: number; trace: LaravelTrace | null; error?: string }
+  | { type: 'mysqlRecord'; id: number; line: number; record: LogEntry | null; error?: string }
   | { type: 'error'; id?: number; message: string };

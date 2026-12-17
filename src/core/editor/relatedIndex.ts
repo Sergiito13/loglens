@@ -5,6 +5,7 @@ import type { EditorAdapter, EditorFilterValues } from './adapters/types';
 import { compileEditorFilters } from './filters';
 import { laravelExceptionIdentity, laravelExceptionKey } from '../logs/parsers/laravelException';
 import { scanLines } from '../logs/processing/scanLines';
+import { createMysqlSlowQueryRecordReader, MYSQL_SLOW_QUERY_FORMAT } from '../logs/parsers/mysqlSlowQuery.parser';
 import { createSpringBootRecordReader, SPRING_BOOT_FORMAT } from '../logs/parsers/springBoot.parser';
 import type { LaravelExceptionScope } from './types';
 
@@ -34,6 +35,26 @@ export async function scanMatches(
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
+  if (adapter.format === MYSQL_SLOW_QUERY_FORMAT) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) {
+      return matches;
+    }
+    const reader = createMysqlSlowQueryRecordReader({
+      maxPreviewChars: 0, maxIssueChars: 0, remainingIssues: () => 0,
+      ...(needle ? { matchesSqlLine: (line: string) => line.toLowerCase().includes(needle) } : {}),
+      onInvalid() { /* Only parsed events can match. */ },
+      onBanner() { /* Startup metadata is not a query. */ },
+      onRecord({ entry, sqlMatched }) {
+        if (!activeFilters.every((filter) => filter(entry))) return;
+        if (needle && !sqlMatched && !adapter.searchValues?.(entry)
+          .some((value) => String(value ?? '').toLowerCase().includes(needle))) return;
+        matches.push(entry.lineNumber);
+      },
+    });
+    await scanLines(file, (raw, line, byte) => reader.push(raw, line, byte), { chunkSize: chunkBytes, progress });
+    reader.finish();
+    return matches;
+  }
   if (adapter.format === SPRING_BOOT_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) {
       return matches;
