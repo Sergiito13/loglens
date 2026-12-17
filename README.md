@@ -4,6 +4,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **Apache Error**: diagnóstico de Apache HTTP Server 2.4 en `error.log` o `error_log`, con filtros por nivel, módulo y código AH. [Guía de importación](docs/apache-error.md).
 - **Nginx Error**: el registro de errores de Nginx, habitualmente `error.log`.
 - **HTTP Access Common / Combined**: registros de peticiones HTTP de servidores como Apache o Nginx cuando usan estos formatos estándar, habitualmente `access.log`. Common registra el cliente, la solicitud, el código HTTP y los bytes; Combined añade `Referer` y `User-Agent`. Las fechas del dashboard HTTP se muestran en UTC.
 - **Laravel / Monolog**: logs de texto de Laravel (por ejemplo, `storage/logs/laravel.log`). Cada excepción multilínea cuenta como un evento. El dashboard muestra los niveles y las excepciones agrupadas por clase, ruta y línea, con acceso a los registros y a sus trazas en el editor.

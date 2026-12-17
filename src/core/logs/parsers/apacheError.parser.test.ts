@@ -23,6 +23,13 @@ describe('Apache 2.4 error log', () => {
     expect(parseApacheErrorLine(first.replace('AH01630:', '(13)Permission denied: AH01630:'), 1)?.metadata.code).toBe('AH01630');
     expect(parseApacheErrorLine(first.replace('AH01630:', 'not a code: AH01630:'), 1)?.metadata.code).toBeNull();
   });
+  it('decodes the native source, APR status and remote peer in prefix order', () => {
+    const raw = '[Thu Dec 17 10:11:12.123456 2026] [proxy:trace8] [pid 42:tid 0xAA] mod_proxy.c:517: (111)Connection refused: [remote 2001:db8::1:443] AH00957: backend diagnostic';
+    expect(parseApacheErrorLine(raw, 4)).toMatchObject({
+      message: 'AH00957: backend diagnostic',
+      metadata: { remote: '2001:db8::1:443', client: null, status: '(111)Connection refused', sourceLocation: 'mod_proxy.c:517', code: 'AH00957' },
+    });
+  });
   it('rejects invalid date, time and malformed client prefixes', () => {
     for (const raw of [first.replace('Dec 17', 'Feb 30'), first.replace('10:11', '24:00'), first.replace(']:443]', ']:443'), first.replace('[pid 42', '[pid x')]) {
       expect(parseApacheErrorLine(raw, 1)).toBeNull();

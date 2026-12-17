@@ -15,5 +15,6 @@ export function isNdjsonLogFilename(name: string): boolean {
 }
 
 export function acceptsLogFilename(name: string): boolean {
-  return LOG_FILE_EXTENSIONS.some((extension) => name.toLowerCase().endsWith(extension));
+  const lower = name.toLowerCase();
+  return lower === 'error_log' || LOG_FILE_EXTENSIONS.some((extension) => lower.endsWith(extension));
 }

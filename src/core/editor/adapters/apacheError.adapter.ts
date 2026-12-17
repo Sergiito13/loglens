@@ -30,7 +30,8 @@ export const apacheErrorEditorAdapter: EditorAdapter = {
   ],
   classifyProblem: () => null,
   searchValues: (entry) => [entry.message, entry.timestamp, entry.level, entry.metadata.module,
-    entry.metadata.code, entry.metadata.client, entry.metadata.processId, entry.metadata.threadId],
+    entry.metadata.code, entry.metadata.client, entry.metadata.remote, entry.metadata.sourceLocation,
+    entry.metadata.status, entry.metadata.processId, entry.metadata.threadId],
   inspect(entry) {
     return {
       badge: { label: entry.level, kind: levelKind(entry.level) },
@@ -40,6 +41,9 @@ export const apacheErrorEditorAdapter: EditorAdapter = {
         { id: 'module', label: 'Módulo', value: entry.metadata.module },
         { id: 'apacheCode', label: 'Código AH', value: entry.metadata.code },
         { id: 'client', label: 'Cliente', value: entry.metadata.client },
+        { id: 'remote', label: 'Extremo remoto', value: entry.metadata.remote },
+        { id: 'status', label: 'Estado del sistema', value: entry.metadata.status },
+        { id: 'sourceLocation', label: 'Origen del diagnóstico', value: entry.metadata.sourceLocation },
         { id: 'pid', label: 'Proceso (PID)', value: entry.metadata.processId },
         { id: 'tid', label: 'Hilo (TID)', value: entry.metadata.threadId },
       ],
