@@ -21,6 +21,7 @@ import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
 import { POSTGRESQL_JSON_FORMAT } from '../parsers/postgresqlJson.parser';
+import { APACHE_ERROR_FORMAT } from '../parsers/apacheError.parser';
 import { MYSQL_ERROR_FORMAT } from '../parsers/mysqlError.parser';
 import { createMysqlSlowQueryRecordReader, MYSQL_SLOW_QUERY_FORMAT } from '../parsers/mysqlSlowQuery.parser';
 import { isJsonLogFilename, isMysqlErrorLogFilename, isNdjsonLogFilename } from './logFileExtensions';
@@ -197,6 +198,7 @@ export async function processLogFile(
   if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql) {
     throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL: un evento JSON por línea.');
   }
+  const isApache = detection.format === APACHE_ERROR_FORMAT;
   const isMysql = detection.format === MYSQL_ERROR_FORMAT;
   if ('name' in file && typeof file.name === 'string' && isMysqlErrorLogFilename(file.name) && !isMysql) {
     throw new Error('El archivo .err debe contener un log de errores de MySQL en texto.');
@@ -228,7 +230,7 @@ export async function processLogFile(
   const mysqlDashboard = isMysql ? new MysqlErrorDashboardAggregator() : undefined;
   const aspnetDashboard = isAspnetCore ? new AspnetCoreDashboardAggregator() : undefined;
   const journalDashboard = isSystemdJournal ? new SystemdJournalDashboardAggregator() : undefined;
-  const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal);
+  const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -348,7 +350,8 @@ export async function processLogFile(
 
     if (entry) {
       parsedLines++;
-      onValidLine?.(lineNumber, byte);
+      if (isApache) onValidLine?.(lineNumber, byte, APACHE_ERROR_FORMAT);
+      else onValidLine?.(lineNumber, byte);
 
       /* ====================================================
          SEVERITY COUNTERS
@@ -367,7 +370,7 @@ export async function processLogFile(
          TEMPORAL AGGREGATION
       ==================================================== */
 
-      if (!access && !compose && !cloudflare && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal) timeAggregator.add(entry);
+      if (!access && !compose && !cloudflare && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -447,7 +450,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
