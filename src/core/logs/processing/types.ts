@@ -1,3 +1,4 @@
+import type { ApacheErrorDashboardSummary } from '../analysis/apacheErrorDashboardSummary';
 import type { AspnetCoreDashboardSummary } from '../analysis/aspnetCoreDashboardSummary';
 import type { SystemdJournalDashboardSummary } from '../analysis/systemdJournalDashboardSummary';
 import type { MysqlErrorDashboardSummary } from '../analysis/mysqlErrorDashboardSummary';
@@ -144,6 +145,7 @@ export interface LogProcessingResult {
   postgresqlDashboard?: PostgresqlDashboardSummary;
   mysqlErrorDashboard?: MysqlErrorDashboardSummary;
   mysqlSlowQuery?: MysqlSlowQueryProcessingSummary;
+  apacheErrorDashboard?: ApacheErrorDashboardSummary;
   mysqlSlowQueryDashboard?: MysqlSlowQueryDashboardSummary;
   aspnetCoreDashboard?: AspnetCoreDashboardSummary;
   systemdJournalDashboard?: SystemdJournalDashboardSummary;

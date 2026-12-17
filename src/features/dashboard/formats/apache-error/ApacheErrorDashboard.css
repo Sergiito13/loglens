@@ -1,0 +1,8 @@
+.ll-apache-rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.ll-apache-list { margin: .75rem 0 0; padding: 0; list-style: none; }
+.ll-apache-list li + li { margin-top: .25rem; }
+.ll-apache-list button { width: 100%; display: flex; justify-content: space-between; gap: .75rem; align-items: center; padding: .65rem .8rem; border: 1px solid currentColor; border-radius: .5rem; text-align: left; }
+.ll-apache-list button:hover { background: rgb(125 125 125 / 12%); }
+.ll-apache-list button span { min-width: 0; overflow-wrap: anywhere; }
+.ll-apache-list button small { display: block; opacity: .8; }
+.ll-apache-list button strong { flex-shrink: 0; }

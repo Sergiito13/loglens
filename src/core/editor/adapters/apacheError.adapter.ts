@@ -1,10 +1,11 @@
+import { isApacheFailure } from '../../logs/analysis/apacheErrorDashboardSummary';
 import { apacheErrorParser } from '../../logs/parsers/apacheError.parser';
 import type { EditorAdapter } from './types';
 
 const levels = ['emerg', 'alert', 'crit', 'error', 'warn', 'notice', 'info', 'debug', 'trace1', 'trace2', 'trace3', 'trace4', 'trace5', 'trace6', 'trace7', 'trace8'];
 const modulePattern = /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$/u;
 const codePattern = /^AH\d{5}$/u;
-const levelKind = (level: string) => ['emerg', 'alert', 'crit', 'error'].includes(level)
+const levelKind = (level: string) => isApacheFailure(level)
   ? 'level-error' : level === 'warn' ? 'level-warn' : 'level-info';
 
 export const apacheErrorEditorAdapter: EditorAdapter = {
@@ -12,6 +13,8 @@ export const apacheErrorEditorAdapter: EditorAdapter = {
   parser: apacheErrorParser,
   problems: [],
   filters: [
+    { id: 'severity', label: 'Gravedad', allLabel: 'Todas las gravedades',
+      options: [{ value: 'failure', label: 'Solo errores' }], matches: (entry, value) => value === 'failure' && isApacheFailure(entry.level) },
     { id: 'level', label: 'Nivel', allLabel: 'Todos los niveles',
       options: levels.map((value) => ({ value, label: value })), matches: (entry, value) => entry.level === value },
     { id: 'module', label: 'Módulo', allLabel: 'Todos los módulos', options: [],

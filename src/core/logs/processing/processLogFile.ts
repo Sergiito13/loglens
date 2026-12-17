@@ -1,3 +1,4 @@
+import { ApacheErrorDashboardAggregator } from '../analysis/apacheErrorDashboardSummary';
 import { AspnetCoreDashboardAggregator } from '../analysis/aspnetCoreDashboardSummary';
 import { SystemdJournalDashboardAggregator } from '../analysis/systemdJournalDashboardSummary';
 import { MysqlErrorDashboardAggregator } from '../analysis/mysqlErrorDashboardSummary';
@@ -226,6 +227,7 @@ export async function processLogFile(
   const compose = detection.format === DOCKER_COMPOSE_FORMAT ? new DockerComposeAggregator() : undefined;
 
   const cloudflare = detection.format === CLOUDFLARE_HTTP_FORMAT ? new CloudflareHttpAggregator() : undefined;
+  const apacheDashboard = isApache ? new ApacheErrorDashboardAggregator() : undefined;
   const postgresDashboard = isPostgresql ? new PostgresqlDashboardAggregator() : undefined;
   const mysqlDashboard = isMysql ? new MysqlErrorDashboardAggregator() : undefined;
   const aspnetDashboard = isAspnetCore ? new AspnetCoreDashboardAggregator() : undefined;
@@ -357,6 +359,7 @@ export async function processLogFile(
          SEVERITY COUNTERS
       ==================================================== */
 
+      apacheDashboard?.add(entry);
       compose?.add(entry);
       cloudflare?.add(entry);
       postgresDashboard?.add(entry);
@@ -456,6 +459,7 @@ export async function processLogFile(
 
     nginxRoutes: detection.format === 'nginx-error' ? routeAggregator.result() : undefined,
     nginxSeverity: severityAggregator.result(),
+    ...(apacheDashboard ? { apacheErrorDashboard: apacheDashboard.result() } : {}),
     ...(access ? { httpAccess: access.result() } : {}),
     ...(compose ? { dockerCompose: compose.result() } : {}),
     ...(cloudflare ? { cloudflareHttp: cloudflare.result() } : {}),
