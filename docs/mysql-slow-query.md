@@ -1,7 +1,11 @@
 # MySQL Slow Query Log
 
-Phase 1 adds a detector and a text parser for the standard MySQL 8.0/8.4
-slow query log written to `FILE`. It does not expose a working upload flow yet.
+Phases 1 and 2 add detection and streaming import of the standard MySQL
+8.0/8.4 slow query log written to `FILE`. Import as UTF-8 `.log` or `.txt`.
+Import uses the shared worker with bounded chunks and keeps at most 25 preview
+entries and 4,096 characters per preview field. The editor and dashboard are
+not available for this format yet. The 1 MiB physical-line limit still applies.
+Counts separate parsed lines, invalid lines, startup banners and slow events.
 The detector checks the event structure, not the filename. The parser groups
 multiline SQL under its original line number, retains the native timestamp
 and raw record (with normalized line endings), and reports malformed records.

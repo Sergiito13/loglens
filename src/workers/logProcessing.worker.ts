@@ -1,4 +1,5 @@
 import { HTTP_ACCESS_FORMAT } from '../core/logs/parsers/httpAccess.parser';
+import { MYSQL_SLOW_QUERY_FORMAT } from '../core/logs/parsers/mysqlSlowQuery.parser';
 import {
   hasHttpAccessFilters, httpAccessQueryKey, indexHttpAccessQuery, readHttpAccessPage,
 } from '../core/logs/processing/httpAccessTableQuery';
@@ -158,7 +159,9 @@ async function runProcessing(request: WorkerRequest): Promise<void> {
           });
         },
       },
-      (line, byte) => recordMatch(base, line, byte),
+      (line, byte, entryFormat) => {
+        if (entryFormat !== MYSQL_SLOW_QUERY_FORMAT) recordMatch(base, line, byte);
+      },
     );
     format = result.format;
     firstPage = result.entries.slice(0, PAGE_SIZE);

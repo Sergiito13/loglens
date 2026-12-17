@@ -68,8 +68,9 @@ function getSampleLines(content: string): string[] {
 function evaluateDetector(
   detector: LogDetector,
   lines: readonly string[],
+  byteSampleTruncated: boolean,
 ): DetectorScore {
-  const matchedLines = detector.countSampleMatches?.(lines)
+  const matchedLines = detector.countSampleMatches?.(lines, byteSampleTruncated)
     ?? lines.filter((line) => detector.matches(line)).length;
 
   return {
@@ -90,6 +91,7 @@ function evaluateDetector(
  */
 export function detectLogFormat(
   content: string,
+  byteSampleTruncated = content.length > MAX_SAMPLE_BYTES,
 ): LogDetectionResult {
   const lines = getSampleLines(content);
 
@@ -114,7 +116,7 @@ export function detectLogFormat(
   -------------------------------------------------------- */
 
   const scores = logDetectors
-    .map((detector) => evaluateDetector(detector, lines))
+    .map((detector) => evaluateDetector(detector, lines, byteSampleTruncated))
     .sort((a, b) => b.confidence - a.confidence);
 
   const best = scores[0];
@@ -214,5 +216,5 @@ export async function detectFileFormat(
     }
   }
 
-  return detectLogFormat(sample);
+  return detectLogFormat(sample, file.size > MAX_SAMPLE_BYTES);
 }

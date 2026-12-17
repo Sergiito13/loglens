@@ -102,6 +102,13 @@ export interface LaravelProcessingSummary {
   truncatedTraceEvents: number;
 }
 
+export interface MysqlSlowQueryProcessingSummary {
+  events: number;
+  statements: number;
+  administrativeCommands: number;
+  bannerLines: number;
+}
+
 export interface LogProcessingResult {
   detection: LogDetectionResult;
 
@@ -135,6 +142,7 @@ export interface LogProcessingResult {
 
   postgresqlDashboard?: PostgresqlDashboardSummary;
   mysqlErrorDashboard?: MysqlErrorDashboardSummary;
+  mysqlSlowQuery?: MysqlSlowQueryProcessingSummary;
   aspnetCoreDashboard?: AspnetCoreDashboardSummary;
   systemdJournalDashboard?: SystemdJournalDashboardSummary;
 

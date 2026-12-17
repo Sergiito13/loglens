@@ -21,7 +21,7 @@ import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
 import { POSTGRESQL_JSON_FORMAT } from '../parsers/postgresqlJson.parser';
 import { MYSQL_ERROR_FORMAT } from '../parsers/mysqlError.parser';
-import { MYSQL_SLOW_QUERY_FORMAT } from '../parsers/mysqlSlowQuery.parser';
+import { createMysqlSlowQueryRecordReader, MYSQL_SLOW_QUERY_FORMAT } from '../parsers/mysqlSlowQuery.parser';
 import { isJsonLogFilename, isMysqlErrorLogFilename, isNdjsonLogFilename } from './logFileExtensions';
 import { NginxSeverityAggregator } from '../aggregation/nginxSeverity';
 import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
@@ -34,6 +34,7 @@ import type {
   LaravelProcessingSummary,
   LogProcessingProgress,
   LogProcessingResult,
+  MysqlSlowQueryProcessingSummary,
   ProcessLogFileOptions,
   ProcessingStage,
   SpringBootProcessingSummary,
@@ -92,7 +93,7 @@ function checkAborted(signal?: AbortSignal): void {
 export async function processLogFile(
   file: Blob,
   options: ProcessLogFileOptions = {},
-  onValidLine?: (line: number, byte: number) => void,
+  onValidLine?: (line: number, byte: number, format?: string) => void,
 ): Promise<LogProcessingResult> {
   /* ========================================================
      1. CONFIGURATION
@@ -182,10 +183,7 @@ export async function processLogFile(
 
   checkAborted(options.signal);
 
-  // Slow queries span multiple lines: do not send them to the line-by-line worker.
-  if (detection.format === MYSQL_SLOW_QUERY_FORMAT) {
-    throw new Error('LogLens reconoce MySQL Slow Query Log, pero la importación aún no está habilitada.');
-  }
+  const isMysqlSlowQuery = detection.format === MYSQL_SLOW_QUERY_FORMAT;
 
   const isLaravel = detection.format === LARAVEL_FORMAT;
   const isSpringBoot = detection.format === SPRING_BOOT_FORMAT;
@@ -232,7 +230,7 @@ export async function processLogFile(
   const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal);
 
   // These formats only need a bounded preview in the processing result.
-  const retainedEntriesLimit = access || isLaravel || isSpringBoot || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+  const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
   const laravel: LaravelProcessingSummary | undefined = isLaravel ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
@@ -296,7 +294,37 @@ export async function processLogFile(
     },
   });
 
+  const mysqlSlowQuery: MysqlSlowQueryProcessingSummary | undefined = isMysqlSlowQuery ? {
+    events: 0, statements: 0, administrativeCommands: 0, bannerLines: 0,
+  } : undefined;
+  const mysqlSlowReader = mysqlSlowQuery && createMysqlSlowQueryRecordReader({
+    maxPreviewChars: LINE_PREVIEW_CHARS,
+    maxIssueChars: LINE_PREVIEW_CHARS,
+    remainingIssues: () => maxIssues - issues.length,
+    onRecord({ entry, byte, nonEmptyLines }) {
+      parsedLines += nonEmptyLines;
+      mysqlSlowQuery.events++;
+      if (entry.metadata.statementKind === 'administrator-command') mysqlSlowQuery.administrativeCommands++;
+      else mysqlSlowQuery.statements++;
+      levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
+      onValidLine?.(entry.lineNumber, byte, entry.format);
+      if (entries.length < retainedEntriesLimit) entries.push(entry);
+    },
+    onInvalid(nonEmptyLines, sample) {
+      invalidLines += nonEmptyLines;
+      for (const issue of sample) issues.push(issue);
+    },
+    onBanner() {
+      mysqlSlowQuery.bannerLines += 3;
+    },
+  });
+
   const handleLine = (raw: string, lineNumber: number, byte: number): void => {
+    if (mysqlSlowReader) {
+      if (raw.trim()) totalNonEmptyLines++;
+      mysqlSlowReader.push(raw, lineNumber, byte);
+      return;
+    }
     if (springReader) {
       if (springReader.push(raw, lineNumber, byte)) totalNonEmptyLines++;
       return;
@@ -392,6 +420,7 @@ export async function processLogFile(
   checkAborted(options.signal);
   laravelReader?.finish();
   springReader?.finish();
+  mysqlSlowReader?.finish();
   report('completed');
 
   /* ========================================================
@@ -415,7 +444,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -430,7 +459,8 @@ export async function processLogFile(
     ...(mysqlDashboard ? { mysqlErrorDashboard: mysqlDashboard.result() } : {}),
     ...(aspnetDashboard ? { aspnetCoreDashboard: aspnetDashboard.result() } : {}),
     ...(journalDashboard ? { systemdJournalDashboard: journalDashboard.result() } : {}),
-    truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? parsedLines),
+    ...(mysqlSlowQuery ? { mysqlSlowQuery } : {}),
+    truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? mysqlSlowQuery?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
   };
