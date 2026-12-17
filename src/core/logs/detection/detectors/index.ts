@@ -4,6 +4,7 @@ import { cloudflareHttpDetector } from './cloudflareHttp.detector';
 import { dockerComposeDetector } from './dockerCompose.detector';
 import { httpAccessDetector } from './httpAccess.detector';
 import { laravelDetector } from './laravel.detector';
+import { apacheErrorDetector } from './apacheError.detector';
 import { nginxErrorDetector } from './nginxError.detector';
 import { springBootDetector } from './springBoot.detector';
 import { postgresqlJsonDetector } from './postgresqlJson.detector';
@@ -28,6 +29,7 @@ import { mysqlSlowQueryDetector } from './mysqlSlowQuery.detector';
  * The main detection engine does not need changes.
  */
 export const logDetectors: readonly LogDetector[] = [
+  apacheErrorDetector,
   nginxErrorDetector,
   httpAccessDetector,
   laravelDetector,

@@ -2,6 +2,7 @@ import type { LogParser } from './types';
 
 import { cloudflareHttpParser } from './cloudflareHttp.parser';
 import { dockerComposeParser } from './dockerCompose.parser';
+import { apacheErrorParser } from './apacheError.parser';
 import { nginxErrorParser } from './nginxError.parser';
 
 /* ==========================================================
@@ -30,4 +31,4 @@ import { aspnetCoreJsonParser } from './aspnetCoreJson.parser';
 import { systemdJournalJsonParser } from './systemdJournalJson.parser';
 import { mysqlSlowQueryParser } from './mysqlSlowQuery.parser';
 
-export const logParsers: readonly LogParser[] = [nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser];
+export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser];
