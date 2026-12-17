@@ -15,6 +15,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 - **PostgreSQL / JSON log**: formato nativo `jsonlog`, con dashboard, filtros por base de datos y SQLSTATE y acceso al SQL original.
 
 - **MySQL / Error log**: registro de errores de MySQL 8.x en texto, con recuentos, rankings por código y subsistema, y acceso a la línea original.
+- **MySQL / Slow Query Log**: registro nativo de consultas lentas en archivo, con SQL multilínea, ranking por tiempo acumulado y filtros en el editor.
 
 - **systemd / Journal JSON**: exportación de `journalctl -o json`, con dashboard por servicio y arranque, y filtros en el editor. [Exportación y pruebas de volumen](docs/systemd-journal-json.md).
 
@@ -132,7 +133,7 @@ Las muestras contienen 200, 15.000 y 1.000.000 eventos válidos, más una línea
 2. Importa una copia del registro como `.err`, `.log` o `.txt`. Si está comprimido, descomprímelo primero. Una línea nativa contiene fecha y zona horaria, hilo, nivel, código `MY-…`, subsistema y mensaje.
 3. En el dashboard, pulsa un código o subsistema para abrir los errores correspondientes en el editor. Los últimos errores abren su línea original y el gráfico normaliza las fechas a UTC.
 
-No se admiten el formato legado de MySQL 5.x, MariaDB, el registro de errores JSON, el General Query Log ni el Slow Query Log. Consulta el [formato oficial del registro de errores](https://dev.mysql.com/doc/refman/8.4/en/error-log-format.html).
+El parser de errores no admite el formato legado de MySQL 5.x, MariaDB, el registro de errores JSON ni el General Query Log. El Slow Query Log usa un parser separado. Consulta el [formato oficial del registro de errores](https://dev.mysql.com/doc/refman/8.4/en/error-log-format.html).
 
 Para probar sin utilizar datos de un servidor, genera muestras **sintéticas** en un directorio nuevo:
 
@@ -144,6 +145,14 @@ Remove-Item Env:LOGLENS_MYSQL_FIXTURES
 ```
 
 Las muestras incluyen 200, 15.000 y 1.000.000 eventos válidos, más una línea vacía y una línea dañada cada una. La intermedia usa BOM, CRLF y fechas con offset. Busca `LOGLENS_MYSQL_EOF_PROBE` para localizar el último error, en la línea física 1.000.002 de la muestra de carga.
+
+### Importar consultas lentas de MySQL
+
+1. Usa una copia del **Slow Query Log** nativo de MySQL 8.0/8.4 escrito en `FILE` (por ejemplo `mysql-slow.log`). Arrástrala como `.log` o `.txt`; no es el `error.log` ni un volcado de la tabla `mysql.slow_log`.
+2. El dashboard compara el **tiempo acumulado**, el máximo por consulta y las filas examinadas. Para investigar una consulta, abre su línea original o busca su SQL desde el editor.
+3. LogLens analiza solo las sentencias que MySQL escribió en ese archivo; no son todas las consultas del servidor. Los archivos pueden incluir SQL con datos sensibles. Usa muestras sintéticas al compartir ejemplos.
+
+[Formato, límites y verificación con un millón de eventos](docs/mysql-slow-query.md).
 
 ## Desarrollo
 
