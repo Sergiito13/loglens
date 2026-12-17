@@ -1,3 +1,5 @@
+import { APACHE_ERROR_FORMAT } from '../../core/logs/parsers/apacheError.parser';
+import { ApacheErrorImport } from './formats/apache-error/ApacheErrorImport';
 import { CloudflareHttpDashboard } from './formats/cloudflare-http/CloudflareHttpDashboard';
 import { CLOUDFLARE_HTTP_FORMAT } from '../../core/logs/parsers/cloudflareHttp.parser';
 import { DockerComposeDashboard } from './formats/docker-compose/DockerComposeDashboard';
@@ -31,6 +33,8 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case APACHE_ERROR_FORMAT:
+      return <ApacheErrorImport {...props} />;
     case SYSTEMD_JOURNAL_FORMAT:
       if (props.result.systemdJournalDashboard) return <SystemdJournalDashboard {...props} summary={props.result.systemdJournalDashboard} />;
       break;
