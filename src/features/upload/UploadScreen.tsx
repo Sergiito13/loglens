@@ -185,7 +185,7 @@ export function UploadScreen({ onAnalyze }: UploadScreenProps) {
     setFile(null);
 
     if (!acceptsLogFilename(selectedFile.name)) {
-      setError('Selecciona un .log, .txt, .err, .json, .jsonl o .ndjson.');
+      setError('Selecciona un .log, .txt, .err, .json, .jsonl, .ndjson o error_log.');
       return;
     }
     if (selectedFile.size === 0) {
@@ -288,7 +288,7 @@ export function UploadScreen({ onAnalyze }: UploadScreenProps) {
                 <FolderIcon />
                 <span>Seleccionar archivo</span>
               </button>
-              <p className="ll-upload-formats">Archivos .log, .txt, .err, .json, .jsonl o .ndjson</p>
+              <p className="ll-upload-formats">Archivos .log, .txt, .err, .json, .jsonl, .ndjson o error_log</p>
               <p className="ll-upload-privacy">Tu archivo permanece en el navegador</p>
               {isDragging && (
                 <div className="ll-dropzone-message" aria-hidden="true">
