@@ -21,6 +21,7 @@ import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
 import { POSTGRESQL_JSON_FORMAT } from '../parsers/postgresqlJson.parser';
 import { MYSQL_ERROR_FORMAT } from '../parsers/mysqlError.parser';
+import { MYSQL_SLOW_QUERY_FORMAT } from '../parsers/mysqlSlowQuery.parser';
 import { isJsonLogFilename, isMysqlErrorLogFilename, isNdjsonLogFilename } from './logFileExtensions';
 import { NginxSeverityAggregator } from '../aggregation/nginxSeverity';
 import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
@@ -180,6 +181,11 @@ export async function processLogFile(
   const detection = await detectFileFormat(file);
 
   checkAborted(options.signal);
+
+  // Slow queries span multiple lines: do not send them to the line-by-line worker.
+  if (detection.format === MYSQL_SLOW_QUERY_FORMAT) {
+    throw new Error('LogLens reconoce MySQL Slow Query Log, pero la importación aún no está habilitada.');
+  }
 
   const isLaravel = detection.format === LARAVEL_FORMAT;
   const isSpringBoot = detection.format === SPRING_BOOT_FORMAT;
