@@ -29,7 +29,7 @@ export interface LogDetector {
   matches(line: string): boolean;
 
   /** Count matching physical lines when the format can span multiple lines. */
-  countSampleMatches?(lines: readonly string[]): number;
+  countSampleMatches?(lines: readonly string[], byteSampleTruncated?: boolean): number;
 }
 
 /**

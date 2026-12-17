@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { detectFileFormat, detectLogFormat } from '../detection/detectLogFormat';
 import { parseLogText } from './parseLogText';
-import { processLogFile } from '../processing/processLogFile';
 import { MYSQL_SLOW_QUERY_FORMAT, parseMysqlSlowQueryText } from './mysqlSlowQuery.parser';
 
 const banner = [
@@ -115,10 +114,6 @@ describe('MySQL 8.x native FILE slow-query parser', () => {
     expect(detectLogFormat(content).format).toBe('unknown');
   });
 
-  it('does not silently treat an event as independent lines in the import pipeline', async () => {
-    await expect(processLogFile(new File([text(next)], 'slow.log'))).rejects
-      .toThrow('LogLens reconoce MySQL Slow Query Log, pero la importación aún no está habilitada.');
-  });
   it('continues to identify a genuine MySQL error log separately', () => {
     expect(detectLogFormat(otherFormat).format).toBe('mysql-error');
     expect(parseMysqlSlowQueryText(otherFormat).entries).toEqual([]);

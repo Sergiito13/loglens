@@ -20,6 +20,17 @@ function bannerLength(lines: readonly string[], i: number): number {
     && /^Time\s+Id\s+Command\s+Argument$/u.test(lines[i + 2]?.trim() ?? '') ? 3 : 0;
 }
 
+function isBoundary(raw: string, next: string | undefined, atSampleEnd: boolean): boolean {
+  const line = raw.trim();
+  const after = next?.trim() ?? '';
+  // A standalone SQL comment mentioning Time is not an event boundary.
+  return timeMarker.test(line) && (
+    userMarker.test(after)
+    || (timeHeader.test(line) && metricsMarker.test(after))
+    || (timeHeader.test(line) && !after && atSampleEnd)
+  );
+}
+
 type Span = { start: number; end: number; banner: boolean };
 
 function* spans(lines: readonly string[]): Generator<Span> {
@@ -27,13 +38,7 @@ function* spans(lines: readonly string[]): Generator<Span> {
   let i = 0;
   while (i < lines.length) {
     const startup = bannerLength(lines, i);
-    const line = lines[i].trim();
-    // A standalone SQL comment mentioning Time is not an event boundary.
-    const boundary = timeMarker.test(line) && (
-      userMarker.test(lines[i + 1]?.trim() ?? '')
-      || (timeHeader.test(line) && metricsMarker.test(lines[i + 1]?.trim() ?? ''))
-      || (timeHeader.test(line) && !lines[i + 1]?.trim() && i + 2 >= lines.length)
-    );
+    const boundary = isBoundary(lines[i], lines[i + 1], i + 2 >= lines.length);
     if (startup || boundary) {
       if (i > start) yield { start, end: i, banner: false };
       if (startup) {
@@ -49,12 +54,12 @@ function* spans(lines: readonly string[]): Generator<Span> {
   if (start < lines.length) yield { start, end: lines.length, banner: false };
 }
 
-function readRecord(lines: readonly string[], start: number, end: number) {
+function readHeader(lines: readonly string[], start: number) {
   const time = timeHeader.exec(lines[start]?.trim() ?? '');
   const userLine = lines[start + 1]?.trim() ?? '';
   const user = userLine.length <= 4096 ? userHeader.exec(userLine) : null;
   const metrics = metricHeader.exec(lines[start + 2]?.trim() ?? '');
-  if (!time || !user || !metrics || end < start + 5) return null;
+  if (!time || !user || !metrics) return null;
 
   const [, sourceTimestamp, clock, fraction = '', offset] = time;
   const wallTime = clock + '.' + fraction.padEnd(3, '0').slice(0, 3);
@@ -76,16 +81,9 @@ function readRecord(lines: readonly string[], start: number, end: number) {
   const setup = setTimestamp.exec(lines[sqlStart]?.trim() ?? '');
   if (!setup || !Number.isSafeInteger(Number(setup[1]))) return null;
   sqlStart++;
-  let sqlEnd = end;
-  while (sqlEnd > sqlStart && !lines[sqlEnd - 1].trim()) sqlEnd--;
-  if (sqlStart >= sqlEnd || !lines.slice(sqlStart, sqlEnd).some((line) => line.trim() && line.trim() !== ';')) {
-    return null;
-  }
-
   return {
     timestamp: utc.toISOString(),
     sqlStart,
-    sqlEnd,
     metadata: {
       sourceTimestamp,
       userHost: user[1],
@@ -96,13 +94,23 @@ function readRecord(lines: readonly string[], start: number, end: number) {
       lockTimeUs,
       rowsSent,
       rowsExamined,
-      endLineNumber: sqlEnd,
     },
   };
 }
 
+function readRecord(lines: readonly string[], start: number, end: number) {
+  const header = readHeader(lines, start);
+  if (!header || header.sqlStart >= end) return null;
+  let sqlEnd = end;
+  while (sqlEnd > header.sqlStart && !lines[sqlEnd - 1].trim()) sqlEnd--;
+  if (header.sqlStart >= sqlEnd || !lines.slice(header.sqlStart, sqlEnd).some((line) => line.trim() && line.trim() !== ';')) {
+    return null;
+  }
+  return { ...header, sqlEnd, metadata: { ...header.metadata, endLineNumber: sqlEnd } };
+}
+
 /** The bounded detector sample can end inside the SQL of the final event. */
-export function countMysqlSlowQuerySampleMatches(lines: readonly string[]): number {
+export function countMysqlSlowQuerySampleMatches(lines: readonly string[], byteSampleTruncated = false): number {
   let matched = 0;
   let bannerLines = 0;
   for (const { start, end, banner } of spans(lines)) {
@@ -113,6 +121,9 @@ export function countMysqlSlowQuerySampleMatches(lines: readonly string[]): numb
     const record = readRecord(lines, start, end);
     if (record && (end === lines.length || lines[record.sqlEnd - 1].trimEnd().endsWith(';'))) {
       matched += end - start;
+    } else if (byteSampleTruncated && end === lines.length) {
+      const header = readHeader(lines, start);
+      if (header?.sqlStart === end) matched += end - start;
     }
   }
   return matched > 0 ? matched + bannerLines : 0;
@@ -152,6 +163,140 @@ export function parseMysqlSlowQueryText(content: string): LogParseResult {
 
   return { format: MYSQL_SLOW_QUERY_FORMAT, entries, issues, totalNonEmptyLines };
 }
+
+
+type SlowQueryLine = { raw: string; line: number; byte: number };
+
+type SlowQueryReaderOptions = {
+  maxPreviewChars: number;
+  maxIssueChars: number;
+  remainingIssues(): number;
+  onRecord(record: { entry: LogEntry; byte: number; nonEmptyLines: number }): void;
+  onInvalid(nonEmptyLines: number, issues: LogParseIssue[]): void;
+  onBanner(): void;
+};
+
+/** Keep only a small lookahead, the pending header and bounded previews. */
+export function createMysqlSlowQueryRecordReader(options: SlowQueryReaderOptions) {
+  const lookahead: SlowQueryLine[] = [];
+  let pending: ReturnType<typeof begin> | undefined;
+  const reason = 'Unrecognized or incomplete MySQL slow-query record';
+
+  function begin({ line, byte }: SlowQueryLine) {
+    return {
+      line, byte, lines: 0, nonEmpty: 0, lastNonEmptyLine: line,
+      headerLines: [] as string[],
+      header: undefined as ReturnType<typeof readHeader> | undefined,
+      issues: [] as LogParseIssue[],
+      issueLimit: options.remainingIssues(),
+      raw: '', rawEnd: 0, rawLength: 0,
+      sql: '', sqlEnd: 0, sqlLength: 0, sqlLines: 0,
+      hasSql: false, terminated: false, administrator: false,
+    };
+  }
+
+  function flush() {
+    const record = pending;
+    pending = undefined;
+    if (!record?.nonEmpty) return;
+    if (!record.header || !record.hasSql || !record.terminated) {
+      options.onInvalid(record.nonEmpty, record.issues);
+      return;
+    }
+    const previewTruncated = record.rawEnd > options.maxPreviewChars || record.sqlEnd > options.maxPreviewChars;
+    options.onRecord({
+      byte: record.byte, nonEmptyLines: record.nonEmpty,
+      entry: {
+        format: MYSQL_SLOW_QUERY_FORMAT,
+        lineNumber: record.line,
+        timestamp: record.header.timestamp,
+        level: 'SLOW',
+        message: record.sql.slice(0, record.sqlEnd),
+        raw: record.raw.slice(0, record.rawEnd),
+        metadata: {
+          ...record.header.metadata,
+          endLineNumber: record.lastNonEmptyLine,
+          statementKind: record.administrator ? 'administrator-command' : 'sql',
+          ...(previewTruncated ? { previewTruncated: true } : {}),
+        },
+      },
+    });
+  }
+
+  function append(item: SlowQueryLine) {
+    if (!pending) pending = begin(item);
+    const record = pending;
+    const { raw, line } = item;
+    const trimmed = raw.trim();
+    const prefix = record.lines > 0 ? '\n' : '';
+    record.lines++;
+    record.rawLength += prefix.length + raw.length;
+    if (record.raw.length < options.maxPreviewChars) {
+      record.raw += prefix + raw.slice(0, options.maxPreviewChars - record.raw.length - prefix.length);
+    }
+    if (trimmed) {
+      record.nonEmpty++;
+      record.lastNonEmptyLine = line;
+      record.rawEnd = record.rawLength;
+      if (record.issues.length < record.issueLimit) {
+        record.issues.push({ lineNumber: line, raw: raw.slice(0, options.maxIssueChars), reason });
+      }
+    }
+
+    if (record.header === undefined) {
+      // No header field supported here requires more than this prefix.
+      record.headerLines.push(raw.length <= 8192 ? raw : '');
+      const required = useDatabase.test(record.headerLines[3]?.trim() ?? '') ? 5 : 4;
+      if (record.headerLines.length === required) {
+        record.header = readHeader(record.headerLines, 0);
+        record.headerLines = [];
+      }
+      return;
+    }
+    if (!record.header) return;
+
+    const sqlPrefix = record.sqlLines++ > 0 ? '\n' : '';
+    record.sqlLength += sqlPrefix.length + raw.length;
+    if (record.sql.length < options.maxPreviewChars) {
+      record.sql += sqlPrefix + raw.slice(0, options.maxPreviewChars - record.sql.length - sqlPrefix.length);
+    }
+    if (trimmed) {
+      if (!record.hasSql && trimmed !== ';') {
+        record.hasSql = true;
+        record.administrator = /^# administrator command:/u.test(trimmed);
+      }
+      record.terminated = trimmed.endsWith(';');
+      record.sqlEnd = record.sqlLength;
+    }
+  }
+
+  function consume(final: boolean) {
+    const item = lookahead[0];
+    const sample = lookahead.map((line) => line.raw);
+    if (bannerLength(sample, 0)) {
+      flush();
+      lookahead.splice(0, 3);
+      options.onBanner();
+      return;
+    }
+    if (isBoundary(item.raw, sample[1], final && lookahead.length <= 2)) flush();
+    lookahead.shift();
+    // Blank lines between spans are not part of the next record's anchor.
+    if (pending || item.raw.trim()) append(item);
+  }
+
+  return {
+    push(raw: string, line: number, byte: number) {
+      lookahead.push({ raw, line, byte });
+      if (lookahead.length >= 3) consume(false);
+    },
+    finish() {
+      while (lookahead.length > 0) consume(true);
+      flush();
+    },
+  };
+}
+
 
 export const mysqlSlowQueryParser: LogParser = {
   format: MYSQL_SLOW_QUERY_FORMAT,
