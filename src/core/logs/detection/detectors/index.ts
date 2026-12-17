@@ -10,6 +10,7 @@ import { postgresqlJsonDetector } from './postgresqlJson.detector';
 import { mysqlErrorDetector } from './mysqlError.detector';
 import { aspnetCoreJsonDetector } from './aspnetCoreJson.detector';
 import { systemdJournalJsonDetector } from './systemdJournalJson.detector';
+import { mysqlSlowQueryDetector } from './mysqlSlowQuery.detector';
 
 /* ==========================================================
    LOGLENS — LOG DETECTOR REGISTRY
@@ -37,4 +38,5 @@ export const logDetectors: readonly LogDetector[] = [
   mysqlErrorDetector,
   aspnetCoreJsonDetector,
   systemdJournalJsonDetector,
+  mysqlSlowQueryDetector,
 ];
