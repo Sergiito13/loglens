@@ -1,6 +1,7 @@
 import type { AspnetCoreDashboardSummary } from '../analysis/aspnetCoreDashboardSummary';
 import type { SystemdJournalDashboardSummary } from '../analysis/systemdJournalDashboardSummary';
 import type { MysqlErrorDashboardSummary } from '../analysis/mysqlErrorDashboardSummary';
+import type { MysqlSlowQueryDashboardSummary } from '../analysis/mysqlSlowQueryDashboardSummary';
 import type { PostgresqlDashboardSummary } from '../analysis/postgresqlDashboardSummary';
 import type { SpringBootDashboardSummary } from '../analysis/springBootDashboardSummary';
 import type { CloudflareHttpSummary } from '../analysis/cloudflareHttpSummary';
@@ -143,6 +144,7 @@ export interface LogProcessingResult {
   postgresqlDashboard?: PostgresqlDashboardSummary;
   mysqlErrorDashboard?: MysqlErrorDashboardSummary;
   mysqlSlowQuery?: MysqlSlowQueryProcessingSummary;
+  mysqlSlowQueryDashboard?: MysqlSlowQueryDashboardSummary;
   aspnetCoreDashboard?: AspnetCoreDashboardSummary;
   systemdJournalDashboard?: SystemdJournalDashboardSummary;
 

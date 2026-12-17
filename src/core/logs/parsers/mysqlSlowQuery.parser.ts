@@ -219,6 +219,7 @@ export function createMysqlSlowQueryRecordReader(options: SlowQueryReaderOptions
           endLineNumber: record.lastNonEmptyLine,
           statementKind: record.administrator ? 'administrator-command' : 'sql',
           ...(previewTruncated ? { previewTruncated: true } : {}),
+          ...(record.sqlEnd > options.maxPreviewChars ? { sqlPreviewTruncated: true } : {}),
         },
       },
     });
