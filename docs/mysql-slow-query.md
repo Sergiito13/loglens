@@ -6,7 +6,10 @@ Import uses the shared worker with bounded chunks and keeps at most 25 preview
 entries and 4,096 characters per preview field. Open the editor to search the
 full SQL and filter by kind, recorded database, thread or minimum duration.
 Selecting an event header shows the SQL preview and metrics in the inspector.
-The dashboard is still pending. The 1 MiB physical-line limit still applies.
+The dashboard ranks the first 1,000 recognized groups by accumulated time;
+totals still include all valid SQL statements, even when the ranking is partial.
+Admin commands are counted separately. Click a ranking row's line button to
+open its slowest occurrence. The 1 MiB physical-line limit still applies.
 Counts separate parsed lines, invalid lines, startup banners and slow events.
 The detector checks the event structure, not the filename. The parser groups
 multiline SQL under its original line number, retains the native timestamp

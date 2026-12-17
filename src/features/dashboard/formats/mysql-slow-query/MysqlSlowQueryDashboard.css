@@ -1,0 +1,11 @@
+.ll-slow-query { display: grid; gap: 1.25rem; }
+.ll-slow-query__heading, .ll-slow-query__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.ll-slow-query__heading { justify-content: space-between; }
+.ll-slow-query__cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(10rem,1fr)); gap: .75rem; margin: 0; }
+.ll-slow-query__cards > div { min-width: 0; padding: 1rem; border: 1px solid #536075; border-radius: .75rem; }
+.ll-slow-query__cards dd { margin: .4rem 0 0; font-size: 1.35rem; font-weight: 650; overflow-wrap: anywhere; }
+.ll-slow-query__table { overflow-x: auto; }
+.ll-slow-query__table table { border-collapse: collapse; width: 100%; }
+.ll-slow-query__table :is(th,td) { text-align: left; padding: .65rem; border-bottom: 1px solid #536075; vertical-align: top; }
+.ll-slow-query__table td:first-child { min-width: 15rem; overflow-wrap: anywhere; }
+.ll-slow-query__table td:nth-child(n+3) { white-space: nowrap; }

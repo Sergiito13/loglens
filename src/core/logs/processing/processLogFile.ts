@@ -1,6 +1,7 @@
 import { AspnetCoreDashboardAggregator } from '../analysis/aspnetCoreDashboardSummary';
 import { SystemdJournalDashboardAggregator } from '../analysis/systemdJournalDashboardSummary';
 import { MysqlErrorDashboardAggregator } from '../analysis/mysqlErrorDashboardSummary';
+import { MysqlSlowQueryDashboardAggregator } from '../analysis/mysqlSlowQueryDashboardSummary';
 import { PostgresqlDashboardAggregator } from '../analysis/postgresqlDashboardSummary';
 import { SpringBootDashboardAggregator } from '../analysis/springBootDashboardSummary';
 import { CloudflareHttpAggregator } from '../analysis/cloudflareHttpSummary';
@@ -294,6 +295,7 @@ export async function processLogFile(
     },
   });
 
+  const mysqlSlowDashboard = isMysqlSlowQuery ? new MysqlSlowQueryDashboardAggregator() : undefined;
   const mysqlSlowQuery: MysqlSlowQueryProcessingSummary | undefined = isMysqlSlowQuery ? {
     events: 0, statements: 0, administrativeCommands: 0, bannerLines: 0,
   } : undefined;
@@ -304,6 +306,7 @@ export async function processLogFile(
     onRecord({ entry, byte, nonEmptyLines }) {
       parsedLines += nonEmptyLines;
       mysqlSlowQuery.events++;
+      mysqlSlowDashboard?.add(entry);
       if (entry.metadata.statementKind === 'administrator-command') mysqlSlowQuery.administrativeCommands++;
       else mysqlSlowQuery.statements++;
       levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
@@ -459,7 +462,7 @@ export async function processLogFile(
     ...(mysqlDashboard ? { mysqlErrorDashboard: mysqlDashboard.result() } : {}),
     ...(aspnetDashboard ? { aspnetCoreDashboard: aspnetDashboard.result() } : {}),
     ...(journalDashboard ? { systemdJournalDashboard: journalDashboard.result() } : {}),
-    ...(mysqlSlowQuery ? { mysqlSlowQuery } : {}),
+    ...(mysqlSlowQuery && mysqlSlowDashboard ? { mysqlSlowQuery, mysqlSlowQueryDashboard: mysqlSlowDashboard.result() } : {}),
     truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? mysqlSlowQuery?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
