@@ -3,8 +3,10 @@
 Phases 1 and 2 add detection and streaming import of the standard MySQL
 8.0/8.4 slow query log written to `FILE`. Import as UTF-8 `.log` or `.txt`.
 Import uses the shared worker with bounded chunks and keeps at most 25 preview
-entries and 4,096 characters per preview field. The editor and dashboard are
-not available for this format yet. The 1 MiB physical-line limit still applies.
+entries and 4,096 characters per preview field. Open the editor to search the
+full SQL and filter by kind, recorded database, thread or minimum duration.
+Selecting an event header shows the SQL preview and metrics in the inspector.
+The dashboard is still pending. The 1 MiB physical-line limit still applies.
 Counts separate parsed lines, invalid lines, startup banners and slow events.
 The detector checks the event structure, not the filename. The parser groups
 multiline SQL under its original line number, retains the native timestamp

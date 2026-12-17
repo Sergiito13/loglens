@@ -16,6 +16,8 @@ import { ASPNET_CORE_JSON_FORMAT } from '../../core/logs/parsers/aspnetCoreJson.
 import { AspnetCoreDashboard } from './formats/aspnet-core/AspnetCoreDashboard';
 import { MYSQL_ERROR_FORMAT } from '../../core/logs/parsers/mysqlError.parser';
 import { MysqlErrorDashboard } from './formats/mysql-error/MysqlErrorDashboard';
+import { MYSQL_SLOW_QUERY_FORMAT } from '../../core/logs/parsers/mysqlSlowQuery.parser';
+import { MysqlSlowQueryImport } from './formats/mysql-slow-query/MysqlSlowQueryImport';
 
 import { SYSTEMD_JOURNAL_FORMAT } from '../../core/logs/parsers/systemdJournalJson.parser';
 import { SystemdJournalDashboard } from './formats/systemd-journal/SystemdJournalDashboard';
@@ -34,6 +36,8 @@ export function DashboardScreen(props: DashboardProps) {
     case ASPNET_CORE_JSON_FORMAT:
       if (props.result.aspnetCoreDashboard) return <AspnetCoreDashboard {...props} summary={props.result.aspnetCoreDashboard} />;
       break;
+    case MYSQL_SLOW_QUERY_FORMAT:
+      return <MysqlSlowQueryImport {...props} />;
     case MYSQL_ERROR_FORMAT:
       if (props.result.mysqlErrorDashboard) return <MysqlErrorDashboard {...props} summary={props.result.mysqlErrorDashboard} />;
       break;

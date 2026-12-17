@@ -8,6 +8,7 @@ import { postgresqlJsonEditorAdapter } from './postgresqlJson.adapter';
 import { mysqlErrorEditorAdapter } from './mysqlError.adapter';
 import { aspnetCoreJsonEditorAdapter } from './aspnetCoreJson.adapter';
 import { systemdJournalJsonEditorAdapter } from './systemdJournalJson.adapter';
+import { mysqlSlowQueryEditorAdapter } from './mysqlSlowQuery.adapter';
 import type { EditorAdapter } from './types';
 
 const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
@@ -21,6 +22,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [mysqlErrorEditorAdapter.format, mysqlErrorEditorAdapter],
   [aspnetCoreJsonEditorAdapter.format, aspnetCoreJsonEditorAdapter],
   [systemdJournalJsonEditorAdapter.format, systemdJournalJsonEditorAdapter],
+  [mysqlSlowQueryEditorAdapter.format, mysqlSlowQueryEditorAdapter],
 ]);
 
 /** Non-throwing lookup for the UI, which must be able to display worker errors. */

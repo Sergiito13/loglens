@@ -171,7 +171,8 @@ type SlowQueryReaderOptions = {
   maxPreviewChars: number;
   maxIssueChars: number;
   remainingIssues(): number;
-  onRecord(record: { entry: LogEntry; byte: number; nonEmptyLines: number }): void;
+  matchesSqlLine?(raw: string): boolean;
+  onRecord(record: { entry: LogEntry; byte: number; nonEmptyLines: number; sqlMatched: boolean }): void;
   onInvalid(nonEmptyLines: number, issues: LogParseIssue[]): void;
   onBanner(): void;
 };
@@ -191,7 +192,7 @@ export function createMysqlSlowQueryRecordReader(options: SlowQueryReaderOptions
       issueLimit: options.remainingIssues(),
       raw: '', rawEnd: 0, rawLength: 0,
       sql: '', sqlEnd: 0, sqlLength: 0, sqlLines: 0,
-      hasSql: false, terminated: false, administrator: false,
+      hasSql: false, terminated: false, administrator: false, sqlMatched: false,
     };
   }
 
@@ -205,7 +206,7 @@ export function createMysqlSlowQueryRecordReader(options: SlowQueryReaderOptions
     }
     const previewTruncated = record.rawEnd > options.maxPreviewChars || record.sqlEnd > options.maxPreviewChars;
     options.onRecord({
-      byte: record.byte, nonEmptyLines: record.nonEmpty,
+      byte: record.byte, nonEmptyLines: record.nonEmpty, sqlMatched: record.sqlMatched,
       entry: {
         format: MYSQL_SLOW_QUERY_FORMAT,
         lineNumber: record.line,
@@ -254,6 +255,7 @@ export function createMysqlSlowQueryRecordReader(options: SlowQueryReaderOptions
       return;
     }
     if (!record.header) return;
+    if (!record.sqlMatched && options.matchesSqlLine) record.sqlMatched = options.matchesSqlLine(raw);
 
     const sqlPrefix = record.sqlLines++ > 0 ? '\n' : '';
     record.sqlLength += sqlPrefix.length + raw.length;
