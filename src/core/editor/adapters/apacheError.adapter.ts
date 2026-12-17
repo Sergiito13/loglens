@@ -1,0 +1,46 @@
+import { apacheErrorParser } from '../../logs/parsers/apacheError.parser';
+import type { EditorAdapter } from './types';
+
+const levels = ['emerg', 'alert', 'crit', 'error', 'warn', 'notice', 'info', 'debug', 'trace1', 'trace2', 'trace3', 'trace4', 'trace5', 'trace6', 'trace7', 'trace8'];
+const modulePattern = /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$/u;
+const codePattern = /^AH\d{5}$/u;
+const levelKind = (level: string) => ['emerg', 'alert', 'crit', 'error'].includes(level)
+  ? 'level-error' : level === 'warn' ? 'level-warn' : 'level-info';
+
+export const apacheErrorEditorAdapter: EditorAdapter = {
+  format: apacheErrorParser.format,
+  parser: apacheErrorParser,
+  problems: [],
+  filters: [
+    { id: 'level', label: 'Nivel', allLabel: 'Todos los niveles',
+      options: levels.map((value) => ({ value, label: value })), matches: (entry, value) => entry.level === value },
+    { id: 'module', label: 'Módulo', allLabel: 'Todos los módulos', options: [],
+      acceptsText: (value) => modulePattern.test(value),
+      matches: (entry, value) => String(entry.metadata.module).toLowerCase() === value.toLowerCase() },
+    { id: 'apacheCode', label: 'Código AH', allLabel: 'Todos los códigos', options: [],
+      acceptsText: (value) => codePattern.test(value.toUpperCase()),
+      matches: (entry, value) => entry.metadata.code === value.toUpperCase() },
+  ],
+  syntax: [
+    { pattern: /^\[[^\]\r\n]{20,40}\]/g, kind: 'date' },
+    { pattern: /(?<=^\[[^\]\r\n]{20,40}\][ \t]+\[[A-Za-z0-9_.-]+:)(?:emerg|alert|crit|error|warn|notice|info|debug|trace[1-8])(?=\])/g, kind: ([level]) => levelKind(level) },
+  ],
+  classifyProblem: () => null,
+  searchValues: (entry) => [entry.message, entry.timestamp, entry.level, entry.metadata.module,
+    entry.metadata.code, entry.metadata.client, entry.metadata.processId, entry.metadata.threadId],
+  inspect(entry) {
+    return {
+      badge: { label: entry.level, kind: levelKind(entry.level) },
+      message: entry.message,
+      fields: [
+        { id: 'timestamp', label: 'Hora del servidor (sin zona)', value: entry.timestamp },
+        { id: 'module', label: 'Módulo', value: entry.metadata.module },
+        { id: 'apacheCode', label: 'Código AH', value: entry.metadata.code },
+        { id: 'client', label: 'Cliente', value: entry.metadata.client },
+        { id: 'pid', label: 'Proceso (PID)', value: entry.metadata.processId },
+        { id: 'tid', label: 'Hilo (TID)', value: entry.metadata.threadId },
+      ],
+      actions: [],
+    };
+  },
+};

@@ -89,7 +89,7 @@ describe('format-independent log highlighting', () => {
   it('exposes the registered problem labels without requiring a supported format in the UI', () => {
     expect(findEditorAdapter('nginx-error')).toBe(nginx);
     expect(nginx.problems.find((problem) => problem.id === 'connection-failed')?.label).toBe('connect() failed');
-    expect(findEditorAdapter('apache-error')).toBeUndefined();
-    expect(() => getEditorAdapter('apache-error')).toThrow();
+    expect(findEditorAdapter('unsupported-format')).toBeUndefined();
+    expect(() => getEditorAdapter('unsupported-format')).toThrow();
   });
 });
