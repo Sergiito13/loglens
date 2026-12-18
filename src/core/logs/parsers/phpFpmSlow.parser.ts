@@ -3,7 +3,8 @@ import type { LogEntry, LogParseIssue, LogParser } from './types';
 
 interface ReaderOptions {
   maxPreviewChars: number;
-  onRecord(record: { entry: LogEntry; byte: number; nonEmptyLines: number }): void;
+  onRecord(record: { entry: LogEntry; byte: number; nonEmptyLines: number; rawMatched: boolean }): void;
+  matchesRawLine?(line: string): boolean;
   onIssue?(issue: LogParseIssue): void;
 }
 interface Block {
@@ -22,9 +23,10 @@ interface Block {
   topLine: number | null;
   failed: boolean;
   clipped: boolean;
+  rawMatched: boolean;
 }
 
-export function createPhpFpmSlowRecordReader({ maxPreviewChars, onRecord, onIssue }: ReaderOptions) {
+export function createPhpFpmSlowRecordReader({ maxPreviewChars, onRecord, onIssue, matchesRawLine }: ReaderOptions) {
   let block: Block | undefined;
   function issue(raw: string, lineNumber: number) {
     onIssue?.({ raw, lineNumber, reason: 'Línea fuera de un bloque PHP-FPM Slow Log válido' });
@@ -40,7 +42,7 @@ export function createPhpFpmSlowRecordReader({ maxPreviewChars, onRecord, onIssu
     }
     const localIso = new Date(b.header.wallTimeMs).toISOString().slice(0, 19);
     const micros = b.header.localTime.slice(20);
-    const preview = (value: string | null) => value === null ? null : value.slice(0, maxPreviewChars);
+    const preview = (value: string | null) => value === null ? null : value.slice(0, 8192);
     const entry: LogEntry = {
       format: PHP_FPM_SLOW_FORMAT,
       lineNumber: b.start,
@@ -55,13 +57,14 @@ export function createPhpFpmSlowRecordReader({ maxPreviewChars, onRecord, onIssu
         previewTruncated: b.clipped, wallTimeMs: b.header.wallTimeMs,
       },
     };
-    onRecord({ entry, byte: b.byte, nonEmptyLines: b.lines });
+    onRecord({ entry, byte: b.byte, nonEmptyLines: b.lines, rawMatched: b.rawMatched });
   }
   function add(raw: string, line: number) {
     if (!block) return;
     const available = Math.max(0, maxPreviewChars - block.raw.length);
     if (available > 0) block.raw += '\n'.concat(raw.slice(0, available - 1));
     block.clipped ||= raw.length + 1 > available;
+    block.rawMatched ||= matchesRawLine?.(raw) ?? false;
     block.end = line;
     block.lines++;
   }
@@ -74,6 +77,7 @@ export function createPhpFpmSlowRecordReader({ maxPreviewChars, onRecord, onIssu
           header, rawHeader: raw, raw: raw.slice(0, maxPreviewChars), start: line, end: line, byte,
           lines: 1, script: null, rawScript: '', frames: 0, topFunction: null, topFile: null,
           topLine: null, failed: false, clipped: raw.length > maxPreviewChars,
+          rawMatched: matchesRawLine?.(raw) ?? false,
         };
         return;
       }
@@ -109,7 +113,15 @@ export function createPhpFpmSlowRecordReader({ maxPreviewChars, onRecord, onIssu
 
 export const phpFpmSlowParser: LogParser = {
   format: PHP_FPM_SLOW_FORMAT,
-  parseLine: () => null,
+  parseLine(raw, lineNumber) {
+    const header = parsePhpFpmSlowHeader(raw);
+    if (!header) return null;
+    return {
+      format: PHP_FPM_SLOW_FORMAT, lineNumber, level: 'slow', message: raw, raw,
+      timestamp: new Date(header.wallTimeMs).toISOString().slice(0, 19) + header.localTime.slice(20),
+      metadata: { pool: header.pool, pid: header.pid },
+    };
+  },
   parseText(content) {
     const entries: LogEntry[] = [];
     const issues: LogParseIssue[] = [];

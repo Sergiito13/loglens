@@ -5,6 +5,8 @@ import type { EditorAdapter, EditorFilterValues } from './adapters/types';
 import { compileEditorFilters } from './filters';
 import { laravelExceptionIdentity, laravelExceptionKey } from '../logs/parsers/laravelException';
 import { scanLines } from '../logs/processing/scanLines';
+import { createPhpFpmSlowRecordReader } from '../logs/parsers/phpFpmSlow.parser';
+import { PHP_FPM_SLOW_FORMAT } from '../logs/parsers/phpFpmSlowSyntax';
 import { createMysqlSlowQueryRecordReader, MYSQL_SLOW_QUERY_FORMAT } from '../logs/parsers/mysqlSlowQuery.parser';
 import { createSpringBootRecordReader, SPRING_BOOT_FORMAT } from '../logs/parsers/springBoot.parser';
 import type { LaravelExceptionScope } from './types';
@@ -35,6 +37,19 @@ export async function scanMatches(
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
+  if (adapter.format === PHP_FPM_SLOW_FORMAT) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
+    const reader = createPhpFpmSlowRecordReader({
+      maxPreviewChars: 0,
+      ...(needle ? { matchesRawLine: (raw: string) => raw.toLowerCase().includes(needle) } : {}),
+      onRecord({ entry, rawMatched }) {
+        if ((!needle || rawMatched) && activeFilters.every((test) => test(entry))) matches.push(entry.lineNumber);
+      },
+    });
+    await scanLines(file, (raw, line, byte) => reader.push(raw, line, byte), { chunkSize: chunkBytes, progress });
+    reader.finish();
+    return matches;
+  }
   if (adapter.format === MYSQL_SLOW_QUERY_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) {
       return matches;
