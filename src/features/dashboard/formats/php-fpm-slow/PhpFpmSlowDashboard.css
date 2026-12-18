@@ -1,0 +1,10 @@
+.ll-fpm-rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.ll-fpm-rank { list-style: none; padding: 0; margin: .75rem 0 0; }
+.ll-fpm-rank li { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; border-top: 1px solid #ffffff20; padding: .55rem 0; }
+.ll-fpm-rank span { overflow-wrap: anywhere; }
+.ll-fpm-rank strong { white-space: nowrap; }
+.ll-fpm-rank small { display: block; opacity: .8; }
+.ll-fpm-chart { display: flex; height: 8rem; align-items: end; gap: 2px; margin-top: .75rem; border-bottom: 1px solid #ffffff50; }
+.ll-fpm-chart > div { background: #ad8bff; flex: 1; border-radius: .2rem .2rem 0 0; }
+.ll-fpm-axis { display: flex; justify-content: space-between; margin-block: .4rem; font-size: .8rem; }
+.ll-fpm-table { width: 100%; text-align: left; }
