@@ -22,6 +22,8 @@ import { scanLines } from './scanLines';
 import { detectFileFormat } from '../detection/detectLogFormat';
 import { logParsers } from '../parsers';
 import { POSTGRESQL_JSON_FORMAT } from '../parsers/postgresqlJson.parser';
+import { createPhpFpmSlowRecordReader } from '../parsers/phpFpmSlow.parser';
+import { PHP_FPM_SLOW_FORMAT } from '../parsers/phpFpmSlowSyntax';
 import { APACHE_ERROR_FORMAT } from '../parsers/apacheError.parser';
 import { MYSQL_ERROR_FORMAT } from '../parsers/mysqlError.parser';
 import { createMysqlSlowQueryRecordReader, MYSQL_SLOW_QUERY_FORMAT } from '../parsers/mysqlSlowQuery.parser';
@@ -39,6 +41,7 @@ import type {
   LogProcessingResult,
   MysqlSlowQueryProcessingSummary,
   ProcessLogFileOptions,
+  PhpFpmSlowProcessingSummary,
   ProcessingStage,
   SpringBootProcessingSummary,
 } from './types';
@@ -186,6 +189,7 @@ export async function processLogFile(
 
   checkAborted(options.signal);
 
+  const isPhpFpmSlow = detection.format === PHP_FPM_SLOW_FORMAT;
   const isMysqlSlowQuery = detection.format === MYSQL_SLOW_QUERY_FORMAT;
 
   const isLaravel = detection.format === LARAVEL_FORMAT;
@@ -235,7 +239,7 @@ export async function processLogFile(
   const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
-  const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+  const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
   const laravel: LaravelProcessingSummary | undefined = isLaravel ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
@@ -326,7 +330,32 @@ export async function processLogFile(
     },
   });
 
+  const phpFpmSlow: PhpFpmSlowProcessingSummary | undefined = isPhpFpmSlow ? {
+    events: 0, dumpFailures: 0, frames: 0,
+  } : undefined;
+  const phpFpmReader = phpFpmSlow && createPhpFpmSlowRecordReader({
+    maxPreviewChars: 8192,
+    onRecord({ entry, byte, nonEmptyLines }) {
+      parsedLines += nonEmptyLines;
+      phpFpmSlow.events++;
+      if (entry.metadata.dumpFailed) phpFpmSlow.dumpFailures++;
+      phpFpmSlow.frames += Number(entry.metadata.frames);
+      levelCounts.slow = phpFpmSlow.events;
+      onValidLine?.(entry.lineNumber, byte, entry.format);
+      if (entries.length < retainedEntriesLimit) entries.push(entry);
+    },
+    onIssue(issue) {
+      invalidLines++;
+      if (issues.length < maxIssues) issues.push({ ...issue, raw: issue.raw.slice(0, LINE_PREVIEW_CHARS) });
+    },
+  });
+
   const handleLine = (raw: string, lineNumber: number, byte: number): void => {
+    if (phpFpmReader) {
+      if (raw.trim()) totalNonEmptyLines++;
+      phpFpmReader.push(raw, lineNumber, byte);
+      return;
+    }
     if (mysqlSlowReader) {
       if (raw.trim()) totalNonEmptyLines++;
       mysqlSlowReader.push(raw, lineNumber, byte);
@@ -430,6 +459,7 @@ export async function processLogFile(
   laravelReader?.finish();
   springReader?.finish();
   mysqlSlowReader?.finish();
+  phpFpmReader?.finish();
   report('completed');
 
   /* ========================================================
@@ -453,7 +483,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isApache ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -470,7 +500,8 @@ export async function processLogFile(
     ...(aspnetDashboard ? { aspnetCoreDashboard: aspnetDashboard.result() } : {}),
     ...(journalDashboard ? { systemdJournalDashboard: journalDashboard.result() } : {}),
     ...(mysqlSlowQuery && mysqlSlowDashboard ? { mysqlSlowQuery, mysqlSlowQueryDashboard: mysqlSlowDashboard.result() } : {}),
-    truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? mysqlSlowQuery?.events ?? parsedLines),
+    ...(phpFpmSlow ? { phpFpmSlow } : {}),
+    truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? mysqlSlowQuery?.events ?? phpFpmSlow?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
   };
