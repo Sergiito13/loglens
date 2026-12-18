@@ -1,3 +1,4 @@
+import { PhpFpmSlowDashboardAggregator } from '../analysis/phpFpmSlowDashboardSummary';
 import { ApacheErrorDashboardAggregator } from '../analysis/apacheErrorDashboardSummary';
 import { AspnetCoreDashboardAggregator } from '../analysis/aspnetCoreDashboardSummary';
 import { SystemdJournalDashboardAggregator } from '../analysis/systemdJournalDashboardSummary';
@@ -330,6 +331,7 @@ export async function processLogFile(
     },
   });
 
+  const phpFpmDashboard = isPhpFpmSlow ? new PhpFpmSlowDashboardAggregator() : undefined;
   const phpFpmSlow: PhpFpmSlowProcessingSummary | undefined = isPhpFpmSlow ? {
     events: 0, dumpFailures: 0, frames: 0,
   } : undefined;
@@ -338,6 +340,7 @@ export async function processLogFile(
     onRecord({ entry, byte, nonEmptyLines }) {
       parsedLines += nonEmptyLines;
       phpFpmSlow.events++;
+      phpFpmDashboard?.add(entry);
       if (entry.metadata.dumpFailed) phpFpmSlow.dumpFailures++;
       phpFpmSlow.frames += Number(entry.metadata.frames);
       levelCounts.slow = phpFpmSlow.events;
@@ -500,7 +503,7 @@ export async function processLogFile(
     ...(aspnetDashboard ? { aspnetCoreDashboard: aspnetDashboard.result() } : {}),
     ...(journalDashboard ? { systemdJournalDashboard: journalDashboard.result() } : {}),
     ...(mysqlSlowQuery && mysqlSlowDashboard ? { mysqlSlowQuery, mysqlSlowQueryDashboard: mysqlSlowDashboard.result() } : {}),
-    ...(phpFpmSlow ? { phpFpmSlow } : {}),
+    ...(phpFpmSlow && phpFpmDashboard ? { phpFpmSlow, phpFpmSlowDashboard: phpFpmDashboard.result() } : {}),
     truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? mysqlSlowQuery?.events ?? phpFpmSlow?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,

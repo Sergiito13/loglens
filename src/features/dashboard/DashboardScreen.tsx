@@ -1,4 +1,5 @@
-import { PHP_FPM_SLOW_FORMAT, PHP_FPM_SLOW_NAME } from '../../core/logs/parsers/phpFpmSlowSyntax';
+import { PHP_FPM_SLOW_FORMAT } from '../../core/logs/parsers/phpFpmSlowSyntax';
+import { PhpFpmSlowDashboard } from './formats/php-fpm-slow/PhpFpmSlowDashboard';
 import { APACHE_ERROR_FORMAT } from '../../core/logs/parsers/apacheError.parser';
 import { ApacheErrorDashboard } from './formats/apache-error/ApacheErrorDashboard';
 import { ApacheErrorImport } from './formats/apache-error/ApacheErrorImport';
@@ -36,11 +37,9 @@ import './DashboardScreen.css';
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
     case PHP_FPM_SLOW_FORMAT:
-      return <main className="ll-dash-page"><div className="ll-dash-container">
-        <h1>{PHP_FPM_SLOW_NAME}</h1>
-        <p>{new Intl.NumberFormat('es-ES').format(props.result.phpFpmSlow?.events ?? 0)} trazas reconocidas.</p>
-        <button className="ll-dash-new" type="button" onClick={props.onNewFile}>Importar otro archivo</button>
-      </div></main>;
+      if (props.result.phpFpmSlow && props.result.phpFpmSlowDashboard)
+        return <PhpFpmSlowDashboard {...props} summary={props.result.phpFpmSlow} dashboard={props.result.phpFpmSlowDashboard} />;
+      break;
     case APACHE_ERROR_FORMAT:
       return props.result.apacheErrorDashboard
         ? <ApacheErrorDashboard {...props} summary={props.result.apacheErrorDashboard} />
