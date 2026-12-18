@@ -26,6 +26,10 @@ describe('native PHP-FPM slowlog syntax', () => {
     expect(parsePhpFpmSlowFrame('[0x0001] ???() unknown:0')).toBeNull();
     expect(parsePhpFpmSlowScript(lines[1])).toBe('/srv/demo/public/index.php');
   });
+  it('rejects bounded pathological frame text without accepting malformed addresses', () => {
+    expect(parsePhpFpmSlowFrame('[0x00ab12cd] ' + 'f() '.repeat(3500) + 'missing source location')).toBeNull();
+    expect(parsePhpFpmSlowFrame('[0x00ab12cd] f() :42')).toBeNull();
+  });
   it('rejects PHP-FPM error output and decorated Compose logs', () => {
     expect(phpFpmSlowDetector.countSampleMatches?.([
       '[18-Dec-2026 10:11:12] WARNING: [pool www] child 123, script /srv/demo/index.php executing too slow',
