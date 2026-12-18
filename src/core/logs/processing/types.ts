@@ -111,6 +111,12 @@ export interface MysqlSlowQueryProcessingSummary {
   bannerLines: number;
 }
 
+export interface PhpFpmSlowProcessingSummary {
+  events: number;
+  dumpFailures: number;
+  frames: number;
+}
+
 export interface LogProcessingResult {
   detection: LogDetectionResult;
 
@@ -145,6 +151,7 @@ export interface LogProcessingResult {
   postgresqlDashboard?: PostgresqlDashboardSummary;
   mysqlErrorDashboard?: MysqlErrorDashboardSummary;
   mysqlSlowQuery?: MysqlSlowQueryProcessingSummary;
+  phpFpmSlow?: PhpFpmSlowProcessingSummary;
   apacheErrorDashboard?: ApacheErrorDashboardSummary;
   mysqlSlowQueryDashboard?: MysqlSlowQueryDashboardSummary;
   aspnetCoreDashboard?: AspnetCoreDashboardSummary;

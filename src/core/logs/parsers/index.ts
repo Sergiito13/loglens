@@ -31,4 +31,6 @@ import { aspnetCoreJsonParser } from './aspnetCoreJson.parser';
 import { systemdJournalJsonParser } from './systemdJournalJson.parser';
 import { mysqlSlowQueryParser } from './mysqlSlowQuery.parser';
 
-export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser];
+import { phpFpmSlowParser } from './phpFpmSlow.parser';
+
+export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser, phpFpmSlowParser];

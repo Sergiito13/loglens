@@ -1,3 +1,4 @@
+import { PHP_FPM_SLOW_FORMAT } from '../core/logs/parsers/phpFpmSlowSyntax';
 import { APACHE_ERROR_FORMAT } from '../core/logs/parsers/apacheError.parser';
 import { HTTP_ACCESS_FORMAT } from '../core/logs/parsers/httpAccess.parser';
 import { MYSQL_SLOW_QUERY_FORMAT } from '../core/logs/parsers/mysqlSlowQuery.parser';
@@ -161,7 +162,7 @@ async function runProcessing(request: WorkerRequest): Promise<void> {
         },
       },
       (line, byte, entryFormat) => {
-        if (entryFormat !== MYSQL_SLOW_QUERY_FORMAT && entryFormat !== APACHE_ERROR_FORMAT) recordMatch(base, line, byte);
+        if (entryFormat !== MYSQL_SLOW_QUERY_FORMAT && entryFormat !== APACHE_ERROR_FORMAT && entryFormat !== PHP_FPM_SLOW_FORMAT) recordMatch(base, line, byte);
       },
     );
     format = result.format;

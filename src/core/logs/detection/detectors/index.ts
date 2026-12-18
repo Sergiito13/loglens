@@ -11,6 +11,7 @@ import { postgresqlJsonDetector } from './postgresqlJson.detector';
 import { mysqlErrorDetector } from './mysqlError.detector';
 import { aspnetCoreJsonDetector } from './aspnetCoreJson.detector';
 import { systemdJournalJsonDetector } from './systemdJournalJson.detector';
+import { phpFpmSlowDetector } from './phpFpmSlow.detector';
 import { mysqlSlowQueryDetector } from './mysqlSlowQuery.detector';
 
 /* ==========================================================
@@ -41,4 +42,5 @@ export const logDetectors: readonly LogDetector[] = [
   aspnetCoreJsonDetector,
   systemdJournalJsonDetector,
   mysqlSlowQueryDetector,
+  phpFpmSlowDetector,
 ];
