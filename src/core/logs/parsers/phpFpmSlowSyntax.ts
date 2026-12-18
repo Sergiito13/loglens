@@ -7,7 +7,8 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const HEADER = /^\[(\d{2})-([A-Z][a-z]{2})-(\d{4}) (\d{2}):(\d{2}):(\d{2})(?:\.(\d{6}))?\] \[pool ([^\]\r\n\x00-\x1f]{1,128})\] pid ([1-9]\d{0,9})[ \t]*$/;
 // eslint-disable-next-line no-control-regex
 const SCRIPT = /^script_filename = ([^\r\n\x00-\x1f]+)$/;
-const FRAME = /^\[0x(?:[\da-f]{8}|[\da-f]{16})\] (.+)\(\) (.+):(\d{1,10})[ \t]*$/i;
+const FRAME_HEAD = /^\[0x(?:[\da-f]{8}|[\da-f]{16})\] /i;
+const FRAME_LINE = /^\d{1,10}[ \t]*$/;
 export const PHP_FPM_DUMP_FAILURE = '+++ dump failed';
 export const PHP_FPM_MAX_LINE = 16_384;
 
@@ -41,8 +42,13 @@ export function parsePhpFpmSlowScript(line: string): string | null {
 
 export function parsePhpFpmSlowFrame(line: string): PhpFpmSlowFrame | null {
   if (line.length > PHP_FPM_MAX_LINE || !line.startsWith('[0x')) return null;
-  const m = FRAME.exec(line);
-  return m ? { functionName: m[1], file: m[2], line: +m[3] } : null;
+  const prefix = FRAME_HEAD.exec(line);
+  if (!prefix) return null;
+  const start = prefix[0].length;
+  const call = line.indexOf('() ', start);
+  const number = line.lastIndexOf(':');
+  if (call <= start || number <= call + 3 || !FRAME_LINE.test(line.slice(number + 1))) return null;
+  return { functionName: line.slice(start, call), file: line.slice(call + 3, number), line: +line.slice(number + 1) };
 }
 
 /** Require a native header followed by its script and at least one frame or failure marker.

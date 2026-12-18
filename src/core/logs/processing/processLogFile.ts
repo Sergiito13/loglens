@@ -28,7 +28,7 @@ import { PHP_FPM_SLOW_FORMAT } from '../parsers/phpFpmSlowSyntax';
 import { APACHE_ERROR_FORMAT } from '../parsers/apacheError.parser';
 import { MYSQL_ERROR_FORMAT } from '../parsers/mysqlError.parser';
 import { createMysqlSlowQueryRecordReader, MYSQL_SLOW_QUERY_FORMAT } from '../parsers/mysqlSlowQuery.parser';
-import { isJsonLogFilename, isMysqlErrorLogFilename, isNdjsonLogFilename } from './logFileExtensions';
+import { isJsonLogFilename, isMysqlErrorLogFilename, isNdjsonLogFilename, isPhpFpmSlowLogFilename } from './logFileExtensions';
 import { NginxSeverityAggregator } from '../aggregation/nginxSeverity';
 import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
 import { NginxRouteAggregator } from '../analysis/nginxRoutes';
@@ -191,6 +191,9 @@ export async function processLogFile(
   checkAborted(options.signal);
 
   const isPhpFpmSlow = detection.format === PHP_FPM_SLOW_FORMAT;
+  if ('name' in file && typeof file.name === 'string' && isPhpFpmSlowLogFilename(file.name) && !isPhpFpmSlow) {
+    throw new Error('Para importar un .slow o .slowlog, usa el registro nativo de PHP-FPM para peticiones lentas.');
+  }
   const isMysqlSlowQuery = detection.format === MYSQL_SLOW_QUERY_FORMAT;
 
   const isLaravel = detection.format === LARAVEL_FORMAT;

@@ -313,7 +313,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     if (isSpringBoot) setLoggerText('');
     if (isCompose) setContainerText('');
     if (isCloudflare) setRayText('');
-    if (isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow) setTextFilterDrafts({});
+    if (isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow) setTextFilterDrafts({});
     setSearch(''); navigate({ mode: 'all', text: '', filters: {} }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
   };
   const navigateGlobal = (requested: number) => {

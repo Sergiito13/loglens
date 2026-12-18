@@ -1,4 +1,4 @@
-export const LOG_FILE_EXTENSIONS = ['.log', '.txt', '.json', '.err', '.jsonl', '.ndjson'] as const;
+export const LOG_FILE_EXTENSIONS = ['.log', '.txt', '.json', '.err', '.jsonl', '.ndjson', '.slow', '.slowlog'] as const;
 export const LOG_FILE_ACCEPT = LOG_FILE_EXTENSIONS.join(',');
 
 export function isJsonLogFilename(name: string): boolean {
@@ -12,6 +12,11 @@ export function isMysqlErrorLogFilename(name: string): boolean {
 export function isNdjsonLogFilename(name: string): boolean {
   const lower = name.toLowerCase();
   return lower.endsWith('.jsonl') || lower.endsWith('.ndjson');
+}
+
+export function isPhpFpmSlowLogFilename(name: string): boolean {
+  const lower = name.toLowerCase();
+  return lower.endsWith('.slow') || lower.endsWith('.slowlog');
 }
 
 export function acceptsLogFilename(name: string): boolean {
