@@ -1,3 +1,5 @@
+import { createPhpFpmSlowRecordReader } from '../logs/parsers/phpFpmSlow.parser';
+import { parsePhpFpmSlowHeader, PHP_FPM_SLOW_FORMAT } from '../logs/parsers/phpFpmSlowSyntax';
 import { createLaravelRecordReader, parseLaravelLine } from '../logs/parsers/laravel.parser';
 import { scanLines } from '../logs/processing/scanLines';
 import { CHECKPOINT_INTERVAL, type LineIndex } from './lineIndex';
@@ -22,6 +24,7 @@ export async function readLogTrace(
   file: Blob, index: LineIndex, line: number, format: string, signal?: AbortSignal,
 ): Promise<LaravelTrace | null> {
   if (!Number.isSafeInteger(line) || line < 1 || line > index.lineCount) return null;
+  if (format === PHP_FPM_SLOW_FORMAT) return readPhpFpmTrace(file, index, line, signal);
   let result: LaravelTrace | null = null;
   let finished = false;
   const spring = format === SPRING_BOOT_FORMAT;
@@ -52,6 +55,30 @@ export async function readLogTrace(
     start: { byte: index.checkpoints[checkpoint], line: checkpoint * CHECKPOINT_INTERVAL + 1 },
     signal,
   });
+  if (!finished) reader.finish();
+  return result;
+}
+
+async function readPhpFpmTrace(file: Blob, index: LineIndex, line: number, signal?: AbortSignal): Promise<LaravelTrace | null> {
+  let result: LaravelTrace | null = null;
+  let finished = false;
+  const reader = createPhpFpmSlowRecordReader({
+    maxPreviewChars: MAX_TRACE_CHARS,
+    onIssue() { finished = true; },
+    onRecord({ entry }) {
+      finished = true;
+      if (entry.lineNumber !== line || typeof entry.metadata.endLineNumber !== 'number') return;
+      result = { firstLine: line, lastLine: entry.metadata.endLineNumber, text: entry.raw,
+        truncated: entry.metadata.previewTruncated === true };
+    },
+  });
+  const checkpoint = Math.floor((line - 1) / CHECKPOINT_INTERVAL);
+  await scanLines(file, (raw, number, byte) => {
+    if (number < line) return;
+    if (number === line && !parsePhpFpmSlowHeader(raw)) { finished = true; return false; }
+    reader.push(raw, number, byte);
+    return !finished;
+  }, { start: { byte: index.checkpoints[checkpoint], line: checkpoint * CHECKPOINT_INTERVAL + 1 }, signal });
   if (!finished) reader.finish();
   return result;
 }

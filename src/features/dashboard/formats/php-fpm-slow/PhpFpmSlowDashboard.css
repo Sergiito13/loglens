@@ -1,6 +1,8 @@
 .ll-fpm-rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
 .ll-fpm-rank { list-style: none; padding: 0; margin: .75rem 0 0; }
 .ll-fpm-rank li { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; border-top: 1px solid #ffffff20; padding: .55rem 0; }
+.ll-fpm-rank button { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; background: transparent; border: 0; color: inherit; text-align: left; cursor: pointer; }
+.ll-fpm-rank button:is(:hover, :focus-visible) { color: #cbb5ff; }
 .ll-fpm-rank span { overflow-wrap: anywhere; }
 .ll-fpm-rank strong { white-space: nowrap; }
 .ll-fpm-rank small { display: block; opacity: .8; }

@@ -13,6 +13,7 @@ import { SPRING_BOOT_FORMAT } from '../../core/logs/parsers/springBoot.parser';
 import { ASPNET_CORE_JSON_FORMAT } from '../../core/logs/parsers/aspnetCoreJson.parser';
 import { SYSTEMD_JOURNAL_FORMAT } from '../../core/logs/parsers/systemdJournalJson.parser';
 import { MYSQL_ERROR_FORMAT } from '../../core/logs/parsers/mysqlError.parser';
+import { PHP_FPM_SLOW_FORMAT } from '../../core/logs/parsers/phpFpmSlowSyntax';
 import { MYSQL_SLOW_QUERY_FORMAT } from '../../core/logs/parsers/mysqlSlowQuery.parser';
 import type { LogEntry } from '../../core/logs/parsers/types';
 import { POSTGRESQL_JSON_FORMAT } from '../../core/logs/parsers/postgresqlJson.parser';
@@ -117,6 +118,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   const isLaravel = formatId === LARAVEL_FORMAT;
   const isPostgresql = formatId === POSTGRESQL_JSON_FORMAT;
   const isMysql = formatId === MYSQL_ERROR_FORMAT;
+  const isPhpFpmSlow = formatId === PHP_FPM_SLOW_FORMAT;
   const isMysqlSlow = formatId === MYSQL_SLOW_QUERY_FORMAT;
   const mysqlLine = isMysqlSlow && inspector && selected?.text.trimStart().startsWith('# Time:') ? selected.number : undefined;
   const currentMysql = mysqlLine !== undefined && mysqlRecordResult?.line === mysqlLine && mysqlRecordResult.file === file ? mysqlRecordResult : null;
@@ -126,7 +128,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   const isCompose = formatId === DOCKER_COMPOSE_FORMAT;
   const isCloudflare = formatId === CLOUDFLARE_HTTP_FORMAT;
   const isLaravelFiltered = isLaravel && !laravelException && (!!query.text || hasEditorFilters(query.filters));
-  const traceLine = (isLaravel || isSpringBoot) && inspector && selected && !selected.truncated && adapter?.parser.parseLine(selected.text, selected.number)
+  const traceLine = (isLaravel || isSpringBoot || isPhpFpmSlow) && inspector && selected && !selected.truncated && adapter?.parser.parseLine(selected.text, selected.number)
     ? selected.number : undefined;
   const currentTrace = traceLine !== undefined && traceResult?.line === traceLine && traceResult.file === file ? traceResult : null;
   const problemName = route ? route.method + ' ' + route.path : adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
@@ -435,6 +437,9 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               <button type="button" aria-pressed={!isLaravelFiltered} disabled={disabled}
                 onClick={() => { if (isLaravelFiltered) jump(selected?.number ?? 1); }}>Archivo completo</button>
             </div>}
+            {isPhpFpmSlow && (query.text || hasEditorFilters(query.filters)) && <div className="ll-editor__view-switch">
+              <button type="button" disabled={disabled} onClick={() => jump(selected?.number ?? 1)}>Archivo completo</button>
+            </div>}
             {related && <div className="ll-editor__view-switch" role="group" aria-label="Vista de registros">
               <button type="button" aria-pressed={query.mode === 'related'} disabled={disabled}
                 onClick={() => { if (query.mode === 'all') { setSearch(''); navigate(initialQuery); } }}>
@@ -456,7 +461,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
             </button>
           </div>
           <div className="ll-editor__toolbar">
-            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={formatId === 'apache-error' ? 'Buscar en mensaje, módulo, código AH o cliente.' : isMysqlSlow ? 'Buscar en SQL, usuario, base o hilo.' : isSystemdJournal ? 'Buscar en mensaje, servicio, host o arranque.' : isAspnetCore ? 'Buscar en mensaje, categoría, EventId o excepción.' : isMysql ? 'Buscar en mensaje, código, subsistema o hilo.' : isPostgresql ? 'Buscar en mensaje, SQL o detalle.' : isSpringBoot ? 'Buscar en mensaje, logger, hilo o traza.' : isCompose || isCloudflare ? 'Buscar en la línea original.' : isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
+            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={formatId === 'apache-error' ? 'Buscar en mensaje, módulo, código AH o cliente.' : isPhpFpmSlow ? 'Buscar en pool, script o traza.' : isMysqlSlow ? 'Buscar en SQL, usuario, base o hilo.' : isSystemdJournal ? 'Buscar en mensaje, servicio, host o arranque.' : isAspnetCore ? 'Buscar en mensaje, categoría, EventId o excepción.' : isMysql ? 'Buscar en mensaje, código, subsistema o hilo.' : isPostgresql ? 'Buscar en mensaje, SQL o detalle.' : isSpringBoot ? 'Buscar en mensaje, logger, hilo o traza.' : isCompose || isCloudflare ? 'Buscar en la línea original.' : isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
             {adapter?.filters.filter((filter) => !filter.acceptsText).map((filter) => (
               <select
                 key={filter.id}
@@ -497,14 +502,14 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               spellCheck={false} autoComplete="off" disabled={disabled} onChange={(event) => setLoggerText(event.target.value)} />
               <button type="submit" disabled={disabled}>Filtrar logger</button>
             </form>}
-            {(isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
+            {(isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
               <form className="ll-editor__search" key={filter.id} onSubmit={(event) => {
                 event.preventDefault();
                 const draft = textFilterDrafts[filter.id] ?? '';
                 const value = filter.id === 'sqlState' || filter.id === 'errorCode'
                   ? draft.trim().toUpperCase() : filter.id === 'subsystem' || filter.id === 'eventId' || isSystemdJournal || isMysqlSlow ? draft.trim() : draft;
                 if (value && !filter.acceptsText?.(value)) {
-                  setNotice(filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
+                  setNotice(isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
                     : filter.id === 'minQueryMs' ? 'Introduce la duración mínima en milisegundos, con punto decimal si hace falta.' : filter.id === 'threadId' ? 'Introduce el identificador numérico del hilo.' : isSystemdJournal ? 'Introduce el nombre exacto de servicio o host.'
                     : filter.id === 'errorCode' ? 'Introduce un código MySQL completo, por ejemplo MY-010119.'
                     : filter.id === 'subsystem' ? 'Introduce un subsistema de MySQL, por ejemplo InnoDB.'

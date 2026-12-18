@@ -1,3 +1,4 @@
+import { phpFpmSlowEditorAdapter } from './phpFpmSlow.adapter';
 import { apacheErrorEditorAdapter } from './apacheError.adapter';
 import { cloudflareHttpEditorAdapter } from './cloudflareHttp.adapter';
 import { dockerComposeEditorAdapter } from './dockerCompose.adapter';
@@ -14,6 +15,7 @@ import type { EditorAdapter } from './types';
 
 const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [apacheErrorEditorAdapter.format, apacheErrorEditorAdapter],
+  [phpFpmSlowEditorAdapter.format, phpFpmSlowEditorAdapter],
   [nginxErrorEditorAdapter.format, nginxErrorEditorAdapter],
   [httpAccessEditorAdapter.format, httpAccessEditorAdapter],
   [laravelEditorAdapter.format, laravelEditorAdapter],

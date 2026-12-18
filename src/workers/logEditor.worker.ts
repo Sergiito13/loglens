@@ -2,6 +2,7 @@ import { buildLineIndex, readLinePage, readSelectedLines, MAX_PAGE_LINES } from 
 import type { LineIndex, EditorLine } from '../core/editor/lineIndex';
 import { buildMatchPage, containsLine, matchDensity, MATCH_PAGE_SIZE, scanMatches } from '../core/editor/relatedIndex';
 import { getEditorAdapter } from '../core/editor/adapters/registry';
+import { PHP_FPM_SLOW_FORMAT } from '../core/logs/parsers/phpFpmSlowSyntax';
 import { readLogTrace } from '../core/editor/laravelTrace';
 import { readMysqlSlowQueryRecord } from '../core/editor/mysqlSlowQueryRecord';
 import { MYSQL_SLOW_QUERY_FORMAT } from '../core/logs/parsers/mysqlSlowQuery.parser';
@@ -64,7 +65,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       return;
     }
     if (request.type === 'trace') {
-      if (adapter.format !== LARAVEL_FORMAT && adapter.format !== SPRING_BOOT_FORMAT) return;
+      if (adapter.format !== LARAVEL_FORMAT && adapter.format !== SPRING_BOOT_FORMAT && adapter.format !== PHP_FPM_SLOW_FORMAT) return;
       traceController?.abort();
       const controller = new AbortController();
       traceController = controller;
