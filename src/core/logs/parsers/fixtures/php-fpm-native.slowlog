@@ -1,0 +1,10 @@
+
+[18-Dec-2026 10:11:12] [pool www] pid 123
+script_filename = /srv/demo/public/index.php
+[0x00007f3100001000] execute() /srv/demo/Query.php:42
+[0x00007f3100001100] App\\Runner->run() /srv/demo/public/index.php:11
+
+[18-Dec-2026 10:21:12.123456] [pool jobs] pid 124
+script_filename = /srv/demo/worker.php
+[0x00ab12cd] [INCLUDE_OR_EVAL]() unknown:0
++++ dump failed
