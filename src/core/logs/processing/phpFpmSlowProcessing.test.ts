@@ -14,7 +14,7 @@ describe('PHP-FPM slowlog streaming', () => {
   });
 
   it('preserves selected byte offsets, physical line accounting and wall time through BOM/CRLF and EOF', async () => {
-    const raw = ('\ufeff' + fixture.trimEnd().replace('demo', 'démó') + '\ndamaged line\n[18-Dec-2026 10:31:12] [pool www] pid 621\nscript_filename = /unknown.php').replaceAll('\n', '\r\n');
+    const raw = ('\ufeff' + fixture.replaceAll('\r\n', '\n').trimEnd().replace('demo', 'démó') + '\ndamaged line\n[18-Dec-2026 10:31:12] [pool www] pid 621\nscript_filename = /unknown.php').replaceAll('\n', '\r\n');
     const blob = new Blob([raw]);
     const anchors: Array<[number, number, string | undefined]> = [];
     const result = await processLogFile(blob, { chunkSizeBytes: 7, maxStoredEntries: 1, maxStoredIssues: 1 }, (line, byte, format) => anchors.push([line, byte, format]));
