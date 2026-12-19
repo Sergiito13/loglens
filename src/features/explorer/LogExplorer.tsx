@@ -7,6 +7,7 @@ import type { NginxRouteSummary } from '../../core/logs/analysis/nginxRoutes';
 import type { LaravelExceptionScope } from '../../core/editor/types';
 import { laravelExceptionLabel } from '../../core/logs/parsers/laravelException';
 import type { LaravelTrace } from '../../core/editor/laravelTrace';
+import { HTTP_ACCESS_FORMAT } from '../../core/logs/parsers/httpAccess.parser';
 import { TRAEFIK_ACCESS_FORMAT } from '../../core/logs/parsers/traefikAccessSyntax';
 import { CLOUDFLARE_HTTP_FORMAT } from '../../core/logs/parsers/cloudflareHttp.parser';
 import { DOCKER_COMPOSE_FORMAT } from '../../core/logs/parsers/dockerCompose.parser';
@@ -127,6 +128,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   const isSystemdJournal = formatId === SYSTEMD_JOURNAL_FORMAT;
   const isSpringBoot = formatId === SPRING_BOOT_FORMAT;
   const isCompose = formatId === DOCKER_COMPOSE_FORMAT;
+  const isHttpAccess = formatId === HTTP_ACCESS_FORMAT;
   const isTraefik = formatId === TRAEFIK_ACCESS_FORMAT;
   const isCloudflare = formatId === CLOUDFLARE_HTTP_FORMAT;
   const isLaravelFiltered = isLaravel && !laravelException && (!!query.text || hasEditorFilters(query.filters));
@@ -315,7 +317,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     if (isSpringBoot) setLoggerText('');
     if (isCompose) setContainerText('');
     if (isCloudflare) setRayText('');
-    if (isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow) setTextFilterDrafts({});
+    if (isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isHttpAccess) setTextFilterDrafts({});
     setSearch(''); navigate({ mode: 'all', text: '', filters: {} }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
   };
   const navigateGlobal = (requested: number) => {
@@ -504,14 +506,14 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               spellCheck={false} autoComplete="off" disabled={disabled} onChange={(event) => setLoggerText(event.target.value)} />
               <button type="submit" disabled={disabled}>Filtrar logger</button>
             </form>}
-            {(isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isTraefik) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
+            {(isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isTraefik || isHttpAccess) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
               <form className="ll-editor__search" key={filter.id} onSubmit={(event) => {
                 event.preventDefault();
                 const draft = textFilterDrafts[filter.id] ?? '';
                 const value = filter.id === 'sqlState' || filter.id === 'errorCode'
-                  ? draft.trim().toUpperCase() : filter.id === 'subsystem' || filter.id === 'eventId' || isSystemdJournal || isMysqlSlow || isTraefik ? draft.trim() : draft;
+                  ? draft.trim().toUpperCase() : filter.id === 'subsystem' || filter.id === 'eventId' || isSystemdJournal || isMysqlSlow || isTraefik || isHttpAccess ? draft.trim() : draft;
                 if (value && !filter.acceptsText?.(value)) {
-                  setNotice(isTraefik ? 'Introduce el nombre exacto de router o servicio.' : isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
+                  setNotice(isHttpAccess ? 'Introduce una ruta exacta que empiece por /, sin parámetros.' : isTraefik ? 'Introduce el nombre exacto de router o servicio.' : isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
                     : filter.id === 'minQueryMs' ? 'Introduce la duración mínima en milisegundos, con punto decimal si hace falta.' : filter.id === 'threadId' ? 'Introduce el identificador numérico del hilo.' : isSystemdJournal ? 'Introduce el nombre exacto de servicio o host.'
                     : filter.id === 'errorCode' ? 'Introduce un código MySQL completo, por ejemplo MY-010119.'
                     : filter.id === 'subsystem' ? 'Introduce un subsistema de MySQL, por ejemplo InnoDB.'

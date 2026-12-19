@@ -1,5 +1,7 @@
 import { httpStatusFamily, type HttpStatusFamily } from '../../logs/analysis/httpAccessSummary';
 import { HTTP_ACCESS_METHODS, httpAccessParser } from '../../logs/parsers/httpAccess.parser';
+import { isHttpAccessMethod, isHttpAccessPath } from '../../logs/analysis/httpAccessOverview';
+import { httpAccessPath } from '../../logs/analysis/httpAccessRoutes';
 import type { EditorAdapter } from './types';
 
 const families: readonly HttpStatusFamily[] = ['1xx', '2xx', '3xx', '4xx', '5xx'];
@@ -15,6 +17,7 @@ export const httpAccessEditorAdapter: EditorAdapter = {
       label: 'Método',
       allLabel: 'Método: todos',
       options: options(HTTP_ACCESS_METHODS),
+      acceptsOption: isHttpAccessMethod,
       matches: (entry, value) => entry.metadata.method === value,
     },
     {
@@ -24,6 +27,14 @@ export const httpAccessEditorAdapter: EditorAdapter = {
       options: options([...families, ...Array.from({ length: 500 }, (_, i) => String(i + 100))]),
       matches: ({ metadata: { status } }, value) =>
         typeof status === 'number' && (value === String(status) || value === httpStatusFamily(status)),
+    },
+    {
+      id: 'path',
+      label: 'Ruta HTTP',
+      allLabel: 'Todas las rutas',
+      options: [],
+      acceptsText: isHttpAccessPath,
+      matches: (entry, value) => httpAccessPath(entry.metadata.target) === value,
     },
   ],
   syntax: [
