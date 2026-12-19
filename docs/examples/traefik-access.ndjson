@@ -1,0 +1,4 @@
+{"StartUTC":"2026-12-19T02:00:00Z","RequestMethod":"GET","RequestPath":"/demo","DownstreamStatus":200,"OriginStatus":200,"Duration":12500000,"OriginDuration":10000000,"RouterName":"demo@docker","ServiceName":"api@docker","RetryAttempts":0}
+{"StartUTC":"2026-12-19T02:00:01Z","RequestMethod":"GET","RequestPath":"/demo","DownstreamStatus":503,"OriginStatus":502,"Duration":25000000,"RouterName":"demo@docker","ServiceName":"api@docker","RetryAttempts":1}
+{"StartUTC":"2026-12-19T02:00:02Z","RequestMethod":"GET","RequestPath":"/old","DownstreamStatus":302,"OriginStatus":0,"Duration":500000}
+{"StartUTC":"2026-12-19T02:00:03Z","RequestMethod":"GET","RequestPath":"/demo","DownstreamStatus":200,"Duration":10000000,"ServiceName":"api@docker"}
