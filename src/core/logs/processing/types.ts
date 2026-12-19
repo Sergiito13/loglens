@@ -7,6 +7,7 @@ import type { MysqlErrorDashboardSummary } from '../analysis/mysqlErrorDashboard
 import type { MysqlSlowQueryDashboardSummary } from '../analysis/mysqlSlowQueryDashboardSummary';
 import type { PostgresqlDashboardSummary } from '../analysis/postgresqlDashboardSummary';
 import type { SpringBootDashboardSummary } from '../analysis/springBootDashboardSummary';
+import type { CaddyAccessSummary } from '../analysis/caddyAccessSummary';
 import type { TraefikAccessSummary } from '../analysis/traefikAccessSummary';
 import type { CloudflareHttpSummary } from '../analysis/cloudflareHttpSummary';
 import type { DockerComposeSummary } from '../analysis/dockerComposeSummary';
@@ -146,6 +147,7 @@ export interface LogProcessingResult {
   /** Full-file request counts, kept separate from origin access logs. */
   cloudflareHttp?: CloudflareHttpSummary;
   traefikAccess?: TraefikAccessSummary;
+  caddyAccess?: CaddyAccessSummary;
   /** Physical lines in the Compose export, not inferred application events. */
   dockerCompose?: DockerComposeSummary;
   /** Event totals for the whole Laravel file, not just the retained preview. */

@@ -1,0 +1,11 @@
+.ll-caddy-file, .ll-caddy-routes li > div { min-width: 0; overflow-wrap: anywhere; }
+.ll-caddy-routes { list-style: none; padding: 0; margin: 0; }
+.ll-caddy-routes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5rem, auto);
+  align-items: start;
+  gap: .75rem;
+  padding-block: .7rem;
+  border-bottom: 1px solid rgba(163, 140, 216, .18);
+}
+.ll-caddy-routes small { display: block; opacity: .8; }

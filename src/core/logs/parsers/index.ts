@@ -1,5 +1,6 @@
 import type { LogParser } from './types';
 
+import { caddyAccessParser } from './caddyAccess.parser';
 import { traefikAccessParser } from './traefikAccess.parser';
 import { cloudflareHttpParser } from './cloudflareHttp.parser';
 import { dockerComposeParser } from './dockerCompose.parser';
@@ -35,4 +36,4 @@ import { mysqlSlowQueryParser } from './mysqlSlowQuery.parser';
 import { kubernetesEventsParser } from './kubernetesEvents.parser';
 import { phpFpmSlowParser } from './phpFpmSlow.parser';
 
-export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser, phpFpmSlowParser, kubernetesEventsParser, traefikAccessParser];
+export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser, phpFpmSlowParser, kubernetesEventsParser, traefikAccessParser, caddyAccessParser];
