@@ -8,7 +8,8 @@ import { LogExplorer } from '../../../explorer/LogExplorer';
 import { DashboardHeader } from '../../components/DashboardHeader';
 import { DashboardLayout } from '../../components/DashboardLayout';
 import type { DashboardProps } from '../../types';
-import { HttpAccessActivityPanel } from './components/HttpAccessActivityPanel';
+import { NginxErrorTimeline } from '../nginx-error/components/NginxErrorTimeline';
+import { createHttp5xxPeakRange, type TableTimeRange } from '../../../../core/logs/processing/tableTimeRange';
 import { HttpAccessMetrics } from './components/HttpAccessMetrics';
 import { HttpAccessNotFound, HttpAccessServerRoutes, type OpenHttpRoute } from './components/HttpAccessRankings';
 import { HttpAccessStatusPanel } from './components/HttpAccessStatusPanel';
@@ -16,7 +17,7 @@ import { httpDate, httpNumber } from './httpAccessPresentation';
 import './HttpAccessDashboard.css';
 
 type Props = DashboardProps & { summary: HttpAccessSummary };
-type EditorTarget = { line?: number; filters?: EditorFilterValues; trigger: HTMLButtonElement };
+type EditorTarget = { range?: TableTimeRange; filters?: EditorFilterValues; trigger: HTMLButtonElement };
 
 export function HttpAccessDashboard({ file, result, summary, onNewFile }: Props) {
   const [editor, setEditor] = useState<EditorTarget | null>(null);
@@ -57,16 +58,21 @@ export function HttpAccessDashboard({ file, result, summary, onNewFile }: Props)
         <HttpAccessMetrics summary={summary} />
 
         <div className="ll-http-overview">
-          <HttpAccessActivityPanel activity={overview.activity} onOpenPeak={(line, trigger) => setEditor({ line, trigger })} />
-          <HttpAccessStatusPanel counts={statusFamilies} requests={summary.requests}
-            onOpen={(status, trigger) => setEditor({ filters: { status }, trigger })} />
-          <HttpAccessServerRoutes ranking={overview.serverRoutes} total={statusFamilies['5xx']} onOpen={openRoute} />
-          <HttpAccessNotFound overview={overview} combined={variants.combined > 0} total={statusCounts[404] ?? 0} onOpen={openRoute} />
+          <NginxErrorTimeline kind="http" temporal={result.temporal}
+            onShowPeak={(peak, trigger) => setEditor({ range: createHttp5xxPeakRange(peak.start, peak.end), trigger })} />
+          <div className="ll-http-side">
+            <HttpAccessStatusPanel counts={statusFamilies} exactCounts={statusCounts} requests={summary.requests}
+              onOpen={(status, trigger) => setEditor({ filters: { status: String(status) }, trigger })} />
+            <HttpAccessNotFound overview={overview} combined={variants.combined > 0} total={statusCounts[404] ?? 0} onOpen={openRoute} />
+          </div>
+          <div className="ll-http-wide">
+            <HttpAccessServerRoutes ranking={overview.serverRoutes} total={statusFamilies['5xx']} onOpen={openRoute} />
+          </div>
         </div>
       </DashboardLayout>
       {editor && (
         <LogExplorer file={file} formatId={result.format} format="HTTP Access" problem={null}
-          initialLine={editor.line} initialFilters={editor.filters} totalRecords={summary.requests}
+          peakRange={editor.range} initialFilters={editor.filters} totalRecords={summary.requests}
           filterOptions={filterOptions} filterChoices={filterChoices}
           onBack={() => {
             setEditor(null);

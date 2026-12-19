@@ -183,9 +183,12 @@ export class LogTimeAggregator {
       return;
     }
 
-    const second = Math.floor(timestamp / SECOND_MS);
+    this.addTime(timestamp, category(entry.level));
+  }
 
-    const level = category(entry.level);
+  addTime(timestamp: number, level: Group): void {
+    if (!Number.isFinite(timestamp)) return;
+    const second = Math.floor(timestamp / SECOND_MS);
 
     this.dated++;
 

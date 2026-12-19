@@ -138,7 +138,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     ? selected.number : undefined;
   const currentTrace = traceLine !== undefined && traceResult?.line === traceLine && traceResult.file === file ? traceResult : null;
   const problemName = route ? route.method + ' ' + route.path : adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
-  const name = laravelException ? laravelException.exceptionClass + ' · ' + laravelExceptionLabel(laravelException) : backend ? `${backend.backend} · ${backend.level.toUpperCase()}` : peakRange ? `${problemName ?? 'Pico de errores'} · ${formatTableTimeRange(peakRange)}` : problemName;
+  const name = laravelException ? laravelException.exceptionClass + ' · ' + laravelExceptionLabel(laravelException) : backend ? `${backend.backend} · ${backend.level.toUpperCase()}` : peakRange ? `${problemName ?? (peakRange.kind === 'http-5xx-peak' ? 'Pico HTTP 5xx (UTC)' : 'Pico de errores')} · ${formatTableTimeRange(peakRange)}` : problemName;
   const activeEndpoint = query.backendEndpoint;
   const count = matchCount ?? backend?.count ?? route?.count ?? problem?.count ?? 0;
   const percentage = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 }).format(totalRecords ? count / totalRecords : 0);

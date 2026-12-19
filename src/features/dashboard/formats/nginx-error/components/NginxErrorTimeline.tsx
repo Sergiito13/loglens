@@ -15,6 +15,7 @@ import {
 import type {
   TemporalRange as Range,
   TimelineErrorPeak,
+  TimelineView,
   ZoomWindow as Window,
 } from '../../../../../core/logs/aggregation/temporalView';
 import { formatNginxPeakSummary } from '../../../../../core/logs/processing/nginxPeakSummary';
@@ -56,6 +57,12 @@ const SERIES: {
     short: 'Otros',
     color: '#ffc448',
   },
+];
+const HTTP_SERIES: typeof SERIES = [
+  { key: 'error', name: '5xx', short: '5xx', color: '#ff3186' },
+  { key: 'warn', name: '4xx', short: '4xx', color: '#ff9258' },
+  { key: 'critical', name: '3xx', short: '3xx', color: '#8198f5' },
+  { key: 'other', name: '1xx / 2xx', short: '1xx / 2xx', color: '#ae72ff' },
 ];
 const numberFormat = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
 const percentageFormat = new Intl.NumberFormat('es-ES', {
@@ -141,13 +148,39 @@ function peakInterval({ start, end }: TimelineErrorPeak, showDate = true) {
   return from + (sameDay ? '–' + last.slice(11) : ' – ' + last);
 }
 
-interface Props {
+type Props = {
   temporal?: LogTimeData;
   onShowPeak: (peak: TimelineErrorPeak, trigger: HTMLButtonElement) => void;
-  session: TableSession;
-  onOpenPeakRecords: OpenPeakRecords;
+} & (
+  | { kind: 'http'; session?: never; onOpenPeakRecords?: never }
+  | { kind?: 'nginx'; session: TableSession; onOpenPeakRecords: OpenPeakRecords }
+);
+
+function HttpPeakComparison({ peak, view }: { peak: TimelineErrorPeak; view: TimelineView }) {
+  const peakStart = view.times[peak.index];
+  const previousStart = view.times[peak.index - 1];
+  if (previousStart === undefined || previousStart < view.start ||
+      peak.start !== peakStart || peak.end !== peakStart + view.stepMs - 1000) {
+    return <p id="ll-peak-comparison" className="ll-dash-muted">No hay un intervalo anterior completo y comparable en este período.</p>;
+  }
+  const current = view.bins[peak.index];
+  const previous = view.bins[peak.index - 1];
+  const summarize = (bin: LogTimeCounts) => {
+    const total = Object.values(bin).reduce((sum, count) => sum + count, 0);
+    return numberFormat.format(bin.error) + ' 5xx de ' + numberFormat.format(total) + ' peticiones' +
+      (total > 0 ? ' (' + percentageFormat.format(100 * bin.error / total) + ' %)' : '');
+  };
+  return <div id="ll-peak-comparison" className="ll-http-peak-comparison">
+    <strong>Pico e intervalo anterior · UTC</strong>
+    <div><span>Pico · {peakInterval(peak, false)}</span><strong>{summarize(current)}</strong></div>
+    <div><span>Anterior · {fullTime(previousStart).slice(11)}–{fullTime(peakStart - 1000).slice(11)}</span>
+      <strong>{summarize(previous)}</strong></div>
+  </div>;
 }
-export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRecords }: Props) {
+
+export function NginxErrorTimeline({ kind, temporal, onShowPeak, session, onOpenPeakRecords }: Props) {
+  const http = kind === 'http';
+  const series = http ? HTTP_SERIES : SERIES;
   const chartRef = useRef<HTMLDivElement>(null);
   const peakMarkerRef = useRef<HTMLDivElement>(null);
   const instanceRef = useRef<ReturnType<typeof echarts.init> | null>(null);
@@ -155,11 +188,11 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
   // Al abrir el dashboard, activar solo las severidades presentes en el archivo.
   // Las categorías sin eventos pueden activarse después desde la leyenda.
   const [visible, setVisible] = useState<Group[]>(() => {
-    const allCategories = SERIES.map((item) => item.key);
+    const allCategories = series.map((item) => item.key);
     if (!temporal) {
       return allCategories;
     }
-    const availableCategories = SERIES.filter((item) =>
+    const availableCategories = series.filter((item) =>
       temporal.all.buckets.some((bucket) => bucket.counts[item.key] > 0),
     ).map((item) => item.key);
     return availableCategories.length > 0 ? availableCategories : allCategories;
@@ -195,7 +228,7 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
     : undefined;
 
   useEffect(() => {
-    if (!showComparison || peakStart === undefined || peakEnd === undefined) return;
+    if (!session || !showComparison || peakStart === undefined || peakEnd === undefined) return;
     return session.compare({ start: peakStart, end: peakEnd }, response =>
       setComparison({ key: comparisonKey, response }),
     );
@@ -213,12 +246,12 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
   );
 
   const selectValue =
-    visible.length === SERIES.length ? 'all' : visible.length === 1 ? visible[0] : 'custom';
+    visible.length === series.length ? 'all' : visible.length === 1 ? visible[0] : 'custom';
   function toggleCategory(key: Group) {
     setVisible((current) =>
       current.includes(key)
         ? current.length === 1
-          ? SERIES.map((item) => item.key)
+          ? series.map((item) => item.key)
           : current.filter((value) => value !== key)
         : [...current, key],
     );
@@ -334,7 +367,7 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
             },
           ]
         : [],
-      series: SERIES.map((item) => ({
+      series: series.map((item) => ({
         id: item.key,
         name: item.name,
         type: 'line',
@@ -398,14 +431,14 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
       chart.dispose();
       instanceRef.current = null;
     };
-  }, [view, hasZoom]);
+  }, [view, hasZoom, series]);
   useEffect(() => {
     const chart = instanceRef.current;
     if (!chart || !view) {
       return;
     }
     chart.setOption({
-      series: SERIES.map((item) => ({
+      series: series.map((item) => ({
         id: item.key,
         name: item.name,
         type: 'line',
@@ -426,7 +459,7 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
         },
       })),
     });
-  }, [view, visible, showArea]);
+  }, [view, visible, showArea, series]);
 
   useEffect(() => {
     const chart = instanceRef.current;
@@ -463,8 +496,8 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
       ==================================================== */}
       <header className="ll-nginx-timeline__header">
         <div>
-          <h2>Evolución de eventos</h2>
-          <p>Eventos por severidad a lo largo del tiempo</p>
+          <h2>{http ? 'Actividad HTTP' : 'Evolución de eventos'}</h2>
+          <p>{http ? 'Peticiones por familia HTTP a lo largo del tiempo · UTC' : 'Eventos por severidad a lo largo del tiempo'}</p>
         </div>
         <div className="ll-nginx-timeline__controls">
           {/* TIME RANGE */}
@@ -506,11 +539,11 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
             value={selectValue}
             onChange={(event) => {
               const key = event.target.value;
-              setVisible(key === 'all' ? SERIES.map((item) => item.key) : [key as Group]);
+              setVisible(key === 'all' ? series.map((item) => item.key) : [key as Group]);
             }}
           >
-            <option value="all">Todas las severidades</option>
-            {SERIES.map((item) => (
+            <option value="all">{http ? 'Todos los estados' : 'Todas las severidades'}</option>
+            {series.map((item) => (
               <option key={item.key} value={item.key}>
                 {item.name}
               </option>
@@ -560,7 +593,7 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
           LEGEND
       ==================================================== */}
       <div className="ll-nginx-timeline__legend" role="group" aria-label="Categorías del gráfico">
-        {SERIES.map((item) => (
+        {series.map((item) => (
           <button
             key={item.key}
             type="button"
@@ -598,7 +631,7 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
             >
               <span className="ll-nginx-timeline__peak-cap" />
               <span className="ll-nginx-timeline__peak-tag">
-                <strong>{numberFormat.format(peak.count)} {peak.count === 1 ? 'error' : 'errores'}</strong>
+                <strong>{numberFormat.format(peak.count)} {http ? (peak.count === 1 ? 'respuesta 5xx' : 'respuestas 5xx') : peak.count === 1 ? 'error' : 'errores'}</strong>
                 {peaks.length > 1 && <span> · {peakIndex + 1} de {peaks.length}</span>}
               </span>
             </div>
@@ -620,7 +653,7 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
                   {peakInterval(peak, fullTime(view.start).slice(0, 10) !== fullTime(view.end).slice(0, 10))}
                 </span>
                 <span className="sr-only">
-                  {numberFormat.format(peak.count)} {peak.count === 1 ? 'error' : 'errores'}
+                  {numberFormat.format(peak.count)} {http ? (peak.count === 1 ? 'respuesta 5xx' : 'respuestas 5xx') : peak.count === 1 ? 'error' : 'errores'}
                 </span>
               </div>
               <div className="ll-nginx-timeline__peak-actions">
@@ -643,20 +676,24 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
                   Ver registros
                 </button>
                 <NginxCopyButton key={comparisonKey} className="ll-nginx-timeline__copy-summary"
-                  label="Copiar resumen" value={formatNginxPeakSummary(peak, comparisonResponse?.result)}
+                  label="Copiar resumen" value={http
+                    ? peakInterval(peak) + ' UTC: ' + numberFormat.format(peak.count) + ' respuestas HTTP 5xx.'
+                    : formatNginxPeakSummary(peak, comparisonResponse?.result)}
                   transientTooltip />
               </div>
             </div>
           )}
-          {peak && showComparison && <NginxPeakComparison key={`${peak.start}:${peak.end}`}
-            peak={peak} response={comparisonResponse} onOpenRecords={onOpenPeakRecords} />}
+          {peak && showComparison && (http
+            ? <HttpPeakComparison peak={peak} view={view} />
+            : onOpenPeakRecords && <NginxPeakComparison key={`${peak.start}:${peak.end}`}
+              peak={peak} response={comparisonResponse} onOpenRecords={onOpenPeakRecords} />)}
           <div className="ll-nginx-timeline__footer-summary">
             <div className="ll-nginx-timeline__summary">
               <span>
                 Total del período:
                 <strong>{numberFormat.format(stats.total)}</strong>
               </span>
-              {SERIES.map((item) => (
+              {series.map((item) => (
                 <span
                   key={item.key}
                   className="ll-nginx-timeline__badge"
