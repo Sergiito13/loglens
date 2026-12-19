@@ -1,3 +1,4 @@
+import { detectKubernetesEvents, KUBERNETES_EVENTS_FORMAT, KUBERNETES_EVENTS_NAME } from '../parsers/kubernetesEventsSyntax';
 import { logDetectors } from './detectors';
 
 import type {
@@ -96,6 +97,9 @@ export function detectLogFormat(
   const lines = getSampleLines(content);
 
   const sampledLines = lines.length;
+  if (detectKubernetesEvents(content.slice(0, MAX_SAMPLE_BYTES), byteSampleTruncated)) {
+    return { format: KUBERNETES_EVENTS_FORMAT, name: KUBERNETES_EVENTS_NAME, confidence: 1, matchedLines: sampledLines, sampledLines };
+  }
 
   /* --------------------------------------------------------
      EMPTY CONTENT
@@ -204,6 +208,7 @@ export async function detectFileFormat(
    * when the sample does not include the whole file.
    */
   if (file.size > MAX_SAMPLE_BYTES) {
+    if (detectKubernetesEvents(sample, true)) return detectLogFormat(sample, true);
     const lastNewline = Math.max(
       sample.lastIndexOf('\n'),
       sample.lastIndexOf('\r'),

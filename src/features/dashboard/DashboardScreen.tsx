@@ -1,3 +1,5 @@
+import { KUBERNETES_EVENTS_FORMAT } from '../../core/logs/parsers/kubernetesEventsSyntax';
+import { KubernetesEventsDashboard } from './formats/kubernetes-events/KubernetesEventsDashboard';
 import { PHP_FPM_SLOW_FORMAT } from '../../core/logs/parsers/phpFpmSlowSyntax';
 import { PhpFpmSlowDashboard } from './formats/php-fpm-slow/PhpFpmSlowDashboard';
 import { APACHE_ERROR_FORMAT } from '../../core/logs/parsers/apacheError.parser';
@@ -36,6 +38,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case KUBERNETES_EVENTS_FORMAT:
+      if (props.result.kubernetesEvents) return <KubernetesEventsDashboard {...props} summary={props.result.kubernetesEvents} />;
+      break;
     case PHP_FPM_SLOW_FORMAT:
       if (props.result.phpFpmSlow && props.result.phpFpmSlowDashboard)
         return <PhpFpmSlowDashboard {...props} summary={props.result.phpFpmSlow} dashboard={props.result.phpFpmSlowDashboard} />;
