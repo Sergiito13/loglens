@@ -1,4 +1,7 @@
-import { KUBERNETES_EVENTS_NAME } from '../../../../core/logs/parsers/kubernetesEventsSyntax';
+import { useState } from 'react';
+import { LogExplorer } from '../../../explorer/LogExplorer';
+import { KubernetesEventTable } from './KubernetesEventTable';
+import { KUBERNETES_EVENTS_NAME, KUBERNETES_EVENTS_FORMAT } from '../../../../core/logs/parsers/kubernetesEventsSyntax';
 import type { KubernetesEventsSummary } from '../../../../core/logs/analysis/kubernetesEventsSummary';
 import { formatFileSize } from '../../../../core/utils/formatFileSize';
 import { DashboardHeader } from '../../components/DashboardHeader';
@@ -20,12 +23,14 @@ function Ranking({ title, groups }: { title: string; groups: KubernetesEventsSum
 }
 
 export function KubernetesEventsDashboard({ file, summary, onNewFile }: Props) {
+  const [editor, setEditor] = useState<{ line?: number } | null>(null);
   return <DashboardLayout>
     <DashboardHeader onNewFile={onNewFile} />
     <section className="ll-dash-intro">
       <div><h1>{KUBERNETES_EVENTS_NAME}</h1>
         <p>Diagnóstico de avisos del clúster a partir de un archivo local. No incluye los logs internos de los contenedores.</p></div>
-      <div className="ll-dash-file"><strong>{file.name}</strong><span>{formatFileSize(file.size)}</span></div>
+      <div className="ll-dash-file"><strong>{file.name}</strong><span>{formatFileSize(file.size)}</span>
+        <button className="ll-dash-new" type="button" onClick={() => setEditor({})}>Abrir en el editor</button></div>
     </section>
     <section className="ll-dash-metrics" aria-label="Resumen de Kubernetes">
       <MetricCard label="Eventos" value={summary.events} detail="Objetos Event válidos del archivo" icon="file" tone="violet" />
@@ -38,5 +43,8 @@ export function KubernetesEventsDashboard({ file, summary, onNewFile }: Props) {
       <Ranking title="Avisos por namespace" groups={summary.namespaces} />
       <Ranking title="Recursos con más avisos" groups={summary.resources} />
     </div>
+    <KubernetesEventTable rows={summary.rows} onOpen={(line) => setEditor({ line })} />
+    {editor && <LogExplorer file={file} formatId={KUBERNETES_EVENTS_FORMAT} format={KUBERNETES_EVENTS_NAME} problem={null}
+      totalRecords={summary.events} initialLine={editor.line} onBack={() => setEditor(null)} />}
   </DashboardLayout>;
 }
