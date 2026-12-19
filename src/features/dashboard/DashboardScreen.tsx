@@ -1,3 +1,5 @@
+import { TRAEFIK_ACCESS_FORMAT } from '../../core/logs/parsers/traefikAccessSyntax';
+import { TraefikAccessDashboard } from './formats/traefik-access/TraefikAccessDashboard';
 import { KUBERNETES_EVENTS_FORMAT } from '../../core/logs/parsers/kubernetesEventsSyntax';
 import { KubernetesEventsDashboard } from './formats/kubernetes-events/KubernetesEventsDashboard';
 import { PHP_FPM_SLOW_FORMAT } from '../../core/logs/parsers/phpFpmSlowSyntax';
@@ -38,6 +40,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case TRAEFIK_ACCESS_FORMAT:
+      if (props.result.traefikAccess) return <TraefikAccessDashboard {...props} summary={props.result.traefikAccess} />;
+      break;
     case KUBERNETES_EVENTS_FORMAT:
       if (props.result.kubernetesEvents) return <KubernetesEventsDashboard {...props} summary={props.result.kubernetesEvents} />;
       break;

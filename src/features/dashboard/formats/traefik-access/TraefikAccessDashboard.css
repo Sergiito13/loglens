@@ -1,0 +1,3 @@
+.ll-traefik-rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.ll-traefik-rankings li { overflow-wrap: anywhere; margin-block: .4rem; }
+.ll-traefik-rankings ol { padding-inline-start: 1.5rem; }

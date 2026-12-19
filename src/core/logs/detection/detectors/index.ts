@@ -1,5 +1,6 @@
 import type { LogDetector } from '../types';
 
+import { traefikAccessDetector } from './traefikAccess.detector';
 import { cloudflareHttpDetector } from './cloudflareHttp.detector';
 import { dockerComposeDetector } from './dockerCompose.detector';
 import { httpAccessDetector } from './httpAccess.detector';
@@ -36,6 +37,7 @@ export const logDetectors: readonly LogDetector[] = [
   laravelDetector,
   dockerComposeDetector,
   cloudflareHttpDetector,
+  traefikAccessDetector,
   springBootDetector,
   postgresqlJsonDetector,
   mysqlErrorDetector,
