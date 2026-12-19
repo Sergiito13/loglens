@@ -24,6 +24,15 @@ export function traefikCounter(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 }
 
+function hasInvalidPathChars(path: string): boolean {
+  if (/\s/u.test(path)) return true;
+  for (let i = 0; i < path.length; i++) {
+    const code = path.charCodeAt(i);
+    if (code < 32 || code === 127) return true;
+  }
+  return false;
+}
+
 type AccessFields = Record<string, unknown> & {
   RequestMethod: string;
   RequestPath: string;
@@ -45,7 +54,7 @@ export function readTraefikAccess(raw: string): { fields: AccessFields; timestam
   if (!timestamp || typeof method !== 'string' || !methodPattern.test(method) ||
       typeof path !== 'string' || !path ||
       (!path.startsWith('/') && method !== 'CONNECT' && !(path === '*' && method === 'OPTIONS')) ||
-      Array.from(path).some(char => /\s/u.test(char) || char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127) ||
+      hasInvalidPathChars(path) ||
       !traefikStatus(fields.DownstreamStatus)) return null;
 
   // Require additional evidence beyond generic HTTP request fields.
