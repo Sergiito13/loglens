@@ -1,0 +1,41 @@
+{
+  "apiVersion": "v1",
+  "kind": "EventList",
+  "metadata": {},
+  "items": [
+    {
+      "metadata": {
+        "name": "web.001",
+        "namespace": "demo",
+        "creationTimestamp": "2026-12-19T00:02:10Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "demo",
+        "name": "web"
+      },
+      "reason": "FailedScheduling",
+      "message": "0/2 nodes are available",
+      "count": 5,
+      "type": "Warning"
+    },
+    {
+      "metadata": {
+        "name": "runner.002",
+        "namespace": "build"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "runner",
+        "namespace": "build"
+      },
+      "reason": "Pulled",
+      "message": "Image pulled",
+      "lastTimestamp": "2026-12-19T00:03:00Z",
+      "type": "Normal"
+    },
+    {
+      "type": "invalid"
+    }
+  ]
+}
