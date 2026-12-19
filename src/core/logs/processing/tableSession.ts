@@ -1,10 +1,8 @@
 import type { HttpAccessQuery } from './httpAccessTableQuery';
 import type { PeakComparison, PeakWindow } from './nginxPeakComparison';
-import type { Query } from './nginxTableQuery';
 import type { LogEntry } from '../parsers/types';
 
 export type TableRequest =
-  | { type: 'query'; id: number; query: Query; page: number }
   | { type: 'queryAccess'; id: number; query: HttpAccessQuery; page: number }
   | { type: 'cancelQuery'; id: number };
 export type CompareRequest =
@@ -49,25 +47,14 @@ export class TableSession {
     worker.onerror = worker.onmessageerror = fail;
   }
 
-  query(query: Query, page: number, receive: (response: TableResponse) => void) {
-    return this.requestPage({ type: 'query', query, page }, receive);
-  }
-
   queryAccess(query: HttpAccessQuery, page: number, receive: (response: TableResponse) => void) {
-    return this.requestPage({ type: 'queryAccess', query, page }, receive);
-  }
-
-  private requestPage(
-    request: { type: 'query'; query: Query; page: number } | { type: 'queryAccess'; query: HttpAccessQuery; page: number },
-    receive: (response: TableResponse) => void,
-  ) {
     const id = ++this.id;
     this.receive = receive;
     if (this.failed)
       queueMicrotask(() => {
         if (this.id === id) this.receive?.({ type: 'page', id, error: this.failed });
       });
-    else this.worker.postMessage({ ...request, id } satisfies TableRequest);
+    else this.worker.postMessage({ type: 'queryAccess', query, page, id } satisfies TableRequest);
     return () => {
       if (id !== this.id) return;
       this.receive = undefined;

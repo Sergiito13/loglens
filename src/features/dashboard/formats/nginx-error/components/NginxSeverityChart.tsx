@@ -28,7 +28,7 @@ interface NginxSeverityChartProps {
   onToggleSeverity: (severity: string) => void;
 
   onClearFilters: () => void;
-  onShowRecords: (levels: string[]) => void;
+  onShowRecords: (severity: string, trigger: HTMLButtonElement) => void;
   onOpenCritical: (line: number, trigger: HTMLButtonElement) => void;
   onOpenBackend: (level: string, backend: string, count: number, trigger: HTMLButtonElement) => void;
 }
@@ -490,7 +490,7 @@ export function NginxSeverityChart({
                   </div>
                   <button type="button" className="ll-nginx-critical-all"
                     title={`${numberFormatter.format(criticalTotal)} registros críticos`}
-                    onClick={() => onShowRecords(criticalLevels.map((level) => level.id))}>
+                    onClick={(event) => onShowRecords('critical', event.currentTarget)}>
                     Ver todos los críticos <span aria-hidden="true">→</span>
                   </button>
                 </section>
@@ -568,7 +568,7 @@ export function NginxSeverityChart({
                             type="button"
                             className="ll-nginx-severity-open"
                             title="Muestra todos los registros de este nivel del archivo"
-                            onClick={() => onShowRecords([level.id])}
+                            onClick={(event) => onShowRecords(level.id, event.currentTarget)}
                           >
                             Ver{' '}
                             {level.value === 1
@@ -618,7 +618,7 @@ export function NginxSeverityChart({
               <span className="ll-nginx-filter-hint">
                 {viewMode === 'details'
                   ? 'Abre una severidad para ver sus fechas y los backends mencionados.'
-                  : 'Selecciona una o varias severidades para filtrar el explorador de registros.'}
+                  : 'Selecciona una o varias severidades para resaltarlas en el gráfico.'}
               </span>
             )}
           </div>

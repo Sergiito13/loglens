@@ -74,7 +74,6 @@ it('processes the entire Access file and filters beyond the retained preview in 
     slices.mockClear();
     expect(await send({ type: 'queryAccess', id: 5, query: { text: '', method: 'POST', status: 503 }, page: 9 })).toMatchObject({ total: 1, rows: [] });
     expect(slices).not.toHaveBeenCalled();
-    expect(await send({ type: 'query', id: 6, query: { text: '', levels: [] }, page: 0 })).toMatchObject({ type: 'page', error: expect.any(String) });
   });
 });
 
@@ -95,8 +94,6 @@ it('preserves Nginx Error behavior with both detectors enabled', async () => {
   await withWorker(async (send) => {
     const result = await send({ type: 'start', file: new Blob([nginx]), options: {} });
     expect(result).toMatchObject({ type: 'completed', result: { format: 'nginx-error', levelCounts: { error: 1 } } });
-    expect(await send({ type: 'query', id: 1, query: { text: 'failed', levels: ['error'] }, page: 0 }))
-      .toMatchObject({ type: 'page', total: 1, rows: [{ raw: nginx }] });
     expect(await send({ type: 'queryAccess', id: 2, query: { text: '' }, page: 0 })).toMatchObject({ type: 'page', error: expect.any(String) });
   });
 });

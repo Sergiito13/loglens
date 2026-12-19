@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { parseNginxErrorLine } from '../parsers/nginxError.parser';
-import { indexQuery, readPage, tableQueryKey } from '../processing/nginxTableQuery';
+import { nginxErrorEditorAdapter } from '../../editor/adapters/nginxError.adapter';
+import { scanMatches } from '../../editor/relatedIndex';
 import { createErrorPeakRange } from '../processing/tableTimeRange';
 import { LogTimeAggregator } from './LogTimeAggregator';
 import { buildTimelineView, findVisibleErrorPeaks, type TimelineView } from './temporalView';
@@ -23,7 +24,7 @@ it('ranks only errors within the visible zoom and visits tied bins newest first'
   expect(findVisibleErrorPeaks(view, { start: 65, end: 70 })).toEqual([]);
 });
 
-it('matches the exact recent bucket in the full-file table, without changing manual filtering', async () => {
+it('opens only the exact recent error bucket in the editor', async () => {
   const lines = [
     '2026/12/06 22:00:00 [info] 1#0: before recent window',
     '2026/12/06 23:00:36 [error] 1#0: one second before recent window',
@@ -40,13 +41,18 @@ it('matches the exact recent bucket in the full-file table, without changing man
   const range = createErrorPeakRange(peak.start, peak.end);
   expect(range.from).toBe('2026-12-06T23:00:37');
   const file = new Blob([lines.join('\n')]);
-  const query = { text: '', levels: [], range };
-  const index = await indexQuery(file, query);
-  expect(index.total).toBe(peak.count);
-  expect((await readPage(file, query, index, 0)).map((row) => row.lineNumber)).toEqual([3, 4]);
-  expect((await indexQuery(file, { ...query, text: 'target' })).total).toBe(1);
-  expect((await indexQuery(file, { ...query, levels: ['warn'] })).total).toBe(0);
-  const manual = { ...query, range: { from: '2026-12-06T23:00', through: '2026-12-06T23:00' } };
-  expect(tableQueryKey(manual)).not.toBe(tableQueryKey(query));
-  expect((await indexQuery(file, manual)).total).toBe(5);
+  const query = { problem: null, text: '', filters: {}, peakRange: range };
+  const linesInPeak = await scanMatches(file, query, nginxErrorEditorAdapter);
+  expect(linesInPeak).toHaveLength(peak.count);
+  expect(linesInPeak).toEqual([3, 4]);
+  expect(await scanMatches(file, { ...query, text: 'target' }, nginxErrorEditorAdapter)).toEqual([3]);
+  expect(await scanMatches(file, { ...query, filters: { severity: 'warn' } }, nginxErrorEditorAdapter)).toEqual([]);
+});
+
+it('keeps individual and grouped critical severity filters in the editor', async () => {
+  const levels = ['warn', 'crit', 'error', 'alert', 'emerg'];
+  const file = new Blob([levels.map((level) => '2026/12/06 23:00:37 [' + level + '] 1#0: example').join('\n')]);
+  const query = { problem: null, text: '', filters: { severity: 'critical' } };
+  expect(await scanMatches(file, query, nginxErrorEditorAdapter)).toEqual([2, 4, 5]);
+  expect(await scanMatches(file, { ...query, filters: { severity: 'warn' } }, nginxErrorEditorAdapter)).toEqual([1]);
 });

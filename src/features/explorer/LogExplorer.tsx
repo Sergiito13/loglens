@@ -134,7 +134,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     ? selected.number : undefined;
   const currentTrace = traceLine !== undefined && traceResult?.line === traceLine && traceResult.file === file ? traceResult : null;
   const problemName = route ? route.method + ' ' + route.path : adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
-  const name = laravelException ? laravelException.exceptionClass + ' · ' + laravelExceptionLabel(laravelException) : backend ? `${backend.backend} · ${backend.level.toUpperCase()}` : peakRange ? `${problemName} · ${formatTableTimeRange(peakRange)}` : problemName;
+  const name = laravelException ? laravelException.exceptionClass + ' · ' + laravelExceptionLabel(laravelException) : backend ? `${backend.backend} · ${backend.level.toUpperCase()}` : peakRange ? `${problemName ?? 'Pico de errores'} · ${formatTableTimeRange(peakRange)}` : problemName;
   const activeEndpoint = query.backendEndpoint;
   const count = matchCount ?? backend?.count ?? route?.count ?? problem?.count ?? 0;
   const percentage = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 }).format(totalRecords ? count / totalRecords : 0);
@@ -424,7 +424,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
           </button>
         </div>
       </header>
-      <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div>{(related || activeEndpoint) && <div className="ll-editor__summary"><div><small>{backend || activeEndpoint ? 'Backend seleccionado' : route ? 'Ruta seleccionada' : laravelException ? 'Excepción seleccionada' : 'Problema seleccionado'}</small><strong className="ll-editor__problem">{activeEndpoint ?? name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{activeEndpoint ? (busy || error ? '…' : nf.format(page.totalItems)) : nf.format(count)}</strong></div>{!activeEndpoint && !route && !backend && !peakRange && !laravelException && <div><small>De registros válidos</small><strong>{percentage}</strong></div>}</div>}</div>
+      <div className="ll-editor__file"><div className="ll-editor__filename"><div><h1>{file.name}</h1><p>{formatFileSize(file.size)} · {format} · {total === null ? 'Indexando…' : `${nf.format(total)} líneas`}</p></div></div>{(related || activeEndpoint) && <div className="ll-editor__summary"><div><small>{backend || activeEndpoint ? 'Backend seleccionado' : route ? 'Ruta seleccionada' : laravelException ? 'Excepción seleccionada' : peakRange && !problem ? 'Intervalo seleccionado' : 'Problema seleccionado'}</small><strong className="ll-editor__problem">{activeEndpoint ?? name}</strong></div><div><small>Coincidencias</small><strong className="ll-editor__count">{activeEndpoint ? (busy || error ? '…' : nf.format(page.totalItems)) : nf.format(count)}</strong></div>{!activeEndpoint && !route && !backend && !peakRange && !laravelException && <div><small>De registros válidos</small><strong>{percentage}</strong></div>}</div>}</div>
       <div className={`ll-editor__layout${inspector ? '' : ' ll-editor__layout--wide'}`}>
         <main className="ll-editor__workspace">
           <div className="ll-editor__view-bar">

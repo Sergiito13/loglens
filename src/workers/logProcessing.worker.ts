@@ -1,19 +1,10 @@
-import { PHP_FPM_SLOW_FORMAT } from '../core/logs/parsers/phpFpmSlowSyntax';
-import { APACHE_ERROR_FORMAT } from '../core/logs/parsers/apacheError.parser';
 import { HTTP_ACCESS_FORMAT } from '../core/logs/parsers/httpAccess.parser';
-import { MYSQL_SLOW_QUERY_FORMAT } from '../core/logs/parsers/mysqlSlowQuery.parser';
 import {
   hasHttpAccessFilters, httpAccessQueryKey, indexHttpAccessQuery, readHttpAccessPage,
 } from '../core/logs/processing/httpAccessTableQuery';
 import { compareNginxPeak } from '../core/logs/processing/nginxPeakComparison';
 import type { CompareRequest, CompareResponse, TableRequest, TableResponse } from '../core/logs/processing/tableSession';
 import type { LogProcessingResult } from '../core/logs/processing/types';
-import {
-  readPage,
-  indexQuery,
-  hasTableFilters,
-  tableQueryKey,
-} from '../core/logs/processing/nginxTableQuery';
 import { PAGE_SIZE, recordMatch, type Index } from '../core/logs/processing/tableIndex';
 import { processLogFile } from '../core/logs/processing/processLogFile';
 
@@ -62,23 +53,20 @@ async function queryComparison({ id, window }: Extract<CompareRequest, { type: '
   }
 }
 
-async function queryPage(request: Extract<TableRequest, { type: 'query' | 'queryAccess' }>) {
+async function queryPage(request: Extract<TableRequest, { type: 'queryAccess' }>) {
   current?.controller.abort();
   const controller = new AbortController();
   current = { id: request.id, controller };
   const { page, id } = request;
   try {
-    if (!format || (request.type === 'queryAccess' ? format !== HTTP_ACCESS_FORMAT : format !== 'nginx-error'))
+    if (format !== HTTP_ACCESS_FORMAT)
       throw new Error('La consulta no corresponde al formato de este archivo.');
-    const filtered = request.type === 'queryAccess'
-      ? hasHttpAccessFilters(request.query) : hasTableFilters(request.query);
+    const filtered = hasHttpAccessFilters(request.query);
     let index = base;
     if (filtered) {
-      const key = request.type === 'queryAccess' ? httpAccessQueryKey(request.query) : tableQueryKey(request.query);
+      const key = httpAccessQueryKey(request.query);
       if (cached?.key !== key) {
-        const found = await (request.type === 'queryAccess'
-          ? indexHttpAccessQuery(source, request.query, controller.signal)
-          : indexQuery(source, request.query, controller.signal));
+        const found = await indexHttpAccessQuery(source, request.query, controller.signal);
         controller.signal.throwIfAborted();
         cached = { key, index: found };
       }
@@ -87,9 +75,7 @@ async function queryPage(request: Extract<TableRequest, { type: 'query' | 'query
     const rows =
       !filtered && page === 0 && firstPage.length === Math.min(PAGE_SIZE, base.total)
         ? firstPage
-        : await (request.type === 'queryAccess'
-          ? readHttpAccessPage(source, request.query, index, page, controller.signal)
-          : readPage(source, request.query, index, page, controller.signal));
+        : await readHttpAccessPage(source, request.query, index, page, controller.signal);
     if (!controller.signal.aborted)
       self.postMessage({ type: 'page', id, rows, total: index.total } satisfies TableResponse);
   } catch (error) {
@@ -162,11 +148,11 @@ async function runProcessing(request: WorkerRequest): Promise<void> {
         },
       },
       (line, byte, entryFormat) => {
-        if (entryFormat !== MYSQL_SLOW_QUERY_FORMAT && entryFormat !== APACHE_ERROR_FORMAT && entryFormat !== PHP_FPM_SLOW_FORMAT) recordMatch(base, line, byte);
+        if (entryFormat === HTTP_ACCESS_FORMAT) recordMatch(base, line, byte);
       },
     );
     format = result.format;
-    firstPage = result.entries.slice(0, PAGE_SIZE);
+    if (format === HTTP_ACCESS_FORMAT) firstPage = result.entries.slice(0, PAGE_SIZE);
 
     /* ------------------------------------------------------
        PROCESSING COMPLETED
@@ -219,7 +205,7 @@ self.onmessage = (event: MessageEvent<WorkerRequest | TableRequest | CompareRequ
     if (comparison?.id === message.id) comparison.controller.abort();
     return;
   }
-  if (message.type === 'query' || message.type === 'queryAccess') {
+  if (message.type === 'queryAccess') {
     void queryPage(message);
     return;
   }

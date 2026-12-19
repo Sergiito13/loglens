@@ -143,7 +143,7 @@ function peakInterval({ start, end }: TimelineErrorPeak, showDate = true) {
 
 interface Props {
   temporal?: LogTimeData;
-  onShowPeak: (peak: TimelineErrorPeak) => void;
+  onShowPeak: (peak: TimelineErrorPeak, trigger: HTMLButtonElement) => void;
   session: TableSession;
   onOpenPeakRecords: OpenPeakRecords;
 }
@@ -639,7 +639,7 @@ export function NginxErrorTimeline({ temporal, onShowPeak, session, onOpenPeakRe
                   }}>
                   Comparar
                 </button>
-                <button type="button" className="ll-nginx-timeline__show-peak" onClick={() => onShowPeak(peak)}>
+                <button type="button" className="ll-nginx-timeline__show-peak" onClick={(event) => onShowPeak(peak, event.currentTarget)}>
                   Ver registros
                 </button>
                 <NginxCopyButton key={comparisonKey} className="ll-nginx-timeline__copy-summary"
