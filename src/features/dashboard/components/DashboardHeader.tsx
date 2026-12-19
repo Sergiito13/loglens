@@ -1,8 +1,11 @@
+import type { ReactNode } from 'react';
+
 interface DashboardHeaderProps {
+  actions?: ReactNode;
   onNewFile: () => void;
 }
 
-export function DashboardHeader({ onNewFile }: DashboardHeaderProps) {
+export function DashboardHeader({ onNewFile, actions }: DashboardHeaderProps) {
   return (
     <header className="ll-dash-header">
       <div className="ll-dash-identity">
@@ -11,9 +14,14 @@ export function DashboardHeader({ onNewFile }: DashboardHeaderProps) {
         <span className="ll-dash-title-pill">Resultados del análisis</span>
       </div>
 
-      <button type="button" className="ll-dash-new" onClick={onNewFile}>
-        + Importar otro archivo
-      </button>
+      {actions ? <div className="ll-dash-header-actions">
+        {actions}
+        <ImportButton onNewFile={onNewFile} />
+      </div> : <ImportButton onNewFile={onNewFile} />}
     </header>
   );
+}
+
+function ImportButton({ onNewFile }: Pick<DashboardHeaderProps, 'onNewFile'>) {
+  return <button type="button" className="ll-dash-new" onClick={onNewFile}>+ Importar otro archivo</button>;
 }

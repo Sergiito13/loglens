@@ -102,7 +102,11 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
       <DashboardLayout>
         {/* HEADER */}
 
-        <DashboardHeader onNewFile={onNewFile} />
+        <DashboardHeader onNewFile={onNewFile} actions={
+          <button type="button" className="ll-dash-new" onClick={(event) => setArchiveView({ trigger: event.currentTarget })}>
+            Abrir en el editor
+          </button>
+        } />
 
         {/* FILE INFORMATION */}
 
@@ -125,9 +129,6 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
             </span>
 
             <span>{formatter.format(result.invalidLines)} líneas sin interpretar</span>
-            <button type="button" className="ll-dash-new" onClick={(event) => setArchiveView({ trigger: event.currentTarget })}>
-              Abrir en el editor
-            </button>
           </div>
         </section>
 
