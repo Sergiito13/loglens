@@ -30,6 +30,8 @@ Importa un archivo de texto plano `.log` o `.txt`, un `.err` de MySQL o un `.jso
 
 En HTTP Access puedes buscar y filtrar peticiones, pulsar el número de una fila para abrir su línea original o abrir el archivo completo en el editor. Estos formatos no incluyen por defecto la duración de las peticiones.
 
+En Common y Combined, la actividad se puede acotar al período del archivo con los atajos y la barra de zoom. «Ver registros» abre solo las respuestas 5xx del pico en el editor. La distribución es del archivo completo: despliega una familia para ver los códigos realmente registrados y abrir un código exacto.
+
 ### Importar logs de Docker Compose
 
 Desde la carpeta del proyecto Compose, exporta el log de los contenedores:

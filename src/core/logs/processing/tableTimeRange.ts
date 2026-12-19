@@ -3,7 +3,7 @@ import type { LogEntry } from '../parsers/types';
 export type TableTimeRange = Readonly<{
   from: string;
   through: string;
-  kind?: 'error-peak';
+  kind?: 'error-peak' | 'http-5xx-peak';
 }>;
 
 export function createErrorPeakRange(start: number, end: number): TableTimeRange {
@@ -11,7 +11,17 @@ export function createErrorPeakRange(start: number, end: number): TableTimeRange
   return { kind: 'error-peak', from: second(start), through: second(end) };
 }
 
-export function isWithinErrorPeak(entry: LogEntry, { from, through }: TableTimeRange) {
+export function createHttp5xxPeakRange(start: number, end: number): TableTimeRange {
+  return { ...createErrorPeakRange(start, end), kind: 'http-5xx-peak' };
+}
+
+export function isWithinErrorPeak(entry: LogEntry, { from, through, kind }: TableTimeRange) {
+  if (kind === 'http-5xx-peak') {
+    const { status } = entry.metadata;
+    const timestamp = entry.timestamp?.slice(0, 19);
+    return entry.format === 'http-access' && typeof status === 'number' && status >= 500 && status <= 599 &&
+      timestamp != null && timestamp >= from && timestamp <= through;
+  }
   return entry.level === 'error' && entry.timestamp !== null &&
     entry.timestamp >= from && entry.timestamp <= through;
 }

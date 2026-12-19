@@ -423,6 +423,13 @@ export async function processLogFile(
          TEMPORAL AGGREGATION
       ==================================================== */
 
+      if (access) {
+        const status = entry.metadata.status;
+        const timestamp = entry.timestamp ? Date.parse(entry.timestamp) : NaN;
+        if (typeof status === 'number') {
+          timeAggregator.addTime(timestamp, status >= 500 ? 'error' : status >= 400 ? 'warn' : status >= 300 ? 'critical' : 'other');
+        }
+      }
       if (!access && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
@@ -504,7 +511,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: isLaravel || isSpringBoot || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 

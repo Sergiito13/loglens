@@ -33,3 +33,20 @@ it('shows Common 404 routes instead of inventing referrers and reports no 5xx wh
   expect(html).toContain('No se registraron respuestas 5xx.');
   expect(html).not.toContain('Referentes de los 404');
 });
+
+it('opens the first present family and shows only exact codes from the file', async () => {
+  const html = await render([access('/ok', 200), access('/custom', 230), access('/next', 240), access('/last', 250), access('/failed', 503)]);
+  expect(html).toContain('Archivo completo');
+  expect(html).toContain('aria-expanded="true" aria-controls="ll-http-codes-2xx"');
+  expect(html).toContain('aria-expanded="false" aria-controls="ll-http-codes-5xx"');
+  for (const code of [200, 230, 240, 250]) expect(html).toContain('Abrir HTTP ' + code + ' en el editor');
+  expect(html).not.toContain('Abrir HTTP 201 en el editor');
+  expect(html).not.toContain('Abrir HTTP 503 en el editor');
+  expect(html).toContain('ll-http-side');
+});
+
+it('opens 4xx first when the file has no success responses', async () => {
+  const html = await render([access('/missing', 404), access('/failed', 503)]);
+  expect(html).toContain('aria-expanded="true" aria-controls="ll-http-codes-4xx"');
+  expect(html).not.toContain('ll-http-codes-2xx');
+});

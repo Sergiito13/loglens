@@ -60,7 +60,7 @@ it('processes the entire Access file and filters beyond the retained preview in 
     expect(ready.result.entries).toHaveLength(25);
     expect(ready.result.nginxProblems).toBeUndefined();
     expect(ready.result.nginxSeverity).toBeUndefined();
-    expect(ready.result.temporal).toBeUndefined();
+    expect(ready.result.temporal?.totalDated).toBe(ready.result.parsedLines);
     slices.mockClear();
     expect(await send({ type: 'queryAccess', id: 1, query: { text: '' }, page: 0 }))
       .toMatchObject({ type: 'page', total: 12_006, rows: expect.arrayContaining([expect.objectContaining({ lineNumber: 1 })]) });
