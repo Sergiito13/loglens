@@ -1,3 +1,5 @@
+import { processKubernetesEvents } from './processKubernetesEvents';
+import { KUBERNETES_EVENTS_FORMAT } from '../parsers/kubernetesEventsSyntax';
 import { PhpFpmSlowDashboardAggregator } from '../analysis/phpFpmSlowDashboardSummary';
 import { ApacheErrorDashboardAggregator } from '../analysis/apacheErrorDashboardSummary';
 import { AspnetCoreDashboardAggregator } from '../analysis/aspnetCoreDashboardSummary';
@@ -190,6 +192,9 @@ export async function processLogFile(
 
   checkAborted(options.signal);
 
+  if (detection.format === KUBERNETES_EVENTS_FORMAT) {
+    return processKubernetesEvents(file, detection, options, maxEntries, maxIssues);
+  }
   const isPhpFpmSlow = detection.format === PHP_FPM_SLOW_FORMAT;
   if ('name' in file && typeof file.name === 'string' && isPhpFpmSlowLogFilename(file.name) && !isPhpFpmSlow) {
     throw new Error('Para importar un .slow o .slowlog, usa el registro nativo de PHP-FPM para peticiones lentas.');
@@ -205,7 +210,7 @@ export async function processLogFile(
     throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de ASP.NET Core o systemd Journal: un evento por línea.');
   }
   if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql) {
-    throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL: un evento JSON por línea.');
+    throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL o una exportación JSON de Kubernetes Events.');
   }
   const isApache = detection.format === APACHE_ERROR_FORMAT;
   const isMysql = detection.format === MYSQL_ERROR_FORMAT;

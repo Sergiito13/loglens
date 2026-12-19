@@ -1,3 +1,4 @@
+import type { KubernetesEventsSummary } from '../analysis/kubernetesEventsSummary';
 import type { PhpFpmSlowDashboardSummary } from '../analysis/phpFpmSlowDashboardSummary';
 import type { ApacheErrorDashboardSummary } from '../analysis/apacheErrorDashboardSummary';
 import type { AspnetCoreDashboardSummary } from '../analysis/aspnetCoreDashboardSummary';
@@ -119,6 +120,7 @@ export interface PhpFpmSlowProcessingSummary {
 }
 
 export interface LogProcessingResult {
+  kubernetesEvents?: KubernetesEventsSummary;
   detection: LogDetectionResult;
 
   format: string;
