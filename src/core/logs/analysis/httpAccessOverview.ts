@@ -37,7 +37,7 @@ export interface HttpAccessOverview {
   referrers: Ranking<{ label: string; count: number }> & { combined404: number; undeclared: number; unsupported: number };
 }
 
-class HttpActivityAggregator {
+export class HttpActivityAggregator {
   private stepMs = 1000;
   private first = Infinity;
   private last = -Infinity;

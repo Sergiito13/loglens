@@ -1,3 +1,5 @@
+import { CADDY_ACCESS_FORMAT } from '../../core/logs/parsers/caddyAccessSyntax';
+import { CaddyAccessDashboard } from './formats/caddy-access/CaddyAccessDashboard';
 import { TRAEFIK_ACCESS_FORMAT } from '../../core/logs/parsers/traefikAccessSyntax';
 import { TraefikAccessDashboard } from './formats/traefik-access/TraefikAccessDashboard';
 import { KUBERNETES_EVENTS_FORMAT } from '../../core/logs/parsers/kubernetesEventsSyntax';
@@ -40,6 +42,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case CADDY_ACCESS_FORMAT:
+      if (props.result.caddyAccess) return <CaddyAccessDashboard {...props} summary={props.result.caddyAccess} />;
+      break;
     case TRAEFIK_ACCESS_FORMAT:
       if (props.result.traefikAccess) return <TraefikAccessDashboard {...props} summary={props.result.traefikAccess} />;
       break;
