@@ -1,6 +1,7 @@
 import { kubernetesEventsEditorAdapter } from './kubernetesEvents.adapter';
 import { phpFpmSlowEditorAdapter } from './phpFpmSlow.adapter';
 import { apacheErrorEditorAdapter } from './apacheError.adapter';
+import { caddyAccessEditorAdapter } from './caddyAccess.adapter';
 import { traefikAccessEditorAdapter } from './traefikAccess.adapter';
 import { cloudflareHttpEditorAdapter } from './cloudflareHttp.adapter';
 import { dockerComposeEditorAdapter } from './dockerCompose.adapter';
@@ -24,6 +25,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [laravelEditorAdapter.format, laravelEditorAdapter],
   [dockerComposeEditorAdapter.format, dockerComposeEditorAdapter],
   [cloudflareHttpEditorAdapter.format, cloudflareHttpEditorAdapter],
+  [caddyAccessEditorAdapter.format, caddyAccessEditorAdapter],
   [traefikAccessEditorAdapter.format, traefikAccessEditorAdapter],
   [springBootEditorAdapter.format, springBootEditorAdapter],
   [postgresqlJsonEditorAdapter.format, postgresqlJsonEditorAdapter],
