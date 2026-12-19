@@ -9,3 +9,24 @@
   border-bottom: 1px solid rgba(163, 140, 216, .18);
 }
 .ll-caddy-routes small { display: block; opacity: .8; }
+
+.ll-caddy-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.ll-caddy-panels > section { min-width: 0; }
+.ll-caddy-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ll-caddy-actions:empty { display: none; }
+.ll-caddy-route {
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.ll-caddy-route:hover { color: #dec5ff; }
