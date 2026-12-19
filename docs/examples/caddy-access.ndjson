@@ -1,0 +1,4 @@
+{"level":"info","ts":1797699600.125,"logger":"http.log.access.log0","msg":"handled request","request":{"method":"GET","host":"tienda.example","uri":"/productos"},"duration":0.012,"size":8192,"status":200}
+{"level":"error","ts":1797699602.4,"logger":"http.log.access.log0","msg":"handled request","request":{"method":"POST","host":"tienda.example","uri":"/pago"},"duration":1.2,"size":261,"status":503}
+{"level":"info","ts":1797699603,"logger":"http.log.access","msg":"handled request","request":{"method":"GET","host":"blog.example","uri":"/rss.xml"},"duration":0.043,"size":518,"status":404}
+{"level":"info","ts":1797699604,"logger":"http.log.access","msg":"NOP","request":{"method":"GET","host":"blog.example","uri":"/"},"status":0}
