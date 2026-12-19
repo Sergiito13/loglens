@@ -137,7 +137,7 @@ export function NginxErrorDashboard({ file, result, session, onNewFile }: Dashbo
 
         {/* CHARTS */}
 
-        <section className="ll-dash-visuals" aria-label="Gráficos de análisis">
+        <section className="ll-dash-visuals ll-nginx-visuals" aria-label="Gráficos de análisis">
           {/* FULL FILE TEMPORAL ANALYSIS */}
 
           <NginxErrorTimeline temporal={result.temporal} onShowPeak={showPeak} session={session}

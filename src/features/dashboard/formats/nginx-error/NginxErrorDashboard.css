@@ -7,7 +7,24 @@
    SEVERITY PANEL
 ========================================================== */
 
+.ll-dash-visuals.ll-nginx-visuals {
+  align-items: start;
+}
+
+@media (min-width: 1181px) {
+  .ll-dash-visuals.ll-nginx-visuals {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1180px) {
+  .ll-dash-visuals.ll-nginx-visuals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .ll-dash-panel--levels {
+  container: nginx-severity / inline-size;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -103,14 +120,12 @@
 
 .ll-nginx-severity-layout {
   display: grid;
-  grid-template-columns:
-    minmax(150px, 0.84fr)
-    minmax(0, 1.16fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: clamp(14px, 1.8vw, 30px);
+  gap: 12px;
   width: 100%;
   min-width: 0;
-  padding: 22px 0;
+  padding: 16px 0;
 }
 
 /* ==========================================================
@@ -120,7 +135,7 @@
 .ll-nginx-severity-donut {
   position: relative;
   justify-self: center;
-  width: min(100%, 265px);
+  width: min(100%, 200px);
   min-width: 0;
   aspect-ratio: 1;
 }
@@ -803,38 +818,20 @@
    RESPONSIVE
 ========================================================== */
 
-@media (max-width: 1450px) and (min-width: 1101px) {
+/* The legend switches position by available panel width, not viewport width. */
+@container nginx-severity (min-width: 420px) {
   .ll-nginx-severity-layout {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: stretch;
-    gap: 12px;
+    grid-template-columns: minmax(140px, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(14px, 3cqi, 28px);
+    padding-block: 18px;
   }
 
   .ll-nginx-severity-donut {
-    width: min(100%, 205px);
+    width: min(100%, 245px);
   }
 }
 
-@media (max-width: 1100px) {
-  .ll-nginx-severity-layout {
-    grid-template-columns:
-      230px
-      minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 660px) {
-  .ll-nginx-severity-layout {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: stretch;
-    gap: 10px;
-    padding: 16px 0;
-  }
-
-  .ll-nginx-severity-donut {
-    width: min(100%, 215px);
-  }
-
+@container nginx-severity (max-width: 419px) {
   .ll-nginx-severity-center strong {
     font-size: 21px;
   }
@@ -892,7 +889,6 @@
     width: 100%;
     margin-left: 0;
   }
-
 }
 
 @media (max-width: 380px) {
@@ -903,7 +899,6 @@
   .ll-nginx-frequent-item code {
     font-size: 10px;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
