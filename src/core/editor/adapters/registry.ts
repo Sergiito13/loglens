@@ -1,3 +1,4 @@
+import { kubernetesEventsEditorAdapter } from './kubernetesEvents.adapter';
 import { phpFpmSlowEditorAdapter } from './phpFpmSlow.adapter';
 import { apacheErrorEditorAdapter } from './apacheError.adapter';
 import { cloudflareHttpEditorAdapter } from './cloudflareHttp.adapter';
@@ -16,6 +17,7 @@ import type { EditorAdapter } from './types';
 const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [apacheErrorEditorAdapter.format, apacheErrorEditorAdapter],
   [phpFpmSlowEditorAdapter.format, phpFpmSlowEditorAdapter],
+  [kubernetesEventsEditorAdapter.format, kubernetesEventsEditorAdapter],
   [nginxErrorEditorAdapter.format, nginxErrorEditorAdapter],
   [httpAccessEditorAdapter.format, httpAccessEditorAdapter],
   [laravelEditorAdapter.format, laravelEditorAdapter],

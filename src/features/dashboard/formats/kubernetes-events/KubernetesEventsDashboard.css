@@ -1,3 +1,10 @@
 .ll-k8s-rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
 .ll-k8s-rank { list-style: none; padding: 0; margin: 0; }
 .ll-k8s-rank li { display: flex; justify-content: space-between; gap: .75rem; padding: .5rem 0; overflow-wrap: anywhere; }
+.ll-k8s-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-block: .75rem; }
+.ll-k8s-filters label { display: grid; gap: .25rem; }
+.ll-k8s-filters input, .ll-k8s-filters select { color: inherit; background: #141622; border: 1px solid #6c6983; padding: .5rem; border-radius: .4rem; }
+.ll-k8s-table-wrap { overflow-x: auto; }
+.ll-k8s-table { width: 100%; text-align: left; border-collapse: collapse; }
+.ll-k8s-table th, .ll-k8s-table td { vertical-align: top; padding: .5rem; border-bottom: 1px solid #39364e; overflow-wrap: anywhere; }
+.ll-k8s-table td:last-child { white-space: nowrap; }
