@@ -1,3 +1,5 @@
+import { TraefikAccessAggregator } from '../analysis/traefikAccessSummary';
+import { TRAEFIK_ACCESS_FORMAT } from '../parsers/traefikAccessSyntax';
 import { processKubernetesEvents } from './processKubernetesEvents';
 import { KUBERNETES_EVENTS_FORMAT } from '../parsers/kubernetesEventsSyntax';
 import { PhpFpmSlowDashboardAggregator } from '../analysis/phpFpmSlowDashboardSummary';
@@ -205,9 +207,10 @@ export async function processLogFile(
   const isSpringBoot = detection.format === SPRING_BOOT_FORMAT;
   const isPostgresql = detection.format === POSTGRESQL_JSON_FORMAT;
   const isAspnetCore = detection.format === ASPNET_CORE_JSON_FORMAT;
+  const isTraefikAccess = detection.format === TRAEFIK_ACCESS_FORMAT;
   const isSystemdJournal = detection.format === SYSTEMD_JOURNAL_FORMAT;
-  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isAspnetCore && !isSystemdJournal) {
-    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de ASP.NET Core o systemd Journal: un evento por línea.');
+  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isAspnetCore && !isSystemdJournal && !isTraefikAccess) {
+    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de ASP.NET Core, systemd Journal o Traefik Access Log: un evento por línea.');
   }
   if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql) {
     throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL o una exportación JSON de Kubernetes Events.');
@@ -245,7 +248,8 @@ export async function processLogFile(
   const mysqlDashboard = isMysql ? new MysqlErrorDashboardAggregator() : undefined;
   const aspnetDashboard = isAspnetCore ? new AspnetCoreDashboardAggregator() : undefined;
   const journalDashboard = isSystemdJournal ? new SystemdJournalDashboardAggregator() : undefined;
-  const boundLinePreview = Boolean(compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
+  const boundLinePreview = Boolean(compose || cloudflare || traefikAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -402,6 +406,7 @@ export async function processLogFile(
       apacheDashboard?.add(entry);
       compose?.add(entry);
       cloudflare?.add(entry);
+      traefikAccess?.add(entry);
       postgresDashboard?.add(entry);
       mysqlDashboard?.add(entry);
       aspnetDashboard?.add(entry);
@@ -413,7 +418,7 @@ export async function processLogFile(
          TEMPORAL AGGREGATION
       ==================================================== */
 
-      if (!access && !compose && !cloudflare && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!access && !compose && !cloudflare && !traefikAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -494,7 +499,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: access || isLaravel || isSpringBoot || compose || cloudflare || traefikAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -503,6 +508,7 @@ export async function processLogFile(
     ...(apacheDashboard ? { apacheErrorDashboard: apacheDashboard.result() } : {}),
     ...(access ? { httpAccess: access.result() } : {}),
     ...(compose ? { dockerCompose: compose.result() } : {}),
+    ...(traefikAccess ? { traefikAccess: traefikAccess.result() } : {}),
     ...(cloudflare ? { cloudflareHttp: cloudflare.result() } : {}),
     ...(laravel && exceptionRanking ? { laravel: { ...laravel, exceptionRanking: exceptionRanking.result() } } : {}),
     ...(springBoot && springDashboard ? { springBoot: { ...springBoot, dashboard: springDashboard.result() } } : {}),
