@@ -396,7 +396,7 @@ export async function processLogFile(
 
     if (entry) {
       parsedLines++;
-      if (isApache) onValidLine?.(lineNumber, byte, APACHE_ERROR_FORMAT);
+      if (isApache || access) onValidLine?.(lineNumber, byte, entry.format);
       else onValidLine?.(lineNumber, byte);
 
       /* ====================================================

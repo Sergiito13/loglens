@@ -12,8 +12,13 @@ export const nginxErrorEditorAdapter: EditorAdapter = {
       id: 'severity',
       label: 'Severidad',
       allLabel: 'Severidad: todas',
-      options: ['debug', 'info', 'notice', 'warn', 'error', 'crit', 'alert', 'emerg'].map((value) => ({ value, label: value.toUpperCase() })),
-      matches: (entry, value) => entry.level === value,
+      options: [
+        { value: 'critical', label: 'Críticos (CRIT, ALERT, EMERG)' },
+        ...['debug', 'info', 'notice', 'warn', 'error', 'crit', 'alert', 'emerg'].map((value) => ({ value, label: value.toUpperCase() })),
+      ],
+      matches: (entry, value) => value === 'critical'
+        ? ['crit', 'alert', 'emerg'].includes(entry.level)
+        : entry.level === value,
     },
   ],
   syntax: [

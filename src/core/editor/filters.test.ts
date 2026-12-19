@@ -24,7 +24,7 @@ describe('format-specific editor filters', () => {
   it('preserves the Nginx severity options and exact matching', () => {
     expect(nginx.filters.map((filter) => filter.id)).toEqual(['severity']);
     expect(nginx.filters[0].allLabel).toBe('Severidad: todas');
-    expect(nginx.filters[0].options.map((option) => option.value)).toEqual(['debug', 'info', 'notice', 'warn', 'error', 'crit', 'alert', 'emerg']);
+    expect(nginx.filters[0].options.map((option) => option.value)).toEqual(['critical', 'debug', 'info', 'notice', 'warn', 'error', 'crit', 'alert', 'emerg']);
     expect(compileEditorFilters(nginx.filters, { severity: 'warn' }).every((matches) => matches(entry))).toBe(true);
     expect(compileEditorFilters(nginx.filters, { severity: 'error' }).every((matches) => matches(entry))).toBe(false);
   });
