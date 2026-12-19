@@ -2,7 +2,7 @@ import { readTraefikAccess, TRAEFIK_ACCESS_FORMAT, traefikCounter, traefikStatus
 import type { LogEntry, LogParser } from './types';
 
 function name(value: unknown): string | undefined {
-  return typeof value === 'string' && value.trim() && value.length <= 256 ? value : undefined;
+  return typeof value === 'string' && value && value === value.trim() && !/[\r\n]/u.test(value) && value.length <= 256 ? value : undefined;
 }
 
 export function parseTraefikAccessLine(raw: string, lineNumber: number): LogEntry | null {
