@@ -997,3 +997,10 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+.ll-dash-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}

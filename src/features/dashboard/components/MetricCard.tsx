@@ -2,13 +2,13 @@
    LOGLENS — METRIC CARD
 ========================================================== */
 
-type MetricIconName = 'file' | 'error' | 'warning' | 'critical';
+type MetricIconName = 'file' | 'error' | 'warning' | 'critical' | 'trend' | 'download';
 
 type MetricTone = 'violet' | 'pink' | 'orange' | 'purple';
 
 interface MetricCardProps {
   label: string;
-  value: number;
+  value: number | string;
   detail: string;
   icon: MetricIconName;
   tone: MetricTone;
@@ -49,6 +49,8 @@ function MetricIcon({ name }: { name: MetricIconName }) {
       </>
     ),
 
+    trend: <path d="M3 4v16h18M6 15l4-4 4 2 6-7" />,
+    download: <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />,
     critical: <path d="m13 2-9 11h7l-1 9 10-12h-7V2Z" />,
   };
 
@@ -80,7 +82,7 @@ export function MetricCard({ label, value, detail, icon, tone, percentage }: Met
       <div className="ll-dash-metric__content">
         <span className="ll-dash-metric__label">{label}</span>
 
-        <strong className="ll-dash-metric__value">{numberFormatter.format(value)}</strong>
+        <strong className="ll-dash-metric__value">{typeof value === 'number' ? numberFormatter.format(value) : value}</strong>
 
         <small className="ll-dash-metric__detail">
           {percentage !== undefined && (
