@@ -1,3 +1,6 @@
+import { buildIisFieldsIndex } from '../core/editor/iisFieldsIndex';
+import { parseIisW3cRow } from '../core/logs/parsers/iisW3c.parser';
+import { IIS_W3C_FORMAT } from '../core/logs/parsers/iisW3cSyntax';
 import { buildLineIndex, readLinePage, readSelectedLines, MAX_PAGE_LINES } from '../core/editor/lineIndex';
 import type { LineIndex, EditorLine } from '../core/editor/lineIndex';
 import { buildMatchPage, containsLine, matchDensity, MATCH_PAGE_SIZE, scanMatches } from '../core/editor/relatedIndex';
@@ -15,6 +18,7 @@ import type { EditorRequest, EditorResponse, EditorBlock, ExplorerLine } from '.
 let traceController: AbortController | undefined;
 let file: File | undefined;
 let index: LineIndex | undefined;
+let iisFields: Awaited<ReturnType<typeof buildIisFieldsIndex>> | undefined;
 let problem: string | null;
 let peakRange: Extract<EditorRequest, { type: 'open' }>['peakRange'];
 let route: Extract<EditorRequest, { type: 'open' }>['route'];
@@ -24,7 +28,13 @@ let adapter: EditorAdapter | undefined;
 let base: number[] = [];
 let cached: { key: string; matches: number[]; density: number[] } | undefined;
 const send = (message: EditorResponse) => self.postMessage(message);
-const mark = (row: EditorLine): ExplorerLine => ({ ...row, related: containsLine(base, row.number) });
+const mark = (row: EditorLine): ExplorerLine => {
+  const item: ExplorerLine = { ...row, related: containsLine(base, row.number) };
+  const fields = !row.truncated && iisFields?.(row.number);
+  const entry = fields && parseIisW3cRow(row.text, row.number, fields);
+  if (entry && adapter) item.inspection = adapter.inspect(entry);
+  return item;
+};
 function reporter(stage: 'index' | 'matches' | 'search', size: number) {
   let last = -Infinity;
   return (bytes: number) => {
@@ -46,6 +56,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       backend = request.backend;
       laravelException = request.laravelException;
       index = await buildLineIndex(file, reporter('index', file.size));
+      if (adapter.format === IIS_W3C_FORMAT) iisFields = await buildIisFieldsIndex(file);
       base = problem === null && !route && !backend && !peakRange && !laravelException ? [] : await scanMatches(file, { problem, route, backend, peakRange, laravelException, text: '', filters: {} }, adapter, reporter('matches', file.size));
       send({ type: 'ready', lineCount: index.lineCount, matchCount: base.length, density: matchDensity(base, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) });
       return;

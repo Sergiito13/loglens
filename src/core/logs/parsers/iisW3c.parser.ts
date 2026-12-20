@@ -32,25 +32,33 @@ export function parseIisW3cRow(raw: string, lineNumber: number, fields: Readonly
   };
 }
 
-/** A file-scoped reader. Never reuse one instance across files or worker queries. */
-export function createIisW3cLineReader() {
+/** Interpret header changes in file order; never guess a schema for an isolated row. */
+export function createIisFieldsState() {
   let fields: ReadonlyMap<string, number> | null = null;
   let foreign = false;
-  return (raw: string, lineNumber: number): IisLineResult => {
+  return (raw: string) => {
     const line = raw.replace(/^\uFEFF/u, '').trim();
-    if (!line) return ignored;
-    const issue = (reason: string): IisLineResult => ({ kind: 'issue', issue: { raw, lineNumber, reason } });
     if (/^#Software:/iu.test(line)) {
       foreign = !/^#Software:\s*(?:Microsoft\s+)?(?:Internet Information Services|IIS)(?:[\s\d./-]|$)/iu.test(line);
       fields = null;
-      return ignored;
+      return { kind: 'software' as const, fields: null };
     }
     if (/^#Fields:/iu.test(line)) {
-      fields = readIisFields(line);
-      return fields ? ignored : issue('Declaración #Fields de IIS no válida.');
+      fields = foreign ? null : readIisFields(line);
+      return { kind: 'fields' as const, fields };
     }
-    if (line.startsWith('#')) return ignored;
-    if (!fields || foreign) return issue('El registro no tiene una declaración #Fields de IIS válida.');
+    return { kind: !line || line.startsWith('#') ? 'ignored' as const : 'record' as const, fields };
+  };
+}
+
+export function createIisW3cLineReader() {
+  const update = createIisFieldsState();
+  return (raw: string, lineNumber: number): IisLineResult => {
+    const { kind, fields } = update(raw);
+    const issue = (reason: string): IisLineResult => ({ kind: 'issue', issue: { raw, lineNumber, reason } });
+    if (kind === 'fields' && !fields) return issue('Declaración #Fields de IIS no válida.');
+    if (kind !== 'record') return ignored;
+    if (!fields) return issue('El registro no tiene una declaración #Fields de IIS válida.');
     const entry = parseIisW3cRow(raw, lineNumber, fields);
     return entry ? { kind: 'entry', entry } : issue('Registro IIS incompatible con su declaración #Fields.');
   };

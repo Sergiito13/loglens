@@ -7,6 +7,7 @@ export function inspectLogLine(
   adapter: Pick<EditorAdapter, 'parser' | 'inspect'> | undefined,
 ): EditorInspection | null {
   if (!row || row.truncated || !adapter) return null;
+  if (row.inspection) return row.inspection;
   const entry = adapter.parser.parseLine(row.text, row.number);
   return entry ? adapter.inspect(entry) : null;
 }

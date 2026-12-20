@@ -1,3 +1,11 @@
+import { useMemo, useState } from 'react';
+import { iisCodeKey, iisCodeLabel } from '../../../../core/editor/adapters/iisW3c.adapter';
+import type { EditorFilterValues } from '../../../../core/editor/adapters/types';
+import { createHttp5xxPeakRange, type TableTimeRange } from '../../../../core/logs/processing/tableTimeRange';
+import { LogExplorer } from '../../../explorer/LogExplorer';
+import { NginxErrorTimeline } from '../nginx-error/components/NginxErrorTimeline';
+import { IisW3cCodes, IisW3cSlowRoutes } from './IisW3cPanels';
+import './IisW3cDashboard.css';
 import type { IisW3cSummary } from '../../../../core/logs/analysis/iisW3cSummary';
 import { IIS_W3C_NAME } from '../../../../core/logs/parsers/iisW3cSyntax';
 import { formatFileSize } from '../../../../core/utils/formatFileSize';
@@ -8,14 +16,25 @@ import type { DashboardProps } from '../../types';
 import { httpNumber } from '../http-access/httpAccessPresentation';
 
 type Props = DashboardProps & { summary: IisW3cSummary };
+type Target = { line?: number; range?: TableTimeRange; filters?: EditorFilterValues; trigger: HTMLButtonElement };
 
 export function IisW3cDashboard({ file, result, summary, onNewFile }: Props) {
-  return <DashboardLayout>
-    <DashboardHeader onNewFile={onNewFile} />
+  const [editor, setEditor] = useState<Target | null>(null);
+  const filterChoices = useMemo(() => ({
+    iisCode: summary.errorCodes.map(({ status, substatus }) => ({
+      value: iisCodeKey(status, substatus),
+      label: substatus === null ? status + ' · sin subestado' : iisCodeLabel(status, substatus),
+    })),
+  }), [summary.errorCodes]);
+
+  return <><DashboardLayout>
+    <DashboardHeader onNewFile={onNewFile} actions={
+      <button type="button" className="ll-dash-new" onClick={event => setEditor({ trigger: event.currentTarget })}>Abrir en el editor</button>
+    } />
     <section className="ll-dash-intro">
       <div><p className="ll-dash-eyebrow">ANÁLISIS COMPLETADO</p><h1>{IIS_W3C_NAME}</h1>
         <p>Tráfico, subestados y tiempos registrados por Microsoft IIS.</p></div>
-      <div className="ll-dash-file"><strong>{file.name}</strong><span>W3C · {formatFileSize(file.size)}</span>
+      <div className="ll-dash-file ll-iis-file"><strong>{file.name}</strong><span>W3C · {formatFileSize(file.size)}</span>
         {result.invalidLines > 0 && <span>{httpNumber.format(result.invalidLines)} líneas sin interpretar</span>}
       </div>
     </section>
@@ -27,5 +46,19 @@ export function IisW3cDashboard({ file, result, summary, onNewFile }: Props) {
         detail={summary.latencySamples ? 'Estimación · ' + httpNumber.format(summary.latencySamples) + ' muestras' : 'Sin duraciones válidas'} icon="trend" tone="purple" />
     </section>
     {summary.missingStatus > 0 && <p className="ll-dash-muted">{httpNumber.format(summary.missingStatus)} peticiones sin estado HTTP registrado.</p>}
-  </DashboardLayout>;
+    <div className="ll-iis-overview">
+      <NginxErrorTimeline kind="http" temporal={result.temporal}
+        onShowPeak={(peak, trigger) => setEditor({ range: createHttp5xxPeakRange(peak.start, peak.end), trigger })} />
+      <IisW3cCodes summary={summary} open={(code, trigger) => setEditor({ filters: { iisCode: code }, trigger })} />
+      <IisW3cSlowRoutes summary={summary} open={(line, trigger) => setEditor({ line, trigger })} />
+    </div>
+  </DashboardLayout>
+  {editor && <LogExplorer file={file} formatId={result.format} format={IIS_W3C_NAME} problem={null}
+    initialLine={editor.line} peakRange={editor.range} initialFilters={editor.filters}
+    totalRecords={summary.requests} filterChoices={filterChoices}
+    onBack={() => {
+      setEditor(null);
+      requestAnimationFrame(() => editor.trigger.focus({ preventScroll: true }));
+    }} />}
+  </>;
 }

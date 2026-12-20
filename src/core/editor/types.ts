@@ -4,7 +4,7 @@ import type { NginxRoute } from '../logs/analysis/nginxRoutes';
 import type { EditorLine } from './lineIndex';
 import type { LaravelTrace } from './laravelTrace';
 import type { LogEntry } from '../logs/parsers/types';
-import type { EditorFilterValues } from './adapters/types';
+import type { EditorFilterValues, EditorInspection } from './adapters/types';
 import type { LaravelExceptionIdentity } from '../logs/parsers/laravelException';
 
 export type LaravelExceptionScope = LaravelExceptionIdentity & { level?: string };
@@ -19,7 +19,7 @@ export interface EditorProblemSummary {
 
 export type EditorMode = 'related' | 'all';
 export interface EditorQuery { mode: EditorMode; text: string; filters: EditorFilterValues; backendEndpoint?: string }
-export interface ExplorerLine extends EditorLine { related: boolean }
+export interface ExplorerLine extends EditorLine { related: boolean; inspection?: EditorInspection }
 export type EditorBlock = { kind: 'line'; row: ExplorerLine } | { kind: 'gap'; first: number; last: number };
 export interface EditorPage { blocks: EditorBlock[]; offset: number; totalItems: number; pageSize: number; filtered: boolean; queryDensity: number[] | null }
 
