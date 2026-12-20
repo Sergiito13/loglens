@@ -7,7 +7,7 @@
 .ll-iis-overview > * { min-width: 0; }
 .ll-iis-panel { background: rgba(10, 16, 45, 0.78); }
 .ll-iis-file strong { overflow-wrap: anywhere; }
-.ll-iis-routes { grid-column: 1 / -1; }
+.ll-iis-side { display: grid; min-width: 0; gap: 16px; }
 .ll-iis-list { display: grid; gap: 5px; list-style: none; padding: 0; margin: 8px 0; }
 .ll-iis-code-list {
   max-height: 23rem;
@@ -34,6 +34,16 @@
 .ll-iis-duration { text-align: right; white-space: nowrap; }
 .ll-iis-4xx { color: #ffbc83; }
 .ll-iis-5xx { color: #ff8bb5; }
-@media (max-width: 880px) {
+@media (min-width: 1101px) {
+  .ll-iis-overview { grid-template-rows: minmax(35rem, auto); }
+  .ll-iis-side { contain: size; grid-template-rows: fit-content(44%) minmax(0, 1fr); }
+  .ll-iis-side .ll-iis-panel { min-height: 0; display: flex; flex-direction: column; }
+  .ll-iis-side .ll-iis-list {
+    min-height: 0; overflow: auto; overscroll-behavior: contain;
+    scrollbar-gutter: stable; scrollbar-color: #785998 transparent;
+  }
+}
+@media (max-width: 1100px) {
   .ll-iis-overview { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ll-iis-side { gap: 12px; }
 }

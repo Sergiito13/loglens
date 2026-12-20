@@ -45,12 +45,14 @@ export function IisW3cDashboard({ file, result, summary, onNewFile }: Props) {
       <MetricCard label="Latencia p95" value={summary.p95Ms === null ? 'Sin datos' : httpNumber.format(summary.p95Ms) + ' ms'}
         detail={summary.latencySamples ? 'Estimación · ' + httpNumber.format(summary.latencySamples) + ' muestras' : 'Sin duraciones válidas'} icon="trend" tone="purple" />
     </section>
-    {summary.missingStatus > 0 && <p className="ll-dash-muted">{httpNumber.format(summary.missingStatus)} peticiones sin estado HTTP registrado.</p>}
+    {summary.missingStatus > 0 && <p className="ll-dash-muted">Peticiones sin estado HTTP registrado: {httpNumber.format(summary.missingStatus)}.</p>}
     <div className="ll-iis-overview">
       <NginxErrorTimeline kind="http" temporal={result.temporal}
         onShowPeak={(peak, trigger) => setEditor({ range: createHttp5xxPeakRange(peak.start, peak.end), trigger })} />
-      <IisW3cCodes summary={summary} open={(code, trigger) => setEditor({ filters: { iisCode: code }, trigger })} />
-      <IisW3cSlowRoutes summary={summary} open={(line, trigger) => setEditor({ line, trigger })} />
+      <div className="ll-iis-side">
+        <IisW3cCodes summary={summary} open={(code, trigger) => setEditor({ filters: { iisCode: code }, trigger })} />
+        <IisW3cSlowRoutes summary={summary} open={(line, trigger) => setEditor({ line, trigger })} />
+      </div>
     </div>
   </DashboardLayout>
   {editor && <LogExplorer file={file} formatId={result.format} format={IIS_W3C_NAME} problem={null}

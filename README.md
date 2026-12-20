@@ -4,6 +4,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **IIS Access (W3C)**: columnas #Fields dinámicas, subestados IIS, p95 y rutas lentas con acceso al editor. [Guía de importación](docs/iis-w3c.md).
 - **Caddy Access Log (JSON)**: peticiones, 4xx/5xx, p95 estimado, desglose de rutas por dominio y acceso a la línea original. [Guía de importación](docs/caddy-access-json.md).
 - **Traefik Access Log (JSON)**: peticiones HTTP con estados de cliente y proxy, p95 por servicio, filtros y acceso al original. [Guía de importación](docs/traefik-access-json.md).
 
