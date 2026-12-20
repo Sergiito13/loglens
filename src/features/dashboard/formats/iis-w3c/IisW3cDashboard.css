@@ -1,0 +1,39 @@
+.ll-iis-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.ll-iis-overview > * { min-width: 0; }
+.ll-iis-panel { background: rgba(10, 16, 45, 0.78); }
+.ll-iis-file strong { overflow-wrap: anywhere; }
+.ll-iis-routes { grid-column: 1 / -1; }
+.ll-iis-list { display: grid; gap: 5px; list-style: none; padding: 0; margin: 8px 0; }
+.ll-iis-code-list {
+  max-height: 23rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #785998 transparent;
+}
+.ll-iis-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto 14px;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  text-align: left;
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+.ll-iis-row:hover, .ll-iis-row:focus-visible { background: rgba(151, 92, 245, .12); }
+.ll-iis-row small { display: block; color: #b7c1dc; font-size: 11px; }
+.ll-iis-route { display: flex; flex-wrap: wrap; gap: 2px 8px; overflow-wrap: anywhere; }
+.ll-iis-route code { color: #ceb9ee; }
+.ll-iis-duration { text-align: right; white-space: nowrap; }
+.ll-iis-4xx { color: #ffbc83; }
+.ll-iis-5xx { color: #ff8bb5; }
+@media (max-width: 880px) {
+  .ll-iis-overview { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}

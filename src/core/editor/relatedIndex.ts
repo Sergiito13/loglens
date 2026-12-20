@@ -1,3 +1,5 @@
+import { createIisW3cLineReader } from '../logs/parsers/iisW3c.parser';
+import { IIS_W3C_FORMAT } from '../logs/parsers/iisW3cSyntax';
 import { matchesNginxBackend, nginxBackend, type NginxBackendFilter } from '../logs/analysis/nginxBackends';
 import { isWithinErrorPeak, type TableTimeRange } from '../logs/processing/tableTimeRange';
 import { matchesNginxRoute, type NginxRoute } from '../logs/analysis/nginxRoutes';
@@ -37,6 +39,20 @@ export async function scanMatches(
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
+  if (adapter.format === IIS_W3C_FORMAT) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || exceptionKey) return matches;
+    const read = createIisW3cLineReader();
+    await scanLines(file, (raw, line) => {
+      const parsed = read(raw, line);
+      if (parsed.kind !== 'entry') return;
+      const { entry } = parsed;
+      if (query.peakRange && !isWithinErrorPeak(entry, query.peakRange)) return;
+      if (!activeFilters.every(filter => filter(entry))) return;
+      if (needle && !adapter.searchValues?.(entry).some(value => String(value ?? '').toLowerCase().includes(needle))) return;
+      matches.push(line);
+    }, { chunkSize: chunkBytes, progress });
+    return matches;
+  }
   if (adapter.format === PHP_FPM_SLOW_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
     const reader = createPhpFpmSlowRecordReader({

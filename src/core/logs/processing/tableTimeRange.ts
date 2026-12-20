@@ -1,3 +1,4 @@
+import { IIS_W3C_FORMAT } from '../parsers/iisW3cSyntax';
 import type { LogEntry } from '../parsers/types';
 
 export type TableTimeRange = Readonly<{
@@ -19,7 +20,7 @@ export function isWithinErrorPeak(entry: LogEntry, { from, through, kind }: Tabl
   if (kind === 'http-5xx-peak') {
     const { status } = entry.metadata;
     const timestamp = entry.timestamp?.slice(0, 19);
-    return entry.format === 'http-access' && typeof status === 'number' && status >= 500 && status <= 599 &&
+    return (entry.format === 'http-access' || entry.format === IIS_W3C_FORMAT) && typeof status === 'number' && status >= 500 && status <= 599 &&
       timestamp != null && timestamp >= from && timestamp <= through;
   }
   return entry.level === 'error' && entry.timestamp !== null &&
