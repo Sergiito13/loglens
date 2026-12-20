@@ -1,70 +1,169 @@
-.ll-laravel-levels {
+.ll-laravel-overview {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
-  gap: 12px;
-  margin: 0;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
 }
 
-.ll-laravel-levels > div {
-  padding: 12px;
-  border: 1px solid rgb(255 255 255 / 12%);
-  border-radius: 12px;
+.ll-laravel-metrics .ll-dash-metric {
+  background: rgb(12 18 49 / 74%);
 }
 
-.ll-laravel-levels dt,
-.ll-laravel-group small {
-  color: #c9bfd8;
+.ll-laravel-overview > .ll-dash-panel {
+  background: rgb(10 16 45 / 72%);
 }
 
-.ll-laravel-levels dd {
-  margin: 4px 0 0;
-  font-size: 1.4rem;
-  font-weight: 700;
+.ll-laravel-exceptions {
+  grid-column: 1 / -1;
 }
 
+.ll-laravel-levels,
 .ll-laravel-ranking {
   display: grid;
+  align-content: start;
   gap: 6px;
-  margin: 0;
-  padding-inline-start: 1.75rem;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
+.ll-laravel-level,
 .ll-laravel-group {
   display: grid;
   width: 100%;
-  grid-template-columns: minmax(0, 1fr) auto;
+  min-width: 0;
   align-items: center;
-  gap: 8px 16px;
-  padding: 12px;
-  border: 1px solid rgb(255 255 255 / 12%);
-  border-radius: 12px;
-  background: rgb(255 255 255 / 4%);
+  gap: 8px 12px;
+  border: 1px solid rgb(174 132 235 / 17%);
+  border-radius: 9px;
+  background: rgb(128 89 209 / 7%);
   color: inherit;
   font: inherit;
   text-align: start;
-  cursor: pointer;
 }
 
-.ll-laravel-group:hover {
-  background: rgb(255 255 255 / 9%);
+.ll-laravel-level {
+  grid-template-columns: 6rem minmax(0, 1fr) auto minmax(3.2rem, auto);
+  min-height: 41px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
-.ll-laravel-group:focus-visible {
-  outline: 2px solid #c9a7ff;
-  outline-offset: 2px;
+.ll-laravel-level:disabled {
+  opacity: .63;
+}
+
+.ll-laravel-level-name {
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.ll-laravel-level small {
+  color: #b6c1de;
+  text-align: end;
+}
+
+.ll-laravel-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgb(156 169 214 / 18%);
+}
+
+.ll-laravel-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.ll-laravel-group {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding: 10px 12px;
+  font-size: 13px;
 }
 
 .ll-laravel-group small {
   display: block;
   margin-top: 4px;
+  color: #adb9d6;
 }
 
-.ll-laravel-group span:first-child {
+.ll-laravel-group > span:first-child {
   overflow-wrap: anywhere;
 }
 
+.ll-laravel-group-count {
+  color: #f0d9fc;
+}
+
+.ll-laravel-group-action {
+  color: #dcc4fa;
+  font-size: 12px;
+}
+
+.ll-laravel-level:not(:disabled),
+.ll-laravel-group {
+  cursor: pointer;
+}
+
+.ll-laravel-level:not(:disabled):hover,
+.ll-laravel-group:hover {
+  background: rgb(151 92 245 / 16%);
+}
+
+.ll-laravel-level:focus-visible,
+.ll-laravel-group:focus-visible {
+  outline: 2px solid #c9a7ff;
+  outline-offset: 2px;
+}
+
+.ll-laravel-more {
+  margin-top: 12px;
+}
+
+@media (max-width: 1060px) {
+  .ll-laravel-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 520px) {
+  .ll-laravel-level {
+    grid-template-columns: minmax(4.5rem, auto) minmax(0, 1fr) auto auto;
+    gap: 7px;
+  }
+
   .ll-laravel-group {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ll-laravel-group > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ll-laravel-group-action {
+    text-align: end;
+  }
+}
+
+.ll-laravel-exceptions .ll-dash-table-heading {
+  padding: 0;
+  border-bottom: 0;
+}
+
+@media (min-width: 1061px) {
+  .ll-laravel-distribution {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ll-laravel-levels {
+    flex: 1;
+    grid-auto-rows: minmax(41px, 1fr);
+  }
+
+  .ll-laravel-level {
+    height: 100%;
   }
 }

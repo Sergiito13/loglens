@@ -6,6 +6,22 @@ const error = '[2026-12-11 08:15:33] production.ERROR: No se pudo guardar';
 const frame = '#0 /srv/shop/app/Service.php(22): conexión()';
 
 describe('Laravel streaming processing', () => {
+  it('counts all events by wall-clock time, independently of the preview and trace lines', async () => {
+    const input = [
+      error, '[stacktrace]', frame, '"}',
+      '[2026-12-11 08:15:33] production.WARNING: Queue retry',
+      '[2026-12-11 08:15:33] production.ALERT: Queue stalled',
+      info,
+    ].join('\n');
+    const result = await processLogFile(new Blob([input]), { maxStoredEntries: 0, chunkSizeBytes: 11 });
+    expect(result.entries).toEqual([]);
+    expect(result.laravel?.events).toBe(4);
+    expect(result.temporal?.all.buckets).toEqual([
+      { time: Date.UTC(2026, 11, 11, 8, 15, 32), counts: { error: 0, warn: 0, critical: 0, other: 1 } },
+      { time: Date.UTC(2026, 11, 11, 8, 15, 33), counts: { error: 1, warn: 1, critical: 1, other: 0 } },
+    ]);
+  });
+
   it('accepts a standard single-entry Laravel file without options', async () => {
     const result = await processLogFile(new Blob([info]));
     expect(result).toMatchObject({ format: 'laravel', levelCounts: { INFO: 1 }, laravel: { events: 1 } });
