@@ -1,3 +1,6 @@
+import { IisW3cAggregator } from '../analysis/iisW3cSummary';
+import { createIisW3cLineReader } from '../parsers/iisW3c.parser';
+import { IIS_W3C_FORMAT } from '../parsers/iisW3cSyntax';
 import { CaddyAccessAggregator } from '../analysis/caddyAccessSummary';
 import { CADDY_ACCESS_FORMAT } from '../parsers/caddyAccessSyntax';
 import { TraefikAccessAggregator } from '../analysis/traefikAccessSummary';
@@ -251,9 +254,11 @@ export async function processLogFile(
   const mysqlDashboard = isMysql ? new MysqlErrorDashboardAggregator() : undefined;
   const aspnetDashboard = isAspnetCore ? new AspnetCoreDashboardAggregator() : undefined;
   const journalDashboard = isSystemdJournal ? new SystemdJournalDashboardAggregator() : undefined;
+  const iisW3c = detection.format === IIS_W3C_FORMAT ? new IisW3cAggregator() : undefined;
+  const readIisLine = iisW3c ? createIisW3cLineReader() : undefined;
   const caddyAccess = isCaddyAccess ? new CaddyAccessAggregator() : undefined;
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
-  const boundLinePreview = Boolean(compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -394,9 +399,12 @@ export async function processLogFile(
       return;
     }
 
+    const iisLine = readIisLine?.(raw, lineNumber);
+    if (iisLine?.kind === 'ignored') return;
+
     totalNonEmptyLines++;
 
-    const entry = parser.parseLine(raw, lineNumber);
+    const entry = iisLine ? iisLine.kind === 'entry' ? iisLine.entry : null : parser.parseLine(raw, lineNumber);
 
     if (entry) {
       parsedLines++;
@@ -411,6 +419,7 @@ export async function processLogFile(
       compose?.add(entry);
       cloudflare?.add(entry);
       caddyAccess?.add(entry);
+      iisW3c?.add(entry);
       traefikAccess?.add(entry);
       postgresDashboard?.add(entry);
       mysqlDashboard?.add(entry);
@@ -430,7 +439,12 @@ export async function processLogFile(
           timeAggregator.addTime(timestamp, status >= 500 ? 'error' : status >= 400 ? 'warn' : status >= 300 ? 'critical' : 'other');
         }
       }
-      if (!access && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (iisW3c && typeof entry.metadata.status === 'number') {
+        const status = entry.metadata.status;
+        const time = entry.timestamp ? Date.parse(entry.timestamp) : NaN;
+        timeAggregator.addTime(time, status >= 500 ? 'error' : status >= 400 ? 'warn' : status >= 300 ? 'critical' : 'other');
+      }
+      if (!access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -468,7 +482,7 @@ export async function processLogFile(
 
           raw: boundLinePreview ? raw.slice(0, LINE_PREVIEW_CHARS) : raw,
 
-          reason: 'Unrecognized or invalid log entry',
+          reason: iisLine?.kind === 'issue' ? iisLine.issue.reason : 'Unrecognized or invalid log entry',
         });
       }
     }
@@ -520,6 +534,7 @@ export async function processLogFile(
     ...(apacheDashboard ? { apacheErrorDashboard: apacheDashboard.result() } : {}),
     ...(access ? { httpAccess: access.result() } : {}),
     ...(compose ? { dockerCompose: compose.result() } : {}),
+    ...(iisW3c ? { iisW3c: iisW3c.result() } : {}),
     ...(caddyAccess ? { caddyAccess: caddyAccess.result() } : {}),
     ...(traefikAccess ? { traefikAccess: traefikAccess.result() } : {}),
     ...(cloudflare ? { cloudflareHttp: cloudflare.result() } : {}),

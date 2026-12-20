@@ -1,5 +1,6 @@
 import type { LogDetector } from '../types';
 
+import { iisW3cDetector } from './iisW3c.detector';
 import { caddyAccessDetector } from './caddyAccess.detector';
 import { traefikAccessDetector } from './traefikAccess.detector';
 import { cloudflareHttpDetector } from './cloudflareHttp.detector';
@@ -40,6 +41,7 @@ export const logDetectors: readonly LogDetector[] = [
   cloudflareHttpDetector,
   traefikAccessDetector,
   caddyAccessDetector,
+  iisW3cDetector,
   springBootDetector,
   postgresqlJsonDetector,
   mysqlErrorDetector,
