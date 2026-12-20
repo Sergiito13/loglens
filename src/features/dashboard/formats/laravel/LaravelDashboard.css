@@ -6,11 +6,11 @@
 }
 
 .ll-laravel-metrics .ll-dash-metric {
-  background: rgb(12 18 49 / 74%);
+  background: rgb(12 18 49 / 46%);
 }
 
 .ll-laravel-overview > .ll-dash-panel {
-  background: rgb(10 16 45 / 72%);
+  background: rgb(10 16 45 / 40%);
 }
 
 .ll-laravel-exceptions {
@@ -190,7 +190,7 @@
   padding: 14px;
   border: 1px solid rgb(179 124 241 / 23%);
   border-radius: 12px;
-  background: linear-gradient(135deg, rgb(145 77 218 / 15%), rgb(112 84 181 / 4%));
+  background: linear-gradient(135deg, rgb(145 77 218 / 11%), rgb(112 84 181 / 4%));
 }
 
 .ll-laravel-finding-top {
