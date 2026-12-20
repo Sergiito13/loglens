@@ -271,11 +271,16 @@ export async function processLogFile(
     onRecord({ entry, byte, nonEmptyLines }) {
       parsedLines += nonEmptyLines;
       laravel.events++;
+      // The parser validates a zone-less timestamp. Use a numeric wall clock, not the browser timezone.
+      const level = entry.level;
+      const category = level === 'ERROR' ? 'error' : level === 'WARNING' ? 'warn'
+        : level === 'CRITICAL' || level === 'ALERT' || level === 'EMERGENCY' ? 'critical' : 'other';
+      if (entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), category);
       if (nonEmptyLines > 1) laravel.eventsWithTrace++;
       const exception = laravelExceptionIdentity(entry);
       if (exception) {
         laravel.eventsWithExceptionClass++;
-        exceptionRanking.add(exception, entry.level);
+        exceptionRanking.add(exception, entry.level, entry.metadata.trace);
       }
       if (entry.metadata.traceTruncated) laravel.truncatedTraceEvents++;
       levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
@@ -525,7 +530,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: isLaravel || isSpringBoot || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: isSpringBoot || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 

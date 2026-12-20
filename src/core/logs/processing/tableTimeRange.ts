@@ -1,10 +1,11 @@
 import { IIS_W3C_FORMAT } from '../parsers/iisW3cSyntax';
+import { LARAVEL_FORMAT } from '../parsers/laravel.parser';
 import type { LogEntry } from '../parsers/types';
 
 export type TableTimeRange = Readonly<{
   from: string;
   through: string;
-  kind?: 'error-peak' | 'http-5xx-peak';
+  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak';
 }>;
 
 export function createErrorPeakRange(start: number, end: number): TableTimeRange {
@@ -16,6 +17,10 @@ export function createHttp5xxPeakRange(start: number, end: number): TableTimeRan
   return { ...createErrorPeakRange(start, end), kind: 'http-5xx-peak' };
 }
 
+export function createLaravelErrorPeakRange(start: number, end: number): TableTimeRange {
+  return { ...createErrorPeakRange(start, end), kind: 'laravel-error-peak' };
+}
+
 export function isWithinErrorPeak(entry: LogEntry, { from, through, kind }: TableTimeRange) {
   if (kind === 'http-5xx-peak') {
     const { status } = entry.metadata;
@@ -23,7 +28,8 @@ export function isWithinErrorPeak(entry: LogEntry, { from, through, kind }: Tabl
     return (entry.format === 'http-access' || entry.format === IIS_W3C_FORMAT) && typeof status === 'number' && status >= 500 && status <= 599 &&
       timestamp != null && timestamp >= from && timestamp <= through;
   }
-  return entry.level === 'error' && entry.timestamp !== null &&
+  if (kind === 'laravel-error-peak' && entry.format !== LARAVEL_FORMAT) return false;
+  return entry.level === (kind === 'laravel-error-peak' ? 'ERROR' : 'error') && entry.timestamp !== null &&
     entry.timestamp >= from && entry.timestamp <= through;
 }
 

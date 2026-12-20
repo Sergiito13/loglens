@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getEditorAdapter } from './adapters/registry';
 import { buildLineIndex, readSelectedLines } from './lineIndex';
 import { MAX_TRACE_CHARS, readLaravelTrace } from './laravelTrace';
+import { createLaravelErrorPeakRange } from '../logs/processing/tableTimeRange';
 import { scanMatches } from './relatedIndex';
 
 const header = (message: string, level = 'ERROR', exception = '') =>
@@ -12,6 +13,19 @@ const query = { problem: null, text: '', filters: {} };
 const frame = '#0 /app/Jobs/Invoice.php(42): Illuminate\\Queue\\Worker->process()';
 
 describe('Laravel editor', () => {
+  it('opens only ERROR headers in the inclusive peak interval, not trace frames or critical events', async () => {
+    const file = new Blob([[
+      header('before').replace('13:15:40', '13:15:39'),
+      header('start'), '[stacktrace]', frame,
+      header('alert', 'ALERT'),
+      header('end').replace('13:15:40', '13:15:41'),
+      header('after').replace('13:15:40', '13:15:42'),
+    ].join('\n')]);
+    const start = Date.UTC(2026, 11, 11, 13, 15, 40);
+    expect(await scanMatches(file, { ...query, peakRange: createLaravelErrorPeakRange(start, start + 1000) }, adapter))
+      .toEqual([2, 6]);
+  });
+
   it('scopes related entries by exact class, source path, line and optional level', async () => {
     const make = (path: string, level = 'ERROR', name = 'App\\InvoiceException') =>
       header('Invoice failed', level, name).replace('/app/Jobs/Invoice.php:42', path);
