@@ -1,3 +1,5 @@
+import { IIS_W3C_FORMAT } from '../../core/logs/parsers/iisW3cSyntax';
+import { IisW3cDashboard } from './formats/iis-w3c/IisW3cDashboard';
 import { CADDY_ACCESS_FORMAT } from '../../core/logs/parsers/caddyAccessSyntax';
 import { CaddyAccessDashboard } from './formats/caddy-access/CaddyAccessDashboard';
 import { TRAEFIK_ACCESS_FORMAT } from '../../core/logs/parsers/traefikAccessSyntax';
@@ -42,6 +44,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case IIS_W3C_FORMAT:
+      if (props.result.iisW3c) return <IisW3cDashboard {...props} summary={props.result.iisW3c} />;
+      break;
     case CADDY_ACCESS_FORMAT:
       if (props.result.caddyAccess) return <CaddyAccessDashboard {...props} summary={props.result.caddyAccess} />;
       break;
