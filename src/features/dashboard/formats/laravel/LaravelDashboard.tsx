@@ -12,6 +12,7 @@ import type { DashboardProps } from '../../types';
 import { NginxErrorTimeline } from '../nginx-error/components/NginxErrorTimeline';
 import { LaravelExceptionPanel } from './LaravelExceptionPanel';
 import { LaravelLevelPanel } from './LaravelLevelPanel';
+import { LaravelTriagePanel } from './LaravelTriagePanel';
 import './LaravelDashboard.css';
 
 const number = new Intl.NumberFormat('es-ES');
@@ -38,7 +39,7 @@ export function LaravelDashboard({ file, result, summary, onNewFile }: Props) {
           <div>
             <p className="ll-dash-eyebrow">ANÁLISIS COMPLETADO</p>
             <h1>Laravel / Monolog</h1>
-            <p>Detecta picos de errores y encuentra las excepciones que más se repiten.</p>
+            <p>Localiza las excepciones, la línea registrada y qué revisar primero.</p>
           </div>
           <div className="ll-dash-file">
             <strong>{file.name}</strong>
@@ -55,6 +56,8 @@ export function LaravelDashboard({ file, result, summary, onNewFile }: Props) {
         </section>
 
         <div className="ll-laravel-overview">
+          <LaravelTriagePanel groups={summary.exceptionRanking.groups} omittedEvents={summary.exceptionRanking.omittedEvents}
+            onOpen={(exception, trigger) => setEditor({ exception, trigger })} />
           <NginxErrorTimeline kind="laravel" temporal={temporal} onShowPeak={(peak, trigger) =>
             setEditor({ range: createLaravelErrorPeakRange(peak.start, peak.end), trigger })} />
           <LaravelLevelPanel counts={levelCounts} total={summary.events} onOpen={(level, trigger) => setEditor({ level, trigger })} />

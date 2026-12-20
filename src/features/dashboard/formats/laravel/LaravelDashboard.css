@@ -167,3 +167,82 @@
     height: 100%;
   }
 }
+
+.ll-laravel-triage {
+  grid-column: 1 / -1;
+}
+
+.ll-laravel-findings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll-laravel-finding {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgb(179 124 241 / 23%);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgb(145 77 218 / 15%), rgb(112 84 181 / 4%));
+}
+
+.ll-laravel-finding-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 6px 12px;
+  color: #d3bbec;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.ll-laravel-finding-area > span {
+  margin-inline-end: 4px;
+  color: #edacff;
+}
+
+.ll-laravel-finding-critical {
+  color: #ff9fca;
+}
+
+.ll-laravel-finding h3 {
+  max-width: 100%;
+  margin: 0;
+  color: #f6f7ff;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.ll-laravel-finding-location {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  font-size: 11px;
+}
+
+.ll-laravel-finding-location dt,
+.ll-laravel-finding p {
+  color: #b6c1df;
+}
+
+.ll-laravel-finding-location dd {
+  margin: 2px 0 0;
+  color: #e3d3f6;
+  overflow-wrap: anywhere;
+}
+
+.ll-laravel-finding p {
+  margin: 0 0 auto;
+  font-size: 12px;
+  line-height: 1.5;
+}

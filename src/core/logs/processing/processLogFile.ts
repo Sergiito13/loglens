@@ -280,7 +280,7 @@ export async function processLogFile(
       const exception = laravelExceptionIdentity(entry);
       if (exception) {
         laravel.eventsWithExceptionClass++;
-        exceptionRanking.add(exception, entry.level);
+        exceptionRanking.add(exception, entry.level, entry.metadata.trace);
       }
       if (entry.metadata.traceTruncated) laravel.truncatedTraceEvents++;
       levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
