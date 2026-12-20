@@ -20,8 +20,7 @@ export function HttpAccessStatusPanel({ counts, exactCounts, requests, onOpen }:
   return (
     <section className="ll-dash-panel ll-http-panel ll-http-status-panel" aria-labelledby="ll-http-status">
       <div className="ll-dash-panel-heading ll-http-panel-heading">
-        <div><h2 id="ll-http-status">Distribución de respuestas</h2>
-          <p>Elige una familia para ver sus códigos HTTP.</p></div>
+        <h2 id="ll-http-status">Distribución de respuestas</h2>
         <span className="ll-http-pill">Archivo completo</span>
       </div>
       {available.length === 0 && <p className="ll-dash-muted">No hay respuestas HTTP registradas.</p>}
@@ -40,14 +39,13 @@ export function HttpAccessStatusPanel({ counts, exactCounts, requests, onOpen }:
                 <span className="ll-http-status-track" aria-hidden="true"><span style={{ width: (share * 100) + '%' }} /></span>
               </span>
               <span className="ll-http-status-value"><strong>{httpNumber.format(count)}</strong><small>{httpPercent.format(share)}</small></span>
-              <svg className="ll-http-status-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
+              <span className="ll-http-status-chevron" aria-hidden="true" />
             </button>
             <div className="ll-http-status-detail" id={'ll-http-codes-' + id} hidden={!open}>
               {open && <>
                 <div className="ll-http-code-heading"><span>{rows.length === 1 ? "1 código HTTP" : httpNumber.format(rows.length) + " códigos HTTP"}</span>
-                  <button type="button" onClick={e => onOpen(id, e.currentTarget)}>Ver todos los {id} <span aria-hidden="true">↗</span></button>
+                  <button type="button" aria-label={'Abrir respuestas ' + id + ' en el editor'}
+                    onClick={e => onOpen(id, e.currentTarget)}>Abrir {id} en el editor</button>
                 </div>
                 <ul className="ll-http-code-list" aria-label={'Códigos de ' + id}>
                   {rows.map(({ code, count: codeCount }) =>
@@ -55,7 +53,7 @@ export function HttpAccessStatusPanel({ counts, exactCounts, requests, onOpen }:
                       aria-label={'Abrir HTTP ' + code + ' en el editor, ' + httpNumber.format(codeCount) + ' registros'}
                       onClick={event => onOpen(code, event.currentTarget)}>
                       <code>{code}</code><span>{httpCodes[code] ?? 'Registrado en el archivo'}</span>
-                      <strong>{httpNumber.format(codeCount)}</strong><span aria-hidden="true">↗</span>
+                      <strong>{httpNumber.format(codeCount)}</strong>
                     </button></li>)}
                 </ul>
               </>}
