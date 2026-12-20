@@ -1,0 +1,11 @@
+#Software: Microsoft Internet Information Services 10.0
+#Version: 1.0
+#Date: 2026-12-20 08:00:00
+#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port c-ip sc-status sc-substatus sc-win32-status time-taken
+2026-12-20 08:00:00 192.0.2.10 GET /  - 443 198.51.100.10 200 0 0 18
+2026-12-20 08:03:00 192.0.2.10 GET /assets/demo.unknown - 443 198.51.100.11 404 3 0 42
+2026-12-20 08:04:30 192.0.2.10 GET /old-page - 443 198.51.100.12 404 0 2 15
+2026-12-20 08:06:00 192.0.2.10 GET /health - 443 198.51.100.10 503 0 0 950
+#Fields: time date cs-uri-stem cs-method sc-status sc-substatus sc-win32-status time-taken
+08:07:00 2026-12-20 /health GET 200 0 0 44
+08:08:00 2026-12-20 /upload POST 201 - - -

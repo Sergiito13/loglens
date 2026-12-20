@@ -42,7 +42,7 @@ export function IisW3cSlowRoutes({ summary, open }: {
           <button type="button" className="ll-iis-row" title="Abrir la petición más lenta de esta ruta"
             onClick={event => open(line, event.currentTarget)}>
             <div className="ll-iis-route"><code>{method}</code><span>{path}</span></div>
-            <div className="ll-iis-duration"><strong>{httpNumber.format(p95Ms)} ms</strong><small>{httpNumber.format(samples)} muestras</small></div>
+            <div className="ll-iis-duration"><strong>{httpNumber.format(p95Ms)} ms</strong><small>{httpNumber.format(samples)} {samples === 1 ? 'muestra' : 'muestras'}</small></div>
             <span aria-hidden="true">→</span>
           </button>
         </li>)}</ol>}
