@@ -1,0 +1,4 @@
+{"reqId":"DEMO-LOCK-01","level":1,"time":"2026-12-20T11:10:01+00:00","app":"webdav","message":"Inicio de sincronización de ejemplo","version":"32.0.4.1","method":"PUT","url":"/remote.php/dav/files/demo/example.txt"}
+{"reqId":"DEMO-LOCK-01","level":3,"time":"2026-12-20T11:10:03+00:00","app":"webdav","message":"Archivo bloqueado (dato sintético)","version":"32.0.4.1","exception":{"Exception":"OCP\\Lock\\LockedException","Trace":[{"file":"/sample/lib/Files.php","line":42,"function":"write"}]}}
+{"reqId":"DEMO-FILES-02","level":2,"time":"2026-12-20T11:22:05+00:00","app":"files","message":"Almacenamiento de ejemplo no disponible","version":"32.0.4.1","exception":{"Exception":"OCP\\Files\\StorageNotAvailableException"}}
+{"reqId":"DEMO-LOCK-03","level":4,"time":"2026-12-20T11:25:24+00:00","app":"webdav","message":"Segundo intento fallido (dato sintético)","version":"32.0.4.1","exception":{"Exception":"OCP\\Lock\\LockedException"}}
