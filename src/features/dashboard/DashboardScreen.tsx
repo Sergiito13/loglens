@@ -1,3 +1,5 @@
+import { NEXTCLOUD_FORMAT } from '../../core/logs/parsers/nextcloudSyntax';
+import { NextcloudDashboard } from './formats/nextcloud/NextcloudDashboard';
 import { IIS_W3C_FORMAT } from '../../core/logs/parsers/iisW3cSyntax';
 import { IisW3cDashboard } from './formats/iis-w3c/IisW3cDashboard';
 import { CADDY_ACCESS_FORMAT } from '../../core/logs/parsers/caddyAccessSyntax';
@@ -44,6 +46,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case NEXTCLOUD_FORMAT:
+      if (props.result.nextcloud) return <NextcloudDashboard {...props} summary={props.result.nextcloud} />;
+      break;
     case IIS_W3C_FORMAT:
       if (props.result.iisW3c) return <IisW3cDashboard {...props} summary={props.result.iisW3c} />;
       break;

@@ -1,3 +1,5 @@
+import { NextcloudAggregator } from '../analysis/nextcloudSummary';
+import { NEXTCLOUD_FORMAT } from '../parsers/nextcloudSyntax';
 import { IisW3cAggregator } from '../analysis/iisW3cSummary';
 import { createIisW3cLineReader } from '../parsers/iisW3c.parser';
 import { IIS_W3C_FORMAT } from '../parsers/iisW3cSyntax';
@@ -210,13 +212,14 @@ export async function processLogFile(
 
   const isLaravel = detection.format === LARAVEL_FORMAT;
   const isSpringBoot = detection.format === SPRING_BOOT_FORMAT;
+  const isNextcloud = detection.format === NEXTCLOUD_FORMAT;
   const isPostgresql = detection.format === POSTGRESQL_JSON_FORMAT;
   const isAspnetCore = detection.format === ASPNET_CORE_JSON_FORMAT;
   const isCaddyAccess = detection.format === CADDY_ACCESS_FORMAT;
   const isTraefikAccess = detection.format === TRAEFIK_ACCESS_FORMAT;
   const isSystemdJournal = detection.format === SYSTEMD_JOURNAL_FORMAT;
-  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isAspnetCore && !isSystemdJournal && !isTraefikAccess && !isCaddyAccess) {
-    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de ASP.NET Core, systemd Journal, Traefik Access Log o Caddy Access Log: un evento por línea.');
+  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isNextcloud && !isAspnetCore && !isSystemdJournal && !isTraefikAccess && !isCaddyAccess) {
+    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de Nextcloud, ASP.NET Core, systemd Journal, Traefik Access Log o Caddy Access Log: un evento por línea.');
   }
   if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql) {
     throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL o una exportación JSON de Kubernetes Events.');
@@ -258,7 +261,8 @@ export async function processLogFile(
   const readIisLine = iisW3c ? createIisW3cLineReader() : undefined;
   const caddyAccess = isCaddyAccess ? new CaddyAccessAggregator() : undefined;
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
-  const boundLinePreview = Boolean(iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
+  const boundLinePreview = Boolean(nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -425,6 +429,7 @@ export async function processLogFile(
       cloudflare?.add(entry);
       caddyAccess?.add(entry);
       iisW3c?.add(entry);
+      nextcloud?.add(entry);
       traefikAccess?.add(entry);
       postgresDashboard?.add(entry);
       mysqlDashboard?.add(entry);
@@ -449,7 +454,12 @@ export async function processLogFile(
         const time = entry.timestamp ? Date.parse(entry.timestamp) : NaN;
         timeAggregator.addTime(time, status >= 500 ? 'error' : status >= 400 ? 'warn' : status >= 300 ? 'critical' : 'other');
       }
-      if (!access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (nextcloud && entry.timestamp) {
+        const severity = entry.level === 'FATAL' ? 'critical' :
+          entry.level === 'ERROR' ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other';
+        timeAggregator.addTime(Date.parse(entry.timestamp), severity);
+      }
+      if (!isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -540,6 +550,7 @@ export async function processLogFile(
     ...(access ? { httpAccess: access.result() } : {}),
     ...(compose ? { dockerCompose: compose.result() } : {}),
     ...(iisW3c ? { iisW3c: iisW3c.result() } : {}),
+    ...(nextcloud ? { nextcloud: nextcloud.result() } : {}),
     ...(caddyAccess ? { caddyAccess: caddyAccess.result() } : {}),
     ...(traefikAccess ? { traefikAccess: traefikAccess.result() } : {}),
     ...(cloudflare ? { cloudflareHttp: cloudflare.result() } : {}),

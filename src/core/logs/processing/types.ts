@@ -1,3 +1,4 @@
+import type { NextcloudSummary } from '../analysis/nextcloudSummary';
 import type { KubernetesEventsSummary } from '../analysis/kubernetesEventsSummary';
 import type { PhpFpmSlowDashboardSummary } from '../analysis/phpFpmSlowDashboardSummary';
 import type { ApacheErrorDashboardSummary } from '../analysis/apacheErrorDashboardSummary';
@@ -150,6 +151,7 @@ export interface LogProcessingResult {
   traefikAccess?: TraefikAccessSummary;
   caddyAccess?: CaddyAccessSummary;
   iisW3c?: IisW3cSummary;
+  nextcloud?: NextcloudSummary;
   /** Physical lines in the Compose export, not inferred application events. */
   dockerCompose?: DockerComposeSummary;
   /** Event totals for the whole Laravel file, not just the retained preview. */
