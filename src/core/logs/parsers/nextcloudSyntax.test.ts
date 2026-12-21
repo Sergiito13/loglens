@@ -5,7 +5,7 @@ import { readNextcloud } from './nextcloudSyntax';
 describe('native Nextcloud envelope', () => {
   it('recognizes requests, CLI records and custom date formats', () => {
     expect(readNextcloud('\uFEFF' + nextcloudLine())).toMatchObject({
-      app: 'webdav', reqId: 'DEMO-request-01', level: 3, exception: 'OCP\\Lock\\LockedException',
+      app: 'webdav', reqId: 'DEMO-request-01', level: 3, exception: { Exception: 'OCP\\Lock\\LockedException' },
     });
     expect(readNextcloud(nextcloudLine({
       level: 1, method: '--', url: '--', time: '20 Dec 2026, 14:35:10', exception: null,

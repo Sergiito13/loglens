@@ -10,7 +10,7 @@ export interface NextcloudRecord {
   version: string;
   method: string | null;
   url: string | null;
-  exception: string | null;
+  exception: Record<string, unknown> | null;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -41,9 +41,6 @@ export function readNextcloud(raw: string): NextcloudRecord | null {
       typeof message !== 'string' ||
       typeof version !== 'string' || !/^\d{1,4}(?:\.\d{1,4}){2,3}$/u.test(version)) return null;
 
-  const exceptionClass = isRecord(exception)
-    ? optionalText(exception.Exception) ?? optionalText(exception.class)
-    : null;
   return { reqId, level, time, app, message, version, method: optionalText(method), url: optionalText(url),
-    exception: exceptionClass };
+    exception: isRecord(exception) ? exception : null };
 }
