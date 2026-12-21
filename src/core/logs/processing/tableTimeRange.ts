@@ -1,3 +1,4 @@
+import { NEXTCLOUD_FORMAT } from '../parsers/nextcloudSyntax';
 import { IIS_W3C_FORMAT } from '../parsers/iisW3cSyntax';
 import { LARAVEL_FORMAT } from '../parsers/laravel.parser';
 import type { LogEntry } from '../parsers/types';
@@ -5,7 +6,7 @@ import type { LogEntry } from '../parsers/types';
 export type TableTimeRange = Readonly<{
   from: string;
   through: string;
-  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak';
+  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak' | 'nextcloud-error-peak';
 }>;
 
 export function createErrorPeakRange(start: number, end: number): TableTimeRange {
@@ -21,7 +22,16 @@ export function createLaravelErrorPeakRange(start: number, end: number): TableTi
   return { ...createErrorPeakRange(start, end), kind: 'laravel-error-peak' };
 }
 
+export function createNextcloudErrorPeakRange(start: number, end: number): TableTimeRange {
+  return { ...createErrorPeakRange(start, end), kind: 'nextcloud-error-peak' };
+}
+
 export function isWithinErrorPeak(entry: LogEntry, { from, through, kind }: TableTimeRange) {
+  if (kind === 'nextcloud-error-peak') {
+    const timestamp = entry.timestamp?.slice(0, 19);
+    return entry.format === NEXTCLOUD_FORMAT && (entry.level === 'ERROR' || entry.level === 'FATAL') &&
+      timestamp != null && timestamp >= from && timestamp <= through;
+  }
   if (kind === 'http-5xx-peak') {
     const { status } = entry.metadata;
     const timestamp = entry.timestamp?.slice(0, 19);

@@ -1,3 +1,4 @@
+import { nextcloudEditorAdapter } from './nextcloud.adapter';
 import { iisW3cEditorAdapter } from './iisW3c.adapter';
 import { kubernetesEventsEditorAdapter } from './kubernetesEvents.adapter';
 import { phpFpmSlowEditorAdapter } from './phpFpmSlow.adapter';
@@ -27,6 +28,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [dockerComposeEditorAdapter.format, dockerComposeEditorAdapter],
   [cloudflareHttpEditorAdapter.format, cloudflareHttpEditorAdapter],
   [caddyAccessEditorAdapter.format, caddyAccessEditorAdapter],
+  [nextcloudEditorAdapter.format, nextcloudEditorAdapter],
   [iisW3cEditorAdapter.format, iisW3cEditorAdapter],
   [traefikAccessEditorAdapter.format, traefikAccessEditorAdapter],
   [springBootEditorAdapter.format, springBootEditorAdapter],

@@ -455,8 +455,8 @@ export async function processLogFile(
         timeAggregator.addTime(time, status >= 500 ? 'error' : status >= 400 ? 'warn' : status >= 300 ? 'critical' : 'other');
       }
       if (nextcloud && entry.timestamp) {
-        const severity = entry.level === 'FATAL' ? 'critical' :
-          entry.level === 'ERROR' ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other';
+        const severity = entry.level === 'ERROR' || entry.level === 'FATAL'
+          ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other';
         timeAggregator.addTime(Date.parse(entry.timestamp), severity);
       }
       if (!isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);

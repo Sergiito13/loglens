@@ -1,0 +1,32 @@
+.ll-nextcloud-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+.ll-nextcloud-metrics .ll-dash-metric { background: rgb(12 18 49 / 46%); }
+.ll-nextcloud-overview > .ll-dash-panel { min-width: 0; background: rgb(10 16 45 / 40%); }
+.ll-nextcloud-incidents { display: grid; gap: 7px; padding: 0; margin: 14px 0 0; list-style: none; }
+.ll-nextcloud-incident {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 10px;
+  border: 1px solid rgb(164 129 225 / 25%);
+  border-radius: 9px;
+  text-align: start;
+  background: rgb(102 77 163 / 13%);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ll-nextcloud-incident:hover { background: rgb(102 77 163 / 29%); }
+.ll-nextcloud-incident:focus-visible { outline: 2px solid #cfa8ff; outline-offset: 2px; }
+.ll-nextcloud-incident small, .ll-nextcloud-incident code { display: block; overflow-wrap: anywhere; min-width: 0; }
+.ll-nextcloud-incident small { color: #c1b4e1; }
+.ll-nextcloud-incident strong { font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .ll-nextcloud-overview { grid-template-columns: minmax(0, 1fr); } }
