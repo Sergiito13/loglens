@@ -1,5 +1,5 @@
 import { inspectLogLine } from '../../../core/editor/inspectLine';
-import type { EditorAdapter } from '../../../core/editor/adapters/types';
+import type { EditorAdapter, EditorFilterValues } from '../../../core/editor/adapters/types';
 import type { EditorProblemSummary, ExplorerLine } from '../../../core/editor/types';
 
 import type { LaravelTrace } from '../../../core/editor/laravelTrace';
@@ -17,6 +17,7 @@ interface Props {
   onCopy: (row: ExplorerLine) => void;
   onClose: () => void;
   onSearch: (text: string) => void;
+  onFilter: (filters: EditorFilterValues) => void;
   onFilterBackend: (endpoint: string) => void;
   backendEndpoint?: string;
   filterDisabled: boolean;
@@ -24,7 +25,7 @@ interface Props {
 
 const nf = new Intl.NumberFormat('es-ES');
 
-export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSearch, onFilterBackend, backendEndpoint, filterDisabled, traceResult, tracePending, record, recordPending, recordError }: Props) {
+export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSearch, onFilter, onFilterBackend, backendEndpoint, filterDisabled, traceResult, tracePending, record, recordPending, recordError }: Props) {
   const inspection = record && adapter ? adapter.inspect(record) : inspectLogLine(row, adapter);
   return <aside className="ll-editor__inspector" aria-label="Inspector de registros">
     <div className="ll-editor__panel-head"><strong>ⓘ Inspector</strong><button type="button" title="Ocultar inspector" aria-label="Ocultar inspector" onClick={onClose}>×</button></div>
@@ -65,7 +66,7 @@ export function EditorInspector({ adapter, row, problem, onCopy, onClose, onSear
         </details>}
         <h3>Acciones rápidas</h3>
         <button type="button" disabled={row.truncated} onClick={() => onCopy(row)}>{record ? 'Copiar línea' : 'Copiar registro'}</button>
-        {inspection?.actions.map((action) => <button key={action.id} type="button" onClick={() => onSearch(action.query)}>{action.label}</button>)}
+        {inspection?.actions.map((action) => <button key={action.id} type="button" disabled={filterDisabled} onClick={() => action.filters ? onFilter(action.filters) : onSearch(action.query)}>{action.label}</button>)}
       </> : <p className="ll-editor__muted">Selecciona una línea para consultar sus metadatos.</p>}
       {problem && <div className="ll-editor__problem-info"><h3>Problema investigado</h3><span>{nf.format(problem.count)} coincidencias en el análisis</span><span>Primera: {problem.firstSeen?.replace('T', ' ') ?? '—'}</span><span>Última: {problem.lastSeen?.replace('T', ' ') ?? '—'}</span></div>}
     </div>

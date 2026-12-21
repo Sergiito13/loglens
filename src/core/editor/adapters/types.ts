@@ -21,11 +21,13 @@ export interface EditorInspectorField {
   readonly backendEndpoint?: string;
 }
 
-export interface EditorInspectorAction {
+export type EditorInspectorAction = {
   readonly id: string;
   readonly label: string;
-  readonly query: string;
-}
+} & (
+  | { readonly query: string; readonly filters?: never }
+  | { readonly filters: EditorFilterValues; readonly query?: never }
+);
 
 export interface EditorInspection {
   readonly badge?: { readonly label: string; readonly kind: string };
