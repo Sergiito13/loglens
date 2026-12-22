@@ -1,3 +1,4 @@
+import { syslogParser } from './syslog.parser';
 import { nextcloudParser } from './nextcloud.parser';
 import type { LogParser } from './types';
 
@@ -38,4 +39,4 @@ import { mysqlSlowQueryParser } from './mysqlSlowQuery.parser';
 import { kubernetesEventsParser } from './kubernetesEvents.parser';
 import { phpFpmSlowParser } from './phpFpmSlow.parser';
 
-export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser, phpFpmSlowParser, kubernetesEventsParser, traefikAccessParser, caddyAccessParser, iisW3cParser, nextcloudParser];
+export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, cloudflareHttpParser, springBootParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser, phpFpmSlowParser, kubernetesEventsParser, traefikAccessParser, caddyAccessParser, iisW3cParser, nextcloudParser, syslogParser];

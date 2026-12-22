@@ -1,3 +1,5 @@
+import { SYSLOG_FORMAT } from '../../core/logs/parsers/syslogSyntax';
+import { SyslogDashboard } from './formats/syslog/SyslogDashboard';
 import { NEXTCLOUD_FORMAT } from '../../core/logs/parsers/nextcloudSyntax';
 import { NextcloudDashboard } from './formats/nextcloud/NextcloudDashboard';
 import { IIS_W3C_FORMAT } from '../../core/logs/parsers/iisW3cSyntax';
@@ -46,6 +48,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case SYSLOG_FORMAT:
+      if (props.result.syslog) return <SyslogDashboard {...props} summary={props.result.syslog} />;
+      break;
     case NEXTCLOUD_FORMAT:
       if (props.result.nextcloud) return <NextcloudDashboard {...props} summary={props.result.nextcloud} />;
       break;

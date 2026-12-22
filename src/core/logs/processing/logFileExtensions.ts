@@ -1,5 +1,5 @@
 export const LOG_FILE_EXTENSIONS = ['.log', '.txt', '.json', '.err', '.jsonl', '.ndjson', '.slow', '.slowlog'] as const;
-export const LOG_FILE_ACCEPT = LOG_FILE_EXTENSIONS.join(',');
+export const LOG_FILE_ACCEPT = [...LOG_FILE_EXTENSIONS, 'text/plain'].join(',');
 
 export function isJsonLogFilename(name: string): boolean {
   return name.toLowerCase().endsWith('.json');
@@ -21,5 +21,5 @@ export function isPhpFpmSlowLogFilename(name: string): boolean {
 
 export function acceptsLogFilename(name: string): boolean {
   const lower = name.toLowerCase();
-  return lower === 'error_log' || LOG_FILE_EXTENSIONS.some((extension) => lower.endsWith(extension));
+  return lower === 'error_log' || lower === 'syslog' || lower === 'messages' || LOG_FILE_EXTENSIONS.some((extension) => lower.endsWith(extension));
 }
