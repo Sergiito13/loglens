@@ -63,6 +63,11 @@ const NEXTCLOUD_SERIES: typeof SERIES = [
   { key: 'warn', name: 'Avisos', short: 'Aviso', color: '#ff9850' },
   { key: 'other', name: 'Info / debug', short: 'Info', color: '#ae72ff' },
 ];
+const SYSLOG_SERIES: typeof SERIES = [
+  { key: 'error', name: 'Errores (0–3)', short: 'Error', color: '#ee258f' },
+  { key: 'warn', name: 'Avisos', short: 'Aviso', color: '#ff9850' },
+  { key: 'other', name: 'Otros', short: 'Otros', color: '#ae72ff' },
+];
 const HTTP_SERIES: typeof SERIES = [
   { key: 'error', name: '5xx', short: '5xx', color: '#ff3186' },
   { key: 'warn', name: '4xx', short: '4xx', color: '#ff9258' },
@@ -157,11 +162,11 @@ type Props = {
   temporal?: LogTimeData;
   onShowPeak: (peak: TimelineErrorPeak, trigger: HTMLButtonElement) => void;
 } & (
-  | { kind: 'http' | 'laravel' | 'nextcloud'; session?: never; onOpenPeakRecords?: never }
+  | { kind: 'http' | 'laravel' | 'nextcloud' | 'syslog'; session?: never; onOpenPeakRecords?: never }
   | { kind?: 'nginx'; session: TableSession; onOpenPeakRecords: OpenPeakRecords }
 );
 
-function FilePeakComparison({ peak, view, http, nextcloud }: { peak: TimelineErrorPeak; view: TimelineView; http: boolean; nextcloud: boolean }) {
+function FilePeakComparison({ peak, view, http, nextcloud, syslog }: { peak: TimelineErrorPeak; view: TimelineView; http: boolean; nextcloud: boolean; syslog: boolean }) {
   const peakStart = view.times[peak.index];
   const previousStart = view.times[peak.index - 1];
   if (previousStart === undefined || previousStart < view.start ||
@@ -172,11 +177,11 @@ function FilePeakComparison({ peak, view, http, nextcloud }: { peak: TimelineErr
   const previous = view.bins[peak.index - 1];
   const summarize = (bin: LogTimeCounts) => {
     const total = Object.values(bin).reduce((sum, count) => sum + count, 0);
-    return numberFormat.format(bin.error) + (http ? ' 5xx de ' : nextcloud ? ' ERROR/FATAL de ' : ' ERROR de ') + numberFormat.format(total) + (http ? ' peticiones' : ' eventos') +
+    return numberFormat.format(bin.error) + (http ? ' 5xx de ' : syslog ? ' severidades 0–3 de ' : nextcloud ? ' ERROR/FATAL de ' : ' ERROR de ') + numberFormat.format(total) + (http ? ' peticiones' : ' eventos') +
       (total > 0 ? ' (' + percentageFormat.format(100 * bin.error / total) + ' %)' : '');
   };
   return <div id="ll-peak-comparison" className="ll-http-peak-comparison">
-    <strong>Pico e intervalo anterior · {http || nextcloud ? 'UTC' : 'Hora del log'}</strong>
+    <strong>Pico e intervalo anterior · {http || nextcloud || syslog ? 'UTC' : 'Hora del log'}</strong>
     <div><span>Pico · {peakInterval(peak, false)}</span><strong>{summarize(current)}</strong></div>
     <div><span>Anterior · {fullTime(previousStart).slice(11)}–{fullTime(peakStart - 1000).slice(11)}</span>
       <strong>{summarize(previous)}</strong></div>
@@ -187,7 +192,8 @@ export function NginxErrorTimeline({ kind, temporal, onShowPeak, session, onOpen
   const http = kind === 'http';
   const laravel = kind === 'laravel';
   const nextcloud = kind === 'nextcloud';
-  const series = http ? HTTP_SERIES : nextcloud ? NEXTCLOUD_SERIES : SERIES;
+  const syslog = kind === 'syslog';
+  const series = http ? HTTP_SERIES : syslog ? SYSLOG_SERIES : nextcloud ? NEXTCLOUD_SERIES : SERIES;
   const chartRef = useRef<HTMLDivElement>(null);
   const peakMarkerRef = useRef<HTMLDivElement>(null);
   const instanceRef = useRef<ReturnType<typeof echarts.init> | null>(null);
@@ -504,7 +510,7 @@ export function NginxErrorTimeline({ kind, temporal, onShowPeak, session, onOpen
       <header className="ll-nginx-timeline__header">
         <div>
           <h2>{http ? 'Actividad HTTP' : 'Evolución de eventos'}</h2>
-          <p>{http ? 'Peticiones por familia HTTP a lo largo del tiempo · UTC' : laravel ? 'Eventos por nivel · Hora del log' : nextcloud ? 'Avisos, errores y actividad registrada · UTC' : 'Eventos por severidad a lo largo del tiempo'}</p>
+          <p>{http ? 'Peticiones por familia HTTP a lo largo del tiempo · UTC' : laravel ? 'Eventos por nivel · Hora del log' : syslog ? 'Eventos con fecha absoluta · UTC' : nextcloud ? 'Avisos, errores y actividad registrada · UTC' : 'Eventos por severidad a lo largo del tiempo'}</p>
         </div>
         <div className="ll-nginx-timeline__controls">
           {/* TIME RANGE */}
@@ -685,6 +691,7 @@ export function NginxErrorTimeline({ kind, temporal, onShowPeak, session, onOpen
                 <NginxCopyButton key={comparisonKey} className="ll-nginx-timeline__copy-summary"
                   label="Copiar resumen" value={http
                     ? peakInterval(peak) + ' UTC: ' + numberFormat.format(peak.count) + ' respuestas HTTP 5xx.'
+                    : syslog ? peakInterval(peak) + ' UTC: ' + numberFormat.format(peak.count) + ' eventos con severidad 0–3.'
                     : nextcloud ? peakInterval(peak) + ' UTC: ' + numberFormat.format(peak.count) + ' eventos ERROR/FATAL.'
                     : laravel ? peakInterval(peak) + ' (hora del log): ' + numberFormat.format(peak.count) + ' eventos ERROR.'
                     : formatNginxPeakSummary(peak, comparisonResponse?.result)}
@@ -692,8 +699,8 @@ export function NginxErrorTimeline({ kind, temporal, onShowPeak, session, onOpen
               </div>
             </div>
           )}
-          {peak && showComparison && (http || laravel || nextcloud
-            ? <FilePeakComparison peak={peak} view={view} http={http} nextcloud={nextcloud} />
+          {peak && showComparison && (http || laravel || nextcloud || syslog
+            ? <FilePeakComparison peak={peak} view={view} http={http} nextcloud={nextcloud} syslog={syslog} />
             : onOpenPeakRecords && <NginxPeakComparison key={`${peak.start}:${peak.end}`}
               peak={peak} response={comparisonResponse} onOpenRecords={onOpenPeakRecords} />)}
           <div className="ll-nginx-timeline__footer-summary">

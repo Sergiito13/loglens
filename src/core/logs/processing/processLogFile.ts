@@ -1,3 +1,5 @@
+import { SyslogAggregator } from '../analysis/syslogSummary';
+import { SYSLOG_FORMAT } from '../parsers/syslogSyntax';
 import { NextcloudAggregator } from '../analysis/nextcloudSummary';
 import { NEXTCLOUD_FORMAT } from '../parsers/nextcloudSyntax';
 import { IisW3cAggregator } from '../analysis/iisW3cSummary';
@@ -212,6 +214,7 @@ export async function processLogFile(
 
   const isLaravel = detection.format === LARAVEL_FORMAT;
   const isSpringBoot = detection.format === SPRING_BOOT_FORMAT;
+  const isSyslog = detection.format === SYSLOG_FORMAT;
   const isNextcloud = detection.format === NEXTCLOUD_FORMAT;
   const isPostgresql = detection.format === POSTGRESQL_JSON_FORMAT;
   const isAspnetCore = detection.format === ASPNET_CORE_JSON_FORMAT;
@@ -261,8 +264,9 @@ export async function processLogFile(
   const readIisLine = iisW3c ? createIisW3cLineReader() : undefined;
   const caddyAccess = isCaddyAccess ? new CaddyAccessAggregator() : undefined;
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
+  const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -430,6 +434,7 @@ export async function processLogFile(
       caddyAccess?.add(entry);
       iisW3c?.add(entry);
       nextcloud?.add(entry);
+      syslog?.add(entry);
       traefikAccess?.add(entry);
       postgresDashboard?.add(entry);
       mysqlDashboard?.add(entry);
@@ -459,7 +464,12 @@ export async function processLogFile(
           ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other';
         timeAggregator.addTime(Date.parse(entry.timestamp), severity);
       }
-      if (!isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (syslog && entry.timestamp) {
+        const severity = entry.metadata.severity;
+        timeAggregator.addTime(Date.parse(entry.timestamp), typeof severity === 'number' && severity <= 3
+          ? 'error' : severity === 4 ? 'warn' : 'other');
+      }
+      if (!isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -551,6 +561,7 @@ export async function processLogFile(
     ...(compose ? { dockerCompose: compose.result() } : {}),
     ...(iisW3c ? { iisW3c: iisW3c.result() } : {}),
     ...(nextcloud ? { nextcloud: nextcloud.result() } : {}),
+    ...(syslog ? { syslog: syslog.result() } : {}),
     ...(caddyAccess ? { caddyAccess: caddyAccess.result() } : {}),
     ...(traefikAccess ? { traefikAccess: traefikAccess.result() } : {}),
     ...(cloudflare ? { cloudflareHttp: cloudflare.result() } : {}),

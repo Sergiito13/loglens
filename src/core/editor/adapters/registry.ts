@@ -1,3 +1,4 @@
+import { syslogEditorAdapter } from './syslog.adapter';
 import { nextcloudEditorAdapter } from './nextcloud.adapter';
 import { iisW3cEditorAdapter } from './iisW3c.adapter';
 import { kubernetesEventsEditorAdapter } from './kubernetesEvents.adapter';
@@ -29,6 +30,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [cloudflareHttpEditorAdapter.format, cloudflareHttpEditorAdapter],
   [caddyAccessEditorAdapter.format, caddyAccessEditorAdapter],
   [nextcloudEditorAdapter.format, nextcloudEditorAdapter],
+  [syslogEditorAdapter.format, syslogEditorAdapter],
   [iisW3cEditorAdapter.format, iisW3cEditorAdapter],
   [traefikAccessEditorAdapter.format, traefikAccessEditorAdapter],
   [springBootEditorAdapter.format, springBootEditorAdapter],
