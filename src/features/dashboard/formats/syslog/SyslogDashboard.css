@@ -1,0 +1,44 @@
+.ll-syslog-metrics .ll-dash-metric { background: rgb(12 18 49 / 46%); }
+.ll-syslog-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #bdb1df;
+}
+.ll-syslog-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+.ll-syslog-overview > .ll-dash-panel { min-width: 0; background: rgb(10 16 45 / 40%); }
+.ll-syslog-overview > :first-child { grid-column: 1 / -1; }
+.ll-syslog-ranking { display: grid; gap: 7px; padding: 0; margin: 14px 0 0; list-style: none; max-height: 360px; overflow-y: auto; }
+.ll-syslog-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 51px;
+  padding: 9px 11px;
+  border: 1px solid rgb(164 129 225 / 25%);
+  border-radius: 9px;
+  background: rgb(102 77 163 / 13%);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.ll-syslog-row:hover { background: rgb(102 77 163 / 29%); }
+.ll-syslog-row:focus-visible { outline: 2px solid #cfa8ff; outline-offset: -2px; }
+.ll-syslog-row-main { min-width: 0; }
+.ll-syslog-row code { overflow-wrap: anywhere; display: block; }
+.ll-syslog-bar { display: block; height: 4px; background: rgb(164 129 225 / 15%); border-radius: 4px; margin-top: 7px; }
+.ll-syslog-bar span { display: block; height: 100%; background: #ae72ff; border-radius: 4px; }
+.ll-syslog-count { display: grid; text-align: end; font-variant-numeric: tabular-nums; }
+.ll-syslog-count small { color: #c1b4e1; }
+@media (max-width: 900px) { .ll-syslog-overview { grid-template-columns: minmax(0, 1fr); } }
