@@ -14,13 +14,13 @@ import { SyslogRanking } from './SyslogRanking';
 import './SyslogDashboard.css';
 
 type Props = DashboardProps & { summary: SyslogSummary };
-type Target = { trigger: HTMLButtonElement; filters?: EditorFilterValues; line?: number; range?: TableTimeRange };
+type Target = { trigger: HTMLButtonElement; filters?: EditorFilterValues; range?: TableTimeRange };
 const number = new Intl.NumberFormat('es-ES');
 
 export function SyslogDashboard({ file, result, summary, onNewFile }: Props) {
   const [editor, setEditor] = useState<Target | null>(null);
   const open = (id: string) => (group: SyslogGroup, trigger: HTMLButtonElement) =>
-    setEditor({ filters: { [id]: group.name }, line: group.firstLine, trigger });
+    setEditor({ filters: { [id]: group.name }, trigger });
   return <><DashboardLayout>
     <DashboardHeader onNewFile={onNewFile} actions={
       <button type="button" className="ll-dash-new" onClick={event => setEditor({ trigger: event.currentTarget })}>Abrir en el editor</button>
@@ -59,7 +59,7 @@ export function SyslogDashboard({ file, result, summary, onNewFile }: Props) {
   </DashboardLayout>
   {editor && (
     <LogExplorer file={file} formatId={result.format} format={SYSLOG_NAME} problem={null} totalRecords={summary.events}
-      initialLine={editor.line} initialFilters={editor.filters} peakRange={editor.range}
+      initialFilters={editor.filters} peakRange={editor.range}
       onBack={() => { setEditor(null); requestAnimationFrame(() => editor.trigger.focus({ preventScroll: true })); }} />
   )}
   </>;

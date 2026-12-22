@@ -4,6 +4,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **Syslog (RFC 3164 / 5424)**: registros de sistemas y servicios, clasificación por prioridad, host y facility, evolución UTC de los eventos con fecha absoluta y editor con filtros exactos. [Guía de importación](docs/syslog.md).
+
 - **Nextcloud**: registro nativo `nextcloud.log`, errores por app y excepción, gráfica UTC y navegación por ID de petición. [Guía de importación](docs/nextcloud.md).
 
 - **IIS Access (W3C)**: columnas #Fields dinámicas, subestados IIS, p95 y rutas lentas con acceso al editor. [Guía de importación](docs/iis-w3c.md).
