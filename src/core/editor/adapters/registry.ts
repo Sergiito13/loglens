@@ -1,3 +1,4 @@
+import { windowsEventXmlEditorAdapter } from './windowsEventXml.adapter';
 import { syslogEditorAdapter } from './syslog.adapter';
 import { nextcloudEditorAdapter } from './nextcloud.adapter';
 import { iisW3cEditorAdapter } from './iisW3c.adapter';
@@ -31,6 +32,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [caddyAccessEditorAdapter.format, caddyAccessEditorAdapter],
   [nextcloudEditorAdapter.format, nextcloudEditorAdapter],
   [syslogEditorAdapter.format, syslogEditorAdapter],
+  [windowsEventXmlEditorAdapter.format, windowsEventXmlEditorAdapter],
   [iisW3cEditorAdapter.format, iisW3cEditorAdapter],
   [traefikAccessEditorAdapter.format, traefikAccessEditorAdapter],
   [springBootEditorAdapter.format, springBootEditorAdapter],

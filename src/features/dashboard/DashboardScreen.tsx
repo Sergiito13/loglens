@@ -1,3 +1,5 @@
+import { WINDOWS_EVENT_XML_FORMAT } from '../../core/logs/parsers/windowsEventXmlSyntax';
+import { WindowsEventXmlDashboard } from './formats/windows-event-xml/WindowsEventXmlDashboard';
 import { SYSLOG_FORMAT } from '../../core/logs/parsers/syslogSyntax';
 import { SyslogDashboard } from './formats/syslog/SyslogDashboard';
 import { NEXTCLOUD_FORMAT } from '../../core/logs/parsers/nextcloudSyntax';
@@ -48,6 +50,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case WINDOWS_EVENT_XML_FORMAT:
+      if (props.result.windowsEventXml) return <WindowsEventXmlDashboard {...props} summary={props.result.windowsEventXml} />;
+      break;
     case SYSLOG_FORMAT:
       if (props.result.syslog) return <SyslogDashboard {...props} summary={props.result.syslog} />;
       break;

@@ -10,6 +10,8 @@ import { CADDY_ACCESS_FORMAT } from '../parsers/caddyAccessSyntax';
 import { TraefikAccessAggregator } from '../analysis/traefikAccessSummary';
 import { TRAEFIK_ACCESS_FORMAT } from '../parsers/traefikAccessSyntax';
 import { processKubernetesEvents } from './processKubernetesEvents';
+import { processWindowsEventXml } from './processWindowsEventXml';
+import { WINDOWS_EVENT_XML_FORMAT } from '../parsers/windowsEventXmlSyntax';
 import { KUBERNETES_EVENTS_FORMAT } from '../parsers/kubernetesEventsSyntax';
 import { PhpFpmSlowDashboardAggregator } from '../analysis/phpFpmSlowDashboardSummary';
 import { ApacheErrorDashboardAggregator } from '../analysis/apacheErrorDashboardSummary';
@@ -203,6 +205,8 @@ export async function processLogFile(
 
   checkAborted(options.signal);
 
+  if (detection.format === WINDOWS_EVENT_XML_FORMAT) return processWindowsEventXml(file, detection, options, maxEntries, maxIssues);
+  if ('name' in file && typeof file.name === 'string' && file.name.toLowerCase().endsWith('.xml')) throw new Error('Se esperaba una exportación XML de Windows Event Log.');
   if (detection.format === KUBERNETES_EVENTS_FORMAT) {
     return processKubernetesEvents(file, detection, options, maxEntries, maxIssues);
   }

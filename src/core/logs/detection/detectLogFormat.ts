@@ -1,5 +1,6 @@
 import { detectKubernetesEvents, KUBERNETES_EVENTS_FORMAT, KUBERNETES_EVENTS_NAME } from '../parsers/kubernetesEventsSyntax';
 import { logDetectors } from './detectors';
+import { detectWindowsEventXml, WINDOWS_EVENT_XML_FORMAT, WINDOWS_EVENT_XML_NAME, xmlEncoding } from '../parsers/windowsEventXmlSyntax';
 
 import type {
   LogDetectionResult,
@@ -97,6 +98,7 @@ export function detectLogFormat(
   const lines = getSampleLines(content);
 
   const sampledLines = lines.length;
+  if (detectWindowsEventXml(content)) return { format: WINDOWS_EVENT_XML_FORMAT, name: WINDOWS_EVENT_XML_NAME, confidence: 1, matchedLines: sampledLines, sampledLines };
   if (detectKubernetesEvents(content.slice(0, MAX_SAMPLE_BYTES), byteSampleTruncated)) {
     return { format: KUBERNETES_EVENTS_FORMAT, name: KUBERNETES_EVENTS_NAME, confidence: 1, matchedLines: sampledLines, sampledLines };
   }
@@ -199,9 +201,11 @@ export async function detectFileFormat(
     return detectLogFormat('');
   }
 
-  let sample = await file
-    .slice(0, MAX_SAMPLE_BYTES)
-    .text();
+  const bytes = new Uint8Array(await file.slice(0, MAX_SAMPLE_BYTES).arrayBuffer());
+  const encoding = xmlEncoding(bytes);
+  const xmlSample = new TextDecoder(encoding).decode(bytes, { stream: file.size > MAX_SAMPLE_BYTES });
+  if (detectWindowsEventXml(xmlSample)) return detectLogFormat(xmlSample, file.size > MAX_SAMPLE_BYTES);
+  let sample = encoding === 'utf-8' ? xmlSample : new TextDecoder('utf-8').decode(bytes);
 
   /*
    * Remove the potentially incomplete final line
