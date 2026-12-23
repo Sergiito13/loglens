@@ -1,3 +1,4 @@
+import type { WindowsEventXmlSummary } from '../analysis/windowsEventXmlSummary';
 import type { SyslogSummary } from '../analysis/syslogSummary';
 import type { NextcloudSummary } from '../analysis/nextcloudSummary';
 import type { KubernetesEventsSummary } from '../analysis/kubernetesEventsSummary';
@@ -126,6 +127,7 @@ export interface PhpFpmSlowProcessingSummary {
 
 export interface LogProcessingResult {
   kubernetesEvents?: KubernetesEventsSummary;
+  windowsEventXml?: WindowsEventXmlSummary;
   detection: LogDetectionResult;
 
   format: string;
