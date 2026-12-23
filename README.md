@@ -4,6 +4,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **Windows Event Log (XML)**: niveles, proveedores, canales, equipo, gráfica UTC y navegación al XML original. [Guía de importación](docs/windows-event-xml.md).
+
 - **Syslog (RFC 3164 / 5424)**: registros de sistemas y servicios, clasificación por prioridad, host y facility, evolución UTC de los eventos con fecha absoluta y editor con filtros exactos. [Guía de importación](docs/syslog.md).
 
 - **Nextcloud**: registro nativo `nextcloud.log`, errores por app y excepción, gráfica UTC y navegación por ID de petición. [Guía de importación](docs/nextcloud.md).
