@@ -208,6 +208,9 @@ export async function processLogFile(
 
   checkAborted(options.signal);
 
+  if ('name' in file && typeof file.name === 'string' && file.name.toLowerCase().endsWith('.php') && detection.format !== JOOMLA_FORMAT) {
+    throw new Error('Para importar un .php, usa únicamente un registro nativo de Joomla.');
+  }
   if (detection.format === WINDOWS_EVENT_XML_FORMAT) return processWindowsEventXml(file, detection, options, maxEntries, maxIssues);
   if ('name' in file && typeof file.name === 'string' && file.name.toLowerCase().endsWith('.xml')) throw new Error('Se esperaba una exportación XML de Windows Event Log.');
   if (detection.format === KUBERNETES_EVENTS_FORMAT) {

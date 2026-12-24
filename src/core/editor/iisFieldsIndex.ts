@@ -1,3 +1,4 @@
+import { createJoomlaFieldsState } from '../logs/parsers/joomlaSyntax';
 import { createIisFieldsState } from '../logs/parsers/iisW3c.parser';
 import { scanLines } from '../logs/processing/scanLines';
 
@@ -5,11 +6,10 @@ type Fields = ReadonlyMap<string, number> | null;
 const MAX_LAYOUT_CHANGES = 1024;
 
 /** Index only schema changes; stop inspecting rather than guessing past the bound. */
-export async function buildIisFieldsIndex(file: Blob, chunkSize?: number) {
+async function buildFieldsIndex(file: Blob, update: ReturnType<typeof createIisFieldsState> | ReturnType<typeof createJoomlaFieldsState>, chunkSize?: number) {
   const changes: Array<{ line: number; fields: Fields }> = [];
   let previous = '';
   let cutoff = Infinity;
-  const update = createIisFieldsState();
 
   await scanLines(file, (raw, line) => {
     if (!/^\s*#(?:Fields|Software):/iu.test(raw)) return;
@@ -32,3 +32,6 @@ export async function buildIisFieldsIndex(file: Blob, chunkSize?: number) {
     return changes[low - 1]?.fields ?? null;
   };
 }
+
+export const buildIisFieldsIndex = (file: Blob, chunkSize?: number) => buildFieldsIndex(file, createIisFieldsState(), chunkSize);
+export const buildJoomlaFieldsIndex = (file: Blob, chunkSize?: number) => buildFieldsIndex(file, createJoomlaFieldsState(), chunkSize);
