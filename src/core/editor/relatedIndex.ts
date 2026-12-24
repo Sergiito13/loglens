@@ -1,3 +1,5 @@
+import { createJoomlaLineReader } from '../logs/parsers/joomla.parser';
+import { JOOMLA_FORMAT } from '../logs/parsers/joomlaSyntax';
 import { createIisW3cLineReader } from '../logs/parsers/iisW3c.parser';
 import { IIS_W3C_FORMAT } from '../logs/parsers/iisW3cSyntax';
 import { matchesNginxBackend, nginxBackend, type NginxBackendFilter } from '../logs/analysis/nginxBackends';
@@ -39,9 +41,9 @@ export async function scanMatches(
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
-  if (adapter.format === IIS_W3C_FORMAT) {
+  if (adapter.format === IIS_W3C_FORMAT || adapter.format === JOOMLA_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || exceptionKey) return matches;
-    const read = createIisW3cLineReader();
+    const read = adapter.format === JOOMLA_FORMAT ? createJoomlaLineReader() : createIisW3cLineReader();
     await scanLines(file, (raw, line) => {
       const parsed = read(raw, line);
       if (parsed.kind !== 'entry') return;

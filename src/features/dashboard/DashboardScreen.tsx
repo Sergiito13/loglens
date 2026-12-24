@@ -1,3 +1,5 @@
+import { JOOMLA_FORMAT } from '../../core/logs/parsers/joomlaSyntax';
+import { JoomlaDashboard } from './formats/joomla/JoomlaDashboard';
 import { WINDOWS_EVENT_XML_FORMAT } from '../../core/logs/parsers/windowsEventXmlSyntax';
 import { WindowsEventXmlDashboard } from './formats/windows-event-xml/WindowsEventXmlDashboard';
 import { SYSLOG_FORMAT } from '../../core/logs/parsers/syslogSyntax';
@@ -50,6 +52,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case JOOMLA_FORMAT:
+      if (props.result.joomla) return <JoomlaDashboard {...props} summary={props.result.joomla} />;
+      break;
     case WINDOWS_EVENT_XML_FORMAT:
       if (props.result.windowsEventXml) return <WindowsEventXmlDashboard {...props} summary={props.result.windowsEventXml} />;
       break;

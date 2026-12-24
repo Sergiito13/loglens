@@ -1,4 +1,5 @@
 import type { WindowsEventXmlSummary } from '../analysis/windowsEventXmlSummary';
+import type { JoomlaSummary } from '../analysis/joomlaSummary';
 import type { SyslogSummary } from '../analysis/syslogSummary';
 import type { NextcloudSummary } from '../analysis/nextcloudSummary';
 import type { KubernetesEventsSummary } from '../analysis/kubernetesEventsSummary';
@@ -156,6 +157,7 @@ export interface LogProcessingResult {
   iisW3c?: IisW3cSummary;
   nextcloud?: NextcloudSummary;
   syslog?: SyslogSummary;
+  joomla?: JoomlaSummary;
   /** Physical lines in the Compose export, not inferred application events. */
   dockerCompose?: DockerComposeSummary;
   /** Event totals for the whole Laravel file, not just the retained preview. */

@@ -1,4 +1,4 @@
-export const LOG_FILE_EXTENSIONS = ['.log', '.txt', '.json', '.err', '.jsonl', '.ndjson', '.slow', '.slowlog', '.xml'] as const;
+export const LOG_FILE_EXTENSIONS = ['.log', '.txt', '.json', '.err', '.jsonl', '.ndjson', '.slow', '.slowlog', '.xml', '.php'] as const;
 export const LOG_FILE_ACCEPT = [...LOG_FILE_EXTENSIONS, 'text/plain'].join(',');
 
 export function isJsonLogFilename(name: string): boolean {
