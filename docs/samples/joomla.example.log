@@ -1,0 +1,8 @@
+#
+#<?php die('Forbidden.'); ?>
+#Date: 2026-12-24 09:00:00 UTC
+#Software: Joomla! 6.2.0 Stable
+#Fields: datetime	priority	clientip	category	message
+2026-12-24T09:00:00+00:00	INFO	192.0.2.10	demo	Synthetic information
+2026-12-24T09:00:01+00:00	WARNING	-	demo	Synthetic warning
+2026-12-24T09:00:02+00:00	ERROR	-	demo	Synthetic failure
