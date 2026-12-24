@@ -1,3 +1,4 @@
+import { joomlaDetector } from './joomla.detector';
 import { syslogDetector } from './syslog.detector';
 import { nextcloudDetector } from './nextcloud.detector';
 import type { LogDetector } from '../types';
@@ -44,6 +45,7 @@ export const logDetectors: readonly LogDetector[] = [
   traefikAccessDetector,
   caddyAccessDetector,
   iisW3cDetector,
+  joomlaDetector,
   nextcloudDetector,
   syslogDetector,
   springBootDetector,
