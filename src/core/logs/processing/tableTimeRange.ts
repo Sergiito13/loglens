@@ -1,3 +1,4 @@
+import { JOOMLA_FORMAT, isJoomlaError } from '../parsers/joomlaSyntax';
 import { SYSLOG_FORMAT } from '../parsers/syslogSyntax';
 import { NEXTCLOUD_FORMAT } from '../parsers/nextcloudSyntax';
 import { IIS_W3C_FORMAT } from '../parsers/iisW3cSyntax';
@@ -7,7 +8,7 @@ import type { LogEntry } from '../parsers/types';
 export type TableTimeRange = Readonly<{
   from: string;
   through: string;
-  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak' | 'nextcloud-error-peak' | 'syslog-error-peak';
+  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak' | 'nextcloud-error-peak' | 'syslog-error-peak' | 'joomla-error-peak';
 }>;
 
 export function createErrorPeakRange(start: number, end: number): TableTimeRange {
@@ -27,11 +28,19 @@ export function createNextcloudErrorPeakRange(start: number, end: number): Table
   return { ...createErrorPeakRange(start, end), kind: 'nextcloud-error-peak' };
 }
 
+export function createJoomlaErrorPeakRange(start: number, end: number): TableTimeRange {
+  return { ...createErrorPeakRange(start, end), kind: 'joomla-error-peak' };
+}
+
 export function createSyslogErrorPeakRange(start: number, end: number): TableTimeRange {
   return { ...createErrorPeakRange(start, end), kind: 'syslog-error-peak' };
 }
 
 export function isWithinErrorPeak(entry: LogEntry, { from, through, kind }: TableTimeRange) {
+  if (kind === 'joomla-error-peak') {
+    const timestamp = entry.timestamp?.slice(0, 19);
+    return entry.format === JOOMLA_FORMAT && isJoomlaError(entry.level) && timestamp != null && timestamp >= from && timestamp <= through;
+  }
   if (kind === 'syslog-error-peak') {
     const timestamp = entry.timestamp?.slice(0, 19);
     const severity = entry.metadata.severity;
