@@ -1,3 +1,6 @@
+import { JoomlaAggregator } from '../analysis/joomlaSummary';
+import { createJoomlaLineReader } from '../parsers/joomla.parser';
+import { JOOMLA_FORMAT, isJoomlaError } from '../parsers/joomlaSyntax';
 import { SyslogAggregator } from '../analysis/syslogSummary';
 import { SYSLOG_FORMAT } from '../parsers/syslogSyntax';
 import { NextcloudAggregator } from '../analysis/nextcloudSummary';
@@ -264,13 +267,15 @@ export async function processLogFile(
   const mysqlDashboard = isMysql ? new MysqlErrorDashboardAggregator() : undefined;
   const aspnetDashboard = isAspnetCore ? new AspnetCoreDashboardAggregator() : undefined;
   const journalDashboard = isSystemdJournal ? new SystemdJournalDashboardAggregator() : undefined;
+  const joomla = detection.format === JOOMLA_FORMAT ? new JoomlaAggregator() : undefined;
+  const readJoomlaLine = joomla ? createJoomlaLineReader() : undefined;
   const iisW3c = detection.format === IIS_W3C_FORMAT ? new IisW3cAggregator() : undefined;
   const readIisLine = iisW3c ? createIisW3cLineReader() : undefined;
   const caddyAccess = isCaddyAccess ? new CaddyAccessAggregator() : undefined;
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -416,12 +421,12 @@ export async function processLogFile(
       return;
     }
 
-    const iisLine = readIisLine?.(raw, lineNumber);
-    if (iisLine?.kind === 'ignored') return;
+    const headerLine = readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber);
+    if (headerLine?.kind === 'ignored') return;
 
     totalNonEmptyLines++;
 
-    const entry = iisLine ? iisLine.kind === 'entry' ? iisLine.entry : null : parser.parseLine(raw, lineNumber);
+    const entry = headerLine ? headerLine.kind === 'entry' ? headerLine.entry : null : parser.parseLine(raw, lineNumber);
 
     if (entry) {
       parsedLines++;
@@ -437,6 +442,7 @@ export async function processLogFile(
       cloudflare?.add(entry);
       caddyAccess?.add(entry);
       iisW3c?.add(entry);
+      joomla?.add(entry);
       nextcloud?.add(entry);
       syslog?.add(entry);
       traefikAccess?.add(entry);
@@ -463,6 +469,7 @@ export async function processLogFile(
         const time = entry.timestamp ? Date.parse(entry.timestamp) : NaN;
         timeAggregator.addTime(time, status >= 500 ? 'error' : status >= 400 ? 'warn' : status >= 300 ? 'critical' : 'other');
       }
+      if (joomla && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), isJoomlaError(entry.level) ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other');
       if (nextcloud && entry.timestamp) {
         const severity = entry.level === 'ERROR' || entry.level === 'FATAL'
           ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other';
@@ -473,7 +480,7 @@ export async function processLogFile(
         timeAggregator.addTime(Date.parse(entry.timestamp), typeof severity === 'number' && severity <= 3
           ? 'error' : severity === 4 ? 'warn' : 'other');
       }
-      if (!isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -511,7 +518,7 @@ export async function processLogFile(
 
           raw: boundLinePreview ? raw.slice(0, LINE_PREVIEW_CHARS) : raw,
 
-          reason: iisLine?.kind === 'issue' ? iisLine.issue.reason : 'Unrecognized or invalid log entry',
+          reason: headerLine?.kind === 'issue' ? headerLine.issue.reason : 'Unrecognized or invalid log entry',
         });
       }
     }
@@ -564,6 +571,7 @@ export async function processLogFile(
     ...(access ? { httpAccess: access.result() } : {}),
     ...(compose ? { dockerCompose: compose.result() } : {}),
     ...(iisW3c ? { iisW3c: iisW3c.result() } : {}),
+    ...(joomla ? { joomla: joomla.result() } : {}),
     ...(nextcloud ? { nextcloud: nextcloud.result() } : {}),
     ...(syslog ? { syslog: syslog.result() } : {}),
     ...(caddyAccess ? { caddyAccess: caddyAccess.result() } : {}),
