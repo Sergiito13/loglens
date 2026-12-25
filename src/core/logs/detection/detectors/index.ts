@@ -1,3 +1,4 @@
+import { sqlServerErrorDetector } from './sqlServerError.detector';
 import { joomlaDetector } from './joomla.detector';
 import { syslogDetector } from './syslog.detector';
 import { nextcloudDetector } from './nextcloud.detector';
@@ -46,6 +47,7 @@ export const logDetectors: readonly LogDetector[] = [
   caddyAccessDetector,
   iisW3cDetector,
   joomlaDetector,
+  sqlServerErrorDetector,
   nextcloudDetector,
   syslogDetector,
   springBootDetector,
