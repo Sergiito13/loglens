@@ -1,3 +1,4 @@
+import type { ReportAnalysis } from '../report/reportAnalysis';
 import type { WindowsEventXmlSummary } from '../analysis/windowsEventXmlSummary';
 import type { CriSummary } from '../analysis/criSummary';
 import type { DockerJsonSummary } from '../analysis/dockerJsonSummary';
@@ -130,6 +131,7 @@ export interface PhpFpmSlowProcessingSummary {
 }
 
 export interface LogProcessingResult {
+  reportAnalysis?: ReportAnalysis;
   kubernetesEvents?: KubernetesEventsSummary;
   windowsEventXml?: WindowsEventXmlSummary;
   detection: LogDetectionResult;

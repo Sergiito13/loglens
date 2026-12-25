@@ -1,3 +1,4 @@
+import { ReportAggregator } from '../report/reportAnalysis';
 import { WindowsEventXmlAggregator } from '../analysis/windowsEventXmlSummary';
 import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
 import { readWindowsEventXml } from '../parsers/windowsEventXml.parser';
@@ -30,12 +31,15 @@ export async function processWindowsEventXml(file: Blob, detection: LogDetection
   });
   report('parsing', 0, 0);
   const input = await readXml(file, options.signal);
+  const reportAggregator = new ReportAggregator();
+  reportAggregator.observeLine(input.length ? (input.match(/\r\n|\r|\n/gu)?.length ?? 0) + (/\r$|\n$/u.test(input) ? 0 : 1) : 0);
   const summary = new WindowsEventXmlAggregator(), time = new LogTimeAggregator();
   const entries: LogEntry[] = [], issues: LogParseIssue[] = [];
   const levelCounts: Record<string, number> = Object.create(null);
   let invalidEvents = 0;
   const { nonEmptyLines } = readWindowsEventXml(input, entry => {
     options.signal?.throwIfAborted();
+    reportAggregator.add(entry);
     summary.add(entry);
     levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
     if (entry.timestamp) time.add({ ...entry, timestamp: entry.timestamp.slice(0, 19),
@@ -48,7 +52,7 @@ export async function processWindowsEventXml(file: Blob, detection: LogDetection
   });
   const windowsEventXml = summary.finish(invalidEvents);
   report('completed', file.size, nonEmptyLines);
-  return { detection, format: detection.format, entries, issues, levelCounts, temporal: time.result(), windowsEventXml,
+  return { reportAnalysis: reportAggregator.result(), detection, format: detection.format, entries, issues, levelCounts, temporal: time.result(), windowsEventXml,
     totalNonEmptyLines: nonEmptyLines, parsedLines: nonEmptyLines, invalidLines: 0,
     truncatedEntries: entries.length < windowsEventXml.events, truncatedIssues: issues.length < invalidEvents };
 }

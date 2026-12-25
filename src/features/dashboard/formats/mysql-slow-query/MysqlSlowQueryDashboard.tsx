@@ -1,3 +1,4 @@
+import { ReportButton } from '../../components/report/ReportButton';
 import { useState } from 'react';
 import { MYSQL_SLOW_QUERY_FORMAT, MYSQL_SLOW_QUERY_NAME } from '../../../../core/logs/parsers/mysqlSlowQuery.parser';
 import type { MysqlSlowQueryDashboardSummary } from '../../../../core/logs/analysis/mysqlSlowQueryDashboardSummary';
@@ -24,6 +25,7 @@ export function MysqlSlowQueryDashboard({ file, result, summary, onNewFile }: Da
         <div><h1>{MYSQL_SLOW_QUERY_NAME}</h1><p>{file.name} · Análisis local de los registros presentes en este archivo</p></div>
         <div className="ll-slow-query__actions">
           <button type="button" className="ll-dash-new" onClick={() => setEditor({})}>Abrir editor</button>
+          <ReportButton />
           <button type="button" className="ll-dash-new" onClick={onNewFile}>Importar otro archivo</button>
         </div>
       </header>

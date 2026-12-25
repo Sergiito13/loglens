@@ -1,0 +1,81 @@
+import type { LogProcessingResult } from '../processing/types';
+import type { ReportAnalysis } from './reportAnalysis';
+
+export type ReportDetail = { label: string; value: string | number };
+export interface ReportData {
+  filename: string;
+  format: string;
+  analysis: ReportAnalysis;
+  details: ReportDetail[];
+  context: { line: number; text: string; truncated: boolean }[];
+}
+
+/** Project existing dashboard summaries into a single, renderer-independent contract. */
+export function reportDetails(result: LogProcessingResult): ReportDetail[] {
+  const details: ReportDetail[] = [];
+  const add = (label: string, value: string | number | null | undefined) => {
+    if (value !== null && value !== undefined) details.push({ label, value });
+  };
+  if (result.nginxRoutes?.status === 'exact') {
+    const route = result.nginxRoutes.routes[0];
+    if (route) add('Ruta Nginx con errores', `${route.method} ${route.path} (${route.count})`);
+  }
+  if (result.httpAccess?.routes.kind === 'exact') {
+    add('Ruta HTTP más frecuente', result.httpAccess.routes.routes[0]?.path);
+  }
+  if (result.mysqlSlowQueryDashboard) {
+    const summary = result.mysqlSlowQueryDashboard;
+    add('Consultas lentas', summary.statements);
+    add('Tiempo máximo (µs)', summary.maxUs);
+    add('Línea de consulta más lenta', summary.maxLineNumber);
+    if (summary.ranking[0]) {
+      add('Consulta agrupada por más tiempo acumulado', summary.ranking[0].fingerprint);
+      add('Tiempo acumulado (µs)', summary.ranking[0].totalUs);
+      if (summary.overflowStatements || summary.ungroupableStatements) add('Ranking de consultas', 'Parcial');
+    }
+  }
+  if (result.kubernetesEvents) {
+    add('Eventos Warning (no equivalen a errores)', result.kubernetesEvents.warnings);
+    add('Recurso con más eventos Warning', result.kubernetesEvents.resources[0]?.name);
+  }
+  if (result.cri) {
+    add('Registros físicos CRI', result.cri.physical);
+    add('Mensajes completos', result.cri.complete);
+    add('Mensajes incompletos', result.cri.incomplete);
+    add('Mensajes stderr (sin severidad inferida)', result.cri.stderr);
+  }
+  if (result.dockerJson) {
+    add('Registros Docker JSON', result.dockerJson.records);
+    add('Registros stderr (sin severidad inferida)', result.dockerJson.stderr);
+  }
+  if (result.dockerCompose) add('Contenedor registrado', result.dockerCompose.containers[0]?.container);
+  if (result.iisW3c) add('Latencia p95 IIS (ms)', result.iisW3c.p95Ms);
+  if (result.caddyAccess) add('Latencia p95 Caddy (ms)', result.caddyAccess.p95Ms);
+  if (result.traefikAccess) add('Peticiones con reintentos', result.traefikAccess.retriedRequests);
+  if (result.cloudflareHttp) add('Estados de origen no presentes', result.cloudflareHttp.originMissingStatus);
+  if (result.joomla) add('Categoría Joomla', result.joomla.categories[0]?.name);
+  if (result.sqlServer) add('Proceso SQL Server', result.sqlServer.processes[0]?.name);
+  if (result.syslog) add('Aplicación Syslog', result.syslog.apps[0]?.name);
+  if (result.nextcloud) add('Aplicaciones Nextcloud afectadas', result.nextcloud.affectedApps);
+  if (result.laravel) add('Eventos Laravel con traza', result.laravel.eventsWithTrace);
+  if (result.springBoot) add('Eventos Spring Boot con traza', result.springBoot.eventsWithTrace);
+  if (result.phpFpmSlow) add('Peticiones lentas PHP-FPM', result.phpFpmSlow.events);
+  if (result.postgresqlDashboard) add('Sentencias con duración', result.postgresqlDashboard.timedStatements);
+  if (result.aspnetCoreDashboard) add('Excepciones ASP.NET Core', result.aspnetCoreDashboard.exceptions);
+  // Format metadata already comes from normalized parsers; only a bounded allowlist.
+  const metadata = result.reportAnalysis?.mainError?.metadata ?? {};
+  const labels: Record<string, string> = {
+    provider: 'Proveedor', eventId: 'Event ID', code: 'Código', category: 'Categoría',
+    subsystem: 'Subsistema', method: 'Método', path: 'Ruta', target: 'Destino HTTP',
+    status: 'Estado HTTP', downstreamStatus: 'Estado HTTP cliente', edgeStatus: 'Estado HTTP edge',
+    logger: 'Logger', exceptionClass: 'Clase de excepción', app: 'Aplicación',
+    process: 'Proceso', service: 'Servicio', module: 'Módulo', sqlState: 'SQLSTATE',
+    database: 'Base de datos', namespace: 'Namespace', resourceName: 'Recurso',
+  };
+  for (const [key,label] of Object.entries(labels)) {
+    const value = metadata[key];
+    if (typeof value === 'string' || typeof value === 'number') add(label, value);
+  }
+  return details;
+}
+
