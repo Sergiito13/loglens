@@ -16,6 +16,6 @@ export function parseCriLine(raw: string, lineNumber: number): LogEntry | null {
   const date=new Date(local+offset);
   if (!Number.isFinite(date.getTime()) || date.getUTCFullYear()<1 || date.getUTCFullYear()>9999) return null;
   return {format:CRI_FORMAT,lineNumber,timestamp:date.toISOString(),level:stream,message,raw,
-    metadata:{stream,tag,sourceTimestamp:wall+(fraction?'.'+fraction:'')+offset}};
+    metadata:{stream,tag,sourceTimestamp:wall+(fraction?'.'+fraction:'')+offset,utcTimestampNano:date.toISOString().slice(0,19)+'.'+fraction.padEnd(9,'0')+'Z'}};
 }
 export const criParser: LogParser={format:CRI_FORMAT,parseLine:parseCriLine};

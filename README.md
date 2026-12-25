@@ -4,6 +4,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **Kubernetes CRI Logs**: fragmentos P/F, flujos y mensajes finalizados observados, UTC y navegación física. [Guía](docs/kubernetes-cri.md).
+
 - **Docker JSON File**: salida stdout/stderr, actividad UTC, mensajes multilínea y editor. [Guía](docs/docker-json-file.md).
 
 - **SQL Server ERRORLOG**: diagnósticos de Database Engine, severidad explícita, hora del servidor y acceso al editor. [Guía](docs/sql-server-errorlog.md).

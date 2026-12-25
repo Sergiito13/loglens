@@ -25,14 +25,15 @@ export class CriAggregator {
     this.physical++;
     const stream=entry.level as Stream;
     const partial=entry.metadata.tag==='P';
+    const utcNano=String(entry.metadata.utcTimestampNano);
     if(partial) this.partialLines++;
     let group=this.pending.get(stream);
     // Source order is authoritative but decreasing timestamps undermine continuity.
-    if(group && entry.timestamp && entry.timestamp<group.lastUtc){this.flush(stream);group=undefined;}
+    if(group && utcNano<group.lastUtc){this.flush(stream);group=undefined;}
     if(!group) group={stream,line:entry.lineNumber,lastLine:entry.lineNumber,timestamp:String(entry.metadata.sourceTimestamp),
-      utc:entry.timestamp!,lastUtc:entry.timestamp!,fragments:0,message:'',truncated:false,complete:false};
+      utc:entry.timestamp!,lastUtc:utcNano,fragments:0,message:'',truncated:false,complete:false};
     group.lastLine=entry.lineNumber;
-    group.lastUtc=entry.timestamp!;
+    group.lastUtc=utcNano;
     group.fragments++;
     const room=Math.max(0,LIMIT-group.message.length);
     group.message+=entry.message.slice(0,room);
