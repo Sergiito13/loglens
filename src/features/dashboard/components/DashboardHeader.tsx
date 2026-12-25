@@ -1,3 +1,4 @@
+import { ReportButton } from './report/ReportButton';
 import type { ReactNode } from 'react';
 
 interface DashboardHeaderProps {
@@ -14,10 +15,11 @@ export function DashboardHeader({ onNewFile, actions }: DashboardHeaderProps) {
         <span className="ll-dash-title-pill">Resultados del análisis</span>
       </div>
 
-      {actions ? <div className="ll-dash-header-actions">
+      <div className="ll-dash-header-actions">
         {actions}
+        <ReportButton />
         <ImportButton onNewFile={onNewFile} />
-      </div> : <ImportButton onNewFile={onNewFile} />}
+      </div>
     </header>
   );
 }

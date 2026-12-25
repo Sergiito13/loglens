@@ -1,3 +1,4 @@
+import { ReportProvider } from './components/report/ReportProvider';
 import { CRI_FORMAT } from '../../core/logs/parsers/cri.parser';
 import { CriDashboard } from './formats/kubernetes-cri/CriDashboard';
 import { DOCKER_JSON_FORMAT } from '../../core/logs/parsers/dockerJson.parser';
@@ -57,6 +58,10 @@ import './DashboardScreen.css';
  * al formato detectado por LogLens.
  */
 export function DashboardScreen(props: DashboardProps) {
+  return <ReportProvider file={props.file} result={props.result}><DashboardContent {...props} /></ReportProvider>;
+}
+
+function DashboardContent(props: DashboardProps) {
   switch (props.result.format) {
     case CRI_FORMAT:
       if (props.result.cri) return <CriDashboard {...props} summary={props.result.cri} />;
