@@ -1,3 +1,4 @@
+import { sqlServerEditorAdapter } from './sqlServerError.adapter';
 import { joomlaEditorAdapter } from './joomla.adapter';
 import { windowsEventXmlEditorAdapter } from './windowsEventXml.adapter';
 import { syslogEditorAdapter } from './syslog.adapter';
@@ -36,6 +37,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [windowsEventXmlEditorAdapter.format, windowsEventXmlEditorAdapter],
   [iisW3cEditorAdapter.format, iisW3cEditorAdapter],
   [joomlaEditorAdapter.format, joomlaEditorAdapter],
+  [sqlServerEditorAdapter.format, sqlServerEditorAdapter],
   [traefikAccessEditorAdapter.format, traefikAccessEditorAdapter],
   [springBootEditorAdapter.format, springBootEditorAdapter],
   [postgresqlJsonEditorAdapter.format, postgresqlJsonEditorAdapter],

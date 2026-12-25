@@ -1,3 +1,4 @@
+import { SQL_SERVER_FORMAT } from '../parsers/sqlServerError.parser';
 import { detectKubernetesEvents, KUBERNETES_EVENTS_FORMAT, KUBERNETES_EVENTS_NAME } from '../parsers/kubernetesEventsSyntax';
 import { logDetectors } from './detectors';
 import { detectWindowsEventXml, WINDOWS_EVENT_XML_FORMAT, WINDOWS_EVENT_XML_NAME, xmlEncoding } from '../parsers/windowsEventXmlSyntax';
@@ -205,6 +206,10 @@ export async function detectFileFormat(
   const encoding = xmlEncoding(bytes);
   const xmlSample = new TextDecoder(encoding).decode(bytes, { stream: file.size > MAX_SAMPLE_BYTES });
   if (detectWindowsEventXml(xmlSample)) return detectLogFormat(xmlSample, file.size > MAX_SAMPLE_BYTES);
+  if (encoding !== 'utf-8') {
+    const decoded = detectLogFormat(xmlSample, file.size > MAX_SAMPLE_BYTES);
+    if (decoded.format === SQL_SERVER_FORMAT) return decoded;
+  }
   let sample = encoding === 'utf-8' ? xmlSample : new TextDecoder('utf-8').decode(bytes);
 
   /*

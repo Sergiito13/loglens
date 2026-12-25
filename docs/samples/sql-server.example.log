@@ -1,0 +1,4 @@
+2026-12-24 09:00:00.01 Server      Microsoft SQL Server synthetic startup
+2026-12-24 09:00:01.123 spid12s     Synthetic recovery message
+2026-12-24 09:00:02.03 Logon       Error: 50001, Severity: 16, State: 1.
+2026-12-24 09:00:02.03 Logon       Synthetic diagnostic detail

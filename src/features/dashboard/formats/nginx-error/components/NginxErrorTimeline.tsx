@@ -167,7 +167,7 @@ type Props = {
   temporal?: LogTimeData;
   onShowPeak: (peak: TimelineErrorPeak, trigger: HTMLButtonElement) => void;
 } & (
-  | { kind: 'http' | 'laravel' | 'nextcloud' | 'syslog' | 'joomla'; session?: never; onOpenPeakRecords?: never }
+  | { kind: 'http' | 'laravel' | 'nextcloud' | 'syslog' | 'joomla' | 'sql-server'; session?: never; onOpenPeakRecords?: never }
   | { kind?: 'nginx'; session: TableSession; onOpenPeakRecords: OpenPeakRecords }
 );
 
@@ -195,11 +195,11 @@ function FilePeakComparison({ peak, view, http, nextcloud, syslog, joomla }: { p
 
 export function NginxErrorTimeline({ kind, temporal, onShowPeak, session, onOpenPeakRecords }: Props) {
   const http = kind === 'http';
-  const laravel = kind === 'laravel';
+  const laravel = kind === 'laravel' || kind === 'sql-server';
   const nextcloud = kind === 'nextcloud';
   const syslog = kind === 'syslog';
   const joomla = kind === 'joomla';
-  const series = http ? HTTP_SERIES : joomla ? JOOMLA_SERIES : syslog ? SYSLOG_SERIES : nextcloud ? NEXTCLOUD_SERIES : SERIES;
+  const series = http ? HTTP_SERIES : (joomla || kind === 'sql-server') ? JOOMLA_SERIES : syslog ? SYSLOG_SERIES : nextcloud ? NEXTCLOUD_SERIES : SERIES;
   const chartRef = useRef<HTMLDivElement>(null);
   const peakMarkerRef = useRef<HTMLDivElement>(null);
   const instanceRef = useRef<ReturnType<typeof echarts.init> | null>(null);

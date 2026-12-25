@@ -1,3 +1,5 @@
+import { SQL_SERVER_FORMAT } from '../../core/logs/parsers/sqlServerError.parser';
+import { SqlServerDashboard } from './formats/sql-server/SqlServerDashboard';
 import { JOOMLA_FORMAT } from '../../core/logs/parsers/joomlaSyntax';
 import { JoomlaDashboard } from './formats/joomla/JoomlaDashboard';
 import { WINDOWS_EVENT_XML_FORMAT } from '../../core/logs/parsers/windowsEventXmlSyntax';
@@ -52,6 +54,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case SQL_SERVER_FORMAT:
+      if (props.result.sqlServer) return <SqlServerDashboard {...props} summary={props.result.sqlServer} />;
+      break;
     case JOOMLA_FORMAT:
       if (props.result.joomla) return <JoomlaDashboard {...props} summary={props.result.joomla} />;
       break;
