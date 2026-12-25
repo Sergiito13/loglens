@@ -1,3 +1,4 @@
+import { dockerJsonEditorAdapter } from './dockerJson.adapter';
 import { sqlServerEditorAdapter } from './sqlServerError.adapter';
 import { joomlaEditorAdapter } from './joomla.adapter';
 import { windowsEventXmlEditorAdapter } from './windowsEventXml.adapter';
@@ -38,6 +39,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [iisW3cEditorAdapter.format, iisW3cEditorAdapter],
   [joomlaEditorAdapter.format, joomlaEditorAdapter],
   [sqlServerEditorAdapter.format, sqlServerEditorAdapter],
+  [dockerJsonEditorAdapter.format, dockerJsonEditorAdapter],
   [traefikAccessEditorAdapter.format, traefikAccessEditorAdapter],
   [springBootEditorAdapter.format, springBootEditorAdapter],
   [postgresqlJsonEditorAdapter.format, postgresqlJsonEditorAdapter],

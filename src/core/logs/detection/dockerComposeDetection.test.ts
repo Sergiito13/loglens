@@ -55,12 +55,17 @@ describe('Docker Compose logs', () => {
     'web-1 | 2026-12-12T18:31:02.1234567890Z invalid precision',
     'web-1 | 2026-12-12T18:31:02 missing timezone',
     'web-1 | 2026-12-12T18:31:02Zmissing separator',
-    '{"log":"message","stream":"stderr","time":"2026-12-12T18:31:02Z"}',
     '\u001b[33mweb-1\u001b[0m | 2026-12-12T18:31:02Z use no-color',
     'web-1 exited with code 0',
   ])('does not parse or detect unsupported lines: %s', (raw) => {
     expect(parseDockerComposeLine(raw, 1)).toBeNull();
     expect(detectLogFormat(raw).format).toBe('unknown');
+  });
+
+  it('recognizes Docker JSON File without parsing it as this format', () => {
+    const raw = '{"log":"message","stream":"stderr","time":"2026-12-12T18:31:02Z"}';
+    expect(parseDockerComposeLine(raw, 1)).toBeNull();
+    expect(detectLogFormat(raw).format).toBe('docker-json-file');
   });
 
   it.each([[nginx, 'nginx-error'], [access, 'http-access'], [laravel, 'laravel']])(

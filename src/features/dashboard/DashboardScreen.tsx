@@ -1,3 +1,5 @@
+import { DOCKER_JSON_FORMAT } from '../../core/logs/parsers/dockerJson.parser';
+import { DockerJsonDashboard } from './formats/docker-json-file/DockerJsonDashboard';
 import { SQL_SERVER_FORMAT } from '../../core/logs/parsers/sqlServerError.parser';
 import { SqlServerDashboard } from './formats/sql-server/SqlServerDashboard';
 import { JOOMLA_FORMAT } from '../../core/logs/parsers/joomlaSyntax';
@@ -54,6 +56,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case DOCKER_JSON_FORMAT:
+      if (props.result.dockerJson) return <DockerJsonDashboard {...props} summary={props.result.dockerJson} />;
+      break;
     case SQL_SERVER_FORMAT:
       if (props.result.sqlServer) return <SqlServerDashboard {...props} summary={props.result.sqlServer} />;
       break;

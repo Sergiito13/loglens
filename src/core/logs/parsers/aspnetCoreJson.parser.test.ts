@@ -137,12 +137,17 @@ describe('ASP.NET Core native JSON Console', () => {
     expect(detectLogFormat(native() + '\n' + cloudflare).format).toBe('unknown');
   });
 
+  it('recognizes Docker JSON File without parsing it as this format', () => {
+    const raw = '{"log":"app started\\n","stream":"stderr","time":"2026-12-13T13:15:03.250Z"}';
+    expect(parseAspnetCoreJsonLine(raw, 1)).toBeNull();
+    expect(detectLogFormat(raw).format).toBe('docker-json-file');
+  });
+
   it.each([
     '{"level":"error","message":"Generic JSON"}',
     '{"level":50,"pid":123,"time":1620000000000,"msg":"Pino log"}',
     '{"@t":"2026-12-13T13:15:03.250Z","@l":"Error","@mt":"Serilog CLEF"}',
     '{"Timestamp":"2026-12-13T13:15:03Z","Level":"Error","MessageTemplate":"Serilog JSON","Properties":{}}',
-    '{"log":"app started\\n","stream":"stderr","time":"2026-12-13T13:15:03.250Z"}',
     'info: Microsoft.Hosting.Lifetime[14]',
     '[' + native() + ']',
     native().slice(0, -1),

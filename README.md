@@ -4,6 +4,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **Docker JSON File**: salida stdout/stderr, actividad UTC, mensajes multilínea y editor. [Guía](docs/docker-json-file.md).
+
 - **SQL Server ERRORLOG**: diagnósticos de Database Engine, severidad explícita, hora del servidor y acceso al editor. [Guía](docs/sql-server-errorlog.md).
 
 - **Joomla**: prioridades, categorías, actividad UTC y navegación exacta al registro nativo. [Guía de importación](docs/joomla.md).

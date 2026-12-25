@@ -86,9 +86,14 @@ describe('PostgreSQL native jsonlog', () => {
     });
   });
 
+  it('recognizes Docker JSON File without parsing it as this format', () => {
+    const raw = '{"log":"PostgreSQL started\\n","stream":"stderr","time":"2026-12-13T13:15:03.250Z"}';
+    expect(parsePostgresqlJsonLine(raw, 1)).toBeNull();
+    expect(detectLogFormat(raw).format).toBe('docker-json-file');
+  });
+
   it.each([
     '{"timestamp":"2026-12-13T13:15:03.250Z","level":"error","message":"An app error"}',
-    '{"log":"PostgreSQL started\\n","stream":"stderr","time":"2026-12-13T13:15:03.250Z"}',
     '2026-12-13 13:15:03.250 UTC,"user","orders",135',
     '2026-12-13 13:15:03.250 UTC [135] ERROR: duplicate key',
   ])('does not infer PostgreSQL from other JSON or text formats', (line) => {
