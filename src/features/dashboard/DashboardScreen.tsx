@@ -1,3 +1,5 @@
+import { CRI_FORMAT } from '../../core/logs/parsers/cri.parser';
+import { CriDashboard } from './formats/kubernetes-cri/CriDashboard';
 import { DOCKER_JSON_FORMAT } from '../../core/logs/parsers/dockerJson.parser';
 import { DockerJsonDashboard } from './formats/docker-json-file/DockerJsonDashboard';
 import { SQL_SERVER_FORMAT } from '../../core/logs/parsers/sqlServerError.parser';
@@ -56,6 +58,9 @@ import './DashboardScreen.css';
  */
 export function DashboardScreen(props: DashboardProps) {
   switch (props.result.format) {
+    case CRI_FORMAT:
+      if (props.result.cri) return <CriDashboard {...props} summary={props.result.cri} />;
+      break;
     case DOCKER_JSON_FORMAT:
       if (props.result.dockerJson) return <DockerJsonDashboard {...props} summary={props.result.dockerJson} />;
       break;

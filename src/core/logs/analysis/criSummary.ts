@@ -4,7 +4,7 @@ import type { LogTimeSeries } from '../processing/types';
 import type { LogEntry } from '../parsers/types';
 
 type Stream = 'stdout' | 'stderr';
-type Group = { stream: Stream; line: number; lastLine: number; timestamp: string; utc: string; fragments: number; message: string; truncated: boolean; complete: boolean };
+type Group = { stream: Stream; line: number; lastLine: number; timestamp: string; utc: string; lastUtc: string; fragments: number; message: string; truncated: boolean; complete: boolean };
 export interface CriSummary {
   physical: number; partialLines: number; complete: number; incomplete: number; assembled: number; stdout: number; stderr: number;
   temporal: { all: DockerStreamSeries; lastHour: DockerStreamSeries; lastSixHours: DockerStreamSeries; lastDay: DockerStreamSeries };
@@ -28,10 +28,11 @@ export class CriAggregator {
     if(partial) this.partialLines++;
     let group=this.pending.get(stream);
     // Source order is authoritative but decreasing timestamps undermine continuity.
-    if(group && entry.timestamp && entry.timestamp<group.utc){this.flush(stream);group=undefined;}
+    if(group && entry.timestamp && entry.timestamp<group.lastUtc){this.flush(stream);group=undefined;}
     if(!group) group={stream,line:entry.lineNumber,lastLine:entry.lineNumber,timestamp:String(entry.metadata.sourceTimestamp),
-      utc:entry.timestamp!,fragments:0,message:'',truncated:false,complete:false};
+      utc:entry.timestamp!,lastUtc:entry.timestamp!,fragments:0,message:'',truncated:false,complete:false};
     group.lastLine=entry.lineNumber;
+    group.lastUtc=entry.timestamp!;
     group.fragments++;
     const room=Math.max(0,LIMIT-group.message.length);
     group.message+=entry.message.slice(0,room);
