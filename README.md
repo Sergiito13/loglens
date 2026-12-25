@@ -4,6 +4,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **SQL Server ERRORLOG**: diagnósticos de Database Engine, severidad explícita, hora del servidor y acceso al editor. [Guía](docs/sql-server-errorlog.md).
+
 - **Joomla**: prioridades, categorías, actividad UTC y navegación exacta al registro nativo. [Guía de importación](docs/joomla.md).
 
 - **Windows Event Log (XML)**: niveles, proveedores, canales, equipo, gráfica UTC y navegación al XML original. [Guía de importación](docs/windows-event-xml.md).
