@@ -1,3 +1,4 @@
+import { criEditorAdapter } from './cri.adapter';
 import { dockerJsonEditorAdapter } from './dockerJson.adapter';
 import { sqlServerEditorAdapter } from './sqlServerError.adapter';
 import { joomlaEditorAdapter } from './joomla.adapter';
@@ -40,6 +41,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [joomlaEditorAdapter.format, joomlaEditorAdapter],
   [sqlServerEditorAdapter.format, sqlServerEditorAdapter],
   [dockerJsonEditorAdapter.format, dockerJsonEditorAdapter],
+  [criEditorAdapter.format, criEditorAdapter],
   [traefikAccessEditorAdapter.format, traefikAccessEditorAdapter],
   [springBootEditorAdapter.format, springBootEditorAdapter],
   [postgresqlJsonEditorAdapter.format, postgresqlJsonEditorAdapter],
