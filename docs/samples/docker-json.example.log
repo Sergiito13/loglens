@@ -1,0 +1,2 @@
+{"log":"Synthetic stdout\n","stream":"stdout","time":"2026-12-24T09:00:00.123456789Z"}
+{"log":"Synthetic stderr\nsecond line\n","stream":"stderr","time":"2026-12-24T09:00:01Z"}

@@ -17,7 +17,7 @@ export function parseDockerJsonLine(raw: string, lineNumber: number): LogEntry |
   const timestamp = match[1] + '.' + millis + 'Z';
   const date = new Date(timestamp);
   if (!Number.isFinite(date.getTime()) || date.toISOString() !== timestamp) return null;
-  const message = log.endsWith('\n') ? log.slice(0, -1) : log;
+  const message = log.replace(/\r?\n$/u, '');
   return { format: DOCKER_JSON_FORMAT, lineNumber, timestamp, level: stream, raw, message,
     metadata: { stream, sourceTimestamp: time, terminated: log.endsWith('\n'), multiline: /[\r\n]/u.test(message) } };
 }

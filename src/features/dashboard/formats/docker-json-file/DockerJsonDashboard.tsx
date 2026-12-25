@@ -48,7 +48,7 @@ export function DockerJsonDashboard({ file, result, summary, onNewFile }: Dashbo
     <section className="ll-dash-metrics ll-win-metrics" aria-label="Resumen Docker JSON File">
       <MetricCard label="Registros" value={summary.records} detail="Objetos JSON válidos" icon="file" tone="violet" />
       <MetricCard label="stdout" value={summary.stdout} detail="Salida estándar" icon="trend" tone="purple" />
-      <MetricCard label="stderr" value={summary.stderr} detail="Salida de diagnóstico; no errores" icon="file" tone="orange" />
+      <MetricCard label="stderr" value={summary.stderr} detail="No implica un error" icon="file" tone="orange" />
       <MetricCard label="Multilínea" value={summary.multiline} detail="Mensajes con saltos internos" icon="file" tone="violet" />
     </section>
     <p className="ll-dash-muted">{nf.format(summary.unterminated)} registros sin salto de línea final; se conservan sin unir fragmentos.</p>
