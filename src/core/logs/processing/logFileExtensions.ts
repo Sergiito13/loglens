@@ -21,5 +21,5 @@ export function isPhpFpmSlowLogFilename(name: string): boolean {
 
 export function acceptsLogFilename(name: string): boolean {
   const lower = name.toLowerCase();
-  return /^errorlog(?:\.\d+)?$/u.test(lower) || lower === 'error_log' || lower === 'syslog' || lower === 'messages' || LOG_FILE_EXTENSIONS.some((extension) => lower.endsWith(extension));
+  return /-json\.log\.\d+$/u.test(lower) || /^errorlog(?:\.\d+)?$/u.test(lower) || lower === 'error_log' || lower === 'syslog' || lower === 'messages' || LOG_FILE_EXTENSIONS.some((extension) => lower.endsWith(extension));
 }
