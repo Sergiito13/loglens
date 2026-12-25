@@ -23,6 +23,7 @@ it('renders the four metrics, traffic chart and Combined references with a separ
   expect(html).toContain('example.test/help');
   expect(html).not.toContain('key=private');
   expect(html).toContain('Abrir en el editor');
+  expect(html).toContain('Generar informe');
   expect(html).not.toMatch(/<dialog|<table|ll-http-records/);
 });
 

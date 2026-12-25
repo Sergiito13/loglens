@@ -13,6 +13,7 @@ export interface ReportError {
   first: string | null;
   last: string | null;
   line: number;
+  lastLine: number;
   metadata: Record<string, LogMetadataValue>;
 }
 
@@ -88,10 +89,11 @@ export class ReportAggregator {
       const metadata = Object.fromEntries(Object.entries(entry.metadata).filter(([, value]) =>
         typeof value === 'string' || typeof value === 'number').slice(0, 20).map(([name,value]) =>
         [name, typeof value === 'string' ? value.slice(0, 512) : value]));
-      group = { message: entry.message, level, count: 0, first: entry.timestamp, last: entry.timestamp, line: entry.lineNumber, metadata };
+      group = { message: entry.message, level, count: 0, first: entry.timestamp, last: entry.timestamp, line: entry.lineNumber, lastLine: entry.lineNumber, metadata };
       this.errors.set(key, group);
     }
     group.count++;
+    group.lastLine = Math.max(group.lastLine, entry.lineNumber);
     if (Number.isFinite(time)) {
       if (!group.first || time < timeOf(group.first)) group.first = entry.timestamp;
       if (!group.last || time > timeOf(group.last)) group.last = entry.timestamp;

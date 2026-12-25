@@ -23,6 +23,7 @@ it('keeps Nginx Error analysis and a separate editor entry point without the rec
   const header = markup.slice(markup.indexOf('<header'), markup.indexOf('</header>'));
   expect(header).toContain('Abrir en el editor');
   expect(header).toContain('Importar otro archivo');
+  expect(header).toContain('Generar informe');
   expect(markup.match(/Abrir en el editor/g)).toHaveLength(1);
   expect(markup).not.toContain('ll-nginx-records');
   expect(markup).not.toContain('<table');

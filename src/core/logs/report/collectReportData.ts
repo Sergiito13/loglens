@@ -10,6 +10,7 @@ const MAX_CONTEXT_CHARS = 4096;
 
 /** Read only the original neighbourhood, on demand, without retaining the source in the report. */
 export async function collectReportData(file: File, result: LogProcessingResult, signal?: AbortSignal): Promise<ReportData> {
+  if (!result.reportAnalysis && result.parsedLines > 0) throw new Error('No hay estadísticas de informe para este análisis.');
   const analysis = result.reportAnalysis ?? new ReportAggregator().result();
   const context: ReportData['context'] = [];
   if (analysis.mainError) {

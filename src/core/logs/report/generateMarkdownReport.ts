@@ -2,8 +2,10 @@ import type { ReportData } from './reportData';
 
 /** Escape log-supplied values so they cannot become Markdown links, HTML or table syntax. */
 function text(value: string | number): string {
+  // eslint-disable-next-line no-control-regex -- do not carry control chars into exported Markdown
   return String(value).replace(/[\r\n\u0000-\u001f\u007f]+/gu, ' ')
-    .replace(/[\\`*_[\]{}()#+.!|<>~&:-]/gu, '\\$&');
+    .replace(/[\\`*_[\]{}()#+!|<>~&@]/gu, '\\$&')
+    .replace(/(https?|ftp):/giu, '$1\\:').replace(/\bwww\./giu, 'www\\.');
 }
 
 function date(value: number, zoneless: boolean): string {
@@ -25,8 +27,8 @@ export function generateMarkdownReport(data: ReportData): string {
       .map(([level,count]) => `| ${text(level)} | ${count} |`),
   ];
   if (!Object.keys(analysis.levels).length) lines.push('| Sin registros | 0 |');
-  lines.push('', 'Los niveles se conservan; HTTP 4xx/5xx son errores de respuesta. stderr y Warning no implican por sí mismos un error.');
-  if (analysis.hasZonelessDates) lines.push('Las fechas sin zona horaria se muestran según el reloj del archivo, sin asumir la zona local.');
+  lines.push('', 'El total de errores incluye los niveles críticos; HTTP 4xx/5xx son errores de respuesta. stderr y Warning no implican por sí mismos un error.');
+  if (analysis.hasZonelessDates) lines.push('Las fechas sin zona horaria se muestran según el reloj del archivo, sin asumir la zona local. Si se combinan con fechas zonificadas, el orden y los intervalos no representan una cronología absoluta.');
   lines.push('', '## Error principal', '');
   if (analysis.rankingLimited) lines.push('Ranking no disponible: se alcanzó el límite de memoria o longitud de mensajes; los totales y picos siguen completos.');
   else if (!analysis.mainError) lines.push('No se han identificado errores.');
@@ -39,6 +41,7 @@ export function generateMarkdownReport(data: ReportData): string {
       `- Primera fecha: ${text(error.first ?? 'Sin fecha')}`,
       `- Última fecha: ${text(error.last ?? 'Sin fecha')}`,
       `- Primera línea en el archivo: ${error.line}`,
+      `- Última línea en el archivo: ${error.lastLine}`,
     );
   }
   lines.push('', '## Picos de errores', '');
@@ -55,6 +58,7 @@ export function generateMarkdownReport(data: ReportData): string {
     // A code block with four indentation spaces prevents log text closing a fence.
     for (const row of context) {
       const prefix = row.line === analysis.mainError?.line ? '>' : ' ';
+      // eslint-disable-next-line no-control-regex -- retain printable original line only
       lines.push(`    ${prefix} ${row.line}: ${row.text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/gu, '�')}${row.truncated ? ' [línea truncada]' : ''}`);
     }
   }

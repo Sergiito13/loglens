@@ -12,8 +12,10 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
   const [markdown, setMarkdown] = useState('');
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
+  const [opened, setOpened] = useState(false);
 
   useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => { if (opened) dialog.current?.showModal(); }, [opened]);
   const open = useCallback(() => {
     controller.current?.abort();
     const next = new AbortController();
@@ -21,7 +23,7 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
     setMarkdown('');
     setStatus('');
     setLoading(true);
-    dialog.current?.showModal();
+    setOpened(true);
     void collectReportData(file, result, next.signal).then(data => {
       if (!next.signal.aborted) setMarkdown(generateMarkdownReport(data));
     }).catch(() => {
@@ -33,7 +35,7 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
 
   return <ReportContext.Provider value={open}>
     {children}
-    <dialog ref={dialog} className="ll-report-dialog" aria-labelledby="ll-report-title" onClose={() => controller.current?.abort()}>
+    {opened && <dialog ref={dialog} className="ll-report-dialog" aria-labelledby="ll-report-title" onClose={() => { controller.current?.abort(); setOpened(false); }}>
       <header className="ll-report-heading">
         <div><p>EXPORTACIÓN LOCAL · MARKDOWN</p><h2 id="ll-report-title">Informe del análisis</h2></div>
         <button type="button" className="ll-dash-new" onClick={() => dialog.current?.close()} aria-label="Cerrar informe">Cerrar</button>
@@ -51,7 +53,7 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
           catch { setStatus('No se pudo descargar el informe.'); }
         }}>Descargar .md</button>
       </footer>
-    </dialog>
+    </dialog>}
   </ReportContext.Provider>;
 }
 

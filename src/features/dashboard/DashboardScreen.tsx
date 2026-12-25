@@ -1,3 +1,4 @@
+import { ReportButton } from './components/report/ReportButton';
 import { ReportProvider } from './components/report/ReportProvider';
 import { CRI_FORMAT } from '../../core/logs/parsers/cri.parser';
 import { CriDashboard } from './formats/kubernetes-cri/CriDashboard';
@@ -146,6 +147,7 @@ function DashboardContent(props: DashboardProps) {
 
             <p>El formato {props.result.format} todavía no tiene una vista de resultados.</p>
 
+            <ReportButton />
             <button className="ll-dash-new" type="button" onClick={props.onNewFile}>
               Importar otro archivo
             </button>

@@ -1,7 +1,9 @@
 .ll-report-button { gap: 8px; }
 .ll-report-dialog {
+  margin: auto;
+  inset: 0;
   box-sizing: border-box;
-  width: min(950px, calc(100vw - 32px));
+  width: min(1050px, calc(100vw - 32px));
   max-width: 100%;
   max-height: calc(100dvh - 32px);
   padding: clamp(16px, 3vw, 28px);
@@ -22,14 +24,14 @@
 .ll-report-dialog textarea {
   box-sizing: border-box;
   width: 100%;
-  height: min(55vh, 550px);
+  height: min(64vh, 590px);
   resize: vertical;
   padding: 18px;
   border-radius: 12px;
   border: 1px solid #393662;
   background: #090e28;
   color: #f0efff;
-  font: 13px/1.65 ui-monospace, Consolas, monospace;
+  font: 13px/1.45 ui-monospace, Consolas, monospace;
 }
 .ll-report-dialog footer { justify-content: flex-end; margin-top: 16px; }
 .ll-report-dialog footer div { flex: 1; min-width: 150px; color: #c4a4fd; font-size: 13px; }
