@@ -1,3 +1,5 @@
+import { CriAggregator } from '../analysis/criSummary';
+import { CRI_FORMAT } from '../parsers/cri.parser';
 import { DockerJsonAggregator } from '../analysis/dockerJsonSummary';
 import { DOCKER_JSON_FORMAT } from '../parsers/dockerJson.parser';
 import { SqlServerAggregator } from '../analysis/sqlServerErrorSummary';
@@ -276,6 +278,7 @@ export async function processLogFile(
   const mysqlDashboard = isMysql ? new MysqlErrorDashboardAggregator() : undefined;
   const aspnetDashboard = isAspnetCore ? new AspnetCoreDashboardAggregator() : undefined;
   const journalDashboard = isSystemdJournal ? new SystemdJournalDashboardAggregator() : undefined;
+  const cri = detection.format === CRI_FORMAT ? new CriAggregator() : undefined;
   const dockerJson = detection.format === DOCKER_JSON_FORMAT ? new DockerJsonAggregator() : undefined;
   const sqlServer = detection.format === SQL_SERVER_FORMAT ? new SqlServerAggregator() : undefined;
   const joomla = detection.format === JOOMLA_FORMAT ? new JoomlaAggregator() : undefined;
@@ -286,7 +289,7 @@ export async function processLogFile(
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -429,6 +432,7 @@ export async function processLogFile(
     }
 
     if (!raw.trim()) {
+      cri?.breakSequence();
       return;
     }
 
@@ -456,6 +460,7 @@ export async function processLogFile(
       joomla?.add(entry);
       sqlServer?.add(entry);
       dockerJson?.add(entry);
+      cri?.add(entry);
       nextcloud?.add(entry);
       syslog?.add(entry);
       traefikAccess?.add(entry);
@@ -494,7 +499,7 @@ export async function processLogFile(
           ? 'error' : severity === 4 ? 'warn' : 'other');
       }
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
-      if (!dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -524,6 +529,7 @@ export async function processLogFile(
         } : entry);
       }
     } else {
+      cri?.breakSequence();
       invalidLines++;
 
       if (issues.length < maxIssues) {
@@ -575,7 +581,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: dockerJson || isSpringBoot || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: cri || dockerJson || isSpringBoot || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -588,6 +594,7 @@ export async function processLogFile(
     ...(joomla ? { joomla: joomla.result() } : {}),
     ...(sqlServer ? { sqlServer: sqlServer.result() } : {}),
     ...(dockerJson ? { dockerJson: dockerJson.result() } : {}),
+    ...(cri ? { cri: cri.result() } : {}),
     ...(nextcloud ? { nextcloud: nextcloud.result() } : {}),
     ...(syslog ? { syslog: syslog.result() } : {}),
     ...(caddyAccess ? { caddyAccess: caddyAccess.result() } : {}),

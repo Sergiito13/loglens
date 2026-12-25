@@ -16,9 +16,9 @@ const nf = new Intl.NumberFormat('es-ES');
 const dt = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short', timeStyle: 'medium', timeZone: 'UTC' });
 const periods = [['all','Todo'],['lastHour','1 h'],['lastSixHours','6 h'],['lastDay','24 h']] as const;
 
-function DockerStreamTimeline({ summary }: { summary: DockerJsonSummary }) {
+export function ContainerStreamTimeline({ temporal }: { temporal: DockerJsonSummary['temporal'] }) {
   const [period, setPeriod] = useState<(typeof periods)[number][0]>('all');
-  const { buckets, stepMs } = summary.temporal[period];
+  const { buckets, stepMs } = temporal[period];
   const peak = Math.max(1,...buckets.map(b => b.stdout + b.stderr));
   return <section className="ll-dash-panel ll-win-timeline">
     <div className="ll-dash-panel-heading"><div><h2>Actividad por flujo</h2><p>Registros de salida · UTC</p></div>
@@ -53,7 +53,7 @@ export function DockerJsonDashboard({ file, result, summary, onNewFile }: Dashbo
     </section>
     <p className="ll-dash-muted">{nf.format(summary.unterminated)} registros sin salto de línea final; se conservan sin unir fragmentos.</p>
     <div className="ll-syslog-overview">
-      <DockerStreamTimeline summary={summary} />
+      <ContainerStreamTimeline temporal={summary.temporal} />
       <section className="ll-dash-panel"><div className="ll-dash-panel-heading"><div><h2>Flujos</h2><p>Filtrar por origen del registro.</p></div></div>
         <ol className="ll-syslog-ranking">{(['stdout','stderr'] as const).map(stream => <li key={stream}>
           <button type="button" className="ll-syslog-row" onClick={event => setEditor({trigger:event.currentTarget,filters:{stream}})}>

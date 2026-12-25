@@ -1,3 +1,4 @@
+import { criDetector } from './cri.detector';
 import { dockerJsonDetector } from './dockerJson.detector';
 import { sqlServerErrorDetector } from './sqlServerError.detector';
 import { joomlaDetector } from './joomla.detector';
@@ -44,6 +45,7 @@ export const logDetectors: readonly LogDetector[] = [
   laravelDetector,
   dockerComposeDetector,
   dockerJsonDetector,
+  criDetector,
   cloudflareHttpDetector,
   traefikAccessDetector,
   caddyAccessDetector,

@@ -1,0 +1,3 @@
+2026-12-24T09:00:00.123456789Z stdout P Synthetic first
+2026-12-24T09:00:00.200Z stderr F Synthetic diagnostic
+2026-12-24T09:00:00.300Z stdout F  second
