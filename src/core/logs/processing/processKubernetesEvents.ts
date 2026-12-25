@@ -1,3 +1,4 @@
+import { ReportAggregator } from '../report/reportAnalysis';
 import { createKubernetesEventsSummary } from '../analysis/kubernetesEventsSummary';
 import { MAX_KUBERNETES_EVENT_BYTES, readKubernetesEventList } from '../parsers/kubernetesEvents.parser';
 import { PAGE_SIZE } from './tableIndex';
@@ -19,12 +20,15 @@ export async function processKubernetesEvents(
   const input = await file.text();
   options.signal?.throwIfAborted();
 
+  const reportAggregator = new ReportAggregator();
+  reportAggregator.observeLine(input.length ? (input.match(/\r\n|\r|\n/gu)?.length ?? 0) + (/\r$|\n$/u.test(input) ? 0 : 1) : 0);
   const summary = createKubernetesEventsSummary();
   const entries: LogEntry[] = [];
   const issues: LogParseIssue[] = [];
   const levelCounts: Record<string, number> = Object.create(null);
   let invalidItems = 0;
   const { nonEmptyLines } = readKubernetesEventList(input, (entry) => {
+    reportAggregator.add(entry);
     summary.add(entry);
     levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
     if (entries.length < Math.min(maxEntries, PAGE_SIZE)) entries.push(entry);
@@ -35,7 +39,7 @@ export async function processKubernetesEvents(
   const kubernetesEvents = summary.finish(invalidItems);
   report('completed', file.size, nonEmptyLines);
   return {
-    detection, format: detection.format, entries, issues, levelCounts, kubernetesEvents,
+    reportAnalysis: reportAggregator.result(), detection, format: detection.format, entries, issues, levelCounts, kubernetesEvents,
     totalNonEmptyLines: nonEmptyLines, parsedLines: nonEmptyLines, invalidLines: 0,
     truncatedEntries: entries.length < kubernetesEvents.events, truncatedIssues: issues.length < invalidItems,
   };

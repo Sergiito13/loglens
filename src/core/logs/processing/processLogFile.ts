@@ -1,3 +1,4 @@
+import { ReportAggregator } from '../report/reportAnalysis';
 import { CriAggregator } from '../analysis/criSummary';
 import { CRI_FORMAT } from '../parsers/cri.parser';
 import { DockerJsonAggregator } from '../analysis/dockerJsonSummary';
@@ -174,6 +175,7 @@ export async function processLogFile(
      AGGREGATIONS
   ======================================================== */
 
+  const reportAggregator = new ReportAggregator();
   const timeAggregator = new LogTimeAggregator();
   const problemAggregator = new NginxProblemAggregator();
   const routeAggregator = new NginxRouteAggregator();
@@ -300,6 +302,7 @@ export async function processLogFile(
   const laravelReader = laravel && exceptionRanking && createLaravelRecordReader({
     maxTraceChars: LARAVEL_TRACE_PREVIEW_CHARS,
     onRecord({ entry, byte, nonEmptyLines }) {
+      reportAggregator.add(entry);
       parsedLines += nonEmptyLines;
       laravel.events++;
       // The parser validates a zone-less timestamp. Use a numeric wall clock, not the browser timezone.
@@ -333,6 +336,7 @@ export async function processLogFile(
   const springReader = springBoot && createSpringBootRecordReader({
     maxTraceChars: SPRING_BOOT_TRACE_PREVIEW_CHARS,
     onRecord({ entry, byte, nonEmptyLines }) {
+      reportAggregator.add(entry);
       parsedLines += nonEmptyLines;
       springBoot.events++;
       springDashboard?.add(entry);
@@ -370,6 +374,7 @@ export async function processLogFile(
     maxIssueChars: LINE_PREVIEW_CHARS,
     remainingIssues: () => maxIssues - issues.length,
     onRecord({ entry, byte, nonEmptyLines }) {
+      reportAggregator.add(entry);
       parsedLines += nonEmptyLines;
       mysqlSlowQuery.events++;
       mysqlSlowDashboard?.add(entry);
@@ -395,6 +400,7 @@ export async function processLogFile(
   const phpFpmReader = phpFpmSlow && createPhpFpmSlowRecordReader({
     maxPreviewChars: 8192,
     onRecord({ entry, byte, nonEmptyLines }) {
+      reportAggregator.add(entry);
       parsedLines += nonEmptyLines;
       phpFpmSlow.events++;
       phpFpmDashboard?.add(entry);
@@ -411,6 +417,7 @@ export async function processLogFile(
   });
 
   const handleLine = (raw: string, lineNumber: number, byte: number): void => {
+    reportAggregator.observeLine(lineNumber);
     if (phpFpmReader) {
       if (raw.trim()) totalNonEmptyLines++;
       phpFpmReader.push(raw, lineNumber, byte);
@@ -444,6 +451,7 @@ export async function processLogFile(
     const entry = headerLine ? headerLine.kind === 'entry' ? headerLine.entry : null : parser.parseLine(raw, lineNumber);
 
     if (entry) {
+      reportAggregator.add(entry);
       parsedLines++;
       if (isApache || access) onValidLine?.(lineNumber, byte, entry.format);
       else onValidLine?.(lineNumber, byte);
@@ -565,6 +573,7 @@ export async function processLogFile(
   ======================================================== */
 
   return {
+    reportAnalysis: reportAggregator.result(),
     detection,
 
     format: detection.format,
