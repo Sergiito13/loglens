@@ -21,7 +21,7 @@ export const redisServerEditorAdapter: EditorAdapter = {
   searchValues: entry => [entry.message, entry.timestamp, entry.metadata.pid, entry.metadata.role, entry.metadata.roleName, entry.level, entry.metadata.symbol],
   inspect(entry) {
     return {
-      badge: { label: entry.level, kind: entry.level === 'WARNING' ? 'level-warning' : 'level-info' },
+      badge: { label: entry.level, kind: entry.level === 'WARNING' ? 'level-warn' : 'level-info' },
       message: entry.message,
       fields: [
         { id: 'timestamp', label: 'Hora del servidor (sin zona)', value: entry.timestamp },
