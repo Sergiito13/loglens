@@ -243,11 +243,11 @@ export async function processLogFile(
   const isCaddyAccess = detection.format === CADDY_ACCESS_FORMAT;
   const isTraefikAccess = detection.format === TRAEFIK_ACCESS_FORMAT;
   const isSystemdJournal = detection.format === SYSTEMD_JOURNAL_FORMAT;
-  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isNextcloud && !isAspnetCore && !isSystemdJournal && !isTraefikAccess && !isCaddyAccess && detection.format !== DOCKER_JSON_FORMAT) {
-    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de Nextcloud, ASP.NET Core, systemd Journal, Traefik Access Log, Caddy Access Log o Docker JSON File: un evento por línea.');
+  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isNextcloud && !isAspnetCore && !isSystemdJournal && !isTraefikAccess && !isCaddyAccess && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT) {
+    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de Nextcloud, ASP.NET Core, systemd Journal, Traefik Access Log, Caddy Access Log, Docker JSON File o MongoDB: un evento por línea.');
   }
-  if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql && detection.format !== DOCKER_JSON_FORMAT) {
-    throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL, Docker JSON File o una exportación JSON de Kubernetes Events.');
+  if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT) {
+    throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL, Docker JSON File, MongoDB o una exportación JSON de Kubernetes Events.');
   }
   const isApache = detection.format === APACHE_ERROR_FORMAT;
   const isMysql = detection.format === MYSQL_ERROR_FORMAT;
