@@ -1,0 +1,5 @@
+{"t":{"$date":"2026-12-26T10:00:00.123Z"},"s":"I","c":"NETWORK","id":1001,"ctx":"conn1","msg":"Synthetic connection"}
+{"t":{"$date":"2026-12-26T11:00:01.210+01:00"},"s":"E","c":"STORAGE","id":1002,"ctx":"checkpoint","msg":"Synthetic storage error"}
+{"t":{"$date":"2026-12-26T10:00:02.201Z"},"s":"W","c":"NETWORK","id":1003,"ctx":"conn2","msg":"Synthetic warning"}
+{"t":{"$date":"2026-12-26T10:00:03.123Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"demo.items","durationMillis":120,"planSummary":"COLLSCAN","docsExamined":42}}
+{"t":{"$date":"2026-12-26T10:00:04.123Z"},"s":"D2","c":"QUERY","id":1004,"ctx":"conn3","msg":"Synthetic planner metric"}

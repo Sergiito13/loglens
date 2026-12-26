@@ -1,3 +1,4 @@
+import type { MongoSummary } from '../analysis/mongodbJsonSummary';
 import type { ReportAnalysis } from '../report/reportAnalysis';
 import type { WindowsEventXmlSummary } from '../analysis/windowsEventXmlSummary';
 import type { CriSummary } from '../analysis/criSummary';
@@ -165,6 +166,7 @@ export interface LogProcessingResult {
   joomla?: JoomlaSummary;
   sqlServer?: SqlServerSummary;
   dockerJson?: DockerJsonSummary;
+  mongodbJson?: MongoSummary;
   cri?: CriSummary;
   /** Physical lines in the Compose export, not inferred application events. */
   dockerCompose?: DockerComposeSummary;

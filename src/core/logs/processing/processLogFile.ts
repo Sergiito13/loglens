@@ -1,3 +1,5 @@
+import { MongodbAggregator } from '../analysis/mongodbJsonSummary';
+import { MONGODB_JSON_FORMAT, isMongoError } from '../parsers/mongodbJson.parser';
 import { ReportAggregator } from '../report/reportAnalysis';
 import { CriAggregator } from '../analysis/criSummary';
 import { CRI_FORMAT } from '../parsers/cri.parser';
@@ -241,11 +243,11 @@ export async function processLogFile(
   const isCaddyAccess = detection.format === CADDY_ACCESS_FORMAT;
   const isTraefikAccess = detection.format === TRAEFIK_ACCESS_FORMAT;
   const isSystemdJournal = detection.format === SYSTEMD_JOURNAL_FORMAT;
-  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isNextcloud && !isAspnetCore && !isSystemdJournal && !isTraefikAccess && !isCaddyAccess && detection.format !== DOCKER_JSON_FORMAT) {
-    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de Nextcloud, ASP.NET Core, systemd Journal, Traefik Access Log, Caddy Access Log o Docker JSON File: un evento por línea.');
+  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isNextcloud && !isAspnetCore && !isSystemdJournal && !isTraefikAccess && !isCaddyAccess && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT) {
+    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de Nextcloud, ASP.NET Core, systemd Journal, Traefik Access Log, Caddy Access Log, Docker JSON File o MongoDB: un evento por línea.');
   }
-  if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql && detection.format !== DOCKER_JSON_FORMAT) {
-    throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL, Docker JSON File o una exportación JSON de Kubernetes Events.');
+  if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT) {
+    throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL, Docker JSON File, MongoDB o una exportación JSON de Kubernetes Events.');
   }
   const isApache = detection.format === APACHE_ERROR_FORMAT;
   const isMysql = detection.format === MYSQL_ERROR_FORMAT;
@@ -282,6 +284,7 @@ export async function processLogFile(
   const journalDashboard = isSystemdJournal ? new SystemdJournalDashboardAggregator() : undefined;
   const cri = detection.format === CRI_FORMAT ? new CriAggregator() : undefined;
   const dockerJson = detection.format === DOCKER_JSON_FORMAT ? new DockerJsonAggregator() : undefined;
+  const mongodb = detection.format === MONGODB_JSON_FORMAT ? new MongodbAggregator() : undefined;
   const sqlServer = detection.format === SQL_SERVER_FORMAT ? new SqlServerAggregator() : undefined;
   const joomla = detection.format === JOOMLA_FORMAT ? new JoomlaAggregator() : undefined;
   const readJoomlaLine = joomla ? createJoomlaLineReader() : undefined;
@@ -291,7 +294,7 @@ export async function processLogFile(
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(cri || dockerJson || mongodb || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -468,6 +471,7 @@ export async function processLogFile(
       joomla?.add(entry);
       sqlServer?.add(entry);
       dockerJson?.add(entry);
+      mongodb?.add(entry);
       cri?.add(entry);
       nextcloud?.add(entry);
       syslog?.add(entry);
@@ -495,6 +499,7 @@ export async function processLogFile(
         const time = entry.timestamp ? Date.parse(entry.timestamp) : NaN;
         timeAggregator.addTime(time, status >= 500 ? 'error' : status >= 400 ? 'warn' : status >= 300 ? 'critical' : 'other');
       }
+      if (mongodb && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), isMongoError(entry.level) ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other');
       if (joomla && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), isJoomlaError(entry.level) ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other');
       if (nextcloud && entry.timestamp) {
         const severity = entry.level === 'ERROR' || entry.level === 'FATAL'
@@ -507,7 +512,7 @@ export async function processLogFile(
           ? 'error' : severity === 4 ? 'warn' : 'other');
       }
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
-      if (!cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!cri && !dockerJson && !mongodb && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -603,6 +608,7 @@ export async function processLogFile(
     ...(joomla ? { joomla: joomla.result() } : {}),
     ...(sqlServer ? { sqlServer: sqlServer.result() } : {}),
     ...(dockerJson ? { dockerJson: dockerJson.result() } : {}),
+    ...(mongodb ? { mongodbJson: mongodb.result() } : {}),
     ...(cri ? { cri: cri.result() } : {}),
     ...(nextcloud ? { nextcloud: nextcloud.result() } : {}),
     ...(syslog ? { syslog: syslog.result() } : {}),

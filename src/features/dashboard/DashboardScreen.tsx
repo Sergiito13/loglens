@@ -1,3 +1,5 @@
+import { MONGODB_JSON_FORMAT } from '../../core/logs/parsers/mongodbJson.parser';
+import { MongodbDashboard } from './formats/mongodb-json/MongodbDashboard';
 import { ReportButton } from './components/report/ReportButton';
 import { ReportProvider } from './components/report/ReportProvider';
 import { CRI_FORMAT } from '../../core/logs/parsers/cri.parser';
@@ -64,6 +66,9 @@ export function DashboardScreen(props: DashboardProps) {
 
 function DashboardContent(props: DashboardProps) {
   switch (props.result.format) {
+    case MONGODB_JSON_FORMAT:
+      if (props.result.mongodbJson) return <MongodbDashboard {...props} summary={props.result.mongodbJson} />;
+      break;
     case CRI_FORMAT:
       if (props.result.cri) return <CriDashboard {...props} summary={props.result.cri} />;
       break;
