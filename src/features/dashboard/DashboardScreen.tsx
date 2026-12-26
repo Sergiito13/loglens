@@ -1,3 +1,5 @@
+import { REDIS_SERVER_FORMAT } from '../../core/logs/parsers/redisServer.parser';
+import { RedisServerDashboard } from './formats/redis-server/RedisServerDashboard';
 import { ReportButton } from './components/report/ReportButton';
 import { ReportProvider } from './components/report/ReportProvider';
 import { CRI_FORMAT } from '../../core/logs/parsers/cri.parser';
@@ -69,6 +71,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case DOCKER_JSON_FORMAT:
       if (props.result.dockerJson) return <DockerJsonDashboard {...props} summary={props.result.dockerJson} />;
+      break;
+    case REDIS_SERVER_FORMAT:
+      if (props.result.redisServer) return <RedisServerDashboard {...props} summary={props.result.redisServer} />;
       break;
     case SQL_SERVER_FORMAT:
       if (props.result.sqlServer) return <SqlServerDashboard {...props} summary={props.result.sqlServer} />;
