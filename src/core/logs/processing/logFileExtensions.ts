@@ -1,5 +1,5 @@
 export const LOG_FILE_EXTENSIONS = ['.log', '.txt', '.json', '.err', '.jsonl', '.ndjson', '.slow', '.slowlog', '.xml', '.php'] as const;
-export const LOG_FILE_ACCEPT = [...LOG_FILE_EXTENSIONS, 'text/plain'].join(',');
+export const LOG_FILE_ACCEPT = [...LOG_FILE_EXTENSIONS, '.out', 'text/plain'].join(',');
 
 export function isJsonLogFilename(name: string): boolean {
   return name.toLowerCase().endsWith('.json');
@@ -19,7 +19,11 @@ export function isPhpFpmSlowLogFilename(name: string): boolean {
   return lower.endsWith('.slow') || lower.endsWith('.slowlog');
 }
 
+export function isCatalinaOutFilename(name: string): boolean {
+  return /^catalina\.out(?:\.\d+)?$/u.test(name.toLowerCase());
+}
+
 export function acceptsLogFilename(name: string): boolean {
   const lower = name.toLowerCase();
-  return /-json\.log\.\d+$/u.test(lower) || /^errorlog(?:\.\d+)?$/u.test(lower) || lower === 'error_log' || lower === 'syslog' || lower === 'messages' || LOG_FILE_EXTENSIONS.some((extension) => lower.endsWith(extension));
+  return isCatalinaOutFilename(lower) || /-json\.log\.\d+$/u.test(lower) || /^errorlog(?:\.\d+)?$/u.test(lower) || lower === 'error_log' || lower === 'syslog' || lower === 'messages' || LOG_FILE_EXTENSIONS.some((extension) => lower.endsWith(extension));
 }
