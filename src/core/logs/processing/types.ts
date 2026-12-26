@@ -1,3 +1,4 @@
+import type { MongoSummary } from '../analysis/mongodbJsonSummary';
 import type { RedisServerSummary } from '../analysis/redisServerSummary';
 import type { ReportAnalysis } from '../report/reportAnalysis';
 import type { WindowsEventXmlSummary } from '../analysis/windowsEventXmlSummary';
@@ -167,6 +168,7 @@ export interface LogProcessingResult {
   sqlServer?: SqlServerSummary;
   redisServer?: RedisServerSummary;
   dockerJson?: DockerJsonSummary;
+  mongodbJson?: MongoSummary;
   cri?: CriSummary;
   /** Physical lines in the Compose export, not inferred application events. */
   dockerCompose?: DockerComposeSummary;
