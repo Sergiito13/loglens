@@ -1,3 +1,4 @@
+import { redisServerDetector } from './redisServer.detector';
 import { criDetector } from './cri.detector';
 import { dockerJsonDetector } from './dockerJson.detector';
 import { sqlServerErrorDetector } from './sqlServerError.detector';
@@ -61,4 +62,5 @@ export const logDetectors: readonly LogDetector[] = [
   systemdJournalJsonDetector,
   mysqlSlowQueryDetector,
   phpFpmSlowDetector,
+  redisServerDetector,
 ];
