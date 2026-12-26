@@ -31,6 +31,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 - **Laravel / Monolog**: logs de texto de Laravel (por ejemplo, `storage/logs/laravel.log`). Cada excepción multilínea cuenta como un evento. El dashboard muestra los niveles y las excepciones agrupadas por clase, ruta y línea, con acceso a los registros y a sus trazas en el editor.
 - **Docker Compose**: salida de Compose con prefijos de contenedor, marcas de tiempo y sin color. El dashboard muestra actividad por contenedor y abre las líneas originales en el editor.
 
+- **Apache Tomcat / Catalina (JULI)**: formato de texto OneLineFormatter, niveles nativos, trazas Java, hora del servidor, dashboard y acceso a la línea original. [Guía](docs/tomcat-catalina.md).
 - **Spring Boot / Logback**: formato estándar de texto, con trazas Java multilínea, dashboard de errores y avisos y navegación a las líneas originales.
 - **Cloudflare HTTP Requests**: solicitudes HTTP de una zona exportadas por Logpush (`http_requests`). El dashboard separa los estados del edge y del origen, y permite abrir las solicitudes correspondientes en el editor.
 
