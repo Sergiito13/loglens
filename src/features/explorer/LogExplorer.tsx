@@ -21,6 +21,7 @@ import { PHP_FPM_SLOW_FORMAT } from '../../core/logs/parsers/phpFpmSlowSyntax';
 import { MYSQL_SLOW_QUERY_FORMAT } from '../../core/logs/parsers/mysqlSlowQuery.parser';
 import type { LogEntry } from '../../core/logs/parsers/types';
 import { POSTGRESQL_JSON_FORMAT } from '../../core/logs/parsers/postgresqlJson.parser';
+import { REDIS_SERVER_FORMAT } from '../../core/logs/parsers/redisServer.parser';
 import { LARAVEL_FORMAT } from '../../core/logs/parsers/laravel.parser';
 import type { EditorFilterDefinition, EditorFilterValues } from '../../core/editor/adapters/types';
 import { findEditorAdapter } from '../../core/editor/adapters/registry';
@@ -70,6 +71,7 @@ function InspectorIcon({ open }: { open: boolean }) {
 }
 
 export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, initialContainer, initialFilters, filterChoices, filterOptions, containerSuggestions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
+  const isRedis = formatId === REDIS_SERVER_FORMAT;
   const isMongo = formatId === 'mongodb-json';
   const isSyslog = formatId === 'syslog';
   const isNextcloud = formatId === NEXTCLOUD_FORMAT;
@@ -512,14 +514,14 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               spellCheck={false} autoComplete="off" disabled={disabled} onChange={(event) => setLoggerText(event.target.value)} />
               <button type="submit" disabled={disabled}>Filtrar logger</button>
             </form>}
-            {(isMongo || isSyslog || isNextcloud || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isTraefik || isCaddy || isHttpAccess) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
+            {(isRedis || isMongo || isSyslog || isNextcloud || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isTraefik || isCaddy || isHttpAccess) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
               <form className="ll-editor__search" key={filter.id} onSubmit={(event) => {
                 event.preventDefault();
                 const draft = textFilterDrafts[filter.id] ?? '';
                 const value = filter.id === 'sqlState' || filter.id === 'errorCode'
-                  ? draft.trim().toUpperCase() : filter.id === 'subsystem' || filter.id === 'eventId' || isSystemdJournal || isMysqlSlow || isTraefik || isCaddy || isHttpAccess || isNextcloud || isSyslog ? draft.trim() : draft;
+                  ? draft.trim().toUpperCase() : filter.id === 'subsystem' || filter.id === 'eventId' || isSystemdJournal || isMysqlSlow || isTraefik || isCaddy || isHttpAccess || isNextcloud || isSyslog || isRedis ? draft.trim() : draft;
                 if (value && !filter.acceptsText?.(value)) {
-                  setNotice(isMongo ? 'Introduce el valor exacto del campo MongoDB, sin saltos de línea.' : isSyslog ? 'Introduce el host o servicio exacto, sin espacios.' : isNextcloud ? 'Introduce el ID exacto de la petición.' : isCaddy ? 'Introduce un dominio exacto, sin URL ni espacios.' : isHttpAccess ? 'Introduce una ruta exacta que empiece por /, sin parámetros.' : isTraefik ? 'Introduce el nombre exacto de router o servicio.' : isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
+                  setNotice(isRedis ? 'Introduce el PID numérico exacto del proceso Redis.' : isMongo ? 'Introduce el valor exacto del campo MongoDB, sin saltos de línea.' : isSyslog ? 'Introduce el host o servicio exacto, sin espacios.' : isNextcloud ? 'Introduce el ID exacto de la petición.' : isCaddy ? 'Introduce un dominio exacto, sin URL ni espacios.' : isHttpAccess ? 'Introduce una ruta exacta que empiece por /, sin parámetros.' : isTraefik ? 'Introduce el nombre exacto de router o servicio.' : isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
                     : filter.id === 'minQueryMs' ? 'Introduce la duración mínima en milisegundos, con punto decimal si hace falta.' : filter.id === 'threadId' ? 'Introduce el identificador numérico del hilo.' : isSystemdJournal ? 'Introduce el nombre exacto de servicio o host.'
                     : filter.id === 'errorCode' ? 'Introduce un código MySQL completo, por ejemplo MY-010119.'
                     : filter.id === 'subsystem' ? 'Introduce un subsistema de MySQL, por ejemplo InnoDB.'
