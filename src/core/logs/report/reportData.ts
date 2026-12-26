@@ -48,6 +48,14 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Registros Docker JSON', result.dockerJson.records);
     add('Registros stderr (sin severidad inferida)', result.dockerJson.stderr);
   }
+  if (result.mongodbJson) {
+    const summary = result.mongodbJson;
+    add('Consultas lentas registradas por MongoDB', summary.slowQueries);
+    add('Consultas con duracion registrada (ms)', summary.timedSlowQueries);
+    add('Consulta lenta maxima (ms)', summary.slowMaxMs);
+    add('Linea de consulta lenta maxima', summary.slowest[0]?.line);
+    add('Componente MongoDB afectado', summary.components.find(group => group.errors > 0)?.name);
+  }
   if (result.dockerCompose) add('Contenedor registrado', result.dockerCompose.containers[0]?.container);
   if (result.iisW3c) add('Latencia p95 IIS (ms)', result.iisW3c.p95Ms);
   if (result.caddyAccess) add('Latencia p95 Caddy (ms)', result.caddyAccess.p95Ms);
@@ -66,6 +74,7 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   const metadata = result.reportAnalysis?.mainError?.metadata ?? {};
   const labels: Record<string, string> = {
     provider: 'Proveedor', eventId: 'Event ID', code: 'Código', category: 'Categoría',
+    component: 'Componente', context: 'Contexto',
     subsystem: 'Subsistema', method: 'Método', path: 'Ruta', target: 'Destino HTTP',
     status: 'Estado HTTP', downstreamStatus: 'Estado HTTP cliente', edgeStatus: 'Estado HTTP edge',
     logger: 'Logger', exceptionClass: 'Clase de excepción', app: 'Aplicación',
