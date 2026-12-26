@@ -64,6 +64,10 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   if (result.traefikAccess) add('Peticiones con reintentos', result.traefikAccess.retriedRequests);
   if (result.cloudflareHttp) add('Estados de origen no presentes', result.cloudflareHttp.originMissingStatus);
   if (result.joomla) add('Categoría Joomla', result.joomla.categories[0]?.name);
+  if (result.redisServer) {
+    add('Avisos Redis', result.redisServer.levels.WARNING);
+    add('Rol Redis con más registros', result.redisServer.roles[0]?.name);
+  }
   if (result.sqlServer) add('Proceso SQL Server', result.sqlServer.processes[0]?.name);
   if (result.syslog) add('Aplicación Syslog', result.syslog.apps[0]?.name);
   if (result.nextcloud) add('Aplicaciones Nextcloud afectadas', result.nextcloud.affectedApps);
