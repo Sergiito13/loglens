@@ -70,6 +70,7 @@ function InspectorIcon({ open }: { open: boolean }) {
 }
 
 export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, initialContainer, initialFilters, filterChoices, filterOptions, containerSuggestions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
+  const isMongo = formatId === 'mongodb-json';
   const isSyslog = formatId === 'syslog';
   const isNextcloud = formatId === NEXTCLOUD_FORMAT;
   const related = Boolean(problem || route || backend || peakRange || laravelException);
@@ -322,7 +323,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     if (isSpringBoot) setLoggerText('');
     if (isCompose) setContainerText('');
     if (isCloudflare) setRayText('');
-    if (isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isCaddy || isHttpAccess) setTextFilterDrafts({});
+    if (isMongo || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isCaddy || isHttpAccess) setTextFilterDrafts({});
     setSearch(''); navigate({ mode: 'all', text: '', filters: {} }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
   };
   const navigateGlobal = (requested: number) => {
@@ -511,14 +512,14 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               spellCheck={false} autoComplete="off" disabled={disabled} onChange={(event) => setLoggerText(event.target.value)} />
               <button type="submit" disabled={disabled}>Filtrar logger</button>
             </form>}
-            {(isSyslog || isNextcloud || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isTraefik || isCaddy || isHttpAccess) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
+            {(isMongo || isSyslog || isNextcloud || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isTraefik || isCaddy || isHttpAccess) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
               <form className="ll-editor__search" key={filter.id} onSubmit={(event) => {
                 event.preventDefault();
                 const draft = textFilterDrafts[filter.id] ?? '';
                 const value = filter.id === 'sqlState' || filter.id === 'errorCode'
                   ? draft.trim().toUpperCase() : filter.id === 'subsystem' || filter.id === 'eventId' || isSystemdJournal || isMysqlSlow || isTraefik || isCaddy || isHttpAccess || isNextcloud || isSyslog ? draft.trim() : draft;
                 if (value && !filter.acceptsText?.(value)) {
-                  setNotice(isSyslog ? 'Introduce el host o servicio exacto, sin espacios.' : isNextcloud ? 'Introduce el ID exacto de la petición.' : isCaddy ? 'Introduce un dominio exacto, sin URL ni espacios.' : isHttpAccess ? 'Introduce una ruta exacta que empiece por /, sin parámetros.' : isTraefik ? 'Introduce el nombre exacto de router o servicio.' : isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
+                  setNotice(isMongo ? 'Introduce el valor exacto del campo MongoDB, sin saltos de línea.' : isSyslog ? 'Introduce el host o servicio exacto, sin espacios.' : isNextcloud ? 'Introduce el ID exacto de la petición.' : isCaddy ? 'Introduce un dominio exacto, sin URL ni espacios.' : isHttpAccess ? 'Introduce una ruta exacta que empiece por /, sin parámetros.' : isTraefik ? 'Introduce el nombre exacto de router o servicio.' : isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
                     : filter.id === 'minQueryMs' ? 'Introduce la duración mínima en milisegundos, con punto decimal si hace falta.' : filter.id === 'threadId' ? 'Introduce el identificador numérico del hilo.' : isSystemdJournal ? 'Introduce el nombre exacto de servicio o host.'
                     : filter.id === 'errorCode' ? 'Introduce un código MySQL completo, por ejemplo MY-010119.'
                     : filter.id === 'subsystem' ? 'Introduce un subsistema de MySQL, por ejemplo InnoDB.'

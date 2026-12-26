@@ -13,6 +13,7 @@ export interface MongoSummary {
   components: MongoGroup[];
   contexts: MongoGroup[];
   omittedContexts: number;
+  missingContexts: number;
   omittedComponents: number;
   slowQueries: number;
   timedSlowQueries: number;
@@ -47,6 +48,7 @@ export class MongodbAggregator {
   private warnings = 0;
   private slowQueries = 0;
   private omittedContexts = 0;
+  private missingContexts = 0;
   private readonly levels = new Map<string, MongoGroup>();
   private readonly components = new Map<string, MongoGroup>();
   private readonly contexts = new Map<string, MongoGroup>();
@@ -63,7 +65,8 @@ export class MongodbAggregator {
     addGroup(this.levels, entry.level, entry, error);
     const { component, context, namespace, slowQuery, durationMillis } = entry.metadata;
     if (typeof component === 'string' && !addGroup(this.components, component, entry, error)) this.omittedComponents++;
-    if (typeof context !== 'string' || !addGroup(this.contexts, context, entry, error)) this.omittedContexts++;
+    if (typeof context !== 'string' || !context) this.missingContexts++;
+    else if (!addGroup(this.contexts, context, entry, error)) this.omittedContexts++;
     if (error && entry.timestamp) {
       this.latestErrors.push({ line: entry.lineNumber, timestamp: entry.timestamp, level: entry.level, message: entry.message.slice(0, GROUP_CHARS) });
       this.latestErrors.sort((a, b) => b.timestamp.localeCompare(a.timestamp) || b.line - a.line);
@@ -83,7 +86,7 @@ export class MongodbAggregator {
   result(): MongoSummary {
     return { events: this.events, errors: this.errors, warnings: this.warnings,
       levels: ordered(this.levels), components: ordered(this.components).slice(0, 12), contexts: ordered(this.contexts).slice(0, 12),
-      omittedContexts: this.omittedContexts, omittedComponents: this.omittedComponents, slowQueries: this.slowQueries,
+      omittedContexts: this.omittedContexts, missingContexts: this.missingContexts, omittedComponents: this.omittedComponents, slowQueries: this.slowQueries,
       timedSlowQueries: this.latency.samples, slowP95Ms: this.latency.p95(), slowMaxMs: this.latency.samples ? this.latency.max : null,
       slowest: this.slowest, latestErrors: this.latestErrors };
   }

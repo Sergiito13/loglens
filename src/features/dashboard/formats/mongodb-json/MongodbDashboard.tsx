@@ -19,7 +19,6 @@ const nf = new Intl.NumberFormat('es-ES');
 export function MongodbDashboard({ file, result, summary, onNewFile }: DashboardProps & { summary: MongoSummary }) {
   const [editor, setEditor] = useState<Target | null>(null);
   const open = (id: string) => (group: MongoGroup, trigger: HTMLButtonElement) => setEditor({ filters: { [id]: group.name }, trigger });
-  const choices = (groups: MongoGroup[]) => groups.map(group => ({ value: group.name, label: group.name }));
   return <><DashboardLayout>
     <DashboardHeader onNewFile={onNewFile} actions={<button type="button" className="ll-dash-new" onClick={event => setEditor({ trigger: event.currentTarget })}>Abrir en el editor</button>} />
     <section className="ll-dash-intro">
@@ -38,9 +37,9 @@ export function MongodbDashboard({ file, result, summary, onNewFile }: Dashboard
       <NginxErrorTimeline kind="mongodb" temporal={result.temporal} onShowPeak={(peak, trigger) =>
         setEditor({ range: createMongoErrorPeakRange(peak.start, peak.end), trigger })} />
       <SyslogRanking title="Severidades" description="Niveles registrados, sin inferir por el mensaje" groups={summary.levels} onOpen={open('level')} />
-      <SyslogRanking title="Componentes" description="Categorías del servidor, ordenadas por errores" groups={summary.components}
+      <SyslogRanking title="Componentes" description="Hasta 12 categorías del servidor, ordenadas por errores" groups={summary.components}
         omitted={summary.omittedComponents} onOpen={open('component')} />
-      <SyslogRanking title="Contextos" description="Hilos o contextos originales con más errores" groups={summary.contexts}
+      <SyslogRanking title="Contextos" description="Hasta 12 contextos originales con más errores" groups={summary.contexts}
         omitted={summary.omittedContexts} onOpen={open('context')} />
       <section className="ll-dash-panel" aria-label="Últimos errores">
         <div className="ll-dash-panel-heading"><div><h2>Últimos errores</h2><p>Ordenados por fecha UTC; abrir línea original.</p></div></div>
@@ -60,10 +59,10 @@ export function MongodbDashboard({ file, result, summary, onNewFile }: Dashboard
           </button></li>)}</ol> : <p className="ll-dash-muted">No hay consultas con duración válida registrada.</p>}
       </section>
     </div>
+    {summary.missingContexts > 0 && <p className="ll-dash-muted">{nf.format(summary.missingContexts)} eventos sin contexto.</p>}
   </DashboardLayout>
   {editor && <LogExplorer file={file} formatId={result.format} format={MONGODB_JSON_NAME} problem={null} totalRecords={summary.events}
     initialLine={editor.line} initialFilters={editor.filters} peakRange={editor.range}
-    filterChoices={{ component: choices(summary.components), context: choices(summary.contexts) }}
     onBack={() => { setEditor(null); requestAnimationFrame(() => editor.trigger.focus({ preventScroll: true })); }} />}
   </>;
 }

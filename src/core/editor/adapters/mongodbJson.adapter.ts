@@ -1,5 +1,5 @@
 import { isMongoError, MONGODB_LEVELS, mongodbJsonParser } from '../../logs/parsers/mongodbJson.parser';
-import type { EditorAdapter } from './types';
+import type { EditorAdapter, EditorInspectorAction } from './types';
 
 const exactText = (value: string) => value.length > 0 && value.length <= 512 && !/[\r\n\t]/u.test(value);
 const exactId = (value: string) => /^\d{1,16}$/u.test(value) && Number.isSafeInteger(Number(value)) && String(Number(value)) === value;
@@ -36,6 +36,10 @@ export const mongodbJsonEditorAdapter: EditorAdapter = {
   inspect(entry) {
     const { severityCode, component, eventId, context, sourceTimestamp, service, namespace, durationMillis, planSummary,
       keysExamined, docsExamined, nreturned, serverTruncated } = entry.metadata;
+    const actions: EditorInspectorAction[] = [];
+    if (typeof component === 'string' && exactText(component)) actions.push({ id: 'mongo-component', label: 'Ver este componente', filters: { component } });
+    if (typeof context === 'string' && exactText(context)) actions.push({ id: 'mongo-context', label: 'Ver este contexto', filters: { context } });
+    if (typeof eventId === 'number' && exactId(String(eventId))) actions.push({ id: 'mongo-id', label: 'Ver este ID de evento', filters: { eventId: String(eventId) } });
     return {
       badge: { label: typeof severityCode === 'string' ? severityCode : entry.level, kind: codeKind(String(severityCode)) },
       message: entry.message,
@@ -55,11 +59,7 @@ export const mongodbJsonEditorAdapter: EditorAdapter = {
         { id: 'returned', label: 'Documentos devueltos', value: nreturned },
         { id: 'truncated', label: 'Atributos truncados por servidor', value: serverTruncated === true ? 'Sí' : undefined },
       ],
-      actions: [
-        ...(typeof component === 'string' && exactText(component) ? [{ id: 'mongo-component', label: 'Ver este componente', filters: { component } }] : []),
-        ...(typeof context === 'string' && exactText(context) ? [{ id: 'mongo-context', label: 'Ver este contexto', filters: { context } }] : []),
-        ...(typeof eventId === 'number' && exactId(String(eventId)) ? [{ id: 'mongo-id', label: 'Ver este ID de evento', filters: { eventId: String(eventId) } }] : []),
-      ],
+      actions,
     };
   },
 };
