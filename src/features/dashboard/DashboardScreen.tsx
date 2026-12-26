@@ -1,3 +1,4 @@
+import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
 import { ReportButton } from './components/report/ReportButton';
 import { ReportProvider } from './components/report/ReportProvider';
 import { CRI_FORMAT } from '../../core/logs/parsers/cri.parser';
@@ -32,7 +33,7 @@ import { CLOUDFLARE_HTTP_FORMAT } from '../../core/logs/parsers/cloudflareHttp.p
 import { DockerComposeDashboard } from './formats/docker-compose/DockerComposeDashboard';
 import { HttpAccessDashboard } from './formats/http-access/HttpAccessDashboard';
 import { LaravelDashboard } from './formats/laravel/LaravelDashboard';
-import { SpringBootDashboard } from './formats/spring-boot/SpringBootDashboard';
+import { SpringBootDashboard, TomcatCatalinaDashboard } from './formats/spring-boot/SpringBootDashboard';
 import { SPRING_BOOT_FORMAT } from '../../core/logs/parsers/springBoot.parser';
 import type { DashboardProps } from './types';
 
@@ -120,6 +121,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case POSTGRESQL_JSON_FORMAT:
       if (props.result.postgresqlDashboard) return <PostgresqlDashboard {...props} summary={props.result.postgresqlDashboard} />;
+      break;
+    case TOMCAT_CATALINA_FORMAT:
+      if (props.result.tomcatCatalina) return <TomcatCatalinaDashboard {...props} summary={props.result.tomcatCatalina} />;
       break;
     case SPRING_BOOT_FORMAT:
       if (props.result.springBoot) return <SpringBootDashboard {...props} summary={props.result.springBoot} />;
