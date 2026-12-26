@@ -1,4 +1,6 @@
 import { tomcatCatalinaDetector } from './tomcatCatalina.detector';
+import { mongodbJsonDetector } from './mongodbJson.detector';
+import { redisServerDetector } from './redisServer.detector';
 import { criDetector } from './cri.detector';
 import { dockerJsonDetector } from './dockerJson.detector';
 import { sqlServerErrorDetector } from './sqlServerError.detector';
@@ -46,6 +48,7 @@ export const logDetectors: readonly LogDetector[] = [
   laravelDetector,
   dockerComposeDetector,
   dockerJsonDetector,
+  mongodbJsonDetector,
   criDetector,
   cloudflareHttpDetector,
   traefikAccessDetector,
@@ -63,4 +66,5 @@ export const logDetectors: readonly LogDetector[] = [
   systemdJournalJsonDetector,
   mysqlSlowQueryDetector,
   phpFpmSlowDetector,
+  redisServerDetector,
 ];

@@ -48,12 +48,26 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Registros Docker JSON', result.dockerJson.records);
     add('Registros stderr (sin severidad inferida)', result.dockerJson.stderr);
   }
+  if (result.mongodbJson) {
+    const summary = result.mongodbJson;
+    add('Consultas lentas registradas por MongoDB', summary.slowQueries);
+    add('Consultas con duración registrada', summary.timedSlowQueries);
+    add('Consulta lenta máxima (ms)', summary.slowMaxMs);
+    add('Línea de consulta lenta máxima', summary.slowest[0]?.line);
+    add('Componente MongoDB afectado', summary.components.find(group => group.errors > 0)?.name);
+    const context = result.reportAnalysis?.mainError?.metadata.context;
+    if (typeof context === 'string') add('Contexto MongoDB', context);
+  }
   if (result.dockerCompose) add('Contenedor registrado', result.dockerCompose.containers[0]?.container);
   if (result.iisW3c) add('Latencia p95 IIS (ms)', result.iisW3c.p95Ms);
   if (result.caddyAccess) add('Latencia p95 Caddy (ms)', result.caddyAccess.p95Ms);
   if (result.traefikAccess) add('Peticiones con reintentos', result.traefikAccess.retriedRequests);
   if (result.cloudflareHttp) add('Estados de origen no presentes', result.cloudflareHttp.originMissingStatus);
   if (result.joomla) add('Categoría Joomla', result.joomla.categories[0]?.name);
+  if (result.redisServer) {
+    add('Avisos Redis', result.redisServer.levels.WARNING);
+    add('Rol Redis con más registros', result.redisServer.roles[0]?.name);
+  }
   if (result.sqlServer) add('Proceso SQL Server', result.sqlServer.processes[0]?.name);
   if (result.syslog) add('Aplicación Syslog', result.syslog.apps[0]?.name);
   if (result.nextcloud) add('Aplicaciones Nextcloud afectadas', result.nextcloud.affectedApps);

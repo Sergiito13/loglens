@@ -4,6 +4,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **MongoDB / JSON log**: niveles, componentes, contextos, consultas lentas observadas y navegación física del registro estructurado. [Guía](docs/mongodb-json.md).
+
 - **Kubernetes CRI Logs**: fragmentos P/F, flujos y mensajes finalizados observados, UTC y navegación física. [Guía](docs/kubernetes-cri.md).
 
 - **Docker JSON File**: salida stdout/stderr, actividad UTC, mensajes multilínea y editor. [Guía](docs/docker-json-file.md).
@@ -14,6 +16,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 - **Windows Event Log (XML)**: niveles, proveedores, canales, equipo, gráfica UTC y navegación al XML original. [Guía de importación](docs/windows-event-xml.md).
 
+- **Redis Server**: texto nativo con niveles y roles explícitos, agrupación por PID, actividad en hora del servidor y acceso a la línea original. [Guía](docs/redis-server.md).
 - **Syslog (RFC 3164 / 5424)**: registros de sistemas y servicios, clasificación por prioridad, host y facility, evolución UTC de los eventos con fecha absoluta y editor con filtros exactos. [Guía de importación](docs/syslog.md).
 
 - **Nextcloud**: registro nativo `nextcloud.log`, errores por app y excepción, gráfica UTC y navegación por ID de petición. [Guía de importación](docs/nextcloud.md).
@@ -42,7 +45,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 - **systemd / Journal JSON**: exportación de `journalctl -o json`, con dashboard por servicio y arranque, y filtros en el editor. [Exportación y pruebas de volumen](docs/systemd-journal-json.md).
 
-Importa un archivo de texto plano `.log` o `.txt`, un `.err` de MySQL o un `.json` nativo de PostgreSQL. LogLens detecta el formato por el contenido, no por el nombre. Analiza hasta 64 KiB y las primeras 50 líneas no vacías para detectarlo y luego procesa el archivo completo. Common y Combined pueden coexistir. Importa los registros de formatos distintos por separado: una mezcla reconocible en la muestra se rechaza; las líneas no interpretables fuera de la muestra se cuentan aparte. Para JSON, se admiten registros de Nextcloud, Cloudflare HTTP Requests, PostgreSQL `jsonlog`, ASP.NET Core JSON Console, systemd Journal JSON y los logs de acceso de Traefik y Caddy (un objeto por línea, no un array). El archivo `.json` admite PostgreSQL y Kubernetes Events (este último como un documento JSON, no por líneas); Cloudflare se importa como `.log` o `.txt`. Nextcloud, ASP.NET Core (`AddJsonConsole()`), systemd Journal (`journalctl -o json`) y los logs de acceso JSON de Traefik y Caddy también admiten `.jsonl` y `.ndjson`: deben contener un evento por línea, sin prefijos ni formato indentado. El importador procesa el archivo completo en el navegador y conserva hasta 25 registros de vista previa; puedes abrir el editor para buscar el mensaje o la excepción y filtrar por nivel, categoría o EventId. Los formatos personalizados y los archivos comprimidos no se admiten. En ASP.NET Core, el dashboard enlaza categorías y EventId al editor y solo grafica fechas con zona horaria explícita.
+Importa un archivo de texto plano `.log` o `.txt`, un `.err` de MySQL o un `.json` nativo de PostgreSQL o MongoDB. LogLens detecta el formato por el contenido, no por el nombre. Analiza hasta 64 KiB y las primeras 50 líneas no vacías para detectarlo y luego procesa el archivo completo. Common y Combined pueden coexistir. Importa los registros de formatos distintos por separado: una mezcla reconocible en la muestra se rechaza; las líneas no interpretables fuera de la muestra se cuentan aparte. Para JSON, se admiten registros de Nextcloud, Cloudflare HTTP Requests, PostgreSQL `jsonlog`, MongoDB estructurado, ASP.NET Core JSON Console, systemd Journal JSON y los logs de acceso de Traefik y Caddy (un objeto por línea, no un array). El archivo `.json` admite PostgreSQL, MongoDB, Docker JSON File y Kubernetes Events (este último como un documento JSON, no por líneas); Cloudflare se importa como `.log` o `.txt`. Nextcloud, ASP.NET Core (`AddJsonConsole()`), systemd Journal (`journalctl -o json`) y los logs de acceso JSON de Traefik y Caddy, así como MongoDB, también admiten `.jsonl` y `.ndjson`: deben contener un evento por línea, sin prefijos ni formato indentado. El importador procesa el archivo completo en el navegador y conserva hasta 25 registros de vista previa; puedes abrir el editor para buscar el mensaje o la excepción y filtrar por nivel, categoría o EventId. Los formatos personalizados y los archivos comprimidos no se admiten. En ASP.NET Core, el dashboard enlaza categorías y EventId al editor y solo grafica fechas con zona horaria explícita.
 
 En HTTP Access puedes buscar y filtrar peticiones, pulsar el número de una fila para abrir su línea original o abrir el archivo completo en el editor. Estos formatos no incluyen por defecto la duración de las peticiones.
 
