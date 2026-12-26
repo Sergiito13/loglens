@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SPRING_BOOT_FORMAT, SPRING_BOOT_NAME } from '../../../../core/logs/parsers/springBoot.parser';
+import { TOMCAT_CATALINA_FORMAT, TOMCAT_CATALINA_NAME } from '../../../../core/logs/parsers/tomcatCatalina.parser';
 import type { SpringBootRank, SpringBootTrend } from '../../../../core/logs/analysis/springBootDashboardSummary';
 import type { EditorFilterValues } from '../../../../core/editor/adapters/types';
 import type { LogProcessingResult } from '../../../../core/logs/processing/types';
@@ -47,20 +48,21 @@ function TrendChart({ trend }: { trend: SpringBootTrend }) {
   </section>;
 }
 
-function Ranking({ id, title, description, empty, ranking, filter, onOpen }: {
+function Ranking({ id, title, description, empty, ranking, filter, onOpen, errorLevel }: {
   id: string;
   title: string;
   description: string;
   empty: string;
   ranking: SpringBootRank;
   filter: 'logger' | 'exceptionClass';
+  errorLevel: string;
   onOpen: (filters: EditorFilterValues) => void;
 }) {
   return <section className="ll-dash-panel" aria-labelledby={id}>
     <div className="ll-dash-panel-heading"><div><h2 id={id}>{title}</h2><p>{description}</p></div></div>
     {ranking.groups.length > 0 ? <ol className="ll-spring-ranking">
       {ranking.groups.map(({ name, count }) => <li key={name}>
-        <button type="button" onClick={() => onOpen({ level: 'ERROR', [filter]: name })}
+        <button type="button" onClick={() => onOpen({ level: errorLevel, [filter]: name })}
           aria-label={'Ver errores de ' + name + ' (' + number.format(count) + ')'}>
           <span>{name}</span><strong>{number.format(count)}</strong><span aria-hidden="true">→</span>
         </button>
@@ -72,17 +74,29 @@ function Ranking({ id, title, description, empty, ranking, filter, onOpen }: {
   </section>;
 }
 
-export function SpringBootDashboard({ file, result, summary, onNewFile }: Props) {
+export function SpringBootDashboard(props: Props) {
+  return <JavaTraceDashboard {...props} />;
+}
+
+export function TomcatCatalinaDashboard(props: Props) {
+  return <JavaTraceDashboard {...props} tomcat />;
+}
+
+function JavaTraceDashboard({ file, result, summary, onNewFile, tomcat = false }: Props & { tomcat?: boolean }) {
   const [editor, setEditor] = useState<EditorFilterValues | null>(null);
-  const errors = result.levelCounts.ERROR ?? 0;
-  const warnings = result.levelCounts.WARN ?? 0;
+  const errorLevel = tomcat ? 'SEVERE' : 'ERROR';
+  const warningLevel = tomcat ? 'WARNING' : 'WARN';
+  const formatId = tomcat ? TOMCAT_CATALINA_FORMAT : SPRING_BOOT_FORMAT;
+  const name = tomcat ? TOMCAT_CATALINA_NAME : SPRING_BOOT_NAME;
+  const errors = result.levelCounts[errorLevel] ?? 0;
+  const warnings = result.levelCounts[warningLevel] ?? 0;
   const { trends, loggers, exceptions } = summary.dashboard;
   return <DashboardLayout>
     <DashboardHeader onNewFile={onNewFile} />
     <section className="ll-dash-intro">
       <div>
-        <h1>{SPRING_BOOT_NAME}</h1>
-        <p>Identifica cuándo falló la aplicación y abre los registros para ver la causa.</p>
+        <h1>{name}</h1>
+        <p>{tomcat ? 'Diagnóstico nativo de Catalina/JULI: niveles, clase de origen y trazas Java.' : 'Identifica cuándo falló la aplicación y abre los registros para ver la causa.'}</p>
       </div>
       <div className="ll-dash-file">
         <strong>{file.name}</strong><span>{formatFileSize(file.size)}</span>
@@ -91,8 +105,8 @@ export function SpringBootDashboard({ file, result, summary, onNewFile }: Props)
     </section>
     <section className="ll-dash-metrics" aria-label="Resumen de eventos">
       <MetricCard label="Eventos" value={summary.events} detail="Cada traza cuenta una vez" icon="file" tone="violet" />
-      <MetricCard label="Errores" value={errors} detail="Nivel ERROR" icon="error" tone="pink" />
-      <MetricCard label="Avisos" value={warnings} detail="Nivel WARN" icon="warning" tone="orange" />
+      <MetricCard label="Errores" value={errors} detail={`Nivel ${errorLevel}`} icon="error" tone="pink" />
+      <MetricCard label="Avisos" value={warnings} detail={`Nivel ${warningLevel}`} icon="warning" tone="orange" />
       <MetricCard label="Eventos con traza" value={summary.eventsWithTrace} detail="Con contexto Java" icon="critical" tone="purple" />
     </section>
     <section className="ll-dash-panel" aria-labelledby="spring-timeline">
@@ -103,15 +117,15 @@ export function SpringBootDashboard({ file, result, summary, onNewFile }: Props)
         : <p className="ll-dash-empty">Este archivo no contiene errores ni avisos con fecha.</p>}
     </section>
     <div className="ll-spring-rankings">
-      <Ranking id="spring-exceptions" title="Excepciones más repetidas" description="Hasta 10 clases principales en eventos ERROR."
-        empty="No se reconocieron clases de excepción en los errores." ranking={exceptions} filter="exceptionClass" onOpen={setEditor} />
-      <Ranking id="spring-loggers" title="Loggers con más errores" description="Hasta 10 loggers, por número de eventos ERROR."
-        empty="No hay loggers con errores." ranking={loggers} filter="logger" onOpen={setEditor} />
+      <Ranking id="spring-exceptions" title="Excepciones más repetidas" description={`Hasta 10 clases principales en eventos ${errorLevel}.`}
+        empty="No se reconocieron clases de excepción en los errores." ranking={exceptions} filter="exceptionClass" onOpen={setEditor} errorLevel={errorLevel} />
+      <Ranking id="spring-loggers" title={tomcat ? "Clases de origen con más errores" : "Loggers con más errores"} description={`Hasta 10 ${tomcat ? "clases de origen" : "loggers"}, por número de eventos ${errorLevel}.`}
+        empty={tomcat ? "No hay clases de origen con errores." : "No hay loggers con errores."} ranking={loggers} filter="logger" onOpen={setEditor} errorLevel={errorLevel} />
     </div>
     {result.invalidLines > 0 && <p className="ll-dash-note">
       {number.format(result.invalidLines)} líneas sin interpretar. Puedes verlas en el archivo completo.
     </p>}
-    {editor && <LogExplorer file={file} formatId={SPRING_BOOT_FORMAT} format={SPRING_BOOT_NAME}
+    {editor && <LogExplorer file={file} formatId={formatId} format={name}
       problem={null} totalRecords={summary.events} initialFilters={editor} onBack={() => setEditor(null)} />}
   </DashboardLayout>;
 }

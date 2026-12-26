@@ -1,3 +1,4 @@
+import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AmbientBackground } from '../../components/ui/AmbientBackground';
@@ -133,14 +134,15 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   const currentMysql = mysqlLine !== undefined && mysqlRecordResult?.line === mysqlLine && mysqlRecordResult.file === file ? mysqlRecordResult : null;
   const isAspnetCore = formatId === ASPNET_CORE_JSON_FORMAT;
   const isSystemdJournal = formatId === SYSTEMD_JOURNAL_FORMAT;
-  const isSpringBoot = formatId === SPRING_BOOT_FORMAT;
+  const isTomcat = formatId === TOMCAT_CATALINA_FORMAT;
+  const isJavaTrace = isTomcat || formatId === SPRING_BOOT_FORMAT;
   const isCompose = formatId === DOCKER_COMPOSE_FORMAT;
   const isHttpAccess = formatId === HTTP_ACCESS_FORMAT;
   const isCaddy = formatId === CADDY_ACCESS_FORMAT;
   const isTraefik = formatId === TRAEFIK_ACCESS_FORMAT;
   const isCloudflare = formatId === CLOUDFLARE_HTTP_FORMAT;
   const isLaravelFiltered = isLaravel && !laravelException && (!!query.text || hasEditorFilters(query.filters));
-  const traceLine = (isLaravel || isSpringBoot || isPhpFpmSlow) && inspector && selected && !selected.truncated && adapter?.parser.parseLine(selected.text, selected.number)
+  const traceLine = (isLaravel || isJavaTrace || isPhpFpmSlow) && inspector && selected && !selected.truncated && adapter?.parser.parseLine(selected.text, selected.number)
     ? selected.number : undefined;
   const currentTrace = traceLine !== undefined && traceResult?.line === traceLine && traceResult.file === file ? traceResult : null;
   const problemName = route ? route.method + ' ' + route.path : adapter?.problems.find((item) => item.id === problem?.id)?.label ?? problem?.id;
@@ -321,8 +323,8 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
   const jump = (line: number) => {
     if (total === null || !Number.isSafeInteger(line) || line < 1 || line > total) { setNotice('Introduce un número de línea válido.'); return; }
     if (isLaravelFiltered) setSavedLaravel({ query, line: selected?.number });
-    if (isLaravel || isSpringBoot) setExceptionText('');
-    if (isSpringBoot) setLoggerText('');
+    if (isLaravel || isJavaTrace) setExceptionText('');
+    if (isJavaTrace) setLoggerText('');
     if (isCompose) setContainerText('');
     if (isCloudflare) setRayText('');
     if (isMongo || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isCaddy || isHttpAccess) setTextFilterDrafts({});
@@ -473,7 +475,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
             </button>
           </div>
           <div className="ll-editor__toolbar">
-            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={formatId === 'kubernetes-cri' ? 'Buscar en fragmento físico, flujo, etiqueta o fecha.' : formatId === 'mongodb-json' ? 'Buscar en mensaje, componente, contexto o ID de evento.' : formatId === 'docker-json-file' ? 'Buscar en mensaje decodificado, flujo o fecha.' : formatId === 'sql-server-error' ? 'Buscar en mensaje, proceso, código o severidad.' : formatId === 'joomla' ? 'Buscar en mensaje, categoría, prioridad o IP.' : isSyslog ? 'Buscar en host, servicio, mensaje o datos estructurados.' : isNextcloud ? 'Buscar en mensaje, app, ID de petición o traza.' : formatId === 'iis-w3c' ? 'Buscar método, ruta o código IIS.' : formatId === 'apache-error' ? 'Buscar en mensaje, módulo, código AH o cliente.' : isPhpFpmSlow ? 'Buscar en pool, script o traza.' : isMysqlSlow ? 'Buscar en SQL, usuario, base o hilo.' : isSystemdJournal ? 'Buscar en mensaje, servicio, host o arranque.' : isAspnetCore ? 'Buscar en mensaje, categoría, EventId o excepción.' : isMysql ? 'Buscar en mensaje, código, subsistema o hilo.' : isPostgresql ? 'Buscar en mensaje, SQL o detalle.' : isSpringBoot ? 'Buscar en mensaje, logger, hilo o traza.'  : isCaddy ? 'Buscar por dominio, método o ruta.' : isTraefik ? 'Buscar en ruta, router o servicio.' : isCompose || isCloudflare ? 'Buscar en la línea original.' : isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
+            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={formatId === 'kubernetes-cri' ? 'Buscar en fragmento físico, flujo, etiqueta o fecha.' : formatId === 'mongodb-json' ? 'Buscar en mensaje, componente, contexto o ID de evento.' : formatId === 'docker-json-file' ? 'Buscar en mensaje decodificado, flujo o fecha.' : formatId === 'sql-server-error' ? 'Buscar en mensaje, proceso, código o severidad.' : formatId === 'joomla' ? 'Buscar en mensaje, categoría, prioridad o IP.' : isSyslog ? 'Buscar en host, servicio, mensaje o datos estructurados.' : isNextcloud ? 'Buscar en mensaje, app, ID de petición o traza.' : formatId === 'iis-w3c' ? 'Buscar método, ruta o código IIS.' : formatId === 'apache-error' ? 'Buscar en mensaje, módulo, código AH o cliente.' : isPhpFpmSlow ? 'Buscar en pool, script o traza.' : isMysqlSlow ? 'Buscar en SQL, usuario, base o hilo.' : isSystemdJournal ? 'Buscar en mensaje, servicio, host o arranque.' : isAspnetCore ? 'Buscar en mensaje, categoría, EventId o excepción.' : isMysql ? 'Buscar en mensaje, código, subsistema o hilo.' : isPostgresql ? 'Buscar en mensaje, SQL o detalle.' : isTomcat ? 'Buscar en mensaje, clase, método, hilo o traza.' : isJavaTrace ? 'Buscar en mensaje, logger, hilo o traza.'  : isCaddy ? 'Buscar por dominio, método o ruta.' : isTraefik ? 'Buscar en ruta, router o servicio.' : isCompose || isCloudflare ? 'Buscar en la línea original.' : isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
             {adapter?.filters.filter((filter) => !filter.acceptsText).map((filter) => (
               <select
                 key={filter.id}
@@ -486,7 +488,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
                 {(filterChoices?.[filter.id] ?? filter.options).filter((option) => !filterOptions?.[filter.id] || filterOptions[filter.id].has(option.value)).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             ))}
-            {(isLaravel || isSpringBoot) && <form className="ll-editor__search" onSubmit={(event) => {
+            {(isLaravel || isJavaTrace) && <form className="ll-editor__search" onSubmit={(event) => {
               event.preventDefault();
               const value = exceptionText.trim();
               const definition = adapter?.filters.find((filter) => filter.id === 'exceptionClass');
@@ -499,20 +501,20 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               disabled={disabled} onChange={(event) => setExceptionText(event.target.value)} />
               <button type="submit" disabled={disabled}>Aplicar</button>
             </form>}
-            {isSpringBoot && <form className="ll-editor__search" onSubmit={(event) => {
+            {isJavaTrace && <form className="ll-editor__search" onSubmit={(event) => {
               event.preventDefault();
               const value = loggerText.trim();
               const definition = adapter?.filters.find((filter) => filter.id === 'logger');
               if (value && !definition?.acceptsText?.(value)) {
-                setNotice('Introduce el nombre exacto del logger tal como aparece en el registro.');
+                setNotice(isTomcat ? 'Introduce la clase de origen exacta.' : 'Introduce el nombre exacto del logger tal como aparece en el registro.');
                 return;
               }
               setNotice('');
               setLoggerText(value);
               navigate({ ...query, filters: updateEditorFilter(query.filters, 'logger', value) });
-            }}><input type="text" aria-label="Logger exacto" placeholder="Logger exacto" value={loggerText}
+            }}><input type="text" aria-label={isTomcat ? "Clase de origen exacta" : "Logger exacto"} placeholder={isTomcat ? "Clase de origen exacta" : "Logger exacto"} value={loggerText}
               spellCheck={false} autoComplete="off" disabled={disabled} onChange={(event) => setLoggerText(event.target.value)} />
-              <button type="submit" disabled={disabled}>Filtrar logger</button>
+              <button type="submit" disabled={disabled}>{isTomcat ? "Filtrar clase" : "Filtrar logger"}</button>
             </form>}
             {(isRedis || isMongo || isSyslog || isNextcloud || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isTraefik || isCaddy || isHttpAccess) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
               <form className="ll-editor__search" key={filter.id} onSubmit={(event) => {

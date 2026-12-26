@@ -1,3 +1,4 @@
+import { tomcatCatalinaEditorAdapter } from './tomcatCatalina.adapter';
 import { mongodbJsonEditorAdapter } from './mongodbJson.adapter';
 import { redisServerEditorAdapter } from './redisServer.adapter';
 import { criEditorAdapter } from './cri.adapter';
@@ -48,6 +49,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [criEditorAdapter.format, criEditorAdapter],
   [traefikAccessEditorAdapter.format, traefikAccessEditorAdapter],
   [springBootEditorAdapter.format, springBootEditorAdapter],
+  [tomcatCatalinaEditorAdapter.format, tomcatCatalinaEditorAdapter],
   [postgresqlJsonEditorAdapter.format, postgresqlJsonEditorAdapter],
   [mysqlErrorEditorAdapter.format, mysqlErrorEditorAdapter],
   [aspnetCoreJsonEditorAdapter.format, aspnetCoreJsonEditorAdapter],

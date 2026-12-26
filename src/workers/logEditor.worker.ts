@@ -1,3 +1,4 @@
+import { TOMCAT_CATALINA_FORMAT } from '../core/logs/parsers/tomcatCatalina.parser';
 import { parseJoomlaRow } from '../core/logs/parsers/joomla.parser';
 import { JOOMLA_FORMAT } from '../core/logs/parsers/joomlaSyntax';
 import { buildIisFieldsIndex, buildJoomlaFieldsIndex } from '../core/editor/iisFieldsIndex';
@@ -79,7 +80,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       return;
     }
     if (request.type === 'trace') {
-      if (adapter.format !== LARAVEL_FORMAT && adapter.format !== SPRING_BOOT_FORMAT && adapter.format !== PHP_FPM_SLOW_FORMAT) return;
+      if (adapter.format !== LARAVEL_FORMAT && adapter.format !== SPRING_BOOT_FORMAT && adapter.format !== TOMCAT_CATALINA_FORMAT && adapter.format !== PHP_FPM_SLOW_FORMAT) return;
       traceController?.abort();
       const controller = new AbortController();
       traceController = controller;

@@ -40,16 +40,24 @@ export class SpringBootDashboardAggregator {
   private readonly utc = new ErrorWarningTrend();
   private readonly wall = new ErrorWarningTrend();
 
+  private readonly errorLevel: string;
+  private readonly warningLevel: string;
+
+  constructor(errorLevel = 'ERROR', warningLevel = 'WARN') {
+    this.errorLevel = errorLevel;
+    this.warningLevel = warningLevel;
+  }
+
   add(entry: LogEntry) {
-    if (entry.level === 'ERROR') {
+    if (entry.level === this.errorLevel) {
       this.loggers.add(entry.metadata.logger);
       this.exceptions.add(entry.metadata.exceptionClass);
     }
-    if ((entry.level !== 'ERROR' && entry.level !== 'WARN') || !entry.timestamp) return;
+    if ((entry.level !== this.errorLevel && entry.level !== this.warningLevel) || !entry.timestamp) return;
     // The parser normalizes explicit zones to UTC. Do not mix those with unknown wall time.
     const normalized = entry.timestamp.endsWith('Z');
     const time = Date.parse(normalized ? entry.timestamp : entry.timestamp + 'Z');
-    if (Number.isFinite(time)) (normalized ? this.utc : this.wall).add(time, entry.level);
+    if (Number.isFinite(time)) (normalized ? this.utc : this.wall).add(time, entry.level === this.errorLevel ? 'ERROR' : 'WARN');
   }
 
   result(): SpringBootDashboardSummary {

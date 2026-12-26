@@ -185,7 +185,7 @@ export function UploadScreen({ onAnalyze }: UploadScreenProps) {
     setFile(null);
 
     if (!acceptsLogFilename(selectedFile.name)) {
-      setError('Selecciona un .log, .txt, .err, .json, .jsonl, .ndjson, .slow, .slowlog, .xml, .php (Joomla), ERRORLOG, mongod.log.FECHA, *-json.log.N, error_log, syslog o messages.');
+      setError('Selecciona un .log, .txt, .err, .json, .jsonl, .ndjson, .slow, .slowlog, .xml, .php (Joomla), ERRORLOG, mongod.log.FECHA, *-json.log.N, catalina.out, error_log, syslog o messages.');
       return;
     }
     if (selectedFile.size === 0) {
@@ -288,7 +288,7 @@ export function UploadScreen({ onAnalyze }: UploadScreenProps) {
                 <FolderIcon />
                 <span>Seleccionar archivo</span>
               </button>
-              <p className="ll-upload-formats">Archivos .log, .txt, .err, .json, .jsonl, .ndjson, .slow, .slowlog, .xml, .php (Joomla), ERRORLOG, mongod.log.FECHA, *-json.log.N, error_log, syslog o messages</p>
+              <p className="ll-upload-formats">Archivos .log, .txt, .err, .json, .jsonl, .ndjson, .slow, .slowlog, .xml, .php (Joomla), ERRORLOG, mongod.log.FECHA, *-json.log.N, catalina.out, error_log, syslog o messages</p>
               <p className="ll-upload-privacy">Tu archivo permanece en el navegador</p>
               {isDragging && (
                 <div className="ll-dropzone-message" aria-hidden="true">

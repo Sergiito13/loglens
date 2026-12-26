@@ -1,3 +1,4 @@
+import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../parsers/tomcatCatalina.parser';
 import { MongodbAggregator } from '../analysis/mongodbJsonSummary';
 import { MONGODB_JSON_FORMAT, isMongoError } from '../parsers/mongodbJson.parser';
 import { RedisServerAggregator } from '../analysis/redisServerSummary';
@@ -58,7 +59,7 @@ import { PHP_FPM_SLOW_FORMAT } from '../parsers/phpFpmSlowSyntax';
 import { APACHE_ERROR_FORMAT } from '../parsers/apacheError.parser';
 import { MYSQL_ERROR_FORMAT } from '../parsers/mysqlError.parser';
 import { createMysqlSlowQueryRecordReader, MYSQL_SLOW_QUERY_FORMAT } from '../parsers/mysqlSlowQuery.parser';
-import { isJsonLogFilename, isMysqlErrorLogFilename, isNdjsonLogFilename, isPhpFpmSlowLogFilename } from './logFileExtensions';
+import { isCatalinaOutFilename, isJsonLogFilename, isMysqlErrorLogFilename, isNdjsonLogFilename, isPhpFpmSlowLogFilename } from './logFileExtensions';
 import { NginxSeverityAggregator } from '../aggregation/nginxSeverity';
 import { LogTimeAggregator } from '../aggregation/LogTimeAggregator';
 import { NginxRouteAggregator } from '../analysis/nginxRoutes';
@@ -238,6 +239,11 @@ export async function processLogFile(
 
   const isLaravel = detection.format === LARAVEL_FORMAT;
   const isSpringBoot = detection.format === SPRING_BOOT_FORMAT;
+  const isTomcat = detection.format === TOMCAT_CATALINA_FORMAT;
+  const isJavaTrace = isSpringBoot || isTomcat;
+  if ('name' in file && typeof file.name === 'string' && isCatalinaOutFilename(file.name) && !isTomcat) {
+    throw new Error('Para importar catalina.out, usa una copia con registros nativos de Tomcat JULI.');
+  }
   const isSyslog = detection.format === SYSLOG_FORMAT;
   const isNextcloud = detection.format === NEXTCLOUD_FORMAT;
   const isPostgresql = detection.format === POSTGRESQL_JSON_FORMAT;
@@ -300,7 +306,7 @@ export async function processLogFile(
   const boundLinePreview = Boolean(redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
-  const retainedEntriesLimit = access || isLaravel || isSpringBoot || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+  const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
   const laravel: LaravelProcessingSummary | undefined = isLaravel ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
@@ -335,20 +341,20 @@ export async function processLogFile(
     },
   });
 
-  const springBoot: SpringBootProcessingSummary | undefined = isSpringBoot ? {
+  const javaSummary: SpringBootProcessingSummary | undefined = isJavaTrace ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
-  const springDashboard = isSpringBoot ? new SpringBootDashboardAggregator() : undefined;
-  const springReader = springBoot && createSpringBootRecordReader({
+  const javaDashboard = isJavaTrace ? new SpringBootDashboardAggregator(isTomcat ? 'SEVERE' : 'ERROR', isTomcat ? 'WARNING' : 'WARN') : undefined;
+  const javaReader = javaSummary && (isTomcat ? createTomcatCatalinaRecordReader : createSpringBootRecordReader)({
     maxTraceChars: SPRING_BOOT_TRACE_PREVIEW_CHARS,
     onRecord({ entry, byte, nonEmptyLines }) {
       reportAggregator.add(entry);
       parsedLines += nonEmptyLines;
-      springBoot.events++;
-      springDashboard?.add(entry);
-      if (nonEmptyLines > 1) springBoot.eventsWithTrace++;
-      if (entry.metadata.exceptionClass) springBoot.eventsWithExceptionClass++;
-      if (entry.metadata.traceTruncated) springBoot.truncatedTraceEvents++;
+      javaSummary.events++;
+      javaDashboard?.add(entry);
+      if (nonEmptyLines > 1) javaSummary.eventsWithTrace++;
+      if (entry.metadata.exceptionClass) javaSummary.eventsWithExceptionClass++;
+      if (entry.metadata.traceTruncated) javaSummary.truncatedTraceEvents++;
       levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
       onValidLine?.(entry.lineNumber, byte);
       if (entries.length < retainedEntriesLimit) {
@@ -434,8 +440,8 @@ export async function processLogFile(
       mysqlSlowReader.push(raw, lineNumber, byte);
       return;
     }
-    if (springReader) {
-      if (springReader.push(raw, lineNumber, byte)) totalNonEmptyLines++;
+    if (javaReader) {
+      if (javaReader.push(raw, lineNumber, byte)) totalNonEmptyLines++;
       return;
     }
     if (laravelReader) {
@@ -573,7 +579,7 @@ export async function processLogFile(
   });
   checkAborted(options.signal);
   laravelReader?.finish();
-  springReader?.finish();
+  javaReader?.finish();
   mysqlSlowReader?.finish();
   phpFpmReader?.finish();
   report('completed');
@@ -600,7 +606,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: cri || dockerJson || isSpringBoot || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -622,14 +628,14 @@ export async function processLogFile(
     ...(traefikAccess ? { traefikAccess: traefikAccess.result() } : {}),
     ...(cloudflare ? { cloudflareHttp: cloudflare.result() } : {}),
     ...(laravel && exceptionRanking ? { laravel: { ...laravel, exceptionRanking: exceptionRanking.result() } } : {}),
-    ...(springBoot && springDashboard ? { springBoot: { ...springBoot, dashboard: springDashboard.result() } } : {}),
+    ...(javaSummary && javaDashboard ? { [isTomcat ? 'tomcatCatalina' : 'springBoot']: { ...javaSummary, dashboard: javaDashboard.result() } } : {}),
     ...(postgresDashboard ? { postgresqlDashboard: postgresDashboard.result() } : {}),
     ...(mysqlDashboard ? { mysqlErrorDashboard: mysqlDashboard.result() } : {}),
     ...(aspnetDashboard ? { aspnetCoreDashboard: aspnetDashboard.result() } : {}),
     ...(journalDashboard ? { systemdJournalDashboard: journalDashboard.result() } : {}),
     ...(mysqlSlowQuery && mysqlSlowDashboard ? { mysqlSlowQuery, mysqlSlowQueryDashboard: mysqlSlowDashboard.result() } : {}),
     ...(phpFpmSlow && phpFpmDashboard ? { phpFpmSlow, phpFpmSlowDashboard: phpFpmDashboard.result() } : {}),
-    truncatedEntries: entries.length < (laravel?.events ?? springBoot?.events ?? mysqlSlowQuery?.events ?? phpFpmSlow?.events ?? parsedLines),
+    truncatedEntries: entries.length < (laravel?.events ?? javaSummary?.events ?? mysqlSlowQuery?.events ?? phpFpmSlow?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
   };

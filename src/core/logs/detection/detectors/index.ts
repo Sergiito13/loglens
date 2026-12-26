@@ -1,3 +1,4 @@
+import { tomcatCatalinaDetector } from './tomcatCatalina.detector';
 import { mongodbJsonDetector } from './mongodbJson.detector';
 import { redisServerDetector } from './redisServer.detector';
 import { criDetector } from './cri.detector';
@@ -58,6 +59,7 @@ export const logDetectors: readonly LogDetector[] = [
   nextcloudDetector,
   syslogDetector,
   springBootDetector,
+  tomcatCatalinaDetector,
   postgresqlJsonDetector,
   mysqlErrorDetector,
   aspnetCoreJsonDetector,

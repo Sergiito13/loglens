@@ -73,6 +73,7 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   if (result.nextcloud) add('Aplicaciones Nextcloud afectadas', result.nextcloud.affectedApps);
   if (result.laravel) add('Eventos Laravel con traza', result.laravel.eventsWithTrace);
   if (result.springBoot) add('Eventos Spring Boot con traza', result.springBoot.eventsWithTrace);
+  if (result.tomcatCatalina) add('Eventos Catalina con traza', result.tomcatCatalina.eventsWithTrace);
   if (result.phpFpmSlow) add('Peticiones lentas PHP-FPM', result.phpFpmSlow.events);
   if (result.postgresqlDashboard) add('Sentencias con duración', result.postgresqlDashboard.timedStatements);
   if (result.aspnetCoreDashboard) add('Excepciones ASP.NET Core', result.aspnetCoreDashboard.exceptions);
@@ -82,7 +83,7 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     provider: 'Proveedor', eventId: 'Event ID', code: 'Código', category: 'Categoría',
     subsystem: 'Subsistema', method: 'Método', path: 'Ruta', target: 'Destino HTTP',
     status: 'Estado HTTP', downstreamStatus: 'Estado HTTP cliente', edgeStatus: 'Estado HTTP edge',
-    logger: 'Logger', exceptionClass: 'Clase de excepción', app: 'Aplicación',
+    logger: result.tomcatCatalina ? 'Clase de origen' : 'Logger', exceptionClass: 'Clase de excepción', app: 'Aplicación',
     process: 'Proceso', service: 'Servicio', module: 'Módulo', sqlState: 'SQLSTATE',
     database: 'Base de datos', namespace: 'Namespace', resourceName: 'Recurso',
   };

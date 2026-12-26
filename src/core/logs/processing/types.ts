@@ -176,6 +176,7 @@ export interface LogProcessingResult {
   laravel?: LaravelProcessingSummary & { exceptionRanking: ReturnType<LaravelExceptionRanking['result']> };
 
   springBoot?: SpringBootProcessingSummary & { dashboard: SpringBootDashboardSummary };
+  tomcatCatalina?: SpringBootProcessingSummary & { dashboard: SpringBootDashboardSummary };
 
   postgresqlDashboard?: PostgresqlDashboardSummary;
   mysqlErrorDashboard?: MysqlErrorDashboardSummary;
