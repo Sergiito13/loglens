@@ -1,3 +1,4 @@
+import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../logs/parsers/tomcatCatalina.parser';
 import { createJoomlaLineReader } from '../logs/parsers/joomla.parser';
 import { JOOMLA_FORMAT } from '../logs/parsers/joomlaSyntax';
 import { createIisW3cLineReader } from '../logs/parsers/iisW3c.parser';
@@ -88,12 +89,12 @@ export async function scanMatches(
     reader.finish();
     return matches;
   }
-  if (adapter.format === SPRING_BOOT_FORMAT) {
+  if (adapter.format === SPRING_BOOT_FORMAT || adapter.format === TOMCAT_CATALINA_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) {
       return matches;
     }
     const traceMatches = new WeakSet();
-    const reader = createSpringBootRecordReader({
+    const reader = (adapter.format === TOMCAT_CATALINA_FORMAT ? createTomcatCatalinaRecordReader : createSpringBootRecordReader)({
       maxTraceChars: 0,
       onIssue() { /* Only parsed events can match. */ },
       onTraceLine(text, entry) {
@@ -101,7 +102,7 @@ export async function scanMatches(
       },
       onRecord({ entry }) {
         if (!activeFilters.every((filter) => filter(entry))) return;
-        const searchable = [entry.message, entry.metadata.logger, entry.metadata.thread];
+        const searchable = [entry.message, entry.metadata.logger, entry.metadata.thread, entry.metadata.method];
         if (needle && !traceMatches.has(entry) && !searchable.some((value) => String(value ?? '').toLowerCase().includes(needle))) return;
         matches.push(entry.lineNumber);
       },
