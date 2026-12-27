@@ -1,3 +1,4 @@
+import { ErrorWarningTrend, type ErrorWarningSeries } from './errorWarningTrend';
 import { emptyHttpFamilies, httpStatusFamily, type HttpStatusFamilies } from './httpAccessOverview';
 import { LatencyHistogram } from './LatencyHistogram';
 import type { LogEntry } from '../parsers/types';
@@ -13,6 +14,10 @@ export interface IisW3cSummary {
   p95Ms: number | null;
   slowRoutes: SlowRoute[];
   errorCodes: IisCode[];
+  trend: ErrorWarningSeries<'utc'> | null;
+  win32Codes: { code: number; count: number }[];
+  omittedWin32: number;
+  missingWin32: number;
   omittedRoutes: number;
   omittedCodes: number;
 }
@@ -26,13 +31,26 @@ export class IisW3cAggregator {
   private readonly statusFamilies = emptyHttpFamilies();
   private omittedRoutes = 0;
   private omittedCodes = 0;
+  private readonly win32 = new Map<number, number>();
+  private omittedWin32 = 0;
+  private missingWin32 = 0;
+  private readonly trend = new ErrorWarningTrend();
 
-  add({ metadata, lineNumber }: LogEntry) {
+  add({ metadata, lineNumber, timestamp }: LogEntry) {
     this.requests++;
-    const { status, substatus, method, path, durationMs } = metadata;
+    const { status, substatus, method, path, durationMs, win32Status } = metadata;
+    if (typeof win32Status !== 'number') this.missingWin32++;
+    else if (win32Status !== 0) {
+      const current=this.win32.get(win32Status);
+      if (current!==undefined) this.win32.set(win32Status,current+1);
+      else if(this.win32.size<MAX_KEYS) this.win32.set(win32Status,1);
+      else this.omittedWin32++;
+    }
     if (typeof status === 'number' && status >= 100 && status <= 599) {
       this.statusFamilies[httpStatusFamily(status)]++;
       if (status >= 400) {
+        const time=timestamp?Date.parse(timestamp):NaN;
+        if(Number.isFinite(time)) this.trend.add(time,status>=500?'ERROR':'WARN');
         const sub = typeof substatus === 'number' ? substatus : null;
         const key = status * 1001 + (sub ?? 1000);
         const code = this.codes.get(key);
@@ -64,6 +82,8 @@ export class IisW3cAggregator {
       slowRoutes: [...this.routes.values()].map(({ method, path, line, latency }) => ({
         method, path, line, samples: latency.samples, p95Ms: latency.p95() ?? 0,
       })).sort((a, b) => b.p95Ms - a.p95Ms || b.samples - a.samples || a.line - b.line).slice(0, 10),
+      trend:this.trend.result('utc'), win32Codes:[...this.win32].map(([code,count])=>({code,count})).sort((a,b)=>b.count-a.count||a.code-b.code).slice(0,12),
+      omittedWin32:this.omittedWin32, missingWin32:this.missingWin32,
       omittedRoutes: this.omittedRoutes, omittedCodes: this.omittedCodes,
     };
   }
