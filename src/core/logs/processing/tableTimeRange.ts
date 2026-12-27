@@ -6,6 +6,7 @@ import { SQL_SERVER_FORMAT } from '../parsers/sqlServerError.parser';
 import { JOOMLA_FORMAT, isJoomlaError } from '../parsers/joomlaSyntax';
 import { SYSLOG_FORMAT } from '../parsers/syslogSyntax';
 import { NEXTCLOUD_FORMAT } from '../parsers/nextcloudSyntax';
+import { CADDY_ACCESS_FORMAT } from '../parsers/caddyAccessSyntax';
 import { IIS_W3C_FORMAT } from '../parsers/iisW3cSyntax';
 import { LARAVEL_FORMAT } from '../parsers/laravel.parser';
 import type { LogEntry } from '../parsers/types';
@@ -101,7 +102,7 @@ export function isWithinErrorPeak(entry: LogEntry, { from, through, kind }: Tabl
   if (kind === 'http-5xx-peak') {
     const { status } = entry.metadata;
     const timestamp = entry.timestamp?.slice(0, 19);
-    return (entry.format === 'http-access' || entry.format === IIS_W3C_FORMAT) && typeof status === 'number' && status >= 500 && status <= 599 &&
+    return (entry.format === 'http-access' || entry.format === IIS_W3C_FORMAT || entry.format === CADDY_ACCESS_FORMAT) && typeof status === 'number' && status >= 500 && status <= 599 &&
       timestamp != null && timestamp >= from && timestamp <= through;
   }
   if (kind === 'laravel-error-peak' && entry.format !== LARAVEL_FORMAT) return false;

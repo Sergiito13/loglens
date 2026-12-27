@@ -48,3 +48,17 @@ describe('Caddy original file editor', () => {
     } finally { vi.unstubAllGlobals(); }
   });
 });
+
+it('opens exact domain, method, normalized route and duration bands together', async () => {
+  const rows = [
+    caddyRow({ duration: .1, request: { host: 'shop.example', method: 'GET', uri: '/checkout?private=one' } }),
+    caddyRow({ duration: 1.2, request: { host: 'shop.example', method: 'GET', uri: '/checkout?private=two' } }),
+    caddyRow({ duration: 1.2, request: { host: 'shop.example', method: 'POST', uri: '/checkout' } }),
+    caddyRow({ duration: 1.2, request: { host: 'other.example', method: 'GET', uri: '/checkout' } }),
+    caddyRow({ duration: undefined, request: { host: 'shop.example', method: 'GET', uri: '/checkout' } }),
+  ].join('\n');
+  const source = new Blob([rows]);
+  expect(await scanMatches(source, { ...query, filters: { host: 'shop.example', method: 'GET', path: '/checkout', duration: 'recorded' } }, adapter)).toEqual([1, 2]);
+  expect(await scanMatches(source, { ...query, filters: { host: 'shop.example', method: 'GET', path: '/checkout', duration: 'slow' } }, adapter)).toEqual([2]);
+  expect(await scanMatches(source, { ...query, filters: { duration: 'fast' } }, adapter)).toEqual([1]);
+});
