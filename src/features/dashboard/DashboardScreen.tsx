@@ -1,4 +1,6 @@
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
+import { RABBITMQ_JSON_FORMAT } from '../../core/logs/parsers/rabbitmqJson.parser';
+import { RabbitmqDashboard } from './formats/rabbitmq-json/RabbitmqDashboard';
 import { MONGODB_JSON_FORMAT } from '../../core/logs/parsers/mongodbJson.parser';
 import { MongodbDashboard } from './formats/mongodb-json/MongodbDashboard';
 import { REDIS_SERVER_FORMAT } from '../../core/logs/parsers/redisServer.parser';
@@ -69,6 +71,9 @@ export function DashboardScreen(props: DashboardProps) {
 
 function DashboardContent(props: DashboardProps) {
   switch (props.result.format) {
+    case RABBITMQ_JSON_FORMAT:
+      if (props.result.rabbitmqJson) return <RabbitmqDashboard {...props} summary={props.result.rabbitmqJson} />;
+      break;
     case MONGODB_JSON_FORMAT:
       if (props.result.mongodbJson) return <MongodbDashboard {...props} summary={props.result.mongodbJson} />;
       break;
