@@ -4,9 +4,9 @@ const number = new Intl.NumberFormat('es-ES');
 export function SyslogRanking({ title, description, groups, onOpen, omitted = 0 }: {
   title: string;
   description: string;
-  groups: SyslogGroup[];
+  groups: Omit<SyslogGroup,'warnings'>[];
   omitted?: number;
-  onOpen: (group: SyslogGroup, button: HTMLButtonElement) => void;
+  onOpen: (group: Omit<SyslogGroup,'warnings'>, button: HTMLButtonElement) => void;
 }) {
   const max = Math.max(1, ...groups.map(group => group.count));
   return <section className="ll-dash-panel" aria-label={title}>

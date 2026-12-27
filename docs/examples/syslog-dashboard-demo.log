@@ -1,0 +1,236 @@
+<133>Dec 27 06:00:00 edge-lab nginx[412]: Request completed
+<30>1 2026-12-27T06:00:32.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:01:04.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:01:36.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:02:08.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T06:02:40.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:03:12.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:03:44.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:04:16.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:04:48.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:05:20.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<5>Dec 27 06:05:52 db-lab kernel[412]: Device status updated
+<134>1 2026-12-27T06:06:24.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:06:56.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:07:28.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:08:00.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:08:32.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T06:09:04.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:09:36.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+Dec 27 06:10:08 db-lab postgres: message without PRI
+<142>1 2026-12-27T06:10:40.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:11:12.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<85>Dec 27 06:11:44 edge-lab sshd[412]: Session closed
+<6>1 2026-12-27T06:12:16.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:12:48.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:13:20.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:13:52.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:14:24.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:14:56.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T06:15:28.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:16:00.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:16:32.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:17:04.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<29>Dec 27 06:17:36 worker-lab backup[412]: Backup completed
+<86>1 2026-12-27T06:18:08.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T06:18:40.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:19:12.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:19:44.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+Dec 27 06:20:16 router-lab routerd: message without PRI
+<30>1 2026-12-27T06:20:48.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:21:20.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T06:21:52.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<27>1 2026-12-27T06:22:24.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<27>1 2026-12-27T06:22:56.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<28>Dec 27 06:23:28 worker-lab backup[412]: Backup target unavailable
+<27>1 2026-12-27T06:24:00.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<27>1 2026-12-27T06:24:32.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<27>1 2026-12-27T06:25:04.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<28>1 2026-12-27T06:25:36.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<27>1 2026-12-27T06:26:08.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<27>1 2026-12-27T06:26:40.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<27>1 2026-12-27T06:27:12.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<28>1 2026-12-27T06:27:44.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<27>1 2026-12-27T06:28:16.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<27>1 2026-12-27T06:28:48.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<27>Dec 27 06:29:20 worker-lab backup[412]: Backup target unavailable
+<28>1 2026-12-27T06:29:52.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+Dec 27 06:30:24 worker-lab backup: message without PRI
+<27>1 2026-12-27T06:30:56.000Z worker-lab backup 412 INCIDENT - Backup target unavailable
+<6>1 2026-12-27T06:31:28.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:32:00.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:32:32.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:33:04.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:33:36.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:34:08.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T06:34:40.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<133>Dec 27 06:35:12 edge-lab nginx[412]: Request completed
+<30>1 2026-12-27T06:35:44.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:36:16.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:36:48.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:37:20.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T06:37:52.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:38:24.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:38:56.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:39:28.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:40:00.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+Dec 27 06:40:32 edge-lab sshd: message without PRI
+<5>Dec 27 06:41:04 db-lab kernel[412]: Device status updated
+<134>1 2026-12-27T06:41:36.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:42:08.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:42:40.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:43:12.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:43:44.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T06:44:16.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:44:48.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:45:20.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:45:52.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:46:24.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<85>Dec 27 06:46:56 edge-lab sshd[412]: Session closed
+<6>1 2026-12-27T06:47:28.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:48:00.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:48:32.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:49:04.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:49:36.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:50:08.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+Dec 27 06:50:40 db-lab kernel: message without PRI
+<134>1 2026-12-27T06:51:12.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:51:44.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:52:16.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<29>Dec 27 06:52:48 worker-lab backup[412]: Backup completed
+<86>1 2026-12-27T06:53:20.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T06:53:52.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:54:24.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:54:56.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T06:55:28.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T06:56:00.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:56:32.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T06:57:04.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T06:57:36.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T06:58:08.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<141>Dec 27 06:58:40 router-lab routerd[412]: Link status updated
+<30>1 2026-12-27T06:59:12.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T06:59:44.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T07:00:16.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+Dec 27 07:00:48 edge-lab nginx: message without PRI
+<30>1 2026-12-27T07:01:20.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T07:01:52.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T07:02:24.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<139>1 2026-12-27T07:02:56.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:03:28.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<140>1 2026-12-27T07:04:00.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>Dec 27 07:04:32 router-lab routerd[412]: Link monitor: carrier lost
+<139>1 2026-12-27T07:05:04.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:05:36.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<140>1 2026-12-27T07:06:08.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:06:40.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:07:12.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:07:44.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<140>1 2026-12-27T07:08:16.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:08:48.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<138>1 2026-12-27T07:09:20.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:09:52.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<140>Dec 27 07:10:24 router-lab routerd[412]: Link monitor: carrier lost
+Dec 27 07:10:56 router-lab routerd: message without PRI
+<139>1 2026-12-27T07:11:28.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:12:00.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<140>1 2026-12-27T07:12:32.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:13:04.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:13:36.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<139>1 2026-12-27T07:14:08.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<140>1 2026-12-27T07:14:40.000Z router-lab routerd 412 INCIDENT - Link monitor: carrier lost
+<30>1 2026-12-27T07:15:12.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T07:15:44.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<5>Dec 27 07:16:16 db-lab kernel[412]: Device status updated
+<134>1 2026-12-27T07:16:48.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:17:20.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T07:17:52.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T07:18:24.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T07:18:56.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T07:19:28.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T07:20:00.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:20:32.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+Dec 27 07:21:04 router-lab routerd: message without PRI
+<30>1 2026-12-27T07:21:36.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<85>Dec 27 07:22:08 edge-lab sshd[412]: Session closed
+<6>1 2026-12-27T07:22:40.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T07:23:12.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:23:44.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T07:24:16.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T07:24:48.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T07:25:20.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T07:25:52.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T07:26:24.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:26:56.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T07:27:28.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<29>Dec 27 07:28:00 worker-lab backup[412]: Backup completed
+<86>1 2026-12-27T07:28:32.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T07:29:04.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T07:29:36.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:30:08.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T07:30:40.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+Dec 27 07:31:12 worker-lab backup: message without PRI
+<86>1 2026-12-27T07:31:44.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T07:32:16.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T07:32:48.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:33:20.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<141>Dec 27 07:33:52 router-lab routerd[412]: Link status updated
+<30>1 2026-12-27T07:34:24.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T07:34:56.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T07:35:28.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T07:36:00.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:36:32.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T07:37:04.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T07:37:36.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T07:38:08.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T07:38:40.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T07:39:12.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<29>Dec 27 07:39:44 db-lab postgres[412]: Checkpoint completed
+<142>1 2026-12-27T07:40:16.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T07:40:48.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+Dec 27 07:41:20 edge-lab sshd: message without PRI
+<6>1 2026-12-27T07:41:52.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T07:42:24.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:42:56.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T07:43:28.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<26>1 2026-12-27T07:44:00.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<28>1 2026-12-27T07:44:32.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<27>1 2026-12-27T07:45:04.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<27>Dec 27 07:45:36 db-lab postgres[412]: Checkpoint storage latency high
+<27>1 2026-12-27T07:46:08.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<28>1 2026-12-27T07:46:40.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<27>1 2026-12-27T07:47:12.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<27>1 2026-12-27T07:47:44.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<27>1 2026-12-27T07:48:16.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<28>1 2026-12-27T07:48:48.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<27>1 2026-12-27T07:49:20.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<27>1 2026-12-27T07:49:52.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<27>1 2026-12-27T07:50:24.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<28>1 2026-12-27T07:50:56.000Z db-lab postgres 412 INCIDENT - Checkpoint storage latency high
+<5>Dec 27 07:51:28 db-lab kernel[412]: Device status updated
+<134>1 2026-12-27T07:52:00.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:52:32.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T07:53:04.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T07:53:36.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T07:54:08.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T07:54:40.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T07:55:12.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:55:44.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T07:56:16.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T07:56:48.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<85>Dec 27 07:57:20 edge-lab sshd[412]: Session closed
+<6>1 2026-12-27T07:57:52.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T07:58:24.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+<30>1 2026-12-27T07:58:56.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T07:59:28.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<30>1 2026-12-27T08:00:00.000Z worker-lab backup 412 HEARTBEAT - Backup completed
+<86>1 2026-12-27T08:00:32.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T08:01:04.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+Dec 27 08:01:36 edge-lab nginx: message without PRI
+<30>1 2026-12-27T08:02:08.000Z db-lab postgres 412 HEARTBEAT - Checkpoint completed
+<142>1 2026-12-27T08:02:40.000Z router-lab routerd 412 HEARTBEAT - Link status updated
+<29>Dec 27 08:03:12 worker-lab backup[412]: Backup completed
+<86>1 2026-12-27T08:03:44.000Z edge-lab sshd 412 HEARTBEAT - Session closed
+<6>1 2026-12-27T08:04:16.000Z db-lab kernel 412 HEARTBEAT - Device status updated
+<134>1 2026-12-27T08:04:48.000Z edge-lab nginx 412 HEARTBEAT - Request completed
+uninterpretable synthetic line

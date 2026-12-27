@@ -8,11 +8,20 @@ const isError = (entry: LogEntry) => typeof entry.metadata.severity === 'number'
 const kind = (level: string) => SYSLOG_LEVELS.slice(0, 3).some(value => value === level) ? 'level-crit'
   : level === 'ERROR' ? 'level-error' : level === 'WARNING' ? 'level-warn' : 'level-info';
 
+function syslogWindow(value:string){
+  if (!/^-?\d{1,16}:-?\d{1,16}$/u.test(value)) return null;
+  const [start,end]=value.split(':').map(Number);
+  return Number.isSafeInteger(start)&&Number.isSafeInteger(end)&&end>start?[start,end] as const:null;
+}
+
 export const syslogEditorAdapter: EditorAdapter = {
   format: syslogParser.format,
   parser: syslogParser,
   problems: [],
   filters: [
+    {id:'syslogRecord',label:'Registro',allLabel:'Todos los registros',options:[{value:'valid',label:'Registros válidos'},{value:'incident',label:'Errores y avisos'}],matches:(entry,value)=>value==='valid'||(value==='incident'&&(isError(entry)||entry.level==='WARNING'))},
+    {id:'syslogWindow',label:'Tramo de incidencias UTC',allLabel:'Todos los tramos',options:[],acceptsOption:v=>syslogWindow(v)!==null,
+      matches:(entry,value)=>{const range=syslogWindow(value),time=entry.timestamp?Date.parse(entry.timestamp):NaN;return !!range&&time>=range[0]&&time<range[1]&&(isError(entry)||entry.level==='WARNING');}},
     { id: 'level', label: 'Severidad', allLabel: 'Todas las severidades',
       options: [{ value: '@syslog-errors', label: 'Errores (0–3)' }, ...SYSLOG_LEVELS.map(value => ({ value, label: value }))],
       matches: (entry, value) => value === '@syslog-errors' ? isError(entry) : entry.level === value },
