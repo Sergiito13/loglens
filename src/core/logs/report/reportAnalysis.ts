@@ -37,6 +37,7 @@ function timeOf(timestamp: string): number {
 
 function severity(entry: LogEntry): { level: string; error: boolean } {
   const status = entry.metadata.status ?? entry.metadata.edgeStatus ?? entry.metadata.downstreamStatus;
+  if (entry.format === 'haproxy-http' && status === 0) return { level: 'HTTP sin respuesta', error: false };
   if (entry.level === 'access' && typeof status === 'number') {
     return { level: `HTTP ${Math.floor(status / 100)}xx`, error: status >= 400 };
   }

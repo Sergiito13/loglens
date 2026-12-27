@@ -1,4 +1,7 @@
+import { haproxyHttpParser } from './haproxyHttp.parser';
 import { tomcatCatalinaParser } from './tomcatCatalina.parser';
+import { elasticsearchServerParser } from './elasticsearchServer.parser';
+import { rabbitmqJsonParser } from './rabbitmqJson.parser';
 import { mongodbJsonParser } from './mongodbJson.parser';
 import { redisServerParser } from './redisServer.parser';
 import { criParser } from './cri.parser';
@@ -47,4 +50,4 @@ import { mysqlSlowQueryParser } from './mysqlSlowQuery.parser';
 import { kubernetesEventsParser } from './kubernetesEvents.parser';
 import { phpFpmSlowParser } from './phpFpmSlow.parser';
 
-export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, dockerJsonParser, mongodbJsonParser, criParser, cloudflareHttpParser, springBootParser, tomcatCatalinaParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser, phpFpmSlowParser, kubernetesEventsParser, traefikAccessParser, caddyAccessParser, iisW3cParser, joomlaParser, sqlServerErrorParser, nextcloudParser, syslogParser, windowsEventXmlParser, redisServerParser];
+export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, dockerJsonParser, rabbitmqJsonParser, mongodbJsonParser, elasticsearchServerParser, criParser, cloudflareHttpParser, springBootParser, tomcatCatalinaParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser, phpFpmSlowParser, kubernetesEventsParser, traefikAccessParser, caddyAccessParser, iisW3cParser, joomlaParser, sqlServerErrorParser, nextcloudParser, syslogParser, windowsEventXmlParser, redisServerParser, haproxyHttpParser];

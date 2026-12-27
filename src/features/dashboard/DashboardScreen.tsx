@@ -1,4 +1,10 @@
+import { HAPROXY_HTTP_FORMAT } from '../../core/logs/parsers/haproxyHttp.parser';
+import { HaproxyHttpDashboard } from './formats/haproxy-http/HaproxyHttpDashboard';
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
+import { ELASTICSEARCH_SERVER_FORMAT } from '../../core/logs/parsers/elasticsearchServer.parser';
+import { ElasticsearchDashboard } from './formats/elasticsearch-server/ElasticsearchDashboard';
+import { RABBITMQ_JSON_FORMAT } from '../../core/logs/parsers/rabbitmqJson.parser';
+import { RabbitmqDashboard } from './formats/rabbitmq-json/RabbitmqDashboard';
 import { MONGODB_JSON_FORMAT } from '../../core/logs/parsers/mongodbJson.parser';
 import { MongodbDashboard } from './formats/mongodb-json/MongodbDashboard';
 import { REDIS_SERVER_FORMAT } from '../../core/logs/parsers/redisServer.parser';
@@ -69,6 +75,12 @@ export function DashboardScreen(props: DashboardProps) {
 
 function DashboardContent(props: DashboardProps) {
   switch (props.result.format) {
+    case ELASTICSEARCH_SERVER_FORMAT:
+      if (props.result.elasticsearchServer) return <ElasticsearchDashboard {...props} summary={props.result.elasticsearchServer} />;
+      break;
+    case RABBITMQ_JSON_FORMAT:
+      if (props.result.rabbitmqJson) return <RabbitmqDashboard {...props} summary={props.result.rabbitmqJson} />;
+      break;
     case MONGODB_JSON_FORMAT:
       if (props.result.mongodbJson) return <MongodbDashboard {...props} summary={props.result.mongodbJson} />;
       break;
@@ -77,6 +89,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case DOCKER_JSON_FORMAT:
       if (props.result.dockerJson) return <DockerJsonDashboard {...props} summary={props.result.dockerJson} />;
+      break;
+    case HAPROXY_HTTP_FORMAT:
+      if (props.result.haproxyHttp) return <HaproxyHttpDashboard {...props} summary={props.result.haproxyHttp} />;
       break;
     case REDIS_SERVER_FORMAT:
       if (props.result.redisServer) return <RedisServerDashboard {...props} summary={props.result.redisServer} />;

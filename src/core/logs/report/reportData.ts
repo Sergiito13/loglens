@@ -48,6 +48,14 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Registros Docker JSON', result.dockerJson.records);
     add('Registros stderr (sin severidad inferida)', result.dockerJson.stderr);
   }
+  if (result.elasticsearchServer) {
+    const summary = result.elasticsearchServer;
+    add('Eventos con tipo de excepción Elasticsearch', summary.exceptionEvents);
+    add('Clúster Elasticsearch afectado', summary.groups.cluster.find(group => group.errors > 0)?.name);
+    add('Nodo Elasticsearch afectado', summary.groups.node.find(group => group.errors > 0)?.name);
+    const type = result.reportAnalysis?.mainError?.metadata.exceptionType;
+    if (typeof type === 'string') add('Tipo de excepción Elasticsearch', type);
+  }
   if (result.mongodbJson) {
     const summary = result.mongodbJson;
     add('Consultas lentas registradas por MongoDB', summary.slowQueries);
@@ -61,9 +69,33 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   if (result.dockerCompose) add('Contenedor registrado', result.dockerCompose.containers[0]?.container);
   if (result.iisW3c) add('Latencia p95 IIS (ms)', result.iisW3c.p95Ms);
   if (result.caddyAccess) add('Latencia p95 Caddy (ms)', result.caddyAccess.p95Ms);
+  if (result.haproxyHttp) {
+    const summary = result.haproxyHttp;
+    add('HAProxy HTTP 4xx', summary.client4xx);
+    add('HAProxy HTTP 5xx', summary.server5xx);
+    add('HAProxy sin respuesta HTTP', summary.noResponse);
+    add('HAProxy peticiones con cola', summary.queued);
+    add('HAProxy peticiones con reintento', summary.retried);
+    add('HAProxy p95 de cola Tw (ms)', summary.phases.queueMs.p95MsUpperBound);
+    add('HAProxy p95 de conexión Tc (ms)', summary.phases.connectMs.p95MsUpperBound);
+    add('HAProxy p95 de respuesta Tr (ms)', summary.phases.responseMs.p95MsUpperBound);
+    add('HAProxy p95 activo Ta (ms)', summary.phases.activeMs.p95MsUpperBound);
+    add('HAProxy tiempos activos parciales excluidos', summary.partialActive);
+    add('Servidor HAProxy afectado', summary.servers.find(group => group.server5xx > 0)?.name);
+    if (Object.values(summary.omitted).some(value => value > 0)) add('Ranking HAProxy', 'Parcial');
+  }
   if (result.traefikAccess) add('Peticiones con reintentos', result.traefikAccess.retriedRequests);
   if (result.cloudflareHttp) add('Estados de origen no presentes', result.cloudflareHttp.originMissingStatus);
   if (result.joomla) add('Categoría Joomla', result.joomla.categories[0]?.name);
+  if (result.rabbitmqJson) {
+    const summary = result.rabbitmqJson;
+    add('Errores de conexión RabbitMQ (dominio explícito)', summary.connectionErrors);
+    add('Errores de canal RabbitMQ (dominio explícito)', summary.channelErrors);
+    add('Dominio RabbitMQ con errores observados', summary.domains.find(group => group.errors > 0)?.name);
+    const metadata = result.reportAnalysis?.mainError?.metadata;
+    if (typeof metadata?.pid === 'string') add('PID Erlang', metadata.pid);
+    if (typeof metadata?.domain === 'string') add('Dominio RabbitMQ', metadata.domain);
+  }
   if (result.redisServer) {
     add('Avisos Redis', result.redisServer.levels.WARNING);
     add('Rol Redis con más registros', result.redisServer.roles[0]?.name);

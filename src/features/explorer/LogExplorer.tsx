@@ -1,3 +1,4 @@
+import { HAPROXY_HTTP_FORMAT } from '../../core/logs/parsers/haproxyHttp.parser';
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -22,6 +23,7 @@ import { PHP_FPM_SLOW_FORMAT } from '../../core/logs/parsers/phpFpmSlowSyntax';
 import { MYSQL_SLOW_QUERY_FORMAT } from '../../core/logs/parsers/mysqlSlowQuery.parser';
 import type { LogEntry } from '../../core/logs/parsers/types';
 import { POSTGRESQL_JSON_FORMAT } from '../../core/logs/parsers/postgresqlJson.parser';
+import { RABBITMQ_JSON_FORMAT } from '../../core/logs/parsers/rabbitmqJson.parser';
 import { REDIS_SERVER_FORMAT } from '../../core/logs/parsers/redisServer.parser';
 import { LARAVEL_FORMAT } from '../../core/logs/parsers/laravel.parser';
 import type { EditorFilterDefinition, EditorFilterValues } from '../../core/editor/adapters/types';
@@ -72,8 +74,11 @@ function InspectorIcon({ open }: { open: boolean }) {
 }
 
 export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, initialContainer, initialFilters, filterChoices, filterOptions, containerSuggestions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
+  const isRabbitmq = formatId === RABBITMQ_JSON_FORMAT;
   const isRedis = formatId === REDIS_SERVER_FORMAT;
+  const isHaproxy = formatId === HAPROXY_HTTP_FORMAT;
   const isMongo = formatId === 'mongodb-json';
+  const isElasticsearch = formatId === 'elasticsearch-server-json';
   const isSyslog = formatId === 'syslog';
   const isNextcloud = formatId === NEXTCLOUD_FORMAT;
   const related = Boolean(problem || route || backend || peakRange || laravelException);
@@ -327,7 +332,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     if (isJavaTrace) setLoggerText('');
     if (isCompose) setContainerText('');
     if (isCloudflare) setRayText('');
-    if (isMongo || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isCaddy || isHttpAccess) setTextFilterDrafts({});
+    if (isHaproxy || isRabbitmq || isElasticsearch || isMongo || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isCaddy || isHttpAccess) setTextFilterDrafts({});
     setSearch(''); navigate({ mode: 'all', text: '', filters: {} }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
   };
   const navigateGlobal = (requested: number) => {
@@ -475,7 +480,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
             </button>
           </div>
           <div className="ll-editor__toolbar">
-            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={formatId === 'kubernetes-cri' ? 'Buscar en fragmento físico, flujo, etiqueta o fecha.' : formatId === 'mongodb-json' ? 'Buscar en mensaje, componente, contexto o ID de evento.' : formatId === 'docker-json-file' ? 'Buscar en mensaje decodificado, flujo o fecha.' : formatId === 'sql-server-error' ? 'Buscar en mensaje, proceso, código o severidad.' : formatId === 'joomla' ? 'Buscar en mensaje, categoría, prioridad o IP.' : isSyslog ? 'Buscar en host, servicio, mensaje o datos estructurados.' : isNextcloud ? 'Buscar en mensaje, app, ID de petición o traza.' : formatId === 'iis-w3c' ? 'Buscar método, ruta o código IIS.' : formatId === 'apache-error' ? 'Buscar en mensaje, módulo, código AH o cliente.' : isPhpFpmSlow ? 'Buscar en pool, script o traza.' : isMysqlSlow ? 'Buscar en SQL, usuario, base o hilo.' : isSystemdJournal ? 'Buscar en mensaje, servicio, host o arranque.' : isAspnetCore ? 'Buscar en mensaje, categoría, EventId o excepción.' : isMysql ? 'Buscar en mensaje, código, subsistema o hilo.' : isPostgresql ? 'Buscar en mensaje, SQL o detalle.' : isTomcat ? 'Buscar en mensaje, clase, método, hilo o traza.' : isJavaTrace ? 'Buscar en mensaje, logger, hilo o traza.'  : isCaddy ? 'Buscar por dominio, método o ruta.' : isTraefik ? 'Buscar en ruta, router o servicio.' : isCompose || isCloudflare ? 'Buscar en la línea original.' : isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
+            <form className="ll-editor__search" onSubmit={(event) => { event.preventDefault(); navigate({ ...query, text: search }); }}><input ref={searchInput} type="search" aria-label="Buscar registros" placeholder={isHaproxy ? 'Buscar cliente, frontend, backend, servidor o estado.' : isRabbitmq ? 'Buscar en mensaje, dominio, PID o módulo Erlang.' : formatId === 'kubernetes-cri' ? 'Buscar en fragmento físico, flujo, etiqueta o fecha.' : isElasticsearch ? 'Buscar en mensaje, clúster, nodo, logger o excepción.' : formatId === 'mongodb-json' ? 'Buscar en mensaje, componente, contexto o ID de evento.' : formatId === 'docker-json-file' ? 'Buscar en mensaje decodificado, flujo o fecha.' : formatId === 'sql-server-error' ? 'Buscar en mensaje, proceso, código o severidad.' : formatId === 'joomla' ? 'Buscar en mensaje, categoría, prioridad o IP.' : isSyslog ? 'Buscar en host, servicio, mensaje o datos estructurados.' : isNextcloud ? 'Buscar en mensaje, app, ID de petición o traza.' : formatId === 'iis-w3c' ? 'Buscar método, ruta o código IIS.' : formatId === 'apache-error' ? 'Buscar en mensaje, módulo, código AH o cliente.' : isPhpFpmSlow ? 'Buscar en pool, script o traza.' : isMysqlSlow ? 'Buscar en SQL, usuario, base o hilo.' : isSystemdJournal ? 'Buscar en mensaje, servicio, host o arranque.' : isAspnetCore ? 'Buscar en mensaje, categoría, EventId o excepción.' : isMysql ? 'Buscar en mensaje, código, subsistema o hilo.' : isPostgresql ? 'Buscar en mensaje, SQL o detalle.' : isTomcat ? 'Buscar en mensaje, clase, método, hilo o traza.' : isJavaTrace ? 'Buscar en mensaje, logger, hilo o traza.'  : isCaddy ? 'Buscar por dominio, método o ruta.' : isTraefik ? 'Buscar en ruta, router o servicio.' : isCompose || isCloudflare ? 'Buscar en la línea original.' : isLaravel ? 'Buscar en el mensaje…' : 'Buscar IP, mensaje, ruta…'} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)} /><button type="submit" disabled={disabled}>Buscar</button></form>
             {adapter?.filters.filter((filter) => !filter.acceptsText).map((filter) => (
               <select
                 key={filter.id}
@@ -516,14 +521,14 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               spellCheck={false} autoComplete="off" disabled={disabled} onChange={(event) => setLoggerText(event.target.value)} />
               <button type="submit" disabled={disabled}>{isTomcat ? "Filtrar clase" : "Filtrar logger"}</button>
             </form>}
-            {(isRedis || isMongo || isSyslog || isNextcloud || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isTraefik || isCaddy || isHttpAccess) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
+            {(isHaproxy || isRabbitmq || isRedis || isElasticsearch || isMongo || isSyslog || isNextcloud || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isTraefik || isCaddy || isHttpAccess) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
               <form className="ll-editor__search" key={filter.id} onSubmit={(event) => {
                 event.preventDefault();
                 const draft = textFilterDrafts[filter.id] ?? '';
                 const value = filter.id === 'sqlState' || filter.id === 'errorCode'
-                  ? draft.trim().toUpperCase() : filter.id === 'subsystem' || filter.id === 'eventId' || isSystemdJournal || isMysqlSlow || isTraefik || isCaddy || isHttpAccess || isNextcloud || isSyslog || isRedis ? draft.trim() : draft;
+                  ? draft.trim().toUpperCase() : filter.id === 'subsystem' || filter.id === 'eventId' || isSystemdJournal || isMysqlSlow || isTraefik || isCaddy || isHttpAccess || isNextcloud || isSyslog || isRedis || isRabbitmq || isHaproxy ? draft.trim() : draft;
                 if (value && !filter.acceptsText?.(value)) {
-                  setNotice(isRedis ? 'Introduce el PID numérico exacto del proceso Redis.' : isMongo ? 'Introduce el valor exacto del campo MongoDB, sin saltos de línea.' : isSyslog ? 'Introduce el host o servicio exacto, sin espacios.' : isNextcloud ? 'Introduce el ID exacto de la petición.' : isCaddy ? 'Introduce un dominio exacto, sin URL ni espacios.' : isHttpAccess ? 'Introduce una ruta exacta que empiece por /, sin parámetros.' : isTraefik ? 'Introduce el nombre exacto de router o servicio.' : isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
+                  setNotice(isHaproxy ? 'Introduce el valor exacto del registro HAProxy (estado 503, familia 5xx o nombre sin espacios).' : isRabbitmq ? 'Introduce el dominio o PID Erlang exacto, sin saltos de línea.' : isRedis ? 'Introduce el PID numérico exacto del proceso Redis.' : isElasticsearch ? 'Introduce el valor exacto del campo Elasticsearch, sin saltos de línea.' : isMongo ? 'Introduce el valor exacto del campo MongoDB, sin saltos de línea.' : isSyslog ? 'Introduce el host o servicio exacto, sin espacios.' : isNextcloud ? 'Introduce el ID exacto de la petición.' : isCaddy ? 'Introduce un dominio exacto, sin URL ni espacios.' : isHttpAccess ? 'Introduce una ruta exacta que empiece por /, sin parámetros.' : isTraefik ? 'Introduce el nombre exacto de router o servicio.' : isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
                     : filter.id === 'minQueryMs' ? 'Introduce la duración mínima en milisegundos, con punto decimal si hace falta.' : filter.id === 'threadId' ? 'Introduce el identificador numérico del hilo.' : isSystemdJournal ? 'Introduce el nombre exacto de servicio o host.'
                     : filter.id === 'errorCode' ? 'Introduce un código MySQL completo, por ejemplo MY-010119.'
                     : filter.id === 'subsystem' ? 'Introduce un subsistema de MySQL, por ejemplo InnoDB.'
