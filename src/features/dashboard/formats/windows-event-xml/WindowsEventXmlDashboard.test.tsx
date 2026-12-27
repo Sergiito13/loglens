@@ -14,3 +14,9 @@ it('renders the Windows dashboard with four cards and source links without leaki
   expect(html).not.toContain('PRIVATE-PAYLOAD');
   expect(html).not.toContain('PRIVATE-MESSAGE');
 });
+
+it('keeps informational and malformed events separate from incident totals', async()=>{
+  const xml='<Events><Event xmlns="'+NS+'"><System><Provider Name="Demo"/><EventID>9</EventID><Level>0</Level></System></Event><Event xmlns="'+NS+'"><System/></Event></Events>';
+  const result=await processLogFile(new File([xml],'events.xml'));
+  expect(result.windowsEventXml).toMatchObject({events:1,errors:0,warnings:0,invalidEvents:1,trend:null,recent:[]});
+});

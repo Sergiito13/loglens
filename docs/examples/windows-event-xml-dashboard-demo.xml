@@ -1,0 +1,852 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Events>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>0</Level><TimeCreated SystemTime="2026-12-27T06:00:00.000Z"/><EventRecordID>9000</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:00:35.000Z"/><EventRecordID>9001</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:01:10.000Z"/><EventRecordID>9002</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:01:45.000Z"/><EventRecordID>9003</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:02:20.000Z"/><EventRecordID>9004</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:02:55.000Z"/><EventRecordID>9005</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:03:30.000Z"/><EventRecordID>9006</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:04:05.000Z"/><EventRecordID>9007</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:04:40.000Z"/><EventRecordID>9008</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:05:15.000Z"/><EventRecordID>9009</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:05:50.000Z"/><EventRecordID>9010</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:06:25.000Z"/><EventRecordID>9011</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:07:00.000Z"/><EventRecordID>9012</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:07:35.000Z"/><EventRecordID>9013</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:08:10.000Z"/><EventRecordID>9014</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:08:45.000Z"/><EventRecordID>9015</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:09:20.000Z"/><EventRecordID>9016</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:09:55.000Z"/><EventRecordID>9017</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:10:30.000Z"/><EventRecordID>9018</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:11:05.000Z"/><EventRecordID>9019</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:11:40.000Z"/><EventRecordID>9020</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:12:15.000Z"/><EventRecordID>9021</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:12:50.000Z"/><EventRecordID>9022</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:13:25.000Z"/><EventRecordID>9023</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:14:00.000Z"/><EventRecordID>9024</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:14:35.000Z"/><EventRecordID>9025</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:15:10.000Z"/><EventRecordID>9026</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:15:45.000Z"/><EventRecordID>9027</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:16:20.000Z"/><EventRecordID>9028</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:16:55.000Z"/><EventRecordID>9029</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:17:30.000Z"/><EventRecordID>9030</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>0</Level><TimeCreated SystemTime="2026-12-27T06:18:05.000Z"/><EventRecordID>9031</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:18:40.000Z"/><EventRecordID>9032</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:19:15.000Z"/><EventRecordID>9033</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:19:50.000Z"/><EventRecordID>9034</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>3</Level><TimeCreated SystemTime="2026-12-27T06:20:25.000Z"/><EventRecordID>9035</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T06:21:00.000Z"/><EventRecordID>9036</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T06:21:35.000Z"/><EventRecordID>9037</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T06:22:10.000Z"/><EventRecordID>9038</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T06:22:45.000Z"/><EventRecordID>9039</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>3</Level><TimeCreated SystemTime="2026-12-27T06:23:20.000Z"/><EventRecordID>9040</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T06:23:55.000Z"/><EventRecordID>9041</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T06:24:30.000Z"/><EventRecordID>9042</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T06:25:05.000Z"/><EventRecordID>9043</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>1</Level><TimeCreated SystemTime="2026-12-27T06:25:40.000Z"/><EventRecordID>9044</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>3</Level><TimeCreated SystemTime="2026-12-27T06:26:15.000Z"/><EventRecordID>9045</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T06:26:50.000Z"/><EventRecordID>9046</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T06:27:25.000Z"/><EventRecordID>9047</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7031</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T06:28:00.000Z"/><EventRecordID>9048</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:28:35.000Z"/><EventRecordID>9049</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:29:10.000Z"/><EventRecordID>9050</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:29:45.000Z"/><EventRecordID>9051</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:30:20.000Z"/><EventRecordID>9052</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:30:55.000Z"/><EventRecordID>9053</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:31:30.000Z"/><EventRecordID>9054</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:32:05.000Z"/><EventRecordID>9055</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:32:40.000Z"/><EventRecordID>9056</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:33:15.000Z"/><EventRecordID>9057</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:33:50.000Z"/><EventRecordID>9058</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:34:25.000Z"/><EventRecordID>9059</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:35:00.000Z"/><EventRecordID>9060</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:35:35.000Z"/><EventRecordID>9061</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>0</Level><TimeCreated SystemTime="2026-12-27T06:36:10.000Z"/><EventRecordID>9062</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:36:45.000Z"/><EventRecordID>9063</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:37:20.000Z"/><EventRecordID>9064</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:37:55.000Z"/><EventRecordID>9065</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:38:30.000Z"/><EventRecordID>9066</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:39:05.000Z"/><EventRecordID>9067</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:39:40.000Z"/><EventRecordID>9068</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:40:15.000Z"/><EventRecordID>9069</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:40:50.000Z"/><EventRecordID>9070</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:41:25.000Z"/><EventRecordID>9071</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:42:00.000Z"/><EventRecordID>9072</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:42:35.000Z"/><EventRecordID>9073</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:43:10.000Z"/><EventRecordID>9074</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:43:45.000Z"/><EventRecordID>9075</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:44:20.000Z"/><EventRecordID>9076</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:44:55.000Z"/><EventRecordID>9077</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:45:30.000Z"/><EventRecordID>9078</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:46:05.000Z"/><EventRecordID>9079</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:46:40.000Z"/><EventRecordID>9080</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:47:15.000Z"/><EventRecordID>9081</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:47:50.000Z"/><EventRecordID>9082</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:48:25.000Z"/><EventRecordID>9083</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:49:00.000Z"/><EventRecordID>9084</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:49:35.000Z"/><EventRecordID>9085</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:50:10.000Z"/><EventRecordID>9086</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:50:45.000Z"/><EventRecordID>9087</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:51:20.000Z"/><EventRecordID>9088</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:51:55.000Z"/><EventRecordID>9089</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:52:30.000Z"/><EventRecordID>9090</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:53:05.000Z"/><EventRecordID>9091</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:53:40.000Z"/><EventRecordID>9092</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>0</Level><TimeCreated SystemTime="2026-12-27T06:54:15.000Z"/><EventRecordID>9093</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:54:50.000Z"/><EventRecordID>9094</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:55:25.000Z"/><EventRecordID>9095</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:56:00.000Z"/><EventRecordID>9096</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:56:35.000Z"/><EventRecordID>9097</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:57:10.000Z"/><EventRecordID>9098</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:57:45.000Z"/><EventRecordID>9099</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:58:20.000Z"/><EventRecordID>9100</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:58:55.000Z"/><EventRecordID>9101</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T06:59:30.000Z"/><EventRecordID>9102</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:00:05.000Z"/><EventRecordID>9103</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:00:40.000Z"/><EventRecordID>9104</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:01:15.000Z"/><EventRecordID>9105</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:01:50.000Z"/><EventRecordID>9106</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:02:25.000Z"/><EventRecordID>9107</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:03:00.000Z"/><EventRecordID>9108</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:03:35.000Z"/><EventRecordID>9109</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>3</Level><TimeCreated SystemTime="2026-12-27T07:04:10.000Z"/><EventRecordID>9110</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:04:45.000Z"/><EventRecordID>9111</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:05:20.000Z"/><EventRecordID>9112</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:05:55.000Z"/><EventRecordID>9113</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:06:30.000Z"/><EventRecordID>9114</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>3</Level><TimeCreated SystemTime="2026-12-27T07:07:05.000Z"/><EventRecordID>9115</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:07:40.000Z"/><EventRecordID>9116</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:08:15.000Z"/><EventRecordID>9117</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:08:50.000Z"/><EventRecordID>9118</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:09:25.000Z"/><EventRecordID>9119</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>3</Level><TimeCreated SystemTime="2026-12-27T07:10:00.000Z"/><EventRecordID>9120</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>1</Level><TimeCreated SystemTime="2026-12-27T07:10:35.000Z"/><EventRecordID>9121</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:11:10.000Z"/><EventRecordID>9122</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:11:45.000Z"/><EventRecordID>9123</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:12:20.000Z"/><EventRecordID>9124</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>3</Level><TimeCreated SystemTime="2026-12-27T07:12:55.000Z"/><EventRecordID>9125</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:13:30.000Z"/><EventRecordID>9126</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:14:05.000Z"/><EventRecordID>9127</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:14:40.000Z"/><EventRecordID>9128</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:15:15.000Z"/><EventRecordID>9129</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>3</Level><TimeCreated SystemTime="2026-12-27T07:15:50.000Z"/><EventRecordID>9130</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:16:25.000Z"/><EventRecordID>9131</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>1</Level><TimeCreated SystemTime="2026-12-27T07:17:00.000Z"/><EventRecordID>9132</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Disk"/><EventID>153</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:17:35.000Z"/><EventRecordID>9133</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:18:10.000Z"/><EventRecordID>9134</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:18:45.000Z"/><EventRecordID>9135</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:19:20.000Z"/><EventRecordID>9136</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:19:55.000Z"/><EventRecordID>9137</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:20:30.000Z"/><EventRecordID>9138</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:21:05.000Z"/><EventRecordID>9139</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:21:40.000Z"/><EventRecordID>9140</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:22:15.000Z"/><EventRecordID>9141</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:22:50.000Z"/><EventRecordID>9142</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:23:25.000Z"/><EventRecordID>9143</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:24:00.000Z"/><EventRecordID>9144</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:24:35.000Z"/><EventRecordID>9145</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:25:10.000Z"/><EventRecordID>9146</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:25:45.000Z"/><EventRecordID>9147</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:26:20.000Z"/><EventRecordID>9148</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:26:55.000Z"/><EventRecordID>9149</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:27:30.000Z"/><EventRecordID>9150</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:28:05.000Z"/><EventRecordID>9151</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:28:40.000Z"/><EventRecordID>9152</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:29:15.000Z"/><EventRecordID>9153</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:29:50.000Z"/><EventRecordID>9154</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>0</Level><TimeCreated SystemTime="2026-12-27T07:30:25.000Z"/><EventRecordID>9155</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:31:00.000Z"/><EventRecordID>9156</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:31:35.000Z"/><EventRecordID>9157</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:32:10.000Z"/><EventRecordID>9158</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:32:45.000Z"/><EventRecordID>9159</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:33:20.000Z"/><EventRecordID>9160</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:33:55.000Z"/><EventRecordID>9161</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:34:30.000Z"/><EventRecordID>9162</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:35:05.000Z"/><EventRecordID>9163</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:35:40.000Z"/><EventRecordID>9164</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:36:15.000Z"/><EventRecordID>9165</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:36:50.000Z"/><EventRecordID>9166</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:37:25.000Z"/><EventRecordID>9167</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:38:00.000Z"/><EventRecordID>9168</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:38:35.000Z"/><EventRecordID>9169</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:39:10.000Z"/><EventRecordID>9170</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:39:45.000Z"/><EventRecordID>9171</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:40:20.000Z"/><EventRecordID>9172</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:40:55.000Z"/><EventRecordID>9173</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:41:30.000Z"/><EventRecordID>9174</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:42:05.000Z"/><EventRecordID>9175</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:42:40.000Z"/><EventRecordID>9176</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:43:15.000Z"/><EventRecordID>9177</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:43:50.000Z"/><EventRecordID>9178</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:44:25.000Z"/><EventRecordID>9179</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application Error"/><EventID>1000</EventID><Level>3</Level><TimeCreated SystemTime="2026-12-27T07:45:00.000Z"/><EventRecordID>9180</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application Error"/><EventID>1000</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:45:35.000Z"/><EventRecordID>9181</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application Error"/><EventID>1000</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:46:10.000Z"/><EventRecordID>9182</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application Error"/><EventID>1000</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:46:45.000Z"/><EventRecordID>9183</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application Error"/><EventID>1000</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:47:20.000Z"/><EventRecordID>9184</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application Error"/><EventID>1000</EventID><Level>3</Level><TimeCreated SystemTime="2026-12-27T07:47:55.000Z"/><EventRecordID>9185</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application Error"/><EventID>1000</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:48:30.000Z"/><EventRecordID>9186</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application Error"/><EventID>1000</EventID><Level>1</Level><TimeCreated SystemTime="2026-12-27T07:49:05.000Z"/><EventRecordID>9187</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application Error"/><EventID>1000</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:49:40.000Z"/><EventRecordID>9188</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application Error"/><EventID>1000</EventID><Level>2</Level><TimeCreated SystemTime="2026-12-27T07:50:15.000Z"/><EventRecordID>9189</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic incident: operation failed or retry scheduled</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:50:50.000Z"/><EventRecordID>9190</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:51:25.000Z"/><EventRecordID>9191</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:52:00.000Z"/><EventRecordID>9192</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:52:35.000Z"/><EventRecordID>9193</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:53:10.000Z"/><EventRecordID>9194</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:53:45.000Z"/><EventRecordID>9195</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:54:20.000Z"/><EventRecordID>9196</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:54:55.000Z"/><EventRecordID>9197</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:55:30.000Z"/><EventRecordID>9198</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:56:05.000Z"/><EventRecordID>9199</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:56:40.000Z"/><EventRecordID>9200</EventRecordID><Channel>System</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:57:15.000Z"/><EventRecordID>9201</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:57:50.000Z"/><EventRecordID>9202</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:58:25.000Z"/><EventRecordID>9203</EventRecordID><Channel>Application</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:59:00.000Z"/><EventRecordID>9204</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T07:59:35.000Z"/><EventRecordID>9205</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T08:00:10.000Z"/><EventRecordID>9206</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-WindowsUpdateClient"/><EventID>19</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T08:00:45.000Z"/><EventRecordID>9207</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Application"/><EventID>1000</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T08:01:20.000Z"/><EventRecordID>9208</EventRecordID><Channel>Application</Channel><Computer>LAB-DB-02</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-TaskScheduler"/><EventID>102</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T08:01:55.000Z"/><EventRecordID>9209</EventRecordID><Channel>Microsoft-Windows-TaskScheduler/Operational</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Microsoft-Windows-Kernel-General"/><EventID>12</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T08:02:30.000Z"/><EventRecordID>9210</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System><Provider Name="Service Control Manager"/><EventID>7036</EventID><Level>4</Level><TimeCreated SystemTime="2026-12-27T08:03:05.000Z"/><EventRecordID>9211</EventRecordID><Channel>System</Channel><Computer>LAB-WIN-01</Computer></System>
+  <RenderingInfo><Message>Synthetic routine operation</Message></RenderingInfo>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event"><System><Provider Name="Demo" /></System></Event>
+</Events>
