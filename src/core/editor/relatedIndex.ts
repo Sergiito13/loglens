@@ -1,3 +1,5 @@
+import { readWindowsEventXml } from '../logs/parsers/windowsEventXml.parser';
+import { WINDOWS_EVENT_XML_FORMAT, MAX_WINDOWS_XML_BYTES } from '../logs/parsers/windowsEventXmlSyntax';
 import { MAX_KUBERNETES_EVENT_BYTES, readKubernetesEventList } from '../logs/parsers/kubernetesEvents.parser';
 import { KUBERNETES_EVENTS_FORMAT } from '../logs/parsers/kubernetesEventsSyntax';
 import { createPhpErrorRecordReader, PHP_ERROR_FORMAT } from '../logs/parsers/phpError.parser';
@@ -45,6 +47,20 @@ export async function scanMatches(
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
+  if (adapter.format === WINDOWS_EVENT_XML_FORMAT && activeFilters.length) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
+    if (file.size > MAX_WINDOWS_XML_BYTES) throw new RangeError('XML supera 32 MiB.');
+    const input=await file.text();
+    readWindowsEventXml(input,entry=>{
+      if (!activeFilters.every(filter=>filter(entry))) return;
+      if (needle && ![entry.message,entry.raw,entry.metadata.provider,entry.metadata.eventId,entry.metadata.channel,entry.metadata.computer].some(value=>String(value??'').toLowerCase().includes(needle))) return;
+      const end=Number(entry.metadata.endLineNumber);
+      const start=Math.max(entry.lineNumber,(matches.at(-1)??0)+1);
+      for(let line=start;line<=end;line++) matches.push(line);
+    },()=>{ /* Invalid events are not matches. */ });
+    progress?.(file.size);
+    return matches;
+  }
   if (adapter.format === KUBERNETES_EVENTS_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
     if (file.size > MAX_KUBERNETES_EVENT_BYTES) throw new Error('El JSON de Kubernetes Events supera 16 MiB.');
