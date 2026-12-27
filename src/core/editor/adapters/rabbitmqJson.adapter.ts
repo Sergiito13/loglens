@@ -15,6 +15,12 @@ export const rabbitmqJsonEditorAdapter: EditorAdapter = {
   ],
   classifyProblem: () => null,
   filters: [
+    {id:'rabbitRecord',label:'Registro',allLabel:'Todos',options:[
+      {value:'valid',label:'Eventos válidos'},{value:'incident',label:'Errores y avisos'},{value:'missing-domain',label:'Sin dominio'}],
+      matches:(entry,value)=>value==='valid'||(value==='incident'?(isRabbitmqError(entry.level)||entry.level==='WARNING'):!entry.metadata.domain)},
+    {id:'rabbitModule',label:'Módulo Erlang',allLabel:'Todos los módulos',options:[],acceptsOption:exactText,matches:(entry,value)=>entry.metadata.module===value},
+    {id:'rabbitWindow',label:'Intervalo UTC',allLabel:'Todo el intervalo',options:[],acceptsOption:value=>/^-?\d{1,15}:-?\d{1,15}$/u.test(value),
+      matches:(entry,value)=>{const [start,end]=value.split(':').map(Number);const time=Date.parse(entry.timestamp??'');return time>=start&&time<end;}},
     { id: 'rabbitLevel', label: 'Nivel RabbitMQ', allLabel: 'Todos los niveles',
       options: [{ value: '@rabbit-errors', label: 'Errores y críticos' }, ...RABBITMQ_LEVELS.map(value => ({ value, label: value }))],
       matches: (entry, value) => value === '@rabbit-errors' ? isRabbitmqError(entry.level) : value === entry.level },

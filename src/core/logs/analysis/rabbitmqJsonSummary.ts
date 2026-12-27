@@ -9,12 +9,14 @@ export interface RabbitmqSummary {
   levels: RabbitmqGroup[];
   domains: RabbitmqGroup[];
   processes: RabbitmqGroup[];
+  modules: RabbitmqGroup[];
+  omittedModules: number;
   missingDomains: number;
   omittedDomains: number;
   omittedProcesses: number;
   connectionErrors: number;
   channelErrors: number;
-  latestErrors: Array<{ line: number; timestamp: string; level: string; message: string }>;
+  latestErrors: Array<{ line: number; timestamp: string; level: string; message: string; domain: string; pid: string; module: string }>;
 }
 class GroupCounter {
   private readonly groups = new Map<string, RabbitmqGroup>();
@@ -43,6 +45,7 @@ export class RabbitmqAggregator {
   private levels = new GroupCounter();
   private domains = new GroupCounter();
   private processes = new GroupCounter();
+  private modules = new GroupCounter();
   private latestErrors: RabbitmqSummary['latestErrors'] = [];
   add(entry: LogEntry) {
     this.events++;
@@ -54,10 +57,12 @@ export class RabbitmqAggregator {
     if (typeof domain !== 'string' || !domain) this.missingDomains++;
     else this.domains.add(domain, entry, error);
     this.processes.add(entry.metadata.pid, entry, error);
+    this.modules.add(entry.metadata.module, entry, error);
     if (error && domain === 'rabbitmq.connection') this.connectionErrors++;
     if (error && domain === 'rabbitmq.channel') this.channelErrors++;
     if (error && entry.timestamp) {
-      this.latestErrors.push({ line: entry.lineNumber, timestamp: entry.timestamp, level: entry.level, message: entry.message.slice(0, 512) });
+      this.latestErrors.push({ line: entry.lineNumber, timestamp: entry.timestamp, level: entry.level, message: entry.message.slice(0, 512),
+        domain: String(domain??'').slice(0,512), pid:String(entry.metadata.pid??'').slice(0,64), module:String(entry.metadata.module??'').slice(0,512) });
       this.latestErrors.sort((a,b) => b.timestamp.localeCompare(a.timestamp) || b.line - a.line);
       if (this.latestErrors.length > 10) this.latestErrors.pop();
     }
@@ -67,6 +72,7 @@ export class RabbitmqAggregator {
       events: this.events, errors: this.errors, warnings: this.warnings, levels: this.levels.result(),
       domains: this.domains.result(), processes: this.processes.result(), missingDomains: this.missingDomains,
       omittedDomains: this.domains.omitted, omittedProcesses: this.processes.omitted,
+      modules:this.modules.result(), omittedModules:this.modules.omitted,
       connectionErrors: this.connectionErrors, channelErrors: this.channelErrors, latestErrors: [...this.latestErrors],
     };
   }
