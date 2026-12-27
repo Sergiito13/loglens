@@ -21,7 +21,14 @@ describe('MySQL dashboard summary', () => {
     expect(result.entries).toHaveLength(1);
     expect(result).toMatchObject({ parsedLines: 4, invalidLines: 1, temporal: undefined });
     expect(result.mysqlErrorDashboard).toEqual({
-      errors: 2, warnings: 1,
+      errors: 2, warnings: 1, systems:0, notes:1,
+      subsystemIncidents:[{name:'Server',errors:2,warnings:1,firstLine:3}],
+      threads:[{name:'1',errors:2,warnings:1,firstLine:3}],
+      diagnostics:[
+        {level:'Error',code:'MY-010119',subsystem:'Server',count:2,line:5,message:'aborting'},
+        {level:'Warning',code:'MY-010068',subsystem:'Server',count:1,line:3,message:'self signed'},
+      ],
+      omittedIncidentGroups:0,omittedThreadGroups:0,omittedDiagnostics:0,recentSystems:[],
       codes: { groups: [{ name: 'MY-010119', count: 2 }], omittedEvents: 0 },
       subsystems: { groups: [{ name: 'Server', count: 2 }], omittedEvents: 0 },
       trend: { clock: 'utc', stepMs: 1000, buckets: [{ time: Date.parse('2026-12-13T20:50:18Z'), errors: 2, warnings: 1 }] },

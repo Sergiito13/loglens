@@ -1,3 +1,4 @@
+import { mysqlIncidentWindow } from '../../logs/analysis/mysqlErrorDashboardSummary';
 import { mysqlErrorParser } from '../../logs/parsers/mysqlError.parser';
 import type { EditorAdapter } from './types';
 
@@ -11,6 +12,16 @@ export const mysqlErrorEditorAdapter: EditorAdapter = {
   parser: mysqlErrorParser,
   problems: [],
   filters: [
+    {id:'mysqlRecord',label:'Registro MySQL',allLabel:'Todos los registros',
+      options:[{value:'valid',label:'Registros válidos'},{value:'incident',label:'Errores y avisos'},{value:'regular',label:'System y Note'}],
+      matches:(entry,value)=>value==='valid'||(value==='incident'&&(entry.level==='Error'||entry.level==='Warning'))||(value==='regular'&&(entry.level==='System'||entry.level==='Note'))},
+    {id:'mysqlWindow',label:'Tramo de incidencias',allLabel:'Todos los tramos',options:[],acceptsOption:value=>mysqlIncidentWindow(value)!==null,
+      matches:(entry,value)=>{
+        const window=mysqlIncidentWindow(value),time=entry.timestamp?Date.parse(entry.timestamp):NaN;
+        return !!window&&Number.isFinite(time)&&time>=window.start&&time<window.end&&(entry.level==='Error'||entry.level==='Warning');
+      }},
+    {id:'threadId',label:'Hilo',allLabel:'Todos los hilos',options:[],acceptsText:value=>/^\d{1,20}$/u.test(value),
+      matches:(entry,value)=>entry.metadata.threadId===value},
     {
       id: 'level', label: 'Nivel', allLabel: 'Nivel: todos',
       options: levels.map((value) => ({ value, label: value })),
