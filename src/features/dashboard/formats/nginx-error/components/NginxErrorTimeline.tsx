@@ -167,7 +167,7 @@ type Props = {
   temporal?: LogTimeData;
   onShowPeak: (peak: TimelineErrorPeak, trigger: HTMLButtonElement) => void;
 } & (
-  | { kind: 'http' | 'laravel' | 'nextcloud' | 'syslog' | 'joomla' | 'sql-server' | 'mongodb' | 'elasticsearch' | 'rabbitmq'; session?: never; onOpenPeakRecords?: never }
+  | { kind: 'http' | 'laravel' | 'nextcloud' | 'syslog' | 'joomla' | 'sql-server' | 'mongodb' | 'elasticsearch' | 'rabbitmq' | 'php-error'; session?: never; onOpenPeakRecords?: never }
   | { kind?: 'nginx'; session: TableSession; onOpenPeakRecords: OpenPeakRecords }
 );
 
@@ -198,7 +198,8 @@ export function NginxErrorTimeline({ kind, temporal, onShowPeak, session, onOpen
   const laravel = kind === 'laravel' || kind === 'sql-server';
   const nextcloud = kind === 'nextcloud' || kind === 'mongodb' || kind === 'elasticsearch';
   const syslog = kind === 'syslog';
-  const joomla = kind === 'joomla' || kind === 'rabbitmq';
+  const php = kind === 'php-error';
+  const joomla = kind === 'joomla' || kind === 'rabbitmq' || php;
   const series = http ? HTTP_SERIES : (joomla || kind === 'sql-server') ? JOOMLA_SERIES : syslog ? SYSLOG_SERIES : nextcloud ? NEXTCLOUD_SERIES : SERIES;
   const chartRef = useRef<HTMLDivElement>(null);
   const peakMarkerRef = useRef<HTMLDivElement>(null);
@@ -697,6 +698,7 @@ export function NginxErrorTimeline({ kind, temporal, onShowPeak, session, onOpen
                 <NginxCopyButton key={comparisonKey} className="ll-nginx-timeline__copy-summary"
                   label="Copiar resumen" value={http
                     ? peakInterval(peak) + ' UTC: ' + numberFormat.format(peak.count) + ' respuestas HTTP 5xx.'
+                    : php ? peakInterval(peak) + ' UTC: ' + numberFormat.format(peak.count) + ' errores PHP (fatales o de sintaxis).'
                     : joomla ? peakInterval(peak) + ' UTC: ' + numberFormat.format(peak.count) + ' eventos ERROR, CRITICAL, ALERT o EMERGENCY.'
                     : syslog ? peakInterval(peak) + ' UTC: ' + numberFormat.format(peak.count) + ' eventos con severidad 0–3.'
                     : nextcloud ? peakInterval(peak) + ' UTC: ' + numberFormat.format(peak.count) + ' eventos ERROR/FATAL.'
