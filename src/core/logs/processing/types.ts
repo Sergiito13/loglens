@@ -1,5 +1,6 @@
 import type { AuditSummary } from '../analysis/linuxAuditdSummary';
 import type { CloudTrailSummary } from '../analysis/cloudTrailSummary';
+import type { PhpErrorSummary } from '../analysis/phpErrorSummary';
 import type { ElasticsearchSummary } from '../analysis/elasticsearchServerSummary';
 import type { RabbitmqSummary } from '../analysis/rabbitmqJsonSummary';
 import type { MongoSummary } from '../analysis/mongodbJsonSummary';
@@ -192,6 +193,7 @@ export interface LogProcessingResult {
   mysqlErrorDashboard?: MysqlErrorDashboardSummary;
   mysqlSlowQuery?: MysqlSlowQueryProcessingSummary;
   phpFpmSlow?: PhpFpmSlowProcessingSummary;
+  phpError?: PhpErrorSummary;
   phpFpmSlowDashboard?: PhpFpmSlowDashboardSummary;
   apacheErrorDashboard?: ApacheErrorDashboardSummary;
   mysqlSlowQueryDashboard?: MysqlSlowQueryDashboardSummary;

@@ -6,6 +6,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 - **Linux Auditd**: registros nativos, agrupación por host e ID exactos, resultados observados y acceso a sus líneas físicas. [Guía](docs/linux-auditd.md).
 - **AWS CloudTrail (JSON)**: exportación nativa Records, eventos por servicio y tipo de identidad, códigos de error explícitos, filtros y navegación por línea original. [Guía](docs/aws-cloudtrail.md).
+- **PHP Error Log**: diagnósticos nativos de PHP, niveles explícitos, archivos y líneas de origen, trazas multilínea, actividad UTC y navegación física. [Guía](docs/php-error-log.md).
 
 - **Elasticsearch Server JSON**: diagnósticos ECS nativos del servidor, agrupación por clúster, nodo, logger y excepción, gráfica UTC y navegación física. [Guía](docs/elasticsearch-server-json.md).
 

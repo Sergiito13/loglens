@@ -1,3 +1,4 @@
+import { PHP_ERROR_FORMAT, isPhpError } from '../parsers/phpError.parser';
 import { ELASTICSEARCH_SERVER_FORMAT, isElasticsearchError } from '../parsers/elasticsearchServer.parser';
 import { RABBITMQ_JSON_FORMAT, isRabbitmqError } from '../parsers/rabbitmqJson.parser';
 import { MONGODB_JSON_FORMAT, isMongoError } from '../parsers/mongodbJson.parser';
@@ -12,7 +13,7 @@ import type { LogEntry } from '../parsers/types';
 export type TableTimeRange = Readonly<{
   from: string;
   through: string;
-  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak' | 'nextcloud-error-peak' | 'syslog-error-peak' | 'joomla-error-peak' | 'sql-server-error-peak' | 'mongodb-error-peak' | 'elasticsearch-error-peak' | 'rabbitmq-error-peak';
+  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak' | 'nextcloud-error-peak' | 'syslog-error-peak' | 'joomla-error-peak' | 'sql-server-error-peak' | 'mongodb-error-peak' | 'elasticsearch-error-peak' | 'rabbitmq-error-peak' | 'php-error-peak';
 }>;
 
 export function createErrorPeakRange(start: number, end: number): TableTimeRange {
@@ -56,7 +57,16 @@ export function createElasticsearchErrorPeakRange(start: number, end: number): T
   return { ...createErrorPeakRange(start, end), kind: 'elasticsearch-error-peak' };
 }
 
+export function createPhpErrorPeakRange(start: number, end: number): TableTimeRange {
+  return { ...createErrorPeakRange(start, end), kind: 'php-error-peak' };
+}
+
 export function isWithinErrorPeak(entry: LogEntry, { from, through, kind }: TableTimeRange) {
+  if (kind === 'php-error-peak') {
+    const timestamp = entry.timestamp?.slice(0, 19);
+    return entry.format === PHP_ERROR_FORMAT && isPhpError(entry.level) && entry.timestamp?.endsWith('Z') === true &&
+      timestamp != null && timestamp >= from && timestamp <= through;
+  }
   if (kind === 'elasticsearch-error-peak') {
     const timestamp = entry.timestamp?.slice(0, 19);
     return entry.format === ELASTICSEARCH_SERVER_FORMAT && isElasticsearchError(entry.level) && timestamp != null && timestamp >= from && timestamp <= through;

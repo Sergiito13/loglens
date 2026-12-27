@@ -1,3 +1,4 @@
+import { createPhpErrorRecordReader, parsePhpErrorLine, PHP_ERROR_FORMAT } from '../logs/parsers/phpError.parser';
 import { createTomcatCatalinaRecordReader, parseTomcatCatalinaLine, TOMCAT_CATALINA_FORMAT } from '../logs/parsers/tomcatCatalina.parser';
 import { createPhpFpmSlowRecordReader } from '../logs/parsers/phpFpmSlow.parser';
 import { parsePhpFpmSlowHeader, PHP_FPM_SLOW_FORMAT } from '../logs/parsers/phpFpmSlowSyntax';
@@ -30,9 +31,10 @@ export async function readLogTrace(
   let finished = false;
   const spring = format === SPRING_BOOT_FORMAT;
   const tomcat = format === TOMCAT_CATALINA_FORMAT;
-  if (!spring && !tomcat && format !== 'laravel') return null;
-  const readRecord = tomcat ? createTomcatCatalinaRecordReader : spring ? createSpringBootRecordReader : createLaravelRecordReader;
-  const parseHeader = tomcat ? parseTomcatCatalinaLine : spring ? parseSpringBootLine : parseLaravelLine;
+  const php = format === PHP_ERROR_FORMAT;
+  if (!spring && !tomcat && !php && format !== 'laravel') return null;
+  const readRecord = php ? createPhpErrorRecordReader : tomcat ? createTomcatCatalinaRecordReader : spring ? createSpringBootRecordReader : createLaravelRecordReader;
+  const parseHeader = php ? parsePhpErrorLine : tomcat ? parseTomcatCatalinaLine : spring ? parseSpringBootLine : parseLaravelLine;
   const reader = readRecord({
     maxTraceChars: MAX_TRACE_CHARS,
     onIssue: () => { finished = true; },

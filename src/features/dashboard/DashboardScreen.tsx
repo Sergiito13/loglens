@@ -2,6 +2,8 @@ import { LINUX_AUDITD_FORMAT } from '../../core/logs/parsers/linuxAuditd.parser'
 import { LinuxAuditdDashboard } from './formats/linux-auditd/LinuxAuditdDashboard';
 import { CLOUDTRAIL_FORMAT } from '../../core/logs/parsers/cloudTrailSyntax';
 import { CloudTrailDashboard } from './formats/aws-cloudtrail/CloudTrailDashboard';
+import { PHP_ERROR_FORMAT } from '../../core/logs/parsers/phpError.parser';
+import { PhpErrorDashboard } from './formats/php-error/PhpErrorDashboard';
 import { HAPROXY_HTTP_FORMAT } from '../../core/logs/parsers/haproxyHttp.parser';
 import { HaproxyHttpDashboard } from './formats/haproxy-http/HaproxyHttpDashboard';
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
@@ -132,6 +134,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case KUBERNETES_EVENTS_FORMAT:
       if (props.result.kubernetesEvents) return <KubernetesEventsDashboard {...props} summary={props.result.kubernetesEvents} />;
+      break;
+    case PHP_ERROR_FORMAT:
+      if (props.result.phpError) return <PhpErrorDashboard {...props} summary={props.result.phpError} />;
       break;
     case PHP_FPM_SLOW_FORMAT:
       if (props.result.phpFpmSlow && props.result.phpFpmSlowDashboard)
