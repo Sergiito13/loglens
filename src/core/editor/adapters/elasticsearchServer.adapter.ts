@@ -1,3 +1,4 @@
+import { elasticsearchNodeScope, elasticsearchScopeKey } from '../../logs/analysis/elasticsearchServerSummary';
 import { ELASTICSEARCH_LEVELS, elasticsearchServerParser, isElasticsearchError } from '../../logs/parsers/elasticsearchServer.parser';
 import type { EditorAdapter, EditorFilterDefinition, EditorInspectorAction } from './types';
 
@@ -20,6 +21,12 @@ export const elasticsearchServerEditorAdapter: EditorAdapter = {
   ],
   classifyProblem: () => null,
   filters: [
+    {id:'esRecord',label:'Registro Elasticsearch',allLabel:'Todos los registros',
+      options:[{value:'valid',label:'Registros válidos'},{value:'exception',label:'Con tipo de excepción'}],
+      matches:(entry,value)=>value==='valid'||(value==='exception'&&typeof entry.metadata.exceptionType==='string'&&entry.metadata.exceptionType!=='')},
+    {id:'esScope',label:'Identidad de nodo',allLabel:'Todos los nodos',options:[],
+      acceptsOption:value=>elasticsearchScopeKey(value)!==null,
+      matches:(entry,value)=>{const scope=elasticsearchNodeScope(entry);return !!scope&&JSON.stringify(scope)===value;}},
     { id: 'level', label: 'Nivel', allLabel: 'Todos los niveles',
       options: [{ value: '@elasticsearch-errors', label: 'Error y fatal' }, ...ELASTICSEARCH_LEVELS.map(value => ({ value, label: value }))],
       matches: (entry, value) => value === '@elasticsearch-errors' ? isElasticsearchError(entry.level) : entry.level === value },
