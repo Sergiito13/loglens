@@ -1,3 +1,4 @@
+import type { ElasticsearchSummary } from '../analysis/elasticsearchServerSummary';
 import type { MongoSummary } from '../analysis/mongodbJsonSummary';
 import type { RedisServerSummary } from '../analysis/redisServerSummary';
 import type { ReportAnalysis } from '../report/reportAnalysis';
@@ -169,6 +170,7 @@ export interface LogProcessingResult {
   redisServer?: RedisServerSummary;
   dockerJson?: DockerJsonSummary;
   mongodbJson?: MongoSummary;
+  elasticsearchServer?: ElasticsearchSummary;
   cri?: CriSummary;
   /** Physical lines in the Compose export, not inferred application events. */
   dockerCompose?: DockerComposeSummary;
