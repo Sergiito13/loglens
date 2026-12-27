@@ -49,7 +49,8 @@ import { CLOUDFLARE_HTTP_FORMAT } from '../../core/logs/parsers/cloudflareHttp.p
 import { DockerComposeDashboard } from './formats/docker-compose/DockerComposeDashboard';
 import { HttpAccessDashboard } from './formats/http-access/HttpAccessDashboard';
 import { LaravelDashboard } from './formats/laravel/LaravelDashboard';
-import { SpringBootDashboard, TomcatCatalinaDashboard } from './formats/spring-boot/SpringBootDashboard';
+import { SpringBootDashboard } from './formats/spring-boot/SpringBootDashboard';
+import { TomcatCatalinaDashboard } from './formats/tomcat-catalina/TomcatCatalinaDashboard';
 import { SPRING_BOOT_FORMAT } from '../../core/logs/parsers/springBoot.parser';
 import type { DashboardProps } from './types';
 
