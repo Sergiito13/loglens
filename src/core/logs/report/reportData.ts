@@ -72,6 +72,15 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   if (result.traefikAccess) add('Peticiones con reintentos', result.traefikAccess.retriedRequests);
   if (result.cloudflareHttp) add('Estados de origen no presentes', result.cloudflareHttp.originMissingStatus);
   if (result.joomla) add('Categoría Joomla', result.joomla.categories[0]?.name);
+  if (result.rabbitmqJson) {
+    const summary = result.rabbitmqJson;
+    add('Errores de conexión RabbitMQ (dominio explícito)', summary.connectionErrors);
+    add('Errores de canal RabbitMQ (dominio explícito)', summary.channelErrors);
+    add('Dominio RabbitMQ con errores observados', summary.domains.find(group => group.errors > 0)?.name);
+    const metadata = result.reportAnalysis?.mainError?.metadata;
+    if (typeof metadata?.pid === 'string') add('PID Erlang', metadata.pid);
+    if (typeof metadata?.domain === 'string') add('Dominio RabbitMQ', metadata.domain);
+  }
   if (result.redisServer) {
     add('Avisos Redis', result.redisServer.levels.WARNING);
     add('Rol Redis con más registros', result.redisServer.roles[0]?.name);

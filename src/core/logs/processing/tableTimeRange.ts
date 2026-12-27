@@ -1,4 +1,5 @@
 import { ELASTICSEARCH_SERVER_FORMAT, isElasticsearchError } from '../parsers/elasticsearchServer.parser';
+import { RABBITMQ_JSON_FORMAT, isRabbitmqError } from '../parsers/rabbitmqJson.parser';
 import { MONGODB_JSON_FORMAT, isMongoError } from '../parsers/mongodbJson.parser';
 import { SQL_SERVER_FORMAT } from '../parsers/sqlServerError.parser';
 import { JOOMLA_FORMAT, isJoomlaError } from '../parsers/joomlaSyntax';
@@ -11,7 +12,7 @@ import type { LogEntry } from '../parsers/types';
 export type TableTimeRange = Readonly<{
   from: string;
   through: string;
-  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak' | 'nextcloud-error-peak' | 'syslog-error-peak' | 'joomla-error-peak' | 'sql-server-error-peak' | 'mongodb-error-peak' | 'elasticsearch-error-peak';
+  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak' | 'nextcloud-error-peak' | 'syslog-error-peak' | 'joomla-error-peak' | 'sql-server-error-peak' | 'mongodb-error-peak' | 'elasticsearch-error-peak' | 'rabbitmq-error-peak';
 }>;
 
 export function createErrorPeakRange(start: number, end: number): TableTimeRange {
@@ -43,6 +44,10 @@ export function createSyslogErrorPeakRange(start: number, end: number): TableTim
   return { ...createErrorPeakRange(start, end), kind: 'syslog-error-peak' };
 }
 
+export function createRabbitmqErrorPeakRange(start: number, end: number): TableTimeRange {
+  return { ...createErrorPeakRange(start, end), kind: 'rabbitmq-error-peak' };
+}
+
 export function createMongoErrorPeakRange(start: number, end: number): TableTimeRange {
   return { ...createErrorPeakRange(start, end), kind: 'mongodb-error-peak' };
 }
@@ -55,6 +60,10 @@ export function isWithinErrorPeak(entry: LogEntry, { from, through, kind }: Tabl
   if (kind === 'elasticsearch-error-peak') {
     const timestamp = entry.timestamp?.slice(0, 19);
     return entry.format === ELASTICSEARCH_SERVER_FORMAT && isElasticsearchError(entry.level) && timestamp != null && timestamp >= from && timestamp <= through;
+  }
+  if (kind === 'rabbitmq-error-peak') {
+    const timestamp = entry.timestamp?.slice(0, 19);
+    return entry.format === RABBITMQ_JSON_FORMAT && isRabbitmqError(entry.level) && timestamp != null && timestamp >= from && timestamp <= through;
   }
   if (kind === 'mongodb-error-peak') {
     const timestamp = entry.timestamp?.slice(0, 19);
