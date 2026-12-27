@@ -10,6 +10,21 @@ export const tomcatCatalinaEditorAdapter: EditorAdapter = {
   parser: tomcatCatalinaParser,
   problems: [],
   filters: [
+    { id: 'tcRecord', label: 'Evento', allLabel: 'Todos', options: [
+        {value:'valid', label:'Eventos válidos'}, {value:'trace',label:'Con traza'}, {value:'incident',label:'SEVERE o WARNING'},
+      ],
+      matches: (entry,value) => value === 'valid' || (value === 'trace' ? Number(entry.metadata.endLineNumber) > entry.lineNumber : entry.level === 'SEVERE' || entry.level === 'WARNING') },
+    { id: 'tcThread', label: 'Hilo', allLabel: 'Todos los hilos', options: [],
+      acceptsOption: value => value.length > 0 && value.length <= 256,
+      matches: (entry,value) => entry.metadata.thread === value },
+    { id: 'tcWindow', label: 'Intervalo', allLabel: 'Todo el intervalo', options: [],
+      acceptsOption: value => /^-?\d{1,15}:-?\d{1,15}$/u.test(value),
+      matches: (entry,value) => {
+        if (!entry.timestamp) return false;
+        const [start,end] = value.split(':').map(Number);
+        const time = Date.parse(entry.timestamp + 'Z');
+        return time >= start && time < end;
+      } },
     {
       id: 'level', label: 'Nivel', allLabel: 'Nivel: todos',
       options: TOMCAT_LEVELS.map((value) => ({ value, label: value })),
