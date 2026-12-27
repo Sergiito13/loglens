@@ -15,6 +15,8 @@ import type { EditorAdapter, EditorFilterValues } from './adapters/types';
 import { compileEditorFilters } from './filters';
 import { laravelExceptionIdentity, laravelExceptionKey } from '../logs/parsers/laravelException';
 import { scanLines } from '../logs/processing/scanLines';
+import { CriGroupReader } from '../logs/analysis/criSummary';
+import { CRI_FORMAT, parseCriLine } from '../logs/parsers/cri.parser';
 import { createPhpFpmSlowRecordReader } from '../logs/parsers/phpFpmSlow.parser';
 import { PHP_FPM_SLOW_FORMAT } from '../logs/parsers/phpFpmSlowSyntax';
 import { createMysqlSlowQueryRecordReader, MYSQL_SLOW_QUERY_FORMAT } from '../logs/parsers/mysqlSlowQuery.parser';
@@ -47,6 +49,20 @@ export async function scanMatches(
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
+  if (adapter.format === CRI_FORMAT && (query.filters.criGroup || query.filters.criWindow)) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
+    const grouped = compileEditorFilters(adapter.filters, Object.fromEntries(Object.entries(query.filters).filter(([id])=>id==='criGroup'||id==='criWindow')));
+    const physical = compileEditorFilters(adapter.filters, Object.fromEntries(Object.entries(query.filters).filter(([id])=>id!=='criGroup'&&id!=='criWindow')));
+    const reader = new CriGroupReader((group,matched)=>{
+      if(matched&&grouped.every(filter=>filter({format:CRI_FORMAT,lineNumber:group.line,timestamp:group.utc,level:group.stream,message:group.message,raw:'',metadata:{groupComplete:group.complete,fragments:group.fragments}})))matches.push(group.line);
+    },entry=>physical.every(filter=>filter(entry))&&(!needle||adapter.searchValues?.(entry).some(value=>String(value??'').toLowerCase().includes(needle))===true));
+    await scanLines(file,(raw,line)=>{
+      const entry=parseCriLine(raw,line);
+      if(entry)reader.add(entry);else reader.breakSequence();
+    },{chunkSize:chunkBytes,progress});
+    reader.breakSequence();
+    return matches.sort((a,b)=>a-b);
+  }
   if (adapter.format === WINDOWS_EVENT_XML_FORMAT && activeFilters.length) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
     if (file.size > MAX_WINDOWS_XML_BYTES) throw new RangeError('XML supera 32 MiB.');
