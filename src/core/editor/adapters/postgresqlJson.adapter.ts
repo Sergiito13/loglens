@@ -1,4 +1,4 @@
-import { isPostgresqlError } from '../../logs/analysis/postgresqlDashboardSummary';
+import { isPostgresqlError, postgresqlClock, postgresqlTiming, postgresqlWindow } from '../../logs/analysis/postgresqlDashboardSummary';
 import { postgresqlJsonParser } from '../../logs/parsers/postgresqlJson.parser';
 import type { LogEntry } from '../../logs/parsers/types';
 import type { EditorAdapter } from './types';
@@ -18,6 +18,24 @@ export const postgresqlJsonEditorAdapter: EditorAdapter = {
   parser: postgresqlJsonParser,
   problems: [],
   filters: [
+    {
+      id: 'pgRecord', label: 'Registro', allLabel: 'Todos los registros', options: [
+        { value: 'valid', label: 'Registros válidos' },
+        { value: 'timed', label: 'Consultas con duración' },
+        { value: 'incident', label: 'Errores y avisos' },
+      ],
+      matches: (entry, value) => value === 'valid' || (value === 'timed' ? postgresqlTiming(entry) !== null :
+        value === 'incident' && (isPostgresqlError(entry.level) || entry.level === 'WARNING')),
+    },
+    {
+      id: 'pgWindow', label: 'Tramo PostgreSQL', allLabel: 'Todos los tramos', options: [],
+      acceptsOption: (value) => postgresqlWindow(value) !== null,
+      matches: (entry, value) => {
+        const window = postgresqlWindow(value), position = postgresqlClock(entry);
+        return !!window && !!position && window.clock === position.clock &&
+          position.time >= window.start && position.time < window.end;
+      },
+    },
     {
       id: 'level', label: 'Nivel', allLabel: 'Nivel: todos',
       options: [{ value: POSTGRESQL_ERROR_FILTER, label: 'Errores (ERROR, FATAL, PANIC)' },
