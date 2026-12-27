@@ -17,6 +17,11 @@ function statusMatches(status: LogEntry['metadata'][string], value: string): boo
 }
 
 const filters: readonly EditorFilterDefinition[] = [
+  { id: 'cfRecord', label: 'Registro', allLabel: 'Todos', options: [{ value: 'valid', label: 'Solicitud válida' }],
+    matches: () => true },
+  { id: 'cfHost', label: 'Host', allLabel: 'Todos los hosts', options: [],
+    acceptsOption: (value) => value.length > 0 && value.length <= 253 && /^[a-zA-Z0-9._:[\]-]+$/u.test(value),
+    matches: ({ metadata }, value) => metadata.host === value },
   { id: 'edgeStatus', label: 'HTTP de Cloudflare', allLabel: 'Edge: todos', options: statusOptions,
     matches: ({ metadata }, value) => statusMatches(metadata.edgeStatus, value) },
   { id: 'originStatus', label: 'HTTP del origen', allLabel: 'Origen: todos',

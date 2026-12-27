@@ -17,6 +17,7 @@ function statusRows(rows: CloudflareHttpSummary['edgeStatuses'], key: 'edgeStatu
 }
 
 export function cloudflareDashboardModel(s: CloudflareHttpSummary) {
+  const edge4xx = s.edgeStatuses.reduce((total, row) => total + (row.status >= 400 && row.status < 500 ? row.requests : 0), 0);
   const edge5xx = s.edgeStatuses.reduce((total, row) => total + (row.status >= 500 ? row.requests : 0), 0);
   const origin5xx = s.originStatuses.reduce((total, row) => total + (row.status >= 500 ? row.requests : 0), 0);
   const edgeErrors: BreakdownRow[] = [
@@ -42,7 +43,7 @@ export function cloudflareDashboardModel(s: CloudflareHttpSummary) {
     { id: 'omitted', label: 'Estados no desglosados', requests: s.cacheOmittedStatus },
   ];
   return {
-    edge5xx, origin5xx, edgeErrors,
+    edge4xx, edge5xx, origin5xx, edgeErrors,
     edge: statusRows(s.edgeStatuses, 'edgeStatus'),
     origin: origin.filter((row) => row.requests > 0),
     cache: cache.filter((row) => row.requests > 0),
