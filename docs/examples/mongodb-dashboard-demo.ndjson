@@ -1,0 +1,384 @@
+{"t":{"$date":"2026-12-27T09:00:00.000Z"},"s":"I","c":"CONTROL","id":20698,"ctx":"initandlisten","msg":"MongoDB starting","attr":{"pid":4321,"port":27017,"dbPath":"/data/demo"}}
+{"t":{"$date":"2026-12-27T09:00:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:00:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:00:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:00:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":296,"keysExamined":0,"docsExamined":35945,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:01:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:01:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:01:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:01:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn7","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":106,"keysExamined":46,"docsExamined":46,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:01:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:02:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:02:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:02:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn2","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":109,"keysExamined":49,"docsExamined":49,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:02:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:02:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:03:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:03:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn5","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":404,"keysExamined":0,"docsExamined":38780,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:03:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:03:18.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn6","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:03:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:03:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:03:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn8","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":440,"keysExamined":0,"docsExamined":39725,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:04:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:04:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:04:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:04:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn3","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":118,"keysExamined":40,"docsExamined":40,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:04:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:05:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:05:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:05:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:05:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn6","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":121,"keysExamined":43,"docsExamined":43,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:05:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:05:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:06:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:06:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":548,"keysExamined":0,"docsExamined":42560,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:06:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:06:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:06:33.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn3","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:06:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:06:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":584,"keysExamined":0,"docsExamined":43505,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:07:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:07:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:07:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:07:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn7","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":130,"keysExamined":52,"docsExamined":52,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:07:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:08:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:08:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:08:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn2","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":133,"keysExamined":55,"docsExamined":55,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:08:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:08:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:09:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:09:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn5","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":692,"keysExamined":0,"docsExamined":46340,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:09:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:09:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:09:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:09:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn8","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":728,"keysExamined":0,"docsExamined":47285,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:09:48.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn8","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:10:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:10:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:10:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:10:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:10:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn3","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":142,"keysExamined":46,"docsExamined":46,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:10:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:11:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:11:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:11:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn6","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":145,"keysExamined":49,"docsExamined":49,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:11:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:11:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:12:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:12:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":836,"keysExamined":0,"docsExamined":50120,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:12:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:12:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:12:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:12:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":872,"keysExamined":0,"docsExamined":51065,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:13:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:13:03.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn5","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:13:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:13:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:13:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn7","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":154,"keysExamined":40,"docsExamined":40,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:13:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:14:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:14:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:14:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn2","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":157,"keysExamined":43,"docsExamined":43,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:14:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:14:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:15:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:15:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn5","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":980,"keysExamined":0,"docsExamined":53900,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:15:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:15:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:15:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:15:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:15:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn8","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":1016,"keysExamined":0,"docsExamined":54845,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:16:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:16:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:16:18.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn2","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:16:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:16:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn3","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":166,"keysExamined":52,"docsExamined":52,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:16:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:17:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:17:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:17:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn6","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":169,"keysExamined":55,"docsExamined":55,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:17:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:17:32.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:17:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:17:47.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:18:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:18:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":1124,"keysExamined":0,"docsExamined":57680,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:18:02.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:18:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:18:17.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:18:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:18:32.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:18:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:18:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":1160,"keysExamined":0,"docsExamined":58625,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:18:47.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:19:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:19:02.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:19:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:19:17.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:19:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:19:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn7","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":178,"keysExamined":46,"docsExamined":46,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:19:32.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:19:33.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn7","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:19:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:19:47.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:20:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:20:02.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:20:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:20:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:20:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn2","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":181,"keysExamined":49,"docsExamined":49,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:20:17.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:20:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:20:32.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:20:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:20:47.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:21:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:21:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn5","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":1268,"keysExamined":0,"docsExamined":61460,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:21:02.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:21:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:21:17.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:21:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:21:32.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:21:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:21:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn8","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":1304,"keysExamined":0,"docsExamined":62405,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:21:47.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:22:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:22:02.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:22:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:22:17.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:22:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:22:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn3","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":190,"keysExamined":40,"docsExamined":40,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:22:32.000Z"},"s":"E","c":"STORAGE","id":900001,"ctx":"Checkpointer","msg":"Synthetic checkpoint write failure","attr":{"reason":"demo disk I/O"}}
+{"t":{"$date":"2026-12-27T09:22:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:22:48.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn4","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:23:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:23:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:23:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn6","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":193,"keysExamined":43,"docsExamined":43,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:23:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:23:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:24:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:24:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":1412,"keysExamined":0,"docsExamined":65240,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:24:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:24:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:24:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:24:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":1448,"keysExamined":0,"docsExamined":66185,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:25:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:25:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:25:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:25:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:25:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn7","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":202,"keysExamined":52,"docsExamined":52,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:25:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:26:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:26:03.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn1","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:26:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:26:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn2","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":205,"keysExamined":55,"docsExamined":55,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:26:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:26:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:27:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:27:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn5","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":1556,"keysExamined":0,"docsExamined":69020,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:27:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:27:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:27:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:27:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn8","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":1592,"keysExamined":0,"docsExamined":69965,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:28:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:28:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:28:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:28:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn3","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":214,"keysExamined":46,"docsExamined":46,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:28:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:29:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:29:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:29:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn6","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":217,"keysExamined":49,"docsExamined":49,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:29:18.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn6","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:29:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:29:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:30:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:30:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":1700,"keysExamined":0,"docsExamined":72800,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:30:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:30:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:30:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:30:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:30:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":1736,"keysExamined":0,"docsExamined":73745,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:31:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:31:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:31:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:31:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn7","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":226,"keysExamined":40,"docsExamined":40,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:31:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:32:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:32:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:32:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn2","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":229,"keysExamined":43,"docsExamined":43,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:32:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:32:33.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn3","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:32:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:33:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:33:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn5","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":1844,"keysExamined":0,"docsExamined":76580,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:33:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:33:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:33:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:33:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn8","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":1880,"keysExamined":0,"docsExamined":77525,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:34:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:34:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:34:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:34:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn3","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":238,"keysExamined":52,"docsExamined":52,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:34:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:35:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:35:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:35:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:35:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn6","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":241,"keysExamined":55,"docsExamined":55,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:35:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:35:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:35:48.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn8","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:36:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:36:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":1988,"keysExamined":0,"docsExamined":80360,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:36:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:36:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:36:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:36:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":2024,"keysExamined":0,"docsExamined":81305,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:37:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:37:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:37:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:37:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn7","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":250,"keysExamined":46,"docsExamined":46,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:37:32.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:37:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:37:47.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:38:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:38:02.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:38:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:38:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn2","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":253,"keysExamined":49,"docsExamined":49,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:38:17.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:38:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:38:32.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:38:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:38:47.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:39:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:39:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn5","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":2132,"keysExamined":0,"docsExamined":84140,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:39:02.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:39:03.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn5","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:39:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:39:17.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:39:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:39:32.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:39:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:39:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn8","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":2168,"keysExamined":0,"docsExamined":85085,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:39:47.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:40:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:40:02.000Z"},"s":"E","c":"REPL","id":900002,"ctx":"repl-coordinator","msg":"Synthetic replication heartbeat failure","attr":{"reason":"demo timeout"}}
+{"t":{"$date":"2026-12-27T09:40:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:40:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:40:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:40:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn3","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":262,"keysExamined":40,"docsExamined":40,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:40:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:41:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:41:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:41:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn6","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":265,"keysExamined":43,"docsExamined":43,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:41:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:41:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:42:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:42:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":2276,"keysExamined":0,"docsExamined":87920,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:42:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:42:18.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn2","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:42:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:42:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:42:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":2312,"keysExamined":0,"docsExamined":88865,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:43:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:43:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:43:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:43:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn7","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":274,"keysExamined":52,"docsExamined":52,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:43:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:44:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:44:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:44:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn2","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":277,"keysExamined":55,"docsExamined":55,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:44:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:44:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:45:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:45:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn5","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":2420,"keysExamined":0,"docsExamined":91700,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:45:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:45:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:45:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:45:33.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn7","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:45:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:45:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn8","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":2456,"keysExamined":0,"docsExamined":92645,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:46:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:46:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:46:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:46:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn3","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":286,"keysExamined":46,"docsExamined":46,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:46:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:47:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:47:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:47:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn6","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":289,"keysExamined":49,"docsExamined":49,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:47:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:47:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:48:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:48:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":2564,"keysExamined":0,"docsExamined":95480,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:48:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:48:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:48:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:48:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":2600,"keysExamined":0,"docsExamined":96425,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:48:48.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn4","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:49:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:49:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:49:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:49:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn7","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":298,"keysExamined":40,"docsExamined":40,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:49:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:50:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:50:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:50:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:50:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn2","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":301,"keysExamined":43,"docsExamined":43,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:50:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:50:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:51:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:51:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn5","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":2708,"keysExamined":0,"docsExamined":99260,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:51:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:51:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:51:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:51:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn8","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":2744,"keysExamined":0,"docsExamined":100205,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:52:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:52:03.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn1","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:52:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:52:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:52:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn3","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":310,"keysExamined":52,"docsExamined":52,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:52:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:53:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:53:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:53:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn6","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":313,"keysExamined":55,"docsExamined":55,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:53:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:53:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:54:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:54:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":2852,"keysExamined":0,"docsExamined":103040,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:54:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:54:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:54:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:54:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":2888,"keysExamined":0,"docsExamined":103985,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:55:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:55:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T09:55:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:55:18.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn6","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:55:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:55:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn7","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":322,"keysExamined":46,"docsExamined":46,"nreturned":16}}
+{"t":{"$date":"2026-12-27T09:55:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:56:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:56:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:56:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn2","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":325,"keysExamined":49,"docsExamined":49,"nreturned":19}}
+{"t":{"$date":"2026-12-27T09:56:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:56:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:57:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:57:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn5","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":2996,"keysExamined":0,"docsExamined":106820,"nreturned":22}}
+{"t":{"$date":"2026-12-27T09:57:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:57:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:57:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:57:46.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn8","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN","durationMillis":3032,"keysExamined":0,"docsExamined":107765,"nreturned":25}}
+{"t":{"$date":"2026-12-27T09:58:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:58:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn2","msg":"Connection accepted","attr":{"connectionId":2,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:58:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn3","msg":"Connection accepted","attr":{"connectionId":3,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:58:31.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn3","msg":"Slow query","attr":{"ns":"warehouse.stock","planSummary":"IXSCAN { sku: 1 }","durationMillis":334,"keysExamined":40,"docsExamined":40,"nreturned":10}}
+{"t":{"$date":"2026-12-27T09:58:33.000Z"},"s":"W","c":"NETWORK","id":900003,"ctx":"conn3","msg":"Synthetic connection latency warning"}
+{"t":{"$date":"2026-12-27T09:58:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn4","msg":"Connection accepted","attr":{"connectionId":4,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:59:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn5","msg":"Connection accepted","attr":{"connectionId":5,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:59:15.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn6","msg":"Connection accepted","attr":{"connectionId":6,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:59:16.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn6","msg":"Slow query","attr":{"ns":"shop.customers","planSummary":"IXSCAN { customerId: 1 }","durationMillis":337,"keysExamined":43,"docsExamined":43,"nreturned":13}}
+{"t":{"$date":"2026-12-27T09:59:30.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn7","msg":"Connection accepted","attr":{"connectionId":7,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T09:59:45.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn8","msg":"Connection accepted","attr":{"connectionId":8,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T10:00:00.000Z"},"s":"I","c":"NETWORK","id":22943,"ctx":"conn1","msg":"Connection accepted","attr":{"connectionId":1,"connectionCount":8}}
+{"t":{"$date":"2026-12-27T10:00:01.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn1","msg":"Slow query","attr":{"ns":"shop.orders","planSummary":"COLLSCAN","durationMillis":3140,"keysExamined":0,"docsExamined":110600,"nreturned":16}}
+{"t":{"$date":"2026-12-27T10:00:04.000Z"},"s":"I","c":"STORAGE","id":900004,"ctx":"Checkpointer","msg":"Synthetic checkpoint completed"}
+{"t":{"$date":"2026-12-27T10:00:07.000Z"},"s":"I","c":"COMMAND","id":51803,"ctx":"conn4","msg":"Slow query","attr":{"ns":"analytics.reports","planSummary":"COLLSCAN"}}

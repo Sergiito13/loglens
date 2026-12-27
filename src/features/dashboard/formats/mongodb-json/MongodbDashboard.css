@@ -1,0 +1,36 @@
+.ll-mongo-file{min-width:0;overflow-wrap:anywhere}
+.ll-mongo-metric{position:relative;min-width:0}.ll-mongo-metric>article{height:100%}
+.ll-mongo-metric-action{position:absolute;inset:0;border:0;border-radius:14px;background:transparent;cursor:pointer}
+.ll-mongo-metric-action:disabled{cursor:default}.ll-mongo-metric-action:not(:disabled):hover{box-shadow:inset 0 0 0 1px #bc84fa88}
+.ll-mongo-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.ll-mongo-panels>*{min-width:0}.ll-mongo-wide{grid-column:1/-1}
+.ll-mongo-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ll-mongo-heading>span{flex-shrink:0;border:1px solid #a68ad733;background:#8270d51a;color:#bcb3ed;padding:5px 9px;border-radius:6px;font-size:10px;letter-spacing:.06em}
+.ll-mongo-heading p{color:#a9b5d5;font-size:12px;margin-top:5px}
+.ll-mongo-list{list-style:none;padding:0;margin:10px 0 0}
+.ll-mongo-row,.ll-mongo-query,.ll-mongo-event{width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #a38cd826;background:transparent;color:inherit;cursor:pointer;padding:9px 3px;font-size:13px}
+.ll-mongo-row-body{display:grid;gap:5px;flex:1;min-width:0;overflow-wrap:anywhere}
+.ll-mongo-row-body code,.ll-mongo-event code{font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.ll-mongo-track{display:block;height:5px;background:#a18bfa17;border-radius:3px;overflow:hidden}
+.ll-mongo-track i{height:100%;display:block;background:linear-gradient(90deg,#7761d8,#c19bff);border-radius:3px}
+.ll-mongo-amount{display:grid;text-align:right;gap:3px}.ll-mongo-amount small,.ll-mongo-event small,.ll-mongo-query small{font-size:11px;color:#a9b5d5}
+.ll-mongo-timing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.ll-mongo-timing-card{display:grid;gap:7px;min-width:0;padding:13px;border:1px solid #a68ad733;border-radius:10px;background:#a18bfa0d;color:inherit;text-align:left;cursor:pointer}
+.ll-mongo-timing-card strong{font-size:23px;color:#d4beff}.ll-mongo-timing-card small,.ll-mongo-timing-card span{font-size:11px;color:#a9b5d5}
+.ll-mongo-timing-card:disabled{opacity:.5;cursor:default}
+.ll-mongo-query-stats{display:grid;grid-template-columns:repeat(3,minmax(0,75px));gap:10px;text-align:right}
+.ll-mongo-query-stats>span{display:grid;gap:4px}.ll-mongo-query-stats strong{font-size:12px}
+.ll-mongo-query .ll-mongo-track i{background:linear-gradient(90deg,#bd7549,#ffba75)}
+.ll-mongo-duration{color:#ffcb98;white-space:nowrap;min-width:95px;text-align:right}
+.ll-mongo-event-message{flex:1;min-width:0;overflow-wrap:anywhere}.ll-mongo-event-message small{display:block;margin-top:3px}
+.ll-mongo-event>strong{flex-shrink:0;color:#cab4fa;font-size:12px}
+.ll-mongo-chip{flex:0 0 64px;text-align:center;border-radius:6px;padding:5px 8px;font-size:11px;color:#ff9bad;background:#fa788a17}
+.ll-mongo-chip-FATAL{color:#ffb36b;background:#ffb36b17}
+.ll-mongo-row:hover,.ll-mongo-query:hover,.ll-mongo-event:hover,.ll-mongo-timing-card:not(:disabled):hover{background:#995edc19}
+.ll-mongo-metric-action:focus-visible,.ll-mongo-row:focus-visible,.ll-mongo-query:focus-visible,.ll-mongo-event:focus-visible,.ll-mongo-timing-card:focus-visible{outline:2px solid #d5a5ff;outline-offset:3px}
+@media(max-width:850px){.ll-mongo-panels{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.ll-mongo-heading{flex-wrap:wrap}.ll-mongo-timing{grid-template-columns:minmax(0,1fr)}.ll-mongo-query{flex-wrap:wrap}.ll-mongo-query .ll-mongo-row-body{flex-basis:100%}.ll-mongo-query-stats{flex:1}.ll-mongo-event{flex-wrap:wrap}.ll-mongo-event-message{flex-basis:100%}.ll-mongo-event>strong{margin-left:auto}}
+.ll-mongo-level-ERROR .ll-mongo-track i,.ll-mongo-level-FATAL .ll-mongo-track i{background:#fa788a}
+.ll-mongo-level-WARNING .ll-mongo-track i{background:#f3bd75}
+.ll-mongo-level-DEBUG .ll-mongo-track i{background:#727eaf}
+.ll-mongo-more{margin-top:8px;color:#cab4fa;font-size:12px}
