@@ -76,6 +76,7 @@ function InspectorIcon({ open }: { open: boolean }) {
 }
 
 export function LogExplorer({ file, formatId, format, problem, laravelException, peakRange, route, backend, initialLine, initialContainer, initialFilters, filterChoices, filterOptions, containerSuggestions, totalRecords, onBack, backLabel = 'Volver al dashboard' }: Props) {
+  const isJoomla = formatId === 'joomla';
   const isLinuxAuditd = formatId === LINUX_AUDITD_FORMAT;
   const isRabbitmq = formatId === RABBITMQ_JSON_FORMAT;
   const isRedis = formatId === REDIS_SERVER_FORMAT;
@@ -337,7 +338,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     if (isJavaTrace) setLoggerText('');
     if (isCompose) setContainerText('');
     if (isCloudflare) setRayText('');
-    if (isLinuxAuditd || isHaproxy || isRabbitmq || isElasticsearch || isMongo || isSqlServer || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isPhpError || isCaddy || isHttpAccess) setTextFilterDrafts({});
+    if (isJoomla || isLinuxAuditd || isHaproxy || isRabbitmq || isElasticsearch || isMongo || isSqlServer || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isPhpError || isCaddy || isHttpAccess) setTextFilterDrafts({});
     setSearch(''); navigate({ mode: 'all', text: '', filters: {} }, Math.floor((line - 1) / MAX_PAGE_LINES) * MAX_PAGE_LINES, { line });
   };
   const navigateGlobal = (requested: number) => {
@@ -526,14 +527,14 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
               spellCheck={false} autoComplete="off" disabled={disabled} onChange={(event) => setLoggerText(event.target.value)} />
               <button type="submit" disabled={disabled}>{isTomcat ? "Filtrar clase" : "Filtrar logger"}</button>
             </form>}
-            {(isLinuxAuditd || isHaproxy || isRabbitmq || isRedis || isElasticsearch || isMongo || isSyslog || isNextcloud || isSqlServer || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isPhpError || isTraefik || isCaddy || isHttpAccess) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
+            {(isJoomla || isLinuxAuditd || isHaproxy || isRabbitmq || isRedis || isElasticsearch || isMongo || isSyslog || isNextcloud || isSqlServer || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlow || isPhpFpmSlow || isPhpError || isTraefik || isCaddy || isHttpAccess) && adapter?.filters.filter((filter) => filter.acceptsText).map((filter) =>
               <form className="ll-editor__search" key={filter.id} onSubmit={(event) => {
                 event.preventDefault();
                 const draft = textFilterDrafts[filter.id] ?? '';
                 const value = filter.id === 'sqlState' || filter.id === 'errorCode'
                   ? draft.trim().toUpperCase() : filter.id === 'subsystem' || filter.id === 'eventId' || isSystemdJournal || isMysqlSlow || isTraefik || isCaddy || isHttpAccess || isNextcloud || isSyslog || isRedis || isRabbitmq || isHaproxy || isLinuxAuditd || isSqlServer ? draft.trim() : draft;
                 if (value && !filter.acceptsText?.(value)) {
-                  setNotice(isLinuxAuditd ? 'Introduce el host, tipo o clave exacta del evento Auditd.' : isHaproxy ? 'Introduce el valor exacto del registro HAProxy (estado 503, familia 5xx o nombre sin espacios).' : isRabbitmq ? 'Introduce el dominio o PID Erlang exacto, sin saltos de línea.' : isRedis ? 'Introduce el PID numérico exacto del proceso Redis.' : isElasticsearch ? 'Introduce el valor exacto del campo Elasticsearch, sin saltos de línea.' : isSqlServer ? 'Introduce el proceso, código o estado exacto de SQL Server.' : isMongo ? 'Introduce el valor exacto del campo MongoDB, sin saltos de línea.' : isSyslog ? 'Introduce el host o servicio exacto, sin espacios.' : isNextcloud ? 'Introduce el ID exacto de la petición.' : isCaddy ? 'Introduce un dominio exacto, sin URL ni espacios.' : isHttpAccess ? 'Introduce una ruta exacta que empiece por /, sin parámetros.' : isTraefik ? 'Introduce el nombre exacto de router o servicio.' : isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : isPhpError ? 'Introduce el archivo o la clase exactos, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
+                  setNotice(isJoomla ? 'Introduce la categoría exacta del registro Joomla.' : isLinuxAuditd ? 'Introduce el host, tipo o clave exacta del evento Auditd.' : isHaproxy ? 'Introduce el valor exacto del registro HAProxy (estado 503, familia 5xx o nombre sin espacios).' : isRabbitmq ? 'Introduce el dominio o PID Erlang exacto, sin saltos de línea.' : isRedis ? 'Introduce el PID numérico exacto del proceso Redis.' : isElasticsearch ? 'Introduce el valor exacto del campo Elasticsearch, sin saltos de línea.' : isSqlServer ? 'Introduce el proceso, código o estado exacto de SQL Server.' : isMongo ? 'Introduce el valor exacto del campo MongoDB, sin saltos de línea.' : isSyslog ? 'Introduce el host o servicio exacto, sin espacios.' : isNextcloud ? 'Introduce el ID exacto de la petición.' : isCaddy ? 'Introduce un dominio exacto, sin URL ni espacios.' : isHttpAccess ? 'Introduce una ruta exacta que empiece por /, sin parámetros.' : isTraefik ? 'Introduce el nombre exacto de router o servicio.' : isPhpFpmSlow ? 'Introduce el valor exacto del registro, sin saltos de línea.' : isPhpError ? 'Introduce el archivo o la clase exactos, sin saltos de línea.' : filter.id === 'bootId' ? 'Introduce el ID de arranque de 32 caracteres hexadecimales.'
                     : filter.id === 'minQueryMs' ? 'Introduce la duración mínima en milisegundos, con punto decimal si hace falta.' : filter.id === 'threadId' ? 'Introduce el identificador numérico del hilo.' : isSystemdJournal ? 'Introduce el nombre exacto de servicio o host.'
                     : filter.id === 'errorCode' ? 'Introduce un código MySQL completo, por ejemplo MY-010119.'
                     : filter.id === 'subsystem' ? 'Introduce un subsistema de MySQL, por ejemplo InnoDB.'

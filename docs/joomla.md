@@ -4,6 +4,13 @@ Importa el archivo de registro nativo desde una copia autorizada local. Se admit
 
 Puedes probar la [muestra sintética](samples/joomla.example.log) sin acceder a una instalación.
 
+## Dashboard de diagnóstico
+
+- Los cuatro indicadores abren los registros válidos, errores, avisos u otros niveles exactos. El gráfico UTC permite seleccionar un tramo de incidencias (intervalo inclusivo al inicio y exclusivo al final).
+- Las categorías muestran volumen por prioridades y botones independientes para errores o avisos. Los mensajes de incidencia se agrupan únicamente por la tupla exacta (prioridad, categoría y mensaje original); no se aproximan ni se deduce su causa. Se retienen hasta 500 combinaciones de mensajes de 1024 caracteres, con una clave serializada de 4096 caracteres como máximo, se muestran las primeras 12 por frecuencia y se advierte de las omisiones. Los totales no dependen de este límite.
+- Cada incidencia y error permite abrir su registro original; al mostrar una agrupación se aplica su filtro exacto también con mensajes tabulados. Las fechas de primera y última aparición de la agrupación se muestran en UTC.
+- [Demostración sintética](examples/joomla-dashboard-demo.log), regenerable con `node scripts/generate-joomla-dashboard-demo.mjs`.
+
 ## Formato y límites
 
 - La cabecera `#Software: Joomla!` y una declaración `#Fields:` válida son obligatorias. Se reconocen cambios de cabecera en el mismo archivo.
