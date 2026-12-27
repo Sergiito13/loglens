@@ -1,3 +1,4 @@
+import { HAPROXY_PHASES } from '../../logs/analysis/haproxyHttpSummary';
 import { haproxyHttpParser } from '../../logs/parsers/haproxyHttp.parser';
 import type { EditorAdapter, EditorFilterDefinition } from './types';
 
@@ -11,11 +12,24 @@ const exactFilters: EditorFilterDefinition[] = dimensions.map(([id, label, key])
   matches: (entry, value) => entry.metadata[key] === value,
 }));
 
+function windowRange(value:string){
+  if(!/^-?\d{1,16}:-?\d{1,16}$/u.test(value))return null;
+  const [start,end]=value.split(':').map(Number);
+  return Number.isSafeInteger(start)&&Number.isSafeInteger(end)&&end>start?[start,end] as const:null;
+}
+
 export const haproxyHttpEditorAdapter: EditorAdapter = {
   format: haproxyHttpParser.format, parser: haproxyHttpParser,
   problems: [], syntax: [{ pattern: /\[\d{2}\/[A-Z][a-z]{2}\/\d{4}:\d{2}:\d{2}:\d{2}\.\d{3}\]/gu, kind: 'date' }],
   classifyProblem: () => null,
-  filters: [{
+  filters: [
+    {id:'haproxyRecord',label:'Registro HAProxy',allLabel:'Todos los registros',options:[{value:'valid',label:'Peticiones válidas'},{value:'queued',label:'Con cola'},{value:'retried',label:'Con reintento'},{value:'partial',label:'Tiempo activo parcial'}],
+     matches:({metadata},value)=>value==='valid'||(value==='queued'&&(Number(metadata.queueMs)>0||Number(metadata.serverQueue)>0||Number(metadata.backendQueue)>0))||(value==='retried'&&Number(metadata.retries)>0)||(value==='partial'&&metadata.activeLowerBoundMs!==null)},
+    {id:'haproxyPhase',label:'Fase medida',allLabel:'Todas las fases',options:HAPROXY_PHASES.map((value,i)=>({value,label:['Recepción TR','Cola Tw','Conexión Tc','Respuesta Tr','Tiempo activo Ta'][i]})),
+      matches:({metadata},value)=>typeof metadata[value]==='number'&&Number(metadata[value])>=0},
+    {id:'haproxyWindow',label:'Tramo hora de servidor',allLabel:'Todos los tramos',options:[],acceptsOption:value=>windowRange(value)!==null,
+      matches:({metadata,timestamp},value)=>{const range=windowRange(value),time=timestamp?Date.parse(timestamp+'Z'):NaN;return !!range&&time>=range[0]&&time<range[1]&&Number(metadata.status)>=400;}},
+    {
     id: 'haproxyStatus', label: 'Estado HTTP (exacto o familia)', allLabel: 'Todos los estados', options: [],
     acceptsText: value => /^(?:0|000|[1-5]\d{2}|[1-5]xx)$/u.test(value),
     matches: (entry, value) => value.endsWith('xx') ? Math.floor(Number(entry.metadata.status) / 100) === Number(value[0]) : Number(entry.metadata.status) === Number(value),

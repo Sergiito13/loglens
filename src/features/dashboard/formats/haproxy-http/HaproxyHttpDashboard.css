@@ -1,0 +1,32 @@
+.ll-hpx-file{min-width:0;overflow-wrap:anywhere}
+.ll-hpx-metric{position:relative;min-width:0}.ll-hpx-metric>article{height:100%}
+.ll-hpx-action{position:absolute;inset:0;border:0;border-radius:14px;background:transparent;cursor:pointer}
+.ll-hpx-action:disabled{cursor:default}.ll-hpx-action:not(:disabled):hover{box-shadow:inset 0 0 0 1px #bc84fa88}
+.ll-hpx-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.ll-hpx-panels>*{min-width:0}.ll-hpx-wide{grid-column:1/-1}
+.ll-hpx-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ll-hpx-heading>span{flex-shrink:0;border:1px solid #a68ad733;background:#8270d51a;color:#bcb3ed;padding:5px 9px;border-radius:6px;font-size:10px;letter-spacing:.06em}
+.ll-hpx-heading p{color:#a9b5d5;font-size:12px;margin-top:5px}
+.ll-hpx-list{list-style:none;padding:0;margin:10px 0 0}
+.ll-hpx-row,.ll-hpx-event{width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #a38cd826;background:transparent;color:inherit;cursor:pointer;padding:9px 3px;font-size:13px}
+.ll-hpx-body{display:grid;gap:6px;flex:1;min-width:0;overflow-wrap:anywhere}
+.ll-hpx-body code,.ll-hpx-event code{font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.ll-hpx-track{display:flex;height:6px;background:#a18bfa17;border-radius:3px;overflow:hidden}
+.ll-hpx-track i{height:100%;display:block}
+.ll-hpx-group{display:flex;gap:8px;align-items:center}.ll-hpx-group .ll-hpx-row{flex:1;min-width:0}
+.ll-hpx-count{min-width:40px;padding:5px 7px;border-radius:6px;border:1px solid #a38cd833;background:transparent;color:inherit;font-size:12px;cursor:pointer}
+.ll-hpx-count-error{color:#ff9bad;background:#fa788a17}.ll-hpx-count-warning{color:#ffcb98;background:#ffb36b17}
+.ll-hpx-count:disabled,.ll-hpx-system-card:disabled{opacity:.5;cursor:default}
+.ll-hpx-chart{height:145px;display:flex;gap:clamp(1px,.4vw,5px);margin-top:16px;border-bottom:1px solid #a38cd844;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#a38cd817 calc(25% - 1px) 25%)}
+.ll-hpx-column{display:flex;flex:1 1 0;min-width:0;flex-direction:column-reverse;border:0;padding:0;background:#7363b00d;cursor:pointer}
+.ll-hpx-column i{display:block;width:100%;border-radius:2px 2px 0 0}.ll-hpx-column:not(:disabled):hover{filter:brightness(1.3)}.ll-hpx-column:disabled{opacity:.5;cursor:default}
+.ll-hpx-error{background:#fa788a}.ll-hpx-warning{background:#f3bd75}
+.ll-hpx-axis{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;color:#a9b5d5;font-size:11px}
+.ll-hpx-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;color:#a9b5d5;font-size:12px}
+.ll-hpx-legend span{display:flex;align-items:center;gap:6px}.ll-hpx-legend i{width:9px;height:9px;border-radius:3px}
+.ll-hpx-event>strong{flex-shrink:0;color:#cab4fa;font-size:12px}
+.ll-hpx-row:hover,.ll-hpx-count:not(:disabled):hover,.ll-hpx-event:hover,.ll-hpx-system-card:not(:disabled):hover{background:#995edc19}
+.ll-hpx-action:focus-visible,.ll-hpx-row:focus-visible,.ll-hpx-count:focus-visible,.ll-hpx-event:focus-visible,.ll-hpx-column:focus-visible,.ll-hpx-system-card:focus-visible{outline:2px solid #d5a5ff;outline-offset:3px}
+@media(max-width:850px){.ll-hpx-panels{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.ll-hpx-heading{flex-wrap:wrap}.ll-hpx-event{flex-wrap:wrap}.ll-hpx-event-message{flex-basis:100%}.ll-hpx-event>strong{margin-left:auto}}
+.ll-hpx-other{background:#a78bfa}.ll-hpx-row:disabled{opacity:.55;cursor:default}.ll-hpx-body small{color:#a9b5d5;font-size:12px}.ll-journal-details{margin-top:12px;color:#bcb3ed;font-size:12px}.ll-journal-details summary{cursor:pointer}
+.ll-hpx-flags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.ll-hpx-flags button{display:grid;gap:7px;min-width:0;padding:16px;border:1px solid #a68ad733;border-radius:10px;background:#a18bfa0d;color:inherit;text-align:left;cursor:pointer}.ll-hpx-flags strong{font-size:23px;color:#d4beff}.ll-hpx-flags button:disabled,.ll-hpx-row:disabled{opacity:.5;cursor:default}@media(max-width:540px){.ll-hpx-flags{grid-template-columns:1fr}}

@@ -2,107 +2,77 @@ import { useState } from 'react';
 import { HAPROXY_HTTP_NAME } from '../../../../core/logs/parsers/haproxyHttp.parser';
 import { HAPROXY_PHASES, type HaproxyGroup, type HaproxyHttpSummary, type HaproxyServerGroup } from '../../../../core/logs/analysis/haproxyHttpSummary';
 import type { EditorFilterValues } from '../../../../core/editor/adapters/types';
-import type { LogTimeData } from '../../../../core/logs/processing/types';
 import { formatFileSize } from '../../../../core/utils/formatFileSize';
 import { LogExplorer } from '../../../explorer/LogExplorer';
 import { DashboardHeader } from '../../components/DashboardHeader';
 import { DashboardLayout } from '../../components/DashboardLayout';
 import { MetricCard } from '../../components/MetricCard';
 import type { DashboardProps } from '../../types';
-import '../windows-event-xml/WindowsEventXmlDashboard.css';
-import '../syslog/SyslogDashboard.css';
+import './HaproxyHttpDashboard.css';
 
-type Target = { trigger: HTMLButtonElement; line?: number; filters?: EditorFilterValues };
-const nf = new Intl.NumberFormat('es-ES');
-const dt = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short', timeStyle: 'medium', timeZone: 'UTC' });
-const periods = [['all', 'Todo'], ['lastHour', '1 h'], ['lastSixHours', '6 h'], ['lastDay', '24 h']] as const;
-const phases = { requestMs: 'Recepción TR', queueMs: 'Cola Tw', connectMs: 'Conexión Tc', responseMs: 'Respuesta Tr', activeMs: 'Tiempo activo Ta' };
+type Target={trigger:HTMLButtonElement;line?:number;filters?:EditorFilterValues;windowLabel?:string};
+const nf=new Intl.NumberFormat('es-ES');
+const dt=new Intl.DateTimeFormat('es-ES',{dateStyle:'short',timeStyle:'medium',timeZone:'UTC'});
+const phases={requestMs:'Recepción TR',queueMs:'Cola Tw',connectMs:'Conexión Tc',responseMs:'Respuesta Tr',activeMs:'Tiempo activo Ta'};
+function ms(value:number|null){return value===null?'Sin dato':nf.format(value)+' ms';}
 
-function ms(value: number | null) { return value === null ? 'Sin dato' : nf.format(value) + ' ms'; }
-
-function HaproxyTimeline({ temporal }: { temporal: LogTimeData }) {
-  const [period, setPeriod] = useState<(typeof periods)[number][0]>('all');
-  const { buckets, stepMs } = temporal[period];
-  const peak = Math.max(1, ...buckets.map(b => b.counts.other + b.counts.warn + b.counts.error));
-  return <section className="ll-dash-panel ll-win-timeline">
-    <div className="ll-dash-panel-heading"><div><h2>Actividad HTTP</h2><p>Hora del servidor (sin zona horaria)</p></div>
-      <div className="ll-win-periods" aria-label="Intervalo temporal">{periods.map(([id, label]) =>
-        <button key={id} type="button" aria-pressed={id === period} onClick={() => setPeriod(id)}>{label}</button>)}</div></div>
-    {buckets.length ? <>
-      <div className="ll-win-legend"><span>Otros</span><span>HTTP 4xx</span><span>HTTP 5xx</span><small>{nf.format(stepMs / 1000)} s por tramo</small></div>
-      <div className="ll-win-chart" aria-hidden="true">{buckets.map(b => <div key={b.time} className="ll-win-column"
-        title={dt.format(b.time) + ': ' + b.counts.other + ' otros / ' + b.counts.warn + ' HTTP 4xx / ' + b.counts.error + ' HTTP 5xx'}>
-        <i style={{ height: b.counts.other / peak * 100 + '%' }} /><i style={{ height: b.counts.warn / peak * 100 + '%' }} /><i style={{ height: b.counts.error / peak * 100 + '%' }} />
-      </div>)}</div>
-      <div className="ll-win-axis"><time>{dt.format(buckets[0].time)}</time><time>{dt.format(buckets[buckets.length - 1].time)}</time></div>
-      <details className="ll-win-data"><summary>Ver datos del gráfico</summary><div><table><thead><tr><th>Hora del servidor</th><th>Otros</th><th>HTTP 4xx</th><th>HTTP 5xx</th></tr></thead>
-        <tbody>{buckets.map(b => <tr key={b.time}><th scope="row">{dt.format(b.time)}</th><td>{nf.format(b.counts.other)}</td><td>{nf.format(b.counts.warn)}</td><td>{nf.format(b.counts.error)}</td></tr>)}</tbody></table></div></details>
-    </> : <p className="ll-dash-empty">No hay peticiones en este intervalo.</p>}
-  </section>;
+function Ranking<T extends HaproxyGroup>({title,groups,open,omitted,detail}:{
+ title:string;groups:T[];omitted:number;open(group:T,trigger:HTMLButtonElement,status?:string):void;detail?:(g:T)=>string;
+}){
+ const max=Math.max(1,...groups.map(g=>g.count));
+ return <section className="ll-dash-panel" aria-label={title}><div className="ll-hpx-heading"><div><h2>{title}</h2><p>Ordenados por HTTP 5xx y volumen de peticiones.</p></div><span>TOP 12</span></div>
+   {groups.length?<ol className="ll-hpx-list">{groups.map(g=><li className="ll-hpx-group" key={g.name}>
+     <button type="button" className="ll-hpx-row" onClick={e=>open(g,e.currentTarget)}><span className="ll-hpx-body"><code>{g.name}</code><span className="ll-hpx-track"><i className="ll-hpx-error" style={{width:g.server5xx/max*100+'%'}}/><i className="ll-hpx-warning" style={{width:g.client4xx/max*100+'%'}}/><i className="ll-hpx-other" style={{width:(g.count-g.server5xx-g.client4xx)/max*100+'%'}}/></span>{detail&&<small>{detail(g)}</small>}</span><strong>{nf.format(g.count)}</strong></button>
+     <button type="button" className="ll-hpx-count ll-hpx-count-error" disabled={!g.server5xx} aria-label={'Ver 5xx de '+g.name} onClick={e=>open(g,e.currentTarget,'5xx')}>{g.server5xx}</button>
+     <button type="button" className="ll-hpx-count ll-hpx-count-warning" disabled={!g.client4xx} aria-label={'Ver 4xx de '+g.name} onClick={e=>open(g,e.currentTarget,'4xx')}>{g.client4xx}</button>
+   </li>)}</ol>:<p className="ll-dash-empty">Sin registros.</p>}
+   <p className="ll-hpx-legend"><span><i className="ll-hpx-error"/>5xx</span><span><i className="ll-hpx-warning"/>4xx</span><span><i className="ll-hpx-other"/>Resto</span></p>
+   {omitted>0&&<p className="ll-dash-note">{nf.format(omitted)} registros fuera del límite; incluidos en totales.</p>}
+ </section>;
 }
+function serverDetail(g:HaproxyServerGroup){return 'Cola servidor máx. '+nf.format(g.maxServerQueue)+' · backend máx. '+nf.format(g.maxBackendQueue)+' · p95 Ta '+ms(g.p95MsUpperBound);}
 
-function Ranking<T extends HaproxyGroup>({ title, groups, onOpen, omitted, detail }: {
-  title: string; groups: T[]; omitted: number; onOpen(group: T, button: HTMLButtonElement): void;
-  detail?: (group: T) => string;
-}) {
-  const peak = Math.max(1, ...groups.map(group => group.count));
-  return <section className="ll-dash-panel" aria-label={title}>
-    <div className="ll-dash-panel-heading"><div><h2>{title}</h2><p>Hasta 12 grupos, ordenados por HTTP 5xx y volumen.</p></div></div>
-    {groups.length ? <ol className="ll-syslog-ranking">{groups.map(group => <li key={group.name}>
-      <button className="ll-syslog-row" type="button" onClick={event => onOpen(group, event.currentTarget)}>
-        <span className="ll-syslog-row-main"><code>{group.name}</code><span className="ll-syslog-bar" aria-hidden="true"><span style={{ width: group.count / peak * 100 + '%' }} /></span>
-          {detail && <small>{detail(group)}</small>}</span>
-        <span className="ll-syslog-count"><strong>{nf.format(group.count)}</strong><small>{nf.format(group.client4xx)} HTTP 4xx / {nf.format(group.server5xx)} HTTP 5xx</small></span>
-      </button></li>)}</ol> : <p className="ll-dash-muted">Sin registros.</p>}
-    {omitted > 0 && <p className="ll-dash-muted">{nf.format(omitted)} registros no agrupados por límite de cardinalidad; incluidos en totales.</p>}
-  </section>;
-}
-
-function serverDetail(group: HaproxyServerGroup) {
-  return 'Cola servidor máx.: ' + nf.format(group.maxServerQueue) + ' · Cola backend máx.: ' + nf.format(group.maxBackendQueue) + ' · p95 Ta: ' + ms(group.p95MsUpperBound);
-}
-
-export function HaproxyHttpDashboard({ file, result, summary, onNewFile }: DashboardProps & { summary: HaproxyHttpSummary }) {
-  const [editor, setEditor] = useState<Target | null>(null);
-  return <><DashboardLayout>
-    <DashboardHeader onNewFile={onNewFile} actions={<button type="button" className="ll-dash-new" onClick={event => setEditor({ trigger: event.currentTarget })}>Abrir en el editor</button>} />
-    <section className="ll-dash-intro"><div><p className="ll-dash-eyebrow">ANÁLISIS COMPLETADO</p><h1>{HAPROXY_HTTP_NAME}</h1>
-      <p>Tráfico HTTP nativo, colas, tiempos de las fases y estado de terminación; sin convertir un resultado HTTP en una severidad del sistema.</p></div>
-      <div className="ll-dash-file"><strong>{file.name}</strong><span>haproxy-http · {formatFileSize(file.size)}</span><span>{nf.format(result.invalidLines)} líneas sin interpretar</span></div></section>
-    <section className="ll-dash-metrics ll-win-metrics" aria-label="Resumen HAProxy HTTP">
-      <MetricCard label="Peticiones" value={summary.requests} detail="Registros válidos del archivo" icon="file" tone="violet" />
-      <MetricCard label="HTTP 4xx" value={summary.client4xx} detail="Respuesta al cliente registrada" icon="warning" tone="orange" />
-      <MetricCard label="HTTP 5xx" value={summary.server5xx} detail="Respuesta al cliente registrada" icon="error" tone="pink" />
-      <MetricCard label="Con cola" value={summary.queued} detail="Tiempo de espera o colas registradas" icon="trend" tone="purple" />
-    </section>
-    <p className="ll-syslog-context">{nf.format(summary.retried)} con reintento · {nf.format(summary.noResponse)} sin respuesta HTTP · {nf.format(summary.partialActive)} tiempos activos parciales (+), excluidos de p95.</p>
-    <div className="ll-syslog-overview">
-      {result.temporal && <HaproxyTimeline temporal={result.temporal} />}
-      <section className="ll-dash-panel ll-win-data">
-        <h2>Tiempos por fase</h2><p>p95 aproximado (límite superior). -1 indica fase no medida, no cero.</p>
-        <div><table><thead><tr><th>Fase</th><th>Muestras</th><th>p95</th><th>Máximo</th></tr></thead><tbody>
-          {HAPROXY_PHASES.map(phase => <tr key={phase}><th scope="row">{phases[phase]}</th><td>{nf.format(summary.phases[phase].samples)}</td>
-            <td>{ms(summary.phases[phase].p95MsUpperBound)}</td><td>{ms(summary.phases[phase].maxMs)}</td></tr>)}
-        </tbody></table></div>
-      </section>
-      <section className="ll-dash-panel"><h2>Estados HTTP</h2><p>Estado exacto visto en el registro.</p>
-        <ol className="ll-syslog-ranking">{Object.entries(summary.statuses).map(([status, count]) => <li key={status}>
-          <button type="button" className="ll-syslog-row" onClick={event => setEditor({ trigger: event.currentTarget, filters: { haproxyStatus: status } })}>
-            <code>{status === '0' ? '000 (sin respuesta)' : status}</code><strong>{nf.format(count)}</strong></button></li>)}</ol></section>
-      <Ranking title="Frontends" groups={summary.frontends} omitted={summary.omitted.frontends} onOpen={(group, trigger) => setEditor({ trigger, filters: { haproxyFrontend: group.name } })} />
-      <Ranking title="Backends" groups={summary.backends} omitted={summary.omitted.backends} onOpen={(group, trigger) => setEditor({ trigger, filters: { haproxyBackend: group.name } })} />
-      <Ranking title="Servidores por backend" groups={summary.servers} omitted={summary.omitted.servers} detail={serverDetail}
-        onOpen={(group, trigger) => setEditor({ trigger, filters: { haproxyBackend: group.backend, haproxyServer: group.server } })} />
-      <Ranking title="Estados de terminación" groups={summary.terminations} omitted={summary.omitted.terminations} onOpen={(group, trigger) => setEditor({ trigger, filters: { haproxyTermination: group.name } })} />
-      <section className="ll-dash-panel"><h2>Últimas respuestas 4xx/5xx</h2><p>Orden del archivo, acceso a línea exacta.</p>
-        {summary.latestFailures.length ? <ol className="ll-syslog-ranking">{summary.latestFailures.map(failure => <li key={failure.line}>
-          <button className="ll-syslog-row" type="button" onClick={event => setEditor({ line: failure.line, trigger: event.currentTarget })}>
-            <span className="ll-syslog-row-main"><code>{failure.status} · {failure.message}</code><small>{failure.backend}/{failure.server} · {failure.termination} · {failure.timestamp}</small></span>
-            <span>Línea {nf.format(failure.line)}</span></button></li>)}</ol> : <p className="ll-dash-muted">Sin respuestas 4xx/5xx.</p>}</section>
-    </div>
-    </DashboardLayout>
-    {editor && <LogExplorer file={file} formatId={result.format} format={HAPROXY_HTTP_NAME} problem={null} totalRecords={summary.requests}
-      initialLine={editor.line} initialFilters={editor.filters}
-      onBack={() => { setEditor(null); requestAnimationFrame(() => editor.trigger.focus({ preventScroll: true })); }} />}
-  </>;
+export function HaproxyHttpDashboard({file,result,summary,onNewFile}:DashboardProps&{summary:HaproxyHttpSummary}){
+ const [editor,setEditor]=useState<Target|null>(null);
+ const metrics=[
+   {label:'Peticiones',value:summary.requests,detail:'Registros válidos',icon:'file',tone:'violet',filters:{haproxyRecord:'valid'}},
+   {label:'HTTP 4xx',value:summary.client4xx,detail:'Respuesta al cliente',icon:'warning',tone:'orange',filters:{haproxyStatus:'4xx'}},
+   {label:'HTTP 5xx',value:summary.server5xx,detail:'Respuesta al cliente',icon:'error',tone:'pink',filters:{haproxyStatus:'5xx'}},
+   {label:'Con cola',value:summary.queued,detail:'Espera o colas registradas',icon:'trend',tone:'purple',filters:{haproxyRecord:'queued'}},
+ ] as const;
+ const max=Math.max(1,...HAPROXY_PHASES.map(p=>summary.phases[p].p95MsUpperBound??0));
+ const peak=Math.max(1,...(summary.trend?.buckets.map(b=>b.errors+b.warnings)??[]));
+ const open=(id:string)=>(g:HaproxyGroup,trigger:HTMLButtonElement,status?:string)=>setEditor({trigger,filters:{[id]:g.name,...(status?{haproxyStatus:status}:{})}});
+ return <><DashboardLayout>
+   <DashboardHeader onNewFile={onNewFile} actions={<button type="button" className="ll-dash-new" onClick={e=>setEditor({trigger:e.currentTarget})}>Abrir en el editor</button>}/>
+   <section className="ll-dash-intro"><div><p className="ll-dash-eyebrow">ANÁLISIS COMPLETADO</p><h1>{HAPROXY_HTTP_NAME}</h1><p>Diagnóstico de colas, fases HTTP, backends, servidores y terminación nativa.</p></div><div className="ll-dash-file ll-hpx-file"><strong>{file.name}</strong><span>httplog · {formatFileSize(file.size)}</span>{result.invalidLines>0&&<span>{nf.format(result.invalidLines)} {result.invalidLines===1?'línea':'líneas'} sin interpretar</span>}</div></section>
+   <section className="ll-dash-metrics" aria-label="Resumen HAProxy HTTP">{metrics.map(({filters,...metric})=>
+     <div key={metric.label} className="ll-hpx-metric"><MetricCard {...metric}/><button type="button" className="ll-hpx-action" disabled={!metric.value} aria-label={'Ver '+metric.label+' en el editor'} onClick={e=>setEditor({trigger:e.currentTarget,filters:filters as EditorFilterValues})}/></div>)}</section>
+   <div className="ll-hpx-panels">
+     <section className="ll-dash-panel ll-hpx-wide" aria-label="Tiempos por fase"><div className="ll-hpx-heading"><div><h2>Tiempos por fase</h2><p>p95 estimado por fase, no se suman percentiles. -1 no medido y +Ta parcial no cuentan como muestras completas.</p></div><span>TR / TW / TC / TR / TA</span></div>
+       <ol className="ll-hpx-list">{HAPROXY_PHASES.map(phase=>{const g=summary.phases[phase];return <li key={phase}><button type="button" className="ll-hpx-row" disabled={!g.samples} onClick={e=>setEditor({trigger:e.currentTarget,filters:{haproxyPhase:phase}})}>
+         <span className="ll-hpx-body"><code>{phases[phase]}</code><span className="ll-hpx-track"><i className="ll-hpx-other" style={{width:(g.p95MsUpperBound??0)/max*100+'%'}}/></span><small>{nf.format(g.samples)} muestras · máx. {ms(g.maxMs)}</small></span><strong>{ms(g.p95MsUpperBound)} ›</strong></button></li>;})}</ol>
+       <div className="ll-hpx-flags">{([{label:'Con reintento',value:summary.retried,filters:{haproxyRecord:'retried'}},{label:'Sin respuesta 000',value:summary.noResponse,filters:{haproxyStatus:'0'}},{label:'Ta parcial (+)',value:summary.partialActive,filters:{haproxyRecord:'partial'}}] as const).map(g=><button type="button" key={g.label} disabled={!g.value} onClick={e=>setEditor({trigger:e.currentTarget,filters:g.filters as EditorFilterValues})}><small>{g.label}</small><strong>{nf.format(g.value)}</strong></button>)}</div>
+     </section>
+     <section className="ll-dash-panel ll-hpx-wide" aria-label="Actividad HTTP"><div className="ll-hpx-heading"><div><h2>Actividad HTTP</h2><p>Hora del servidor (sin zona horaria). Picos de 4xx y 5xx; no se presupone UTC.</p></div><span>HORA DEL SERVIDOR</span></div>
+       {summary.trend?<><div className="ll-hpx-chart">{summary.trend.buckets.map(b=>
+         <button type="button" className="ll-hpx-column" disabled={!b.errors&&!b.warnings} key={b.time} title={dt.format(b.time)+': '+b.errors+' 5xx / '+b.warnings+' 4xx'} aria-label={dt.format(b.time)+': '+b.errors+' 5xx / '+b.warnings+' 4xx'} onClick={e=>setEditor({trigger:e.currentTarget,filters:{haproxyWindow:b.time+':'+(b.time+summary.trend!.stepMs)},windowLabel:dt.format(b.time)+' (servidor)'})}><i className="ll-hpx-error" style={{height:b.errors/peak*100+'%'}}/><i className="ll-hpx-warning" style={{height:b.warnings/peak*100+'%'}}/></button>)}</div>
+         <div className="ll-hpx-axis"><time>{dt.format(summary.trend.buckets[0].time)}</time><span>{nf.format(summary.trend.stepMs/1000)} s / tramo</span><time>{dt.format(summary.trend.buckets.at(-1)!.time)}</time></div><p className="ll-hpx-legend"><span><i className="ll-hpx-error"/>5xx</span><span><i className="ll-hpx-warning"/>4xx</span></p></>:<p className="ll-dash-empty">Sin incidencias HTTP con fecha.</p>}
+     </section>
+     <Ranking title="Backends" groups={summary.backends} omitted={summary.omitted.backends} open={open('haproxyBackend')}/>
+     <Ranking title="Servidores por backend" groups={summary.servers} omitted={summary.omitted.servers} detail={serverDetail} open={(g,trigger,status)=>setEditor({trigger,filters:{haproxyBackend:g.backend,haproxyServer:g.server,...(status?{haproxyStatus:status}:{})}})}/>
+     <Ranking title="Frontends" groups={summary.frontends} omitted={summary.omitted.frontends} open={open('haproxyFrontend')}/>
+     <Ranking title="Estados de terminación" groups={summary.terminations} omitted={summary.omitted.terminations} open={open('haproxyTermination')}/>
+     <section className="ll-dash-panel" aria-label="Estados HTTP"><div className="ll-hpx-heading"><div><h2>Estados HTTP</h2><p>Código exacto, 000 indica ausencia de respuesta HTTP.</p></div><span>HTTP</span></div>
+       <ol className="ll-hpx-list">{Object.entries(summary.statuses).map(([status,count])=><li key={status}><button type="button" className="ll-hpx-row" onClick={e=>setEditor({trigger:e.currentTarget,filters:{haproxyStatus:status}})}><code>{status==='0'?'000 · sin respuesta':status}</code><strong>{nf.format(count)} ›</strong></button></li>)}</ol>
+     </section>
+     <section className="ll-dash-panel" aria-label="Últimas respuestas 4xx/5xx"><div className="ll-hpx-heading"><div><h2>Últimas respuestas 4xx/5xx</h2><p>Orden del archivo, acceso a línea exacta.</p></div><span>ÚLTIMAS 10</span></div>
+       {summary.latestFailures.length?<ol className="ll-hpx-list">{summary.latestFailures.map(g=><li key={g.line}><button type="button" className="ll-hpx-row" onClick={e=>setEditor({trigger:e.currentTarget,line:g.line})}><span className="ll-hpx-body"><code>{g.status} · {g.message}</code><small>{g.backend}/{g.server} · {g.termination} · {g.timestamp}</small></span><strong>Línea {nf.format(g.line)} ›</strong></button></li>)}</ol>:<p className="ll-dash-empty">Sin respuestas 4xx/5xx.</p>}
+     </section>
+   </div>
+ </DashboardLayout>
+ {editor&&<LogExplorer file={file} formatId={result.format} format={HAPROXY_HTTP_NAME} problem={null} totalRecords={summary.requests} initialLine={editor.line} initialFilters={editor.filters}
+   filterChoices={{haproxyWindow:editor.filters?.haproxyWindow&&editor.windowLabel?[{value:editor.filters.haproxyWindow,label:editor.windowLabel}]:[]}}
+   onBack={()=>{setEditor(null);requestAnimationFrame(()=>editor.trigger.focus({preventScroll:true}));}}/>}
+ </>;
 }

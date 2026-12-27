@@ -1,3 +1,5 @@
+import { scanMatches } from '../../editor/relatedIndex';
+import { haproxyHttpEditorAdapter } from '../../editor/adapters/haproxyHttp.adapter';
 import { expect, it } from 'vitest';
 import { HaproxyHttpAggregator } from './haproxyHttpSummary';
 import { haproxyRows } from '../parsers/fixtures/haproxyHttpFixture';
@@ -23,4 +25,16 @@ it('limits group retention without dropping whole-file totals', () => {
   }
   expect(aggregate.result()).toMatchObject({ requests: 505, omitted: { servers: 5 } });
   expect(aggregate.result().servers).toHaveLength(12);
+});
+
+it('filters queue, partial timing and phase evidence without assuming server timezone',async()=>{
+ const good='192.0.2.1:12345 [27/Dec/2026:06:00:00.001] front web/srv1 0/0/1/5/6 200 100 - - ---- 1/1/1/1/0 0/0 "GET / HTTP/1.1"';
+ const bad='192.0.2.1:12345 [27/Dec/2026:06:00:00.900] front web/srv2 1/7/-1/-1/+20 503 100 - - sH-- 1/1/1/1/1 2/3 "GET /api HTTP/1.1"';
+ const file=new Blob([good+'\n'+bad+'\nbroken']);
+ const query={problem:null,text:'',filters:{haproxyRecord:'queued'}};
+ expect(await scanMatches(file,query,haproxyHttpEditorAdapter)).toEqual([2]);
+ expect(await scanMatches(file,{...query,filters:{haproxyPhase:'activeMs'}},haproxyHttpEditorAdapter)).toEqual([1]);
+ expect(await scanMatches(file,{...query,filters:{haproxyRecord:'partial'}},haproxyHttpEditorAdapter)).toEqual([2]);
+ const t=Date.parse('2026-12-27T06:00:00Z');
+ expect(await scanMatches(file,{...query,filters:{haproxyWindow:t+':'+(t+1000)}},haproxyHttpEditorAdapter)).toEqual([2]);
 });
