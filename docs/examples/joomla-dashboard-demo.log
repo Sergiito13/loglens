@@ -1,0 +1,246 @@
+#
+#<?php die('Forbidden.'); ?>
+#Date: 2026-12-27 09:00:00 UTC
+#Software: Joomla! 6.2.0 Stable
+#Fields: datetime	priority	clientip	category	message
+2026-12-27T09:00:00Z	WARNING	192.0.2.10	-	Legacy API usage recorded by extension
+2026-12-27T09:00:12Z	INFO	-	system	Application task completed
+2026-12-27T09:00:24Z	INFO	-	system	Application task completed
+2026-12-27T09:00:36Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:00:48Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:01:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:01:12Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:01:24Z	INFO	-	system	Application task completed
+2026-12-27T09:01:36Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:01:48Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:02:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:02:12Z	INFO	-	system	Application task completed
+2026-12-27T09:02:24Z	INFO	192.0.2.10	cache	Cache storage refreshed
+2026-12-27T09:02:36Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:02:48Z	INFO	-	system	Application task completed
+2026-12-27T09:03:00Z	INFO	192.0.2.10	authentication	Authentication completed
+2026-12-27T09:03:12Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:03:24Z	INFO	-	system	Application task completed
+2026-12-27T09:03:36Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:03:48Z	INFO	-	system	Application task completed
+2026-12-27T09:04:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:04:12Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:04:24Z	INFO	-	system	Application task completed
+2026-12-27T09:04:36Z	INFO	-	system	Application task completed
+2026-12-27T09:04:48Z	INFO	192.0.2.10	cache	Cache storage refreshed
+2026-12-27T09:05:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:05:12Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:05:24Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:05:36Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:05:48Z	INFO	-	system	Application task completed
+2026-12-27T09:06:00Z	INFO	192.0.2.10	authentication	Authentication completed
+2026-12-27T09:06:12Z	INFO	-	system	Application task completed
+2026-12-27T09:06:24Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:06:36Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:06:48Z	INFO	-	system	Application task completed
+2026-12-27T09:07:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:07:12Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:07:24Z	INFO	-	system	Application task completed
+2026-12-27T09:07:36Z	INFO	-	system	Application task completed
+2026-12-27T09:07:48Z	WARNING	192.0.2.10	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:08:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:08:12Z	INFO	-	system	Application task completed
+2026-12-27T09:08:24Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:08:36Z	INFO	-	system	Application task completed
+2026-12-27T09:08:48Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:09:00Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:09:12Z	INFO	-	system	Application task completed
+2026-12-27T09:09:24Z	INFO	-	system	Application task completed
+2026-12-27T09:09:36Z	INFO	192.0.2.10	cache	Cache storage refreshed
+2026-12-27T09:09:48Z	INFO	-	system	Application task completed
+2026-12-27T09:10:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:10:12Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:10:24Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:10:36Z	INFO	-	system	Application task completed
+2026-12-27T09:10:48Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:11:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:11:12Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:11:24Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:11:36Z	INFO	-	system	Application task completed
+2026-12-27T09:11:48Z	INFO	-	-	Application task completed
+2026-12-27T09:12:00Z	INFO	192.0.2.10	authentication	Authentication completed
+2026-12-27T09:12:12Z	INFO	-	system	Application task completed
+2026-12-27T09:12:24Z	INFO	-	system	Application task completed
+2026-12-27T09:12:36Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:12:48Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:13:00Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:13:12Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:13:24Z	INFO	-	system	Application task completed
+2026-12-27T09:13:36Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:13:48Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:14:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:14:12Z	INFO	-	system	Application task completed
+2026-12-27T09:14:24Z	ERROR	192.0.2.10	database	Database connection interrupted during request
+2026-12-27T09:14:36Z	INFO	-	system	Application task completed
+2026-12-27T09:14:48Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:15:00Z	INFO	192.0.2.10	authentication	Authentication completed
+2026-12-27T09:15:12Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:15:24Z	INFO	-	system	Application task completed
+2026-12-27T09:15:36Z	ERROR	192.0.2.10	database	Database connection interrupted during request
+2026-12-27T09:15:48Z	INFO	-	system	Application task completed
+2026-12-27T09:16:00Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:16:12Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:16:24Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:16:36Z	INFO	-	system	Application task completed
+2026-12-27T09:16:48Z	ERROR	192.0.2.10	database	Database connection interrupted during request
+2026-12-27T09:17:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:17:12Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:17:24Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:17:36Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:17:48Z	INFO	-	system	Application task completed
+2026-12-27T09:18:00Z	ERROR	192.0.2.10	database	Database connection interrupted during request
+2026-12-27T09:18:12Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:18:24Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:18:36Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:18:48Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:19:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:19:12Z	ERROR	192.0.2.10	database	Database connection interrupted during request
+2026-12-27T09:19:24Z	INFO	-	system	Application task completed
+2026-12-27T09:19:36Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:19:48Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:20:00Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:20:12Z	INFO	-	system	Application task completed
+2026-12-27T09:20:24Z	ERROR	192.0.2.10	database	Database connection interrupted during request
+2026-12-27T09:20:36Z	INFO	-	system	Application task completed
+2026-12-27T09:20:48Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:21:00Z	INFO	192.0.2.10	authentication	Authentication completed
+2026-12-27T09:21:12Z	ERROR	-	database	Database connection interrupted during request
+2026-12-27T09:21:24Z	INFO	-	system	Application task completed
+2026-12-27T09:21:36Z	ERROR	192.0.2.10	database	Database connection interrupted during request
+2026-12-27T09:21:48Z	INFO	-	system	Application task completed
+2026-12-27T09:22:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:22:12Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:22:24Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:22:36Z	INFO	-	system	Application task completed
+2026-12-27T09:22:48Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:23:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:23:12Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:23:24Z	WARNING	192.0.2.10	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:23:36Z	INFO	-	-	Application task completed
+2026-12-27T09:23:48Z	INFO	-	system	Application task completed
+2026-12-27T09:24:00Z	INFO	192.0.2.10	authentication	Authentication completed
+2026-12-27T09:24:12Z	INFO	-	system	Application task completed
+2026-12-27T09:24:24Z	INFO	-	system	Application task completed
+2026-12-27T09:24:36Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:24:48Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:25:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:25:12Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:25:24Z	INFO	-	system	Application task completed
+2026-12-27T09:25:36Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:25:48Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:26:00Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:26:12Z	INFO	-	system	Application task completed
+2026-12-27T09:26:24Z	INFO	192.0.2.10	cache	Cache storage refreshed
+2026-12-27T09:26:36Z	INFO	-	system	Application task completed
+2026-12-27T09:26:48Z	INFO	-	system	Application task completed
+2026-12-27T09:27:00Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:27:12Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:27:24Z	INFO	-	system	Application task completed
+2026-12-27T09:27:36Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:27:48Z	INFO	-	system	Application task completed
+2026-12-27T09:28:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:28:12Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:28:24Z	INFO	-	system	Application task completed
+2026-12-27T09:28:36Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:28:48Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:29:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:29:12Z	INFO	-	system	Application task completed
+2026-12-27T09:29:24Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:29:36Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:29:48Z	INFO	-	system	Application task completed
+2026-12-27T09:30:00Z	INFO	192.0.2.10	authentication	Authentication completed
+malformed synthetic record
+2026-12-27T09:30:12Z	INFO	-	system	Application task completed
+2026-12-27T09:30:24Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:30:36Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:30:48Z	INFO	-	system	Application task completed
+2026-12-27T09:31:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:31:12Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:31:24Z	INFO	-	system	Application task completed
+2026-12-27T09:31:36Z	INFO	-	system	Application task completed
+2026-12-27T09:31:48Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:32:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:32:12Z	INFO	-	system	Application task completed
+2026-12-27T09:32:24Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:32:36Z	INFO	-	system	Application task completed
+2026-12-27T09:32:48Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:33:00Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:33:12Z	INFO	-	system	Application task completed
+2026-12-27T09:33:24Z	INFO	-	system	Application task completed
+2026-12-27T09:33:36Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:33:48Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:34:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:34:12Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:34:24Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:34:36Z	INFO	-	system	Application task completed
+2026-12-27T09:34:48Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:35:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:35:12Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:35:24Z	WARNING	192.0.2.10	-	Mail transport returned a temporary failure
+2026-12-27T09:35:36Z	INFO	-	system	Application task completed
+2026-12-27T09:35:48Z	INFO	-	system	Application task completed
+2026-12-27T09:36:00Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:36:12Z	INFO	-	system	Application task completed
+2026-12-27T09:36:24Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:36:36Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:36:48Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:37:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:37:12Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:37:24Z	INFO	-	system	Application task completed
+2026-12-27T09:37:36Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:37:48Z	WARNING	192.0.2.10	mail	Mail transport returned a temporary failure
+2026-12-27T09:38:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:38:12Z	INFO	-	system	Application task completed
+2026-12-27T09:38:24Z	INFO	192.0.2.10	cache	Cache storage refreshed
+2026-12-27T09:38:36Z	INFO	-	system	Application task completed
+2026-12-27T09:38:48Z	INFO	-	system	Application task completed
+2026-12-27T09:39:00Z	WARNING	192.0.2.10	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:39:12Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:39:24Z	INFO	-	system	Application task completed
+2026-12-27T09:39:36Z	ERROR	192.0.2.10	update	Extension package could not be applied
+2026-12-27T09:39:48Z	INFO	-	system	Application task completed
+2026-12-27T09:40:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:40:12Z	ERROR	192.0.2.10	update	Extension package could not be applied
+2026-12-27T09:40:24Z	INFO	-	system	Application task completed
+2026-12-27T09:40:36Z	INFO	-	system	Application task completed
+2026-12-27T09:40:48Z	ERROR	192.0.2.10	update	Extension package could not be applied
+2026-12-27T09:41:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:41:12Z	INFO	-	system	Application task completed
+2026-12-27T09:41:24Z	ERROR	192.0.2.10	update	Extension package could not be applied
+2026-12-27T09:41:36Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:41:48Z	INFO	-	system	Application task completed
+2026-12-27T09:42:00Z	ERROR	192.0.2.10	update	Extension package could not be applied
+2026-12-27T09:42:12Z	INFO	-	system	Application task completed
+2026-12-27T09:42:24Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:42:36Z	ERROR	192.0.2.10	update	Extension package could not be applied
+2026-12-27T09:42:48Z	INFO	-	system	Application task completed
+2026-12-27T09:43:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:43:12Z	ERROR	192.0.2.10	update	Extension package could not be applied
+2026-12-27T09:43:24Z	CRITICAL	-	database	Database connection unavailable
+2026-12-27T09:43:36Z	INFO	-	system	Application task completed
+2026-12-27T09:43:48Z	ERROR	192.0.2.10	update	Extension package could not be applied
+2026-12-27T09:44:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:44:12Z	WARNING	-	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:44:24Z	ERROR	192.0.2.10	update	Extension package could not be applied
+2026-12-27T09:44:36Z	INFO	-	system	Application task completed
+2026-12-27T09:44:48Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:45:00Z	NOTICE	192.0.2.10	update	Extension update check finished
+2026-12-27T09:45:12Z	INFO	-	system	Application task completed
+2026-12-27T09:45:24Z	INFO	-	system	Application task completed
+2026-12-27T09:45:36Z	INFO	192.0.2.10	cache	Cache storage refreshed
+2026-12-27T09:45:48Z	INFO	-	system	Application task completed
+2026-12-27T09:46:00Z	ERROR	-	mail	Mail transport did not complete
+2026-12-27T09:46:12Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:46:24Z	INFO	-	cache	Cache storage refreshed
+2026-12-27T09:46:36Z	INFO	-	system	Application task completed
+2026-12-27T09:46:48Z	WARNING	192.0.2.10	deprecated	Legacy API usage recorded by extension
+2026-12-27T09:47:00Z	INFO	-	authentication	Authentication completed
+2026-12-27T09:47:12Z	INFO	-	-	Cache storage refreshed
+2026-12-27T09:47:24Z	INFO	192.0.2.10	system	Application task completed
+2026-12-27T09:47:36Z	INFO	-	system	Application task completed
+2026-12-27T09:47:48Z	ALERT	-	system	Application configuration could not be read
