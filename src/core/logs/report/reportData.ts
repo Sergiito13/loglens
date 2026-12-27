@@ -34,6 +34,16 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
       if (summary.overflowStatements || summary.ungroupableStatements) add('Ranking de consultas', 'Parcial');
     }
   }
+  if (result.cloudTrail) {
+    const summary = result.cloudTrail;
+    add('Eventos CloudTrail', summary.events);
+    add('Eventos con código de error explícito', summary.explicitErrors);
+    add('Eventos sin código de error (no implica éxito)', summary.withoutErrorCode);
+    add('Elementos omitidos CloudTrail', summary.invalidItems);
+    if (!summary.omitted.services) add('Servicio CloudTrail más frecuente', summary.services[0]?.name);
+    if (Object.values(summary.omitted).some(value => value > 0)) add('Ranking CloudTrail', 'Parcial');
+    add('Contexto original', 'Omitido para evitar incluir datos de identidad, petición o respuesta.');
+  }
   if (result.kubernetesEvents) {
     add('Eventos Warning (no equivalen a errores)', result.kubernetesEvents.warnings);
     add('Recurso con más eventos Warning', result.kubernetesEvents.resources[0]?.name);
