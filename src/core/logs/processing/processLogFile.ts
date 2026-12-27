@@ -1,3 +1,5 @@
+import { PhpErrorAggregator } from '../analysis/phpErrorSummary';
+import { createPhpErrorRecordReader, isPhpError, PHP_ERROR_FORMAT } from '../parsers/phpError.parser';
 import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../parsers/tomcatCatalina.parser';
 import { ElasticsearchAggregator } from '../analysis/elasticsearchServerSummary';
 import { ELASTICSEARCH_SERVER_FORMAT, isElasticsearchError } from '../parsers/elasticsearchServer.parser';
@@ -237,6 +239,7 @@ export async function processLogFile(
   if (detection.format === KUBERNETES_EVENTS_FORMAT) {
     return processKubernetesEvents(file, detection, options, maxEntries, maxIssues);
   }
+  const isPhpErrorLog = detection.format === PHP_ERROR_FORMAT;
   const isPhpFpmSlow = detection.format === PHP_FPM_SLOW_FORMAT;
   if ('name' in file && typeof file.name === 'string' && isPhpFpmSlowLogFilename(file.name) && !isPhpFpmSlow) {
     throw new Error('Para importar un .slow o .slowlog, usa el registro nativo de PHP-FPM para peticiones lentas.');
@@ -316,7 +319,7 @@ export async function processLogFile(
   const boundLinePreview = Boolean(haproxyHttp || elasticsearch || rabbitmq || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
-  const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+  const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || isPhpErrorLog || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
   const laravel: LaravelProcessingSummary | undefined = isLaravel ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
@@ -438,8 +441,33 @@ export async function processLogFile(
     },
   });
 
+  const phpErrorDashboard = isPhpErrorLog ? new PhpErrorAggregator() : undefined;
+  const phpErrorReader = phpErrorDashboard && createPhpErrorRecordReader({
+    onRecord({ entry, byte, nonEmptyLines }) {
+      reportAggregator.add(entry);
+      parsedLines += nonEmptyLines;
+      phpErrorDashboard.add(entry, nonEmptyLines);
+      levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
+      if (entry.timestamp?.endsWith('Z')) timeAggregator.addTime(Date.parse(entry.timestamp),
+        isPhpError(entry.level) ? 'error' : entry.level === 'Warning' ? 'warn' : 'other');
+      onValidLine?.(entry.lineNumber, byte, entry.format);
+      if (entries.length < retainedEntriesLimit) entries.push(entry.raw.length > LINE_PREVIEW_CHARS ? {
+        ...entry, raw: entry.raw.slice(0, LINE_PREVIEW_CHARS), message: entry.message.slice(0, LINE_PREVIEW_CHARS),
+        metadata: { ...entry.metadata, previewTruncated: true },
+      } : entry);
+    },
+    onIssue(issue) {
+      invalidLines++;
+      if (issues.length < maxIssues) issues.push({ ...issue, raw: issue.raw.slice(0, LINE_PREVIEW_CHARS) });
+    },
+  });
+
   const handleLine = (raw: string, lineNumber: number, byte: number): void => {
     reportAggregator.observeLine(lineNumber);
+    if (phpErrorReader) {
+      if (phpErrorReader.push(raw, lineNumber, byte)) totalNonEmptyLines++;
+      return;
+    }
     if (phpFpmReader) {
       if (raw.trim()) totalNonEmptyLines++;
       phpFpmReader.push(raw, lineNumber, byte);
@@ -598,6 +626,7 @@ export async function processLogFile(
   javaReader?.finish();
   mysqlSlowReader?.finish();
   phpFpmReader?.finish();
+  phpErrorReader?.finish();
   report('completed');
 
   /* ========================================================
@@ -654,7 +683,8 @@ export async function processLogFile(
     ...(journalDashboard ? { systemdJournalDashboard: journalDashboard.result() } : {}),
     ...(mysqlSlowQuery && mysqlSlowDashboard ? { mysqlSlowQuery, mysqlSlowQueryDashboard: mysqlSlowDashboard.result() } : {}),
     ...(phpFpmSlow && phpFpmDashboard ? { phpFpmSlow, phpFpmSlowDashboard: phpFpmDashboard.result() } : {}),
-    truncatedEntries: entries.length < (laravel?.events ?? javaSummary?.events ?? mysqlSlowQuery?.events ?? phpFpmSlow?.events ?? parsedLines),
+    ...(phpErrorDashboard ? { phpError: phpErrorDashboard.result() } : {}),
+    truncatedEntries: entries.length < (phpErrorDashboard?.events ?? laravel?.events ?? javaSummary?.events ?? mysqlSlowQuery?.events ?? phpFpmSlow?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
   };
