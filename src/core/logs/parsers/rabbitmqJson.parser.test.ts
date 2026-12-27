@@ -2,10 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { detectLogFormat } from '../detection/detectLogFormat';
 import { hasRabbitmqEvidence, parseRabbitmqJsonLine } from './rabbitmqJson.parser';
 
-export const rabbitmqFixture = (overrides: Record<string, unknown> = {}) => JSON.stringify({
-  time: '2024-10-04 03:38:35.600956-04:00', level: 'info', msg: 'synthetic accepted connection',
-  pid: '<0.899.0>', domain: 'rabbitmq.connection', ...overrides,
-});
+import { rabbitmqFixture } from './fixtures/rabbitmqJsonFixture';
 
 describe('RabbitMQ default JSON parser', () => {
   it('preserves physical line, source timestamp and decoded message', () => {
