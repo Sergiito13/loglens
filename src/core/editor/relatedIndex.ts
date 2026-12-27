@@ -97,7 +97,7 @@ export async function scanMatches(
       return matches;
     }
     const reader = createMysqlSlowQueryRecordReader({
-      maxPreviewChars: 0, maxIssueChars: 0, remainingIssues: () => 0,
+      maxPreviewChars: query.filters.queryGroup ? 4096 : 0, maxIssueChars: 0, remainingIssues: () => 0,
       ...(needle ? { matchesSqlLine: (line: string) => line.toLowerCase().includes(needle) } : {}),
       onInvalid() { /* Only parsed events can match. */ },
       onBanner() { /* Startup metadata is not a query. */ },

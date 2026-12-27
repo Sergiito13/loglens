@@ -64,3 +64,22 @@ describe('MySQL slow-query editor', () => {
     } finally { vi.unstubAllGlobals(); }
   });
 });
+
+it('matches normalized query group plus exact database, not literals or truncated statements', async () => {
+  const file = new Blob([
+    make(1, 'SELECT id FROM orders WHERE customer = 1;', 'sales', '1.000000'), '\n',
+    make(2, 'select id from orders where customer = 2;', 'sales', '5.000000'), '\n',
+    make(3, 'SELECT id FROM orders WHERE customer = 3;', 'reporting', '15.000000'), '\n',
+    make(4, 'SELECT id FROM orders WHERE customer = 4;', '', '0.999999'), '\n',
+    make(5, 'SELECT id FROM orders WHERE customer = 5;' + ' '.repeat(4500), 'sales'), '\n',
+    make(6, '# administrator command: Quit;', 'sales', '20.000000'),
+  ]);
+  const matching = (filters: Record<string, string>) => scanMatches(file, { problem: null, text: '', filters }, adapter);
+  expect(await matching({ queryGroup: JSON.stringify(['sales', 'SELECT id FROM orders WHERE customer = ?']) })).toEqual([1, 7]);
+  expect(await matching({ queryGroup: JSON.stringify([null, 'SELECT id FROM orders WHERE customer = ?']) })).toEqual([19]);
+  expect(await matching({ queryBand: '1to5' })).toEqual([1, 24]);
+  expect(await matching({ queryBand: '5to15' })).toEqual([7]);
+  expect(await matching({ queryBand: 'over15' })).toEqual([13]);
+  expect(await matching({ queryActivity: 'lock' })).toEqual([1, 7, 13, 19, 24]);
+  await expect(matching({ queryGroup: 'not json' })).rejects.toThrow('queryGroup');
+});
