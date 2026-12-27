@@ -18,7 +18,17 @@ function percentile95({ counts, samples, max }: Latency): number | null {
   return null;
 }
 
+export const TRAEFIK_ORIGIN_GROUPS = ['zero','missing','1xx','2xx','3xx','4xx','5xx'] as const;
+export type TraefikOriginGroup = (typeof TRAEFIK_ORIGIN_GROUPS)[number];
+export function traefikOriginGroup(value: unknown): TraefikOriginGroup {
+  return value === 0 ? 'zero' : typeof value === 'number' && value >= 100 && value <= 599
+    ? (Math.floor(value / 100) + 'xx') as TraefikOriginGroup : 'missing';
+}
+export interface TraefikRouterGroup { name: string; requests: number; failures: number; retried: number }
 export interface TraefikAccessSummary {
+  outcomes: Record<TraefikOriginGroup, { client5xx: number; other: number }>;
+  routers: TraefikRouterGroup[];
+  omittedRouterRequests: number;
   requests: number;
   client5xx: number;
   proxyOutcome5xx: number;
@@ -40,12 +50,24 @@ export class TraefikAccessAggregator {
   private retriedRequests = 0;
   private omittedServiceSamples = 0;
   private omittedRouteFailures = 0;
+  private readonly outcomes = Object.fromEntries(TRAEFIK_ORIGIN_GROUPS.map(key=>[key,{client5xx:0,other:0}])) as TraefikAccessSummary['outcomes'];
+  private readonly routers = new Map<string,TraefikRouterGroup>();
+  private omittedRouterRequests=0;
   private readonly services = new Map<string, Latency>();
   private readonly routes = new Map<string, { failures: number; line: number }>();
 
   add(entry: LogEntry) {
     this.requests++;
-    const { downstreamStatus, originStatus, service, durationMs, retries } = entry.metadata;
+    const { downstreamStatus, originStatus, service, durationMs, retries, router } = entry.metadata;
+    const clientFailure=typeof downstreamStatus==='number'&&downstreamStatus>=500;
+    const retried=typeof retries==='number'&&retries>0;
+    this.outcomes[traefikOriginGroup(originStatus)][clientFailure?'client5xx':'other']++;
+    if (typeof router==='string') {
+      let group=this.routers.get(router);
+      if(!group&&this.routers.size<MAX_GROUPS){group={name:router,requests:0,failures:0,retried:0};this.routers.set(router,group);}
+      if(group){group.requests++;group.failures+=Number(clientFailure);group.retried+=Number(retried);}
+      else this.omittedRouterRequests++;
+    }
     if (originStatus === undefined) this.missingOrigin++;
     else if (originStatus === 0) this.noProxyReported++;
     else if (typeof originStatus === 'number' && originStatus >= 500) this.proxyOutcome5xx++;
@@ -78,6 +100,9 @@ export class TraefikAccessAggregator {
 
   result(): TraefikAccessSummary {
     return {
+      outcomes:Object.fromEntries(TRAEFIK_ORIGIN_GROUPS.map(key=>[key,{...this.outcomes[key]}])) as TraefikAccessSummary['outcomes'],
+      routers:[...this.routers.values()].sort((a,b)=>b.failures-a.failures||b.retried-a.retried||b.requests-a.requests||a.name.localeCompare(b.name)).slice(0,TOP).map(g=>({...g})),
+      omittedRouterRequests:this.omittedRouterRequests,
       requests: this.requests, client5xx: this.client5xx, proxyOutcome5xx: this.proxyOutcome5xx,
       noProxyReported: this.noProxyReported, missingOrigin: this.missingOrigin, retriedRequests: this.retriedRequests,
       services: [...this.services].map(([name, latency]) => ({
