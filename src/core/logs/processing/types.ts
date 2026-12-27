@@ -1,4 +1,5 @@
 import type { MongoSummary } from '../analysis/mongodbJsonSummary';
+import type { HaproxyHttpSummary } from '../analysis/haproxyHttpSummary';
 import type { RedisServerSummary } from '../analysis/redisServerSummary';
 import type { ReportAnalysis } from '../report/reportAnalysis';
 import type { WindowsEventXmlSummary } from '../analysis/windowsEventXmlSummary';
@@ -167,6 +168,7 @@ export interface LogProcessingResult {
   joomla?: JoomlaSummary;
   sqlServer?: SqlServerSummary;
   redisServer?: RedisServerSummary;
+  haproxyHttp?: HaproxyHttpSummary;
   dockerJson?: DockerJsonSummary;
   mongodbJson?: MongoSummary;
   cri?: CriSummary;

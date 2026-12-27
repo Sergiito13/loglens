@@ -1,6 +1,8 @@
 import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../parsers/tomcatCatalina.parser';
 import { MongodbAggregator } from '../analysis/mongodbJsonSummary';
 import { MONGODB_JSON_FORMAT, isMongoError } from '../parsers/mongodbJson.parser';
+import { HaproxyHttpAggregator } from '../analysis/haproxyHttpSummary';
+import { HAPROXY_HTTP_FORMAT } from '../parsers/haproxyHttp.parser';
 import { RedisServerAggregator } from '../analysis/redisServerSummary';
 import { REDIS_SERVER_FORMAT } from '../parsers/redisServer.parser';
 import { ReportAggregator } from '../report/reportAnalysis';
@@ -295,6 +297,7 @@ export async function processLogFile(
   const mongodb = detection.format === MONGODB_JSON_FORMAT ? new MongodbAggregator() : undefined;
   const sqlServer = detection.format === SQL_SERVER_FORMAT ? new SqlServerAggregator() : undefined;
   const redisServer = detection.format === REDIS_SERVER_FORMAT ? new RedisServerAggregator() : undefined;
+  const haproxyHttp = detection.format === HAPROXY_HTTP_FORMAT ? new HaproxyHttpAggregator() : undefined;
   const joomla = detection.format === JOOMLA_FORMAT ? new JoomlaAggregator() : undefined;
   const readJoomlaLine = joomla ? createJoomlaLineReader() : undefined;
   const iisW3c = detection.format === IIS_W3C_FORMAT ? new IisW3cAggregator() : undefined;
@@ -303,7 +306,7 @@ export async function processLogFile(
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(haproxyHttp || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -480,6 +483,7 @@ export async function processLogFile(
       joomla?.add(entry);
       sqlServer?.add(entry);
       redisServer?.add(entry);
+      haproxyHttp?.add(entry);
       dockerJson?.add(entry);
       mongodb?.add(entry);
       cri?.add(entry);
@@ -523,7 +527,8 @@ export async function processLogFile(
       }
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
-      if (!redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
+      if (!haproxyHttp && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -619,6 +624,7 @@ export async function processLogFile(
     ...(joomla ? { joomla: joomla.result() } : {}),
     ...(sqlServer ? { sqlServer: sqlServer.result() } : {}),
     ...(redisServer ? { redisServer: redisServer.result() } : {}),
+    ...(haproxyHttp ? { haproxyHttp: haproxyHttp.result() } : {}),
     ...(dockerJson ? { dockerJson: dockerJson.result() } : {}),
     ...(mongodb ? { mongodbJson: mongodb.result() } : {}),
     ...(cri ? { cri: cri.result() } : {}),
