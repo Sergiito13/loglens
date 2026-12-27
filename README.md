@@ -4,6 +4,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **HAProxy HTTP**: registro nativo httplog, fases de latencia, colas, frontends/backends/servidores, códigos HTTP y terminación con navegación exacta. [Guía](docs/haproxy-http.md).
+
 - **MongoDB / JSON log**: niveles, componentes, contextos, consultas lentas observadas y navegación física del registro estructurado. [Guía](docs/mongodb-json.md).
 
 - **Kubernetes CRI Logs**: fragmentos P/F, flujos y mensajes finalizados observados, UTC y navegación física. [Guía](docs/kubernetes-cri.md).

@@ -43,7 +43,7 @@ function counters(value: string, count: number, allowRedispatch = false): string
 
 export function parseHaproxyHttpLine(raw: string, lineNumber: number): LogEntry | null {
   const line = raw.replace(/^\uFEFF/u, '');
-  if (/[\r\n\u0000]/u.test(line)) return null;
+  if (/[\r\n]/u.test(line) || line.includes(String.fromCharCode(0))) return null;
   const envelope = readSyslog(line);
   if (envelope && envelope.app !== 'haproxy') return null;
   const match = HEADER.exec(envelope?.message ?? line);
