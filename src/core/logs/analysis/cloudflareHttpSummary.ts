@@ -8,7 +8,28 @@ interface StatusCount {
   requests: number;
 }
 
+export interface CloudflareHostCount {
+  host: string;
+  requests: number;
+  client4xx: number;
+  edge5xx: number;
+  origin5xx: number;
+}
+
+export interface CloudflareFailure {
+  line: number;
+  timestamp: string;
+  host: string;
+  path: string;
+  rayId: string;
+  edge: number;
+  origin: number | null;
+}
+
 export interface CloudflareHttpSummary {
+  hosts: CloudflareHostCount[];
+  omittedHosts: number;
+  latestFailures: CloudflareFailure[];
   requests: number;
   firstTimestamp: string | null;
   lastTimestamp: string | null;
@@ -38,6 +59,9 @@ function increment<T>(counts: Map<T, number>, key: T): void {
 }
 
 export class CloudflareHttpAggregator {
+  private readonly hosts = new Map<string, CloudflareHostCount>();
+  private omittedHosts = 0;
+  private readonly latestFailures: CloudflareFailure[] = [];
   private requests = 0;
   private firstTimestamp: string | null = null;
   private lastTimestamp: string | null = null;
@@ -62,6 +86,29 @@ export class CloudflareHttpAggregator {
     if (this.lastTimestamp === null || time > this.lastTimestamp) this.lastTimestamp = time;
 
     this.requests++;
+    const { host, path, rayId } = entry.metadata;
+    if (typeof host === 'string') {
+      let group = this.hosts.get(host);
+      if (!group && host.length <= 253 && this.hosts.size < 128) {
+        group = { host, requests: 0, client4xx: 0, edge5xx: 0, origin5xx: 0 };
+        this.hosts.set(host, group);
+      }
+      if (group) {
+        group.requests++;
+        if (edgeStatus >= 400 && edgeStatus < 500) group.client4xx++;
+        if (edgeStatus >= 500) group.edge5xx++;
+        if (typeof originStatus === 'number' && originStatus >= 500) group.origin5xx++;
+      } else this.omittedHosts++;
+    }
+    if (edgeStatus >= 400 || (typeof originStatus === 'number' && originStatus >= 500)) {
+      this.latestFailures.push({
+        line: entry.lineNumber, timestamp: time,
+        host: String(host ?? '').slice(0, 253), path: String(path ?? '').slice(0, 180),
+        rayId: String(rayId ?? ''), edge: edgeStatus,
+        origin: typeof originStatus === 'number' ? originStatus : null,
+      });
+      if (this.latestFailures.length > 8) this.latestFailures.shift();
+    }
     increment(this.edge, edgeStatus);
     const edge5xx = edgeStatus >= 500;
     if (typeof originStatus !== 'number') {
@@ -91,6 +138,9 @@ export class CloudflareHttpAggregator {
   result(): CloudflareHttpSummary {
     return {
       requests: this.requests,
+      hosts: [...this.hosts.values()].sort((a, b) => b.edge5xx - a.edge5xx || b.origin5xx - a.origin5xx || b.requests - a.requests || a.host.localeCompare(b.host)),
+      omittedHosts: this.omittedHosts,
+      latestFailures: this.latestFailures.slice().reverse(),
       firstTimestamp: this.firstTimestamp,
       lastTimestamp: this.lastTimestamp,
       edgeStatuses: statusCounts(this.edge),

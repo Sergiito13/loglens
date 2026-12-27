@@ -43,3 +43,39 @@ describe('Cloudflare dashboard and editor scopes', () => {
     expect(model.cache.reduce((total, bucket) => total + bucket.requests, 0)).toBe(68);
   });
 });
+
+describe('Cloudflare host and incident diagnostics', () => {
+  it('keeps edge and origin independent, filters exact hosts, and remembers incident lines', async () => {
+    const file = new Blob([[
+      row(524, 0, 'miss'), row(403, 200, 'hit'), 'invalid',
+      row(200, 503).replace('shop.example', 'api.example'),
+      row(200, 200, 'hit'),
+    ].join('\n')]);
+    const result = await processLogFile(file, { maxStoredEntries: 0 });
+    const summary = result.cloudflareHttp!;
+    expect(result.invalidLines).toBe(1);
+    expect(cloudflareDashboardModel(summary).edge4xx).toBe(1);
+    expect(summary.hosts).toEqual([
+      {host:'shop.example', requests:3, client4xx:1, edge5xx:1, origin5xx:0},
+      {host:'api.example', requests:1, client4xx:0, edge5xx:0, origin5xx:1},
+    ]);
+    expect(summary.latestFailures.map(f => f.line)).toEqual([4, 2, 1]);
+    const adapter = getEditorAdapter('cloudflare-http');
+    const matches = (filters: Record<string,string>) => scanMatches(file, { problem: null, text: '', filters }, adapter);
+    expect(await matches({cfHost:'shop.example', edgeStatus:'5xx'})).toEqual([1]);
+    expect(await matches({cfHost:'api.example', originStatus:'5xx'})).toEqual([4]);
+    expect(await matches({cfRecord:'valid'})).toEqual([1, 2, 4, 5]);
+  });
+
+  it('bounds host groups, includes every valid request, and keeps clean and empty summaries meaningful', async () => {
+    const file = new Blob([Array.from({length: 130}, (_, i) =>
+      row(200, 200, 'hit').replace('shop.example', 'site-' + i + '.example')).join('\n')]);
+    const summary = (await processLogFile(file)).cloudflareHttp!;
+    expect(summary.hosts).toHaveLength(128);
+    expect(summary.omittedHosts).toBe(2);
+    expect(summary.hosts.reduce((sum,h) => sum + h.requests,0) + summary.omittedHosts).toBe(130);
+    expect(summary.latestFailures).toEqual([]);
+    const empty = { ...summary, requests: 0, edgeStatuses: [], originStatuses: [], hosts: [], cacheStatuses: [], omittedHosts: 0, originMissingStatus: 0, originZeroStatus: 0, cacheMissingStatus: 0, cacheOmittedStatus: 0 };
+    expect(cloudflareDashboardModel(empty)).toMatchObject({edge4xx:0, edge5xx:0, origin5xx:0, edge:[], origin:[], cache:[]});
+  });
+});

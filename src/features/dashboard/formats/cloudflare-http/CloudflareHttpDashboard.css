@@ -54,3 +54,22 @@ button.ll-cf-row, .ll-cf-more summary { cursor: pointer; }
 button.ll-cf-row:hover { border-color: #ad7fee; background: rgba(144, 98, 212, .16); }
 button.ll-cf-row:focus-visible, .ll-cf-more summary:focus-visible { outline: 2px solid #d5abff; outline-offset: 2px; }
 .ll-cf-more summary { margin: 8px 0; color: #dfc5ff; }
+
+.ll-cf-metric{position:relative;min-width:0}.ll-cf-metric>article{height:100%}
+.ll-cf-metric-action{position:absolute;inset:0;border:0;border-radius:14px;background:transparent;cursor:pointer}
+.ll-cf-metric-action:disabled{cursor:default}.ll-cf-metric-action:not(:disabled):hover{box-shadow:inset 0 0 0 1px #bc84fa88}
+.ll-cf-metric-action:focus-visible,.ll-cf-host-flags button:focus-visible{outline:2px solid #d5abff;outline-offset:2px}
+.ll-cf-summary{margin-top:16px}
+.ll-cf-diagnostics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ll-cf-diagnostics>section{min-width:0}.ll-cf-host{display:grid;gap:6px;margin-bottom:8px}
+.ll-cf-host-main>span:first-child,.ll-cf-event>span:first-child{display:grid;gap:6px;min-width:0}
+.ll-cf-host code,.ll-cf-event code{font:12px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:normal}
+.ll-cf-track{display:flex;height:7px;border-radius:5px;background:#a18bfa17;overflow:hidden}
+.ll-cf-track i{height:100%;display:block}.ll-cf-purple{background:#a78bfa}.ll-cf-red{background:#fa788a}.ll-cf-orange{background:#f3bd75}
+.ll-cf-host-flags{display:flex;flex-wrap:wrap;gap:6px}
+.ll-cf-host-flags button{padding:5px 8px;border:1px solid #a68ad733;border-radius:7px;background:#a18bfa12;color:#e3c9ff;cursor:pointer;font-size:12px}
+.ll-cf-host-flags button:first-child{color:#ff9bad}.ll-cf-host-flags button:last-child{color:#ffcb98}
+.ll-cf-host-flags button:disabled{opacity:.5;cursor:default}.ll-cf-event strong{flex-shrink:0;font-size:12px}
+.ll-cf-bar{height:12px}
+@media(max-width:850px){.ll-cf-diagnostics{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.ll-cf-event{flex-wrap:wrap}.ll-cf-event strong{margin-left:auto}}
