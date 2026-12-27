@@ -3,10 +3,10 @@ import type { KubernetesEventRow } from '../../../../core/logs/analysis/kubernet
 
 import { filterKubernetesRows } from './kubernetesEventFilters';
 
-const PAGE_SIZE = 25;
+const PAGE_SIZE = 12;
 
 
-export function KubernetesEventTable({ rows, onOpen }: { rows: KubernetesEventRow[]; onOpen: (line: number) => void }) {
+export function KubernetesEventTable({ rows, onOpen }: { rows: KubernetesEventRow[]; onOpen: (line: number, trigger: HTMLButtonElement) => void }) {
   const [type, setType] = useState('');
   const [namespace, setNamespace] = useState('');
   const [query, setQuery] = useState('');
@@ -29,10 +29,10 @@ export function KubernetesEventTable({ rows, onOpen }: { rows: KubernetesEventRo
         <th scope="col">Mensaje</th><th scope="col">Ocurrencias</th><th scope="col">Original</th>
       </tr></thead><tbody>
         {filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).map((row, i) => <tr key={page * PAGE_SIZE + i}>
-          <td>{row.timestamp ?? '—'}</td><td><strong>{row.type}</strong><br />{row.reason}</td>
+          <td>{row.timestamp ?? '—'}</td><td><strong className={row.type === 'Warning' ? 'll-k8s-warning' : 'll-k8s-normal'}>{row.type}</strong><br /><span className="ll-k8s-reason">{row.reason}</span></td>
           <td>{row.namespace || '—'}<br />{row.resource}</td><td>{row.message}</td>
           <td>{row.occurrences}</td>
-          <td><button className="ll-dash-new" type="button" onClick={() => onOpen(row.line)}>Línea {row.line}</button></td>
+          <td><button className="ll-k8s-source" type="button" onClick={event => onOpen(row.line, event.currentTarget)}>Línea {row.line}</button></td>
         </tr>)}
       </tbody></table>
     </div> : <p className="ll-dash-empty">No hay eventos con estos filtros.</p>}

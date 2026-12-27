@@ -1,3 +1,5 @@
+import { MAX_KUBERNETES_EVENT_BYTES, readKubernetesEventList } from '../logs/parsers/kubernetesEvents.parser';
+import { KUBERNETES_EVENTS_FORMAT } from '../logs/parsers/kubernetesEventsSyntax';
 import { createPhpErrorRecordReader, PHP_ERROR_FORMAT } from '../logs/parsers/phpError.parser';
 import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../logs/parsers/tomcatCatalina.parser';
 import { createJoomlaLineReader } from '../logs/parsers/joomla.parser';
@@ -43,6 +45,22 @@ export async function scanMatches(
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
+  if (adapter.format === KUBERNETES_EVENTS_FORMAT) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
+    if (file.size > MAX_KUBERNETES_EVENT_BYTES) throw new Error('El JSON de Kubernetes Events supera 16 MiB.');
+    const input = await file.text();
+    readKubernetesEventList(input, entry => {
+      if (!activeFilters.every(filter => filter(entry))) return;
+      if (needle && !adapter.searchValues?.(entry).some(value => String(value ?? '').toLowerCase().includes(needle))) return;
+      // Preserve whole matching objects in the physical-line editor. Compact
+      // exports may share a line; never emit the same physical line twice.
+      const end = Number(entry.metadata.endLineNumber);
+      const start = Math.max(entry.lineNumber, (matches.at(-1) ?? 0) + 1);
+      for (let line = start; line <= end; line++) matches.push(line);
+    }, () => { /* Ignore malformed event objects, not raw source lines. */ });
+    progress?.(file.size);
+    return matches;
+  }
   if (adapter.format === IIS_W3C_FORMAT || adapter.format === JOOMLA_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || exceptionKey) return matches;
     const read = adapter.format === JOOMLA_FORMAT ? createJoomlaLineReader() : createIisW3cLineReader();

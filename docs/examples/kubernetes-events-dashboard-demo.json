@@ -1,0 +1,513 @@
+{
+  "apiVersion": "v1",
+  "kind": "EventList",
+  "metadata": {},
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-api-756c9d4db-nx4pq.2710",
+        "namespace": "production",
+        "creationTimestamp": "2026-12-27T09:00:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "checkout-api-756c9d4db-nx4pq",
+        "namespace": "production"
+      },
+      "type": "Warning",
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container checkout in pod checkout-api",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:00:00.000Z",
+      "lastTimestamp": "2026-12-27T09:38:30.000Z",
+      "count": 78
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-api-756c9d4db-nx4pq.2711",
+        "namespace": "production",
+        "creationTimestamp": "2026-12-27T09:01:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "checkout-api-756c9d4db-nx4pq",
+        "namespace": "production"
+      },
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:01:30.000Z",
+      "lastTimestamp": "2026-12-27T09:22:00.000Z",
+      "count": 42
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "reports-worker-6bb8cd-m8kvp.2712",
+        "namespace": "production",
+        "creationTimestamp": "2026-12-27T09:03:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "reports-worker-6bb8cd-m8kvp",
+        "namespace": "production"
+      },
+      "type": "Warning",
+      "reason": "FailedScheduling",
+      "message": "0/5 nodes are available: 2 Insufficient memory, 3 Insufficient cpu.",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "firstTimestamp": "2026-12-27T09:03:00.000Z",
+      "lastTimestamp": "2026-12-27T09:09:00.000Z",
+      "count": 13
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "postgres-0.2713",
+        "namespace": "data",
+        "creationTimestamp": "2026-12-27T09:04:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "postgres-0",
+        "namespace": "data"
+      },
+      "type": "Warning",
+      "reason": "FailedMount",
+      "message": "MountVolume.SetUp failed for volume data: timed out waiting for the condition",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:04:30.000Z",
+      "lastTimestamp": "2026-12-27T09:08:00.000Z",
+      "count": 8
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "catalog-web-6cbf78-vr55x.2714",
+        "namespace": "staging",
+        "creationTimestamp": "2026-12-27T09:06:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "catalog-web-6cbf78-vr55x",
+        "namespace": "staging"
+      },
+      "type": "Warning",
+      "reason": "Failed",
+      "message": "Failed to pull image registry.example.invalid/catalog:missing",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:06:00.000Z",
+      "lastTimestamp": "2026-12-27T09:08:30.000Z",
+      "count": 6
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "catalog-web-6cbf78-vr55x.2715",
+        "namespace": "staging",
+        "creationTimestamp": "2026-12-27T09:07:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "catalog-web-6cbf78-vr55x",
+        "namespace": "staging"
+      },
+      "type": "Warning",
+      "reason": "BackOff",
+      "message": "Back-off pulling image registry.example.invalid/catalog:missing",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:07:30.000Z",
+      "lastTimestamp": "2026-12-27T09:18:00.000Z",
+      "count": 22
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-78c6b7-ss42q.2716",
+        "namespace": "production",
+        "creationTimestamp": "2026-12-27T09:09:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "payments-api-78c6b7-ss42q",
+        "namespace": "production"
+      },
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Liveness probe failed: context deadline exceeded",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:09:00.000Z",
+      "lastTimestamp": "2026-12-27T09:18:00.000Z",
+      "count": 19
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "nightly-import-294512.2717",
+        "namespace": "batch",
+        "creationTimestamp": "2026-12-27T09:10:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "nightly-import-294512",
+        "namespace": "batch"
+      },
+      "type": "Warning",
+      "reason": "FailedScheduling",
+      "message": "0/5 nodes are available: 5 Insufficient cpu.",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "firstTimestamp": "2026-12-27T09:10:30.000Z",
+      "lastTimestamp": "2026-12-27T09:11:30.000Z",
+      "count": 3
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "postgres-0.2718",
+        "namespace": "data",
+        "creationTimestamp": "2026-12-27T09:12:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "postgres-0",
+        "namespace": "data"
+      },
+      "type": "Warning",
+      "reason": "FailedAttachVolume",
+      "message": "AttachVolume.Attach failed: volume is already attached to another node",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:12:00.000Z",
+      "lastTimestamp": "2026-12-27T09:12:30.000Z",
+      "count": 2
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "old-report-2910.2719",
+        "namespace": "batch",
+        "creationTimestamp": "2026-12-27T09:13:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "old-report-2910",
+        "namespace": "batch"
+      },
+      "type": "Warning",
+      "reason": "Evicted",
+      "message": "The node was low on resource: ephemeral-storage.",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:13:30.000Z",
+      "lastTimestamp": "2026-12-27T09:13:30.000Z",
+      "count": 1
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "worker-03.271a",
+        "namespace": "default",
+        "creationTimestamp": "2026-12-27T09:15:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Node",
+        "name": "worker-03",
+        "namespace": ""
+      },
+      "type": "Warning",
+      "reason": "NodeNotReady",
+      "message": "Node worker-03 status is now: NodeNotReady",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:15:00.000Z",
+      "lastTimestamp": "2026-12-27T09:15:00.000Z",
+      "count": 1
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-api-756c9d4db-qh2rt.271b",
+        "namespace": "production",
+        "creationTimestamp": "2026-12-27T09:16:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "checkout-api-756c9d4db-qh2rt",
+        "namespace": "production"
+      },
+      "type": "Warning",
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container checkout",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:16:30.000Z",
+      "lastTimestamp": "2026-12-27T09:31:30.000Z",
+      "count": 31
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-api-756c9d4db-nx4pq.271c",
+        "namespace": "production",
+        "creationTimestamp": "2026-12-27T09:18:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "checkout-api-756c9d4db-nx4pq",
+        "namespace": "production"
+      },
+      "type": "Normal",
+      "reason": "Scheduled",
+      "message": "Successfully assigned production/checkout-api to worker-01",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:18:00.000Z",
+      "lastTimestamp": "2026-12-27T09:18:00.000Z",
+      "count": 1
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-api-756c9d4db-nx4pq.271d",
+        "namespace": "production",
+        "creationTimestamp": "2026-12-27T09:19:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "checkout-api-756c9d4db-nx4pq",
+        "namespace": "production"
+      },
+      "type": "Normal",
+      "reason": "Pulled",
+      "message": "Container image already present on machine",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:19:30.000Z",
+      "lastTimestamp": "2026-12-27T09:19:30.000Z",
+      "count": 1
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-api-756c9d4db-nx4pq.271e",
+        "namespace": "production",
+        "creationTimestamp": "2026-12-27T09:21:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "checkout-api-756c9d4db-nx4pq",
+        "namespace": "production"
+      },
+      "type": "Normal",
+      "reason": "Created",
+      "message": "Created container checkout",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:21:00.000Z",
+      "lastTimestamp": "2026-12-27T09:21:30.000Z",
+      "count": 2
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-api-756c9d4db-nx4pq.271f",
+        "namespace": "production",
+        "creationTimestamp": "2026-12-27T09:22:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "checkout-api-756c9d4db-nx4pq",
+        "namespace": "production"
+      },
+      "type": "Normal",
+      "reason": "Started",
+      "message": "Started container checkout",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:22:30.000Z",
+      "lastTimestamp": "2026-12-27T09:23:00.000Z",
+      "count": 2
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "postgres-0.2720",
+        "namespace": "data",
+        "creationTimestamp": "2026-12-27T09:24:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "postgres-0",
+        "namespace": "data"
+      },
+      "type": "Normal",
+      "reason": "Scheduled",
+      "message": "Successfully assigned data/postgres-0 to worker-02",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:24:00.000Z",
+      "lastTimestamp": "2026-12-27T09:24:00.000Z",
+      "count": 1
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "postgres-0.2721",
+        "namespace": "data",
+        "creationTimestamp": "2026-12-27T09:25:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "postgres-0",
+        "namespace": "data"
+      },
+      "type": "Normal",
+      "reason": "SuccessfulAttachVolume",
+      "message": "AttachVolume.Attach succeeded for volume postgres-data",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:25:30.000Z",
+      "lastTimestamp": "2026-12-27T09:25:30.000Z",
+      "count": 1
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-api.2722",
+        "namespace": "production",
+        "creationTimestamp": "2026-12-27T09:27:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Deployment",
+        "name": "checkout-api",
+        "namespace": "production"
+      },
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set checkout-api-756c9d4db from 2 to 4",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:27:00.000Z",
+      "lastTimestamp": "2026-12-27T09:27:00.000Z",
+      "count": 1
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "frontend-7bd44f-kb4zv.2723",
+        "namespace": "staging",
+        "creationTimestamp": "2026-12-27T09:28:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "frontend-7bd44f-kb4zv",
+        "namespace": "staging"
+      },
+      "type": "Normal",
+      "reason": "Pulled",
+      "message": "Successfully pulled image registry.example.invalid/frontend:2026.12",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:28:30.000Z",
+      "lastTimestamp": "2026-12-27T09:28:30.000Z",
+      "count": 1
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "frontend-7bd44f-kb4zv.2724",
+        "namespace": "staging",
+        "creationTimestamp": "2026-12-27T09:30:00.000Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "frontend-7bd44f-kb4zv",
+        "namespace": "staging"
+      },
+      "type": "Normal",
+      "reason": "Started",
+      "message": "Started container frontend",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:30:00.000Z",
+      "lastTimestamp": "2026-12-27T09:30:00.000Z",
+      "count": 1
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "worker-03.2725",
+        "namespace": "default",
+        "creationTimestamp": "2026-12-27T09:31:30.000Z"
+      },
+      "involvedObject": {
+        "kind": "Node",
+        "name": "worker-03",
+        "namespace": ""
+      },
+      "type": "Normal",
+      "reason": "NodeReady",
+      "message": "Node worker-03 status is now: NodeReady",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-27T09:31:30.000Z",
+      "lastTimestamp": "2026-12-27T09:31:30.000Z",
+      "count": 1
+    }
+  ]
+}
