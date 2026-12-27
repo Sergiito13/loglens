@@ -5,11 +5,13 @@ import { formatFileSize } from '../../../../core/utils/formatFileSize';
 import { LogExplorer } from '../../../explorer/LogExplorer';
 import { DashboardHeader } from '../../components/DashboardHeader';
 import { DashboardLayout } from '../../components/DashboardLayout';
+import { MetricCard } from '../../components/MetricCard';
+import type { EditorFilterValues } from '../../../../core/editor/adapters/types';
 import type { DashboardProps } from '../../types';
 import './DockerComposeDashboard.css';
 
 type Props = DashboardProps & { summary: DockerComposeSummary };
-type EditorSelection = { container?: string };
+type EditorSelection = { container?: string; filters?: EditorFilterValues; line?: number; windowLabel?: string };
 
 const number = new Intl.NumberFormat('es-ES');
 const share = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 });
@@ -34,12 +36,18 @@ export function DockerComposeDashboard({ file, result, summary, onNewFile }: Pro
   const start = page * PAGE_SIZE;
   const displayed = containers.slice(start, start + PAGE_SIZE);
   const incomplete = summary.omittedContainerLines > 0;
+  const activity=summary.activity;
+  const peak=activity?.buckets.reduce((best,b)=>b.lines>best.lines?b:best,activity.buckets[0]);
+  const top=summary.containers[0];
+  const formatTime=(time:number)=>new Date(time).toISOString().replace('T',' ').slice(0,19);
+  const windowTarget=(time:number):EditorSelection=>({filters:{dcWindow:time+':'+(time+(activity?.stepMs??1000))},windowLabel:formatTime(time)+' UTC'});
 
   return (
     <DashboardLayout>
       <DashboardHeader onNewFile={onNewFile} />
       <section className="ll-dash-intro">
         <div>
+          <p className="ll-dash-eyebrow">ANÁLISIS COMPLETADO</p>
           <h1>{DOCKER_COMPOSE_NAME}</h1>
           <p>Compara la actividad por contenedor y abre sus líneas en el archivo original.</p>
         </div>
@@ -50,25 +58,31 @@ export function DockerComposeDashboard({ file, result, summary, onNewFile }: Pro
         </div>
       </section>
 
-      <section className="ll-dash-panel" aria-labelledby="compose-summary">
+      <section className="ll-dash-metrics" aria-label="Resumen Docker Compose">
+        <div className="ll-dc-metric"><MetricCard label="Líneas válidas" value={summary.lines} detail="Salida combinada" icon="file" tone="violet"/><button className="ll-dc-action" type="button" disabled={!summary.lines} aria-label="Ver líneas válidas" onClick={()=>setEditor({filters:{dcRecord:'valid'}})}/></div>
+        <div className="ll-dc-metric"><MetricCard label={incomplete?'Contenedores retenidos':'Contenedores'} value={summary.containers.length} detail="Nombres observados" icon="critical" tone="purple"/><button className="ll-dc-action" type="button" disabled={!summary.containers.length} aria-label="Explorar contenedores" onClick={()=>setEditor({filters:{dcRecord:'valid'}})}/></div>
+        <div className="ll-dc-metric"><MetricCard label={incomplete?'Mayor volumen retenido':'Mayor volumen'} value={top?.lines??0} detail={top?.container??'Sin datos'} icon="trend" tone="violet"/><button className="ll-dc-action" type="button" disabled={!top} aria-label="Ver contenedor con mayor volumen" onClick={()=>setEditor({container:top?.container})}/></div>
+        <div className="ll-dc-metric"><MetricCard label="Pico de actividad" value={peak?.lines??0} detail={activity?number.format(activity.stepMs/1000)+' s por tramo':'Sin datos'} icon="trend" tone="orange"/><button className="ll-dc-action" type="button" disabled={!peak?.lines} aria-label="Ver pico de actividad" onClick={()=>peak&&setEditor(windowTarget(peak.time))}/></div>
+      </section>
+      <section className="ll-dash-panel ll-dc-panel" aria-labelledby="compose-summary">
         <div className="ll-dash-panel-heading">
           <div>
             <h2 id="compose-summary">Resumen del archivo</h2>
             <p>El archivo de Compose combina salidas. Estos recuentos no miden errores ni severidad.</p>
           </div>
         </div>
-        <dl className="ll-compose-stats">
-          <div><dt>Líneas de Compose</dt><dd>{number.format(summary.lines)}</dd></div>
-          <div><dt>{incomplete ? 'Contenedores en el resumen' : 'Contenedores'}</dt><dd>{number.format(summary.containers.length)}</dd></div>
-          <div><dt>Líneas sin interpretar</dt><dd>{number.format(result.invalidLines)}</dd></div>
-        </dl>
+        <p className="ll-dash-note">{number.format(result.invalidLines)} {result.invalidLines===1?'línea':'líneas'} sin interpretar.</p>
         <dl className="ll-compose-range" aria-label="Intervalo del archivo en UTC">
           <ComposeTime label="Primera línea (UTC)" value={summary.firstTimestamp} />
           <ComposeTime label="Última línea (UTC)" value={summary.lastTimestamp} />
         </dl>
       </section>
 
-      <section className="ll-dash-panel" aria-labelledby="compose-containers">
+      <section className="ll-dash-panel ll-dc-panel" aria-label="Actividad combinada">
+        <h2>Volumen de salida por intervalo</h2><p className="ll-dc-sub">UTC · Picos de líneas, no errores. Una barra vacía no demuestra que un contenedor esté caído.</p>
+        {activity&&peak?<><div className="ll-dc-chart">{activity.buckets.map(b=><button type="button" className="ll-dc-column" key={b.time} disabled={!b.lines} title={formatTime(b.time)+' UTC · '+b.lines+' líneas'} aria-label={formatTime(b.time)+' UTC · '+b.lines+' líneas'} onClick={()=>setEditor(windowTarget(b.time))}><i style={{height:b.lines/Math.max(1,peak.lines)*100+'%'}}/></button>)}</div><div className="ll-dc-axis"><time>{formatTime(activity.buckets[0].time)}</time><span>{number.format(activity.stepMs/1000)} s / tramo</span><time>{formatTime(activity.buckets.at(-1)!.time)}</time></div></>:<p className="ll-dash-empty">Sin líneas válidas con fecha.</p>}
+      </section>
+      <section className="ll-dash-panel ll-dc-panel" aria-labelledby="compose-containers">
         <div className="ll-dash-table-heading">
           <div>
             <h2 id="compose-containers">Actividad por contenedor</h2>
@@ -93,7 +107,7 @@ export function DockerComposeDashboard({ file, result, summary, onNewFile }: Pro
               <li key={container}>
                 <button type="button" className="ll-compose-row" aria-label={'Ver registros de ' + container}
                   onClick={() => setEditor({ container })}>
-                  <span className="ll-compose-name">{container}</span>
+                  <span className="ll-compose-name">{container}<span className="ll-dc-track"><i style={{width:lines/Math.max(1,top?.lines??0)*100+'%'}}/></span></span>
                   <span className="ll-compose-volume">
                     <strong>{number.format(lines)} {lines === 1 ? 'línea' : 'líneas'}</strong>
                     <small>{lines / summary.lines < 0.001 ? '<' + share.format(0.001) : share.format(lines / summary.lines)} del total válido</small>
@@ -115,8 +129,12 @@ export function DockerComposeDashboard({ file, result, summary, onNewFile }: Pro
         </nav>}
       </section>
 
+      <section className="ll-dash-panel ll-dc-panel" aria-label="Últimas líneas">
+        <h2>Últimas líneas de los contenedores</h2><p className="ll-dc-sub">Orden del archivo: contexto inmediato entre servicios sin atribuir severidad.</p>
+        {summary.recent.length?<ul className="ll-dc-recent">{summary.recent.map(r=><li key={r.line}><button type="button" className="ll-dc-row" onClick={()=>setEditor({line:r.line})}><span><code>{r.container}</code><small>{displayTimestamp(r.time)} UTC</small></span><span className="ll-dc-message">{r.message||'(sin mensaje)'}</span><strong>Línea {number.format(r.line)} ›</strong></button></li>)}</ul>:<p className="ll-dash-empty">Sin registros.</p>}
+      </section>
       {editor && <LogExplorer file={file} formatId={DOCKER_COMPOSE_FORMAT} format={DOCKER_COMPOSE_NAME}
-        problem={null} totalRecords={summary.lines} initialContainer={editor.container}
+        problem={null} totalRecords={summary.lines} initialContainer={editor.container} initialFilters={editor.filters} initialLine={editor.line} filterChoices={{dcWindow:editor.filters?.dcWindow&&editor.windowLabel?[{value:editor.filters.dcWindow,label:editor.windowLabel}]:[]}}
         containerSuggestions={summary.containers.map(({ container }) => container)}
         onBack={() => setEditor(null)} backLabel="Volver a Docker Compose" />}
     </DashboardLayout>
