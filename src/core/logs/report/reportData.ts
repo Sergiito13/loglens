@@ -106,6 +106,14 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   if (result.laravel) add('Eventos Laravel con traza', result.laravel.eventsWithTrace);
   if (result.springBoot) add('Eventos Spring Boot con traza', result.springBoot.eventsWithTrace);
   if (result.tomcatCatalina) add('Eventos Catalina con traza', result.tomcatCatalina.eventsWithTrace);
+  if (result.phpError) {
+    add('Eventos PHP con traza', result.phpError.eventsWithTrace);
+    add('Diagnósticos Deprecated', result.phpError.deprecated);
+    add('Eventos PHP sin zona resuelta', result.phpError.unresolvedTimezones);
+    add('Archivo PHP afectado', result.phpError.files.find(group => group.errors > 0)?.name);
+    const sourceLine = result.reportAnalysis?.mainError?.metadata.sourceLine;
+    if (typeof sourceLine === 'number') add('Línea de código fuente PHP', sourceLine);
+  }
   if (result.phpFpmSlow) add('Peticiones lentas PHP-FPM', result.phpFpmSlow.events);
   if (result.postgresqlDashboard) add('Sentencias con duración', result.postgresqlDashboard.timedStatements);
   if (result.aspnetCoreDashboard) add('Excepciones ASP.NET Core', result.aspnetCoreDashboard.exceptions);

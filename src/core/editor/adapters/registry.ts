@@ -1,3 +1,4 @@
+import { phpErrorEditorAdapter } from './phpError.adapter';
 import { haproxyHttpEditorAdapter } from './haproxyHttp.adapter';
 import { tomcatCatalinaEditorAdapter } from './tomcatCatalina.adapter';
 import { elasticsearchServerEditorAdapter } from './elasticsearchServer.adapter';
@@ -33,6 +34,7 @@ import type { EditorAdapter } from './types';
 const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [apacheErrorEditorAdapter.format, apacheErrorEditorAdapter],
   [phpFpmSlowEditorAdapter.format, phpFpmSlowEditorAdapter],
+  [phpErrorEditorAdapter.format, phpErrorEditorAdapter],
   [kubernetesEventsEditorAdapter.format, kubernetesEventsEditorAdapter],
   [nginxErrorEditorAdapter.format, nginxErrorEditorAdapter],
   [httpAccessEditorAdapter.format, httpAccessEditorAdapter],

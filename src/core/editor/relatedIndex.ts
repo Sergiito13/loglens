@@ -1,3 +1,4 @@
+import { createPhpErrorRecordReader, PHP_ERROR_FORMAT } from '../logs/parsers/phpError.parser';
 import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../logs/parsers/tomcatCatalina.parser';
 import { createJoomlaLineReader } from '../logs/parsers/joomla.parser';
 import { JOOMLA_FORMAT } from '../logs/parsers/joomlaSyntax';
@@ -56,6 +57,28 @@ export async function scanMatches(
     }, { chunkSize: chunkBytes, progress });
     return matches;
   }
+  if (adapter.format === PHP_ERROR_FORMAT) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || exceptionKey) return matches;
+    const traceMatches = new WeakSet();
+    const reader = createPhpErrorRecordReader({
+      maxTraceChars: 0,
+      onIssue() { /* Only parsed diagnostics can match. */ },
+      onTraceLine(text, entry) {
+        if (needle && text.toLowerCase().includes(needle)) traceMatches.add(entry);
+      },
+      onRecord({ entry }) {
+        if (query.peakRange && !isWithinErrorPeak(entry, query.peakRange)) return;
+        if (!activeFilters.every(filter => filter(entry))) return;
+        const searchable = [entry.raw, entry.metadata.sourceFile, entry.metadata.sourceLine, entry.metadata.exceptionClass];
+        if (needle && !traceMatches.has(entry) && !searchable.some(value => String(value ?? '').toLowerCase().includes(needle))) return;
+        matches.push(entry.lineNumber);
+      },
+    });
+    await scanLines(file, (raw, line, byte) => { reader.push(raw, line, byte); }, { chunkSize: chunkBytes, progress });
+    reader.finish();
+    return matches;
+  }
+
   if (adapter.format === PHP_FPM_SLOW_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
     const reader = createPhpFpmSlowRecordReader({
