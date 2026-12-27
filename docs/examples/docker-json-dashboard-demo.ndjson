@@ -1,0 +1,739 @@
+{"log":"INFO readiness endpoint returned 200","stream":"stdout","time":"2026-12-27T09:00:00.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:00:01.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:00:02.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:00:03.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:00:04.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:00:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:00:07.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:00:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:01:00.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:01:01.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:01:02.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:01:03.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:01:04.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:01:06.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:01:07.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:01:08.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:01:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:02:00.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:02:01.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:02:02.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:02:03.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:02:04.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:02:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:02:07.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:02:08.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:02:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:02:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:03:00.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:03:01.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:03:02.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:03:03.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:03:04.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:03:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:03:07.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:03:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:03:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:03:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:03:12.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:04:00.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:04:01.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:04:02.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:04:03.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:04:04.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:04:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:04:07.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:04:08.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:04:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:04:10.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:04:12.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:04:13.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:05:00.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:05:01.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:05:02.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:05:03.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:05:04.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:05:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:05:07.123456789Z"}
+{"log":"INFO background job processed 4 records","stream":"stdout","time":"2026-12-27T09:05:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:06:00.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:06:01.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:06:02.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:06:03.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:06:04.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:06:06.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:06:07.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:06:08.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:06:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:07:00.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:07:01.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:07:02.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:07:03.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:07:04.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:07:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:07:07.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:07:08.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:07:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:07:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:08:00.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:08:01.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:08:02.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:08:03.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:08:04.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:08:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:08:07.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:08:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:08:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:08:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:08:12.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:09:00.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:09:01.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:09:02.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:09:03.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:09:04.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:09:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:09:07.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:09:08.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:09:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:09:10.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:09:12.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:09:13.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:10:00.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:10:01.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:10:02.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:10:03.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:10:04.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:10:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:10:07.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:10:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:11:00.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:11:01.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:11:02.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:11:03.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:11:04.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:11:06.123456789Z"}
+{"log":"INFO background job processed 4 records","stream":"stdout","time":"2026-12-27T09:11:07.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:11:08.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:11:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:12:00.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:12:01.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:12:02.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:12:03.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:12:04.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:12:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:12:07.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:12:08.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:12:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:12:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:13:00.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:13:01.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:13:02.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:13:03.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:13:04.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:13:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:13:07.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:13:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:13:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:13:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:13:12.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:14:00.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:14:01.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:14:02.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:14:03.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:14:04.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:14:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:14:07.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:14:08.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:14:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:14:10.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:14:12.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:14:13.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:15:00.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:15:01.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:15:02.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:15:03.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:15:04.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:15:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:15:07.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:15:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:16:00.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:16:01.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:16:02.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:16:03.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:16:04.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:16:06.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:16:07.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:16:08.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:16:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:17:00.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:17:01.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:17:02.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:17:03.123456789Z"}
+{"log":"INFO request completed in 18ms","stream":"stdout","time":"2026-12-27T09:17:04.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:17:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:17:07.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:17:08.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:17:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:17:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:18:00.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:18:01.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:18:02.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:18:03.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:18:04.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:18:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:18:07.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:18:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:18:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:18:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:18:12.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:19:00.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:19:01.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:19:02.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:19:03.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:19:04.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:19:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:19:07.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:19:08.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:19:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:19:10.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:19:12.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:19:13.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:20:00.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:20:01.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:20:02.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:20:03.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:20:04.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:20:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:20:07.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:20:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:21:00.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:21:01.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:21:02.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:21:03.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:21:04.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:21:06.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:21:07.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:21:08.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:21:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:22:00.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:22:01.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:22:02.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:22:03.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:22:04.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:22:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:22:07.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:22:08.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:22:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:22:10.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:22:12.123456789Z"}
+{"log":"health probe did not respond within timeout\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)","stream":"stderr","time":"2026-12-27T09:22:13.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:22:14.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:22:15.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:22:16.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:22:18.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:22:19.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:22:20.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:22:21.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:22:22.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:22:24.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:22:25.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:22:26.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:22:27.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:22:28.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:22:30.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:22:31.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:22:32.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:22:33.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:22:34.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:22:36.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:22:37.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:23:00.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:23:01.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:23:02.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:23:03.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:23:04.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:23:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:23:07.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:23:08.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:23:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:23:10.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:23:12.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:23:13.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:23:14.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:23:15.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:23:16.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:23:18.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:23:19.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:23:20.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:23:21.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:23:22.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:23:24.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:23:25.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:23:26.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:23:27.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:23:28.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:23:30.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:23:31.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:23:32.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:23:33.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:23:34.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:23:36.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:23:37.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:24:00.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:24:01.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:24:02.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:24:03.123456789Z"}
+{"log":"health probe did not respond within timeout","stream":"stderr","time":"2026-12-27T09:24:04.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:24:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:24:07.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:24:08.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:24:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:24:10.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:24:12.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:24:13.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:24:14.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:24:15.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:24:16.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:24:18.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:24:19.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:24:20.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:24:21.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:24:22.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:24:24.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:24:25.123456789Z"}
+{"log":"upstream connection closed before response\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:24:26.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:24:27.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:24:28.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:24:30.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:24:31.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:24:32.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:24:33.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:24:34.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:24:36.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:24:37.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:25:00.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:25:01.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:25:02.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:25:03.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:25:04.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:25:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:25:07.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:25:08.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:25:09.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:25:10.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:25:12.123456789Z"}
+{"log":"upstream connection closed before response\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:25:13.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:25:14.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:25:15.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:25:16.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:25:18.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:25:19.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:25:20.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:25:21.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:25:22.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:25:24.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:25:25.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:25:26.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:25:27.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:25:28.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:25:30.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:25:31.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:25:32.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:25:33.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery","stream":"stderr","time":"2026-12-27T09:25:34.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:25:36.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:25:37.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:26:00.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:26:01.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:26:02.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:26:03.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:26:04.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:26:06.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:26:07.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:26:08.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:26:09.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:26:10.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:26:12.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:26:13.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:26:14.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:26:15.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:26:16.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:26:18.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:26:19.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:26:20.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:26:21.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:26:22.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:26:24.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:26:25.123456789Z"}
+{"log":"health probe did not respond within timeout\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:26:26.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:26:27.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:26:28.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:26:30.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:26:31.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:26:32.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:26:33.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:26:34.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:26:36.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:26:37.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:27:00.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:27:01.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:27:02.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:27:03.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:27:04.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:27:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:27:07.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:27:08.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:27:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:27:10.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:27:12.123456789Z"}
+{"log":"health probe did not respond within timeout\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:27:13.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:27:14.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:27:15.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:27:16.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:27:18.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:27:19.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:27:20.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:27:21.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:27:22.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:27:24.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:27:25.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)","stream":"stderr","time":"2026-12-27T09:27:26.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:27:27.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:27:28.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:27:30.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:27:31.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:27:32.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:27:33.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:27:34.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:27:36.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:27:37.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:28:00.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:28:01.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:28:02.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:28:03.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:28:04.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:28:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:28:07.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:28:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:28:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:28:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:28:12.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:29:00.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:29:01.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:29:02.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:29:03.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:29:04.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:29:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:29:07.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:29:08.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:29:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:29:10.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:29:12.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:29:13.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:30:00.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:30:01.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:30:02.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:30:03.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:30:04.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:30:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:30:07.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:30:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:31:00.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:31:01.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:31:02.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:31:03.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:31:04.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:31:06.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:31:07.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:31:08.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:31:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:32:00.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:32:01.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:32:02.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:32:03.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:32:04.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:32:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:32:07.123456789Z"}
+{"log":"INFO worker heartbeat","stream":"stdout","time":"2026-12-27T09:32:08.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:32:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:32:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:33:00.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:33:01.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:33:02.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:33:03.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:33:04.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:33:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:33:07.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:33:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:33:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:33:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:33:12.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:34:00.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:34:01.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:34:02.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:34:03.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:34:04.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:34:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:34:07.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:34:08.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:34:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:34:10.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:34:12.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:34:13.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:35:00.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:35:01.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:35:02.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:35:03.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:35:04.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:35:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:35:07.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:35:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:36:00.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:36:01.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:36:02.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:36:03.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:36:04.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:36:06.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:36:07.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:36:08.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:36:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:37:00.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:37:01.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:37:02.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:37:03.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:37:04.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:37:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:37:07.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:37:08.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:37:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:37:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:38:00.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:38:01.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:38:02.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:38:03.123456789Z"}
+{"log":"INFO background job processed 4 records","stream":"stdout","time":"2026-12-27T09:38:04.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:38:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:38:07.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:38:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:38:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:38:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:38:12.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:39:00.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:39:01.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:39:02.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:39:03.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:39:04.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:39:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:39:07.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:39:08.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:39:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:39:10.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:39:12.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:39:13.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:39:14.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:39:15.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:39:16.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:39:18.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:39:19.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:39:20.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:39:21.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:39:22.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:39:24.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:39:25.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:39:26.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:39:27.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:40:00.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:40:01.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:40:02.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:40:03.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:40:04.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:40:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:40:07.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:40:08.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:40:09.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:40:10.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:40:12.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:40:13.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:40:14.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:40:15.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:40:16.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:40:18.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:40:19.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:40:20.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:40:21.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:40:22.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:40:24.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:40:25.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:40:26.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:40:27.123456789Z"}
+{"log":"upstream connection closed before response\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:41:00.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:41:01.123456789Z"}
+{"log":"INFO cache refreshed","stream":"stdout","time":"2026-12-27T09:41:02.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:41:03.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:41:04.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:41:06.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:41:07.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:41:08.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:41:09.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:41:10.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:41:12.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:41:13.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:41:14.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:41:15.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:41:16.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:41:18.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:41:19.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:41:20.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:41:21.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:41:22.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:41:24.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:41:25.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:41:26.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:41:27.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n  at ConnectionPool.acquire (pool.js:42)\n  at requestHandler (server.js:18)\n","stream":"stderr","time":"2026-12-27T09:42:00.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:42:01.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:42:02.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:42:03.123456789Z"}
+{"log":"upstream connection closed before response\n","stream":"stderr","time":"2026-12-27T09:42:04.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:42:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:42:07.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:42:08.123456789Z"}
+{"log":"database connection attempt failed; retry scheduled\n","stream":"stderr","time":"2026-12-27T09:42:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:42:10.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:42:12.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:42:13.123456789Z"}
+{"log":"diagnostic: trace enabled for connection recovery\n","stream":"stderr","time":"2026-12-27T09:42:14.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:42:15.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:42:16.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:42:18.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:42:19.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:42:20.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:42:21.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:42:22.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:42:24.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:42:25.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:42:26.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:42:27.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:43:00.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:43:01.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:43:02.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:43:03.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:43:04.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:43:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:43:07.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:43:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:43:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:43:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:43:12.123456789Z"}
+{"log":"INFO worker heartbeat","stream":"stdout","time":"2026-12-27T09:44:00.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:44:01.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:44:02.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:44:03.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:44:04.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:44:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:44:07.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:44:08.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:44:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:44:10.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:44:12.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:44:13.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:45:00.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:45:01.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:45:02.123456789Z"}
+{"log":"health probe did not respond within timeout\n","stream":"stderr","time":"2026-12-27T09:45:03.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:45:04.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:45:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:45:07.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:45:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:46:00.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:46:01.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:46:02.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:46:03.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:46:04.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:46:06.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:46:07.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:46:08.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:46:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:47:00.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:47:01.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:47:02.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:47:03.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:47:04.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:47:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:47:07.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:47:08.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:47:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:47:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:48:00.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:48:01.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:48:02.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:48:03.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:48:04.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:48:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:48:07.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:48:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:48:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:48:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:48:12.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:49:00.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:49:01.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:49:02.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:49:03.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:49:04.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:49:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:49:07.123456789Z"}
+{"log":"INFO request completed in 18ms","stream":"stdout","time":"2026-12-27T09:49:08.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:49:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:49:10.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:49:12.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:49:13.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:50:00.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:50:01.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:50:02.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:50:03.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:50:04.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:50:06.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:50:07.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:50:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:51:00.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:51:01.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:51:02.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:51:03.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:51:04.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:51:06.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:51:07.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:51:08.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:51:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:52:00.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:52:01.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:52:02.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:52:03.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:52:04.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:52:06.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:52:07.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:52:08.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:52:09.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:52:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:53:00.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:53:01.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:53:02.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:53:03.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:53:04.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:53:06.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:53:07.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:53:08.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:53:09.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:53:10.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:53:12.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:54:00.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:54:01.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:54:02.123456789Z"}
+{"log":"WARNING pool acquisition took 1800 ms\n","stream":"stderr","time":"2026-12-27T09:54:03.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:54:04.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:54:06.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:54:07.123456789Z"}
+{"log":"INFO request completed in 18ms\n","stream":"stdout","time":"2026-12-27T09:54:08.123456789Z"}
+{"log":"INFO background job processed 4 records\n","stream":"stdout","time":"2026-12-27T09:54:09.123456789Z"}
+{"log":"INFO cache refreshed\n","stream":"stdout","time":"2026-12-27T09:54:10.123456789Z"}
+{"log":"INFO worker heartbeat\n","stream":"stdout","time":"2026-12-27T09:54:12.123456789Z"}
+{"log":"INFO readiness endpoint returned 200\n","stream":"stdout","time":"2026-12-27T09:54:13.123456789Z"}
