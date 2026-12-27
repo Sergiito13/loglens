@@ -1,3 +1,5 @@
+import { LINUX_AUDITD_FORMAT } from '../../core/logs/parsers/linuxAuditd.parser';
+import { LinuxAuditdDashboard } from './formats/linux-auditd/LinuxAuditdDashboard';
 import { HAPROXY_HTTP_FORMAT } from '../../core/logs/parsers/haproxyHttp.parser';
 import { HaproxyHttpDashboard } from './formats/haproxy-http/HaproxyHttpDashboard';
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
@@ -77,6 +79,9 @@ function DashboardContent(props: DashboardProps) {
   switch (props.result.format) {
     case ELASTICSEARCH_SERVER_FORMAT:
       if (props.result.elasticsearchServer) return <ElasticsearchDashboard {...props} summary={props.result.elasticsearchServer} />;
+      break;
+    case LINUX_AUDITD_FORMAT:
+      if (props.result.linuxAuditd) return <LinuxAuditdDashboard {...props} summary={props.result.linuxAuditd} />;
       break;
     case RABBITMQ_JSON_FORMAT:
       if (props.result.rabbitmqJson) return <RabbitmqDashboard {...props} summary={props.result.rabbitmqJson} />;
