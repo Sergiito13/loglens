@@ -1,3 +1,4 @@
+import { REDIS_TOPICS, redisTopic, redisMemorySample } from '../../logs/analysis/redisServerSummary';
 import { REDIS_LEVELS, REDIS_ROLES, redisServerParser } from '../../logs/parsers/redisServer.parser';
 import type { EditorAdapter } from './types';
 
@@ -8,6 +9,12 @@ export const redisServerEditorAdapter: EditorAdapter = {
   syntax: [{ pattern: /^\d+:[MSCX] \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2}\.\d{3}/gu, kind: 'date' }],
   classifyProblem: () => null,
   filters: [
+    { id: 'redisRecord', label: 'Registro Redis', allLabel: 'Todos los registros',
+      options: [{value:'valid',label:'Registros válidos'},{value:'recognized',label:'Eventos operativos reconocidos'},{value:'memory-sample',label:'Muestras de memoria'}],
+      matches: (entry, value) => value === 'valid' || (value === 'recognized' && redisTopic(entry) !== undefined) || (value === 'memory-sample' && redisMemorySample(entry) !== null) },
+    { id: 'redisTopic', label: 'Evento operativo', allLabel: 'Todos los eventos operativos',
+      options: Object.entries(REDIS_TOPICS).map(([value,label])=>({value,label})),
+      matches: (entry,value) => redisTopic(entry) === value },
     { id: 'redisLevel', label: 'Nivel Redis', allLabel: 'Todos los niveles',
       options: Object.values(REDIS_LEVELS).map(value => ({ value, label: value })),
       matches: (entry, value) => entry.level === value },
