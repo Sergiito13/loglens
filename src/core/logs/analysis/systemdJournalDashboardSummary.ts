@@ -27,6 +27,8 @@ export interface SystemdJournalDashboardSummary {
   unknown: number;
   services: JournalGroupSummary;
   boots: JournalGroupSummary;
+  hosts: JournalGroupSummary;
+  priorities: Record<string, number>;
   trend: ErrorWarningSeries<'utc'> | null;
   recentErrors: { line: number; time: number; service: string; message: string }[];
 }
@@ -70,6 +72,8 @@ export class SystemdJournalDashboardAggregator {
   private unknown = 0;
   private readonly services = new JournalGroups();
   private readonly boots = new JournalGroups();
+  private readonly hosts = new JournalGroups();
+  private readonly priorities: Record<string, number> = Object.fromEntries(['emerg','alert','crit','error','warn','notice','info','debug','unknown'].map(level => [level,0]));
   private readonly trend = new ErrorWarningTrend();
   private readonly recent: SystemdJournalDashboardSummary['recentErrors'] = [];
 
@@ -80,7 +84,10 @@ export class SystemdJournalDashboardAggregator {
     if (warning) this.warnings++;
     if (entry.level === 'unknown') this.unknown++;
 
-    const { service, bootId } = entry.metadata;
+    const { service, bootId, hostname } = entry.metadata;
+    const hostKey = typeof hostname === 'string' && isSystemdJournalService(hostname) ? hostname.toLowerCase() : undefined;
+    this.hosts.add(hostKey, error, warning);
+    if (Object.hasOwn(this.priorities, entry.level)) this.priorities[entry.level]++;
     const serviceKey = typeof service === 'string' && isSystemdJournalService(service) ? service : undefined;
     const bootKey = typeof bootId === 'string' && isSystemdJournalBootId(bootId) ? bootId.toLowerCase() : undefined;
     this.services.add(serviceKey, error, warning);
@@ -99,7 +106,7 @@ export class SystemdJournalDashboardAggregator {
 
   result(): SystemdJournalDashboardSummary {
     return { errors: this.errors, warnings: this.warnings, unknown: this.unknown,
-      services: this.services.result(), boots: this.boots.result(),
+      services: this.services.result(), boots: this.boots.result(), hosts: this.hosts.result(), priorities: { ...this.priorities },
       trend: this.trend.result('utc'), recentErrors: [...this.recent] };
   }
 }

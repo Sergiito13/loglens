@@ -8,11 +8,26 @@ const critical = new Set<string>(levels.slice(0, 3));
 const kind = (level: string) => critical.has(level) ? 'level-crit'
   : level === 'error' ? 'level-error' : level === 'warn' ? 'level-warn' : 'level-info';
 
+function journalWindow(value: string) {
+  if (!/^-?\d{1,16}:-?\d{1,16}$/u.test(value)) return null;
+  const [start,end] = value.split(':').map(Number);
+  return Number.isSafeInteger(start) && Number.isSafeInteger(end) && end > start ? {start,end} : null;
+}
+
 export const systemdJournalJsonEditorAdapter: EditorAdapter = {
   format: systemdJournalJsonParser.format,
   parser: systemdJournalJsonParser,
   problems: [],
   filters: [
+    { id: 'journalRecord', label: 'Registro', allLabel: 'Todos los registros',
+      options: [{value:'valid',label:'Registros válidos'},{value:'incident',label:'Errores y avisos'}],
+      matches: (entry, value) => value === 'valid' || (value === 'incident' && (isSystemdJournalError(entry.level) || entry.level === 'warn')) },
+    { id: 'journalWindow', label: 'Tramo UTC', allLabel: 'Todos los tramos', options: [],
+      acceptsOption: value => journalWindow(value) !== null,
+      matches: (entry, value) => {
+        const window = journalWindow(value), time = entry.timestamp ? Date.parse(entry.timestamp) : NaN;
+        return !!window && time >= window.start && time < window.end && (isSystemdJournalError(entry.level) || entry.level === 'warn');
+      }},
     {
       id: 'level', label: 'Nivel', allLabel: 'Nivel: todos',
       options: [

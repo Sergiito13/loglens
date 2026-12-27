@@ -99,3 +99,12 @@ describe('systemd Journal JSON editor', () => {
     }
   });
 });
+
+it('selects only incident records in an exact UTC half-open window', async () => {
+  const t=1797336000123;
+  const blob=new Blob([line({PRIORITY:'0'}),'\n',line({PRIORITY:'6'}),'\n',
+    line({PRIORITY:'4',__REALTIME_TIMESTAMP:String(BigInt(t+1)*1000n)}),'\n{bad}']);
+  expect(await scanMatches(blob,{...start,filters:{journalWindow:t+':'+(t+1)}},adapter)).toEqual([1]);
+  expect(await scanMatches(blob,{...start,filters:{journalRecord:'valid'}},adapter)).toEqual([1,2,3]);
+  expect(await scanMatches(blob,{...start,filters:{journalRecord:'incident'}},adapter)).toEqual([1,3]);
+});

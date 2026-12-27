@@ -79,3 +79,14 @@ describe('systemd Journal dashboard', () => {
     expect(result.systemdJournalDashboard).toBeUndefined();
   });
 });
+
+it('counts priorities and hosts without inferring severity or inventing restarts', () => {
+  const a = new SystemdJournalDashboardAggregator();
+  expect(a.result()).toMatchObject({errors:0,warnings:0,hosts:{groups:[]},trend:null});
+  a.add(parseSystemdJournalJsonLine(row({_HOSTNAME:'NODE-A',PRIORITY:'0'}),1)!);
+  a.add(parseSystemdJournalJsonLine(row({_HOSTNAME:'node-a',PRIORITY:'4'}),2)!);
+  a.add(parseSystemdJournalJsonLine(row({_HOSTNAME:'node-b',PRIORITY:undefined,MESSAGE:'error'}),3)!);
+  expect(parseSystemdJournalJsonLine('{bad}',4)).toBeNull();
+  expect(a.result()).toMatchObject({errors:1,warnings:1,unknown:1,
+    priorities:{emerg:1,warn:1,unknown:1},hosts:{groups:[{key:'node-a',events:2,errors:1,warnings:1},{key:'node-b',events:1,errors:0,warnings:0}]}});
+});
