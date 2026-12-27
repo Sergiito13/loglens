@@ -1,0 +1,277 @@
+2026-12-27 08:00:00.000 ERROR 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.PaymentClient : Synthetic operation failed
+java.lang.IllegalStateException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T08:02:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T08:04:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T08:06:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T08:08:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T08:10:00.000Z DEBUG 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T08:12:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T08:14:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T08:16:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic operation failed
+2026-12-27T08:18:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T08:20:00.000Z DEBUG 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T08:22:00.000Z WARN 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic retry scheduled
+2026-12-27T08:24:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T08:26:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T08:28:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T08:30:00.000Z DEBUG 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T08:32:00.000Z ERROR 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic operation failed
+java.net.ConnectException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27 08:34:00.000 INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T08:36:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T08:38:00.000Z TRACE 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T08:40:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T08:42:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T08:44:00.000Z WARN 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic retry scheduled
+2026-12-27T08:46:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T08:48:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.PaymentClient : Synthetic operation failed
+2026-12-27T08:50:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T08:52:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T08:54:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T08:56:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T08:58:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T09:00:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T09:02:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T09:04:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic operation failed
+org.springframework.dao.QueryTimeoutException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T09:06:00.000Z WARN 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic retry scheduled
+2026-12-27 09:08:00.000 INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T09:10:00.000Z DEBUG 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T09:12:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T09:14:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T09:16:00.000Z TRACE 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T09:18:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T09:20:00.000Z ERROR 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic operation failed
+2026-12-27T09:22:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T09:24:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T09:26:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T09:28:00.000Z WARN 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic retry scheduled
+2026-12-27T09:30:00.000Z DEBUG 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T09:32:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T09:34:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T09:36:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.PaymentClient : Synthetic operation failed
+java.lang.IllegalStateException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T09:38:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T09:40:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27 09:42:00.000 INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+malformed synthetic line
+2026-12-27T09:44:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T09:46:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T09:48:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T09:50:00.000Z WARN 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic retry scheduled
+2026-12-27T09:52:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic operation failed
+2026-12-27T09:54:00.000Z TRACE 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T09:56:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T09:58:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T10:00:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T10:02:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T10:04:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T10:06:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T10:08:00.000Z ERROR 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic operation failed
+java.net.ConnectException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T10:10:00.000Z DEBUG 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T10:12:00.000Z WARN 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic retry scheduled
+2026-12-27T10:14:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27 10:16:00.000 INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T10:18:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T10:20:00.000Z DEBUG 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T10:22:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T10:24:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.PaymentClient : Synthetic operation failed
+2026-12-27T10:26:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T10:28:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T10:30:00.000Z DEBUG 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T10:32:00.000Z TRACE 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T10:34:00.000Z WARN 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic retry scheduled
+2026-12-27T10:36:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T10:38:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T10:40:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic operation failed
+org.springframework.dao.QueryTimeoutException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T10:42:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T10:44:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T10:46:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T10:48:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27 10:50:00.000 DEBUG 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T10:52:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T10:54:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T10:56:00.000Z ERROR 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic operation failed
+2026-12-27T10:58:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T11:00:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T11:02:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T11:04:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T11:06:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T11:08:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T11:10:00.000Z TRACE 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T11:12:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.PaymentClient : Synthetic operation failed
+java.lang.IllegalStateException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T11:14:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T11:16:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T11:18:00.000Z WARN 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic retry scheduled
+2026-12-27T11:20:00.000Z DEBUG 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T11:22:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27 11:24:00.000 INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T11:26:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T11:28:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic operation failed
+2026-12-27T11:30:00.000Z DEBUG 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T11:32:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T11:34:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T11:36:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T11:38:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T11:40:00.000Z WARN 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic retry scheduled
+2026-12-27T11:42:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T11:44:00.000Z ERROR 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic operation failed
+java.net.ConnectException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T11:46:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T11:48:00.000Z TRACE 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T11:50:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T11:52:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T11:54:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T11:56:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27 11:58:00.000 INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T12:00:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.PaymentClient : Synthetic operation failed
+2026-12-27T12:02:00.000Z WARN 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic retry scheduled
+2026-12-27T12:04:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T12:06:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T12:08:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T12:10:00.000Z DEBUG 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T12:12:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T12:14:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T12:16:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic operation failed
+org.springframework.dao.QueryTimeoutException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T12:18:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T12:20:00.000Z DEBUG 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T12:22:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T12:24:00.000Z WARN 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic retry scheduled
+2026-12-27T12:26:00.000Z TRACE 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T12:28:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T12:30:00.000Z DEBUG 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27 12:32:00.000 ERROR 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic operation failed
+2026-12-27T12:34:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T12:36:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T12:38:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T12:40:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T12:42:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T12:44:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T12:46:00.000Z WARN 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic retry scheduled
+2026-12-27T12:48:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.PaymentClient : Synthetic operation failed
+java.lang.IllegalStateException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T12:50:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T12:52:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T12:54:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T12:56:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T12:58:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T13:00:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T13:02:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T13:04:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic operation failed
+2026-12-27 13:06:00.000 INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T13:08:00.000Z WARN 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic retry scheduled
+2026-12-27T13:10:00.000Z DEBUG 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T13:12:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T13:14:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T13:16:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T13:18:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T13:20:00.000Z ERROR 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic operation failed
+java.net.ConnectException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T13:22:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T13:24:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T13:26:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T13:28:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T13:30:00.000Z WARN 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic retry scheduled
+2026-12-27T13:32:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T13:34:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T13:36:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.PaymentClient : Synthetic operation failed
+2026-12-27T13:38:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27 13:40:00.000 DEBUG 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T13:42:00.000Z TRACE 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T13:44:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T13:46:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T13:48:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T13:50:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T13:52:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic operation failed
+org.springframework.dao.QueryTimeoutException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T13:54:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T13:56:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T13:58:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T14:00:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T14:02:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T14:04:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T14:06:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T14:08:00.000Z ERROR 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic operation failed
+2026-12-27T14:10:00.000Z DEBUG 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T14:12:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27 14:14:00.000 WARN 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic retry scheduled
+2026-12-27T14:16:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T14:18:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T14:20:00.000Z TRACE 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T14:22:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T14:24:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.PaymentClient : Synthetic operation failed
+java.lang.IllegalStateException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T14:26:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T14:28:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T14:30:00.000Z DEBUG 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T14:32:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T14:34:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T14:36:00.000Z WARN 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic retry scheduled
+2026-12-27T14:38:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T14:40:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic operation failed
+2026-12-27T14:42:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T14:44:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T14:46:00.000Z INFO 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27 14:48:00.000 INFO 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T14:50:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T14:52:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T14:54:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T14:56:00.000Z ERROR 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic operation failed
+java.net.ConnectException: Synthetic cause
+	at com.example.orders.OrderService.place(OrderService.java:42)
+Caused by: java.io.IOException: Synthetic detail
+	at com.example.orders.PaymentClient.call(PaymentClient.java:28)
+2026-12-27T14:58:00.000Z WARN 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic retry scheduled
+2026-12-27T15:00:00.000Z DEBUG 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.OrderService : Synthetic activity completed
+2026-12-27T15:02:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T15:04:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T15:06:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed
+2026-12-27T15:08:00.000Z INFO 42 --- [orders-demo] [main] org.springframework.scheduling.TaskUtils : Synthetic activity completed
+2026-12-27T15:10:00.000Z DEBUG 42 --- [orders-demo] [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool : Synthetic activity completed
+2026-12-27T15:12:00.000Z ERROR 42 --- [orders-demo] [http-nio-8080-exec-1] com.example.orders.PaymentClient : Synthetic operation failed
+2026-12-27T15:14:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-2] com.example.orders.PaymentClient : Synthetic activity completed
+2026-12-27T15:16:00.000Z INFO 42 --- [orders-demo] [http-nio-8080-exec-3] com.example.orders.OrderController : Synthetic activity completed
+2026-12-27T15:18:00.000Z INFO 42 --- [orders-demo] [scheduling-1] com.example.orders.InventoryService : Synthetic activity completed

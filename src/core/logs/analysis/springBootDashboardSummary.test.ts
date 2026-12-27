@@ -70,7 +70,7 @@ describe('Spring Boot dashboard summary', () => {
     const line = row('2026-12-13T13:00:00.013Z', 'INFO', 'com.example.Orders', 'Ready');
     const result = await processLogFile(new Blob([line]));
     expect(result.springBoot?.dashboard).toEqual({
-      loggers: { groups: [], omittedEvents: 0 }, exceptions: { groups: [], omittedEvents: 0 }, trends: [],
+      loggers: { groups: [], omittedEvents: 0 }, exceptions: { groups: [], omittedEvents: 0 }, trends: [], spring: { threads: [], omittedThreads: 0, latest: [] },
     });
   });
 });

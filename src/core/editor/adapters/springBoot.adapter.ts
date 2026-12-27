@@ -1,5 +1,6 @@
 import { springBootParser } from '../../logs/parsers/springBoot.parser';
 import type { EditorAdapter } from './types';
+import { acceptsSpringWindow, matchesSpringWindow, springIncident } from '../../logs/analysis/springBootDiagnostics';
 
 const levels = ['TRACE', 'DEBUG', 'INFO', 'WARN', 'ERROR'];
 const levelKind = (level: string) => 'level-' + level.toLowerCase();
@@ -10,6 +11,14 @@ export const springBootEditorAdapter: EditorAdapter = {
   parser: springBootParser,
   problems: [],
   filters: [
+    { id: 'springRecord', label: 'Evento', allLabel: 'Todos los eventos', options: [
+      { value: 'valid', label: 'Eventos válidos' }, { value: 'trace', label: 'Con traza' }, { value: 'incident', label: 'ERROR o WARN' }],
+      matches: (entry, value) => value === 'valid' || (value === 'trace' ? Number(entry.metadata.endLineNumber) > entry.lineNumber : value === 'incident' && springIncident(entry)) },
+    { id: 'springThread', label: 'Hilo', allLabel: 'Todos los hilos', options: [],
+      acceptsOption: value => value.length > 0 && value.length <= 256,
+      matches: (entry, value) => entry.metadata.thread === value },
+    { id: 'springWindow', label: 'Intervalo', allLabel: 'Todo el intervalo', options: [],
+      acceptsOption: acceptsSpringWindow, matches: matchesSpringWindow },
     {
       id: 'level', label: 'Nivel', allLabel: 'Nivel: todos',
       options: levels.map((value) => ({ value, label: value })),

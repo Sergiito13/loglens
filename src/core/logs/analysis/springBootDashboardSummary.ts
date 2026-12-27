@@ -1,5 +1,6 @@
 import { ErrorWarningTrend, type ErrorWarningSeries } from './errorWarningTrend';
 import type { LogEntry } from '../parsers/types';
+import { SpringBootDiagnostics, type SpringBootDiagnosticsSummary } from './springBootDiagnostics';
 import { TomcatDiagnostics, type TomcatDiagnosticsSummary } from './tomcatDiagnostics';
 
 export const SPRING_BOOT_GROUP_LIMIT = 512;
@@ -13,6 +14,7 @@ export interface SpringBootDashboardSummary {
   exceptions: SpringBootRank;
   trends: SpringBootTrend[];
   tomcat?: TomcatDiagnosticsSummary;
+  spring?: SpringBootDiagnosticsSummary;
 }
 
 class Ranking {
@@ -43,17 +45,20 @@ export class SpringBootDashboardAggregator {
   private readonly wall = new ErrorWarningTrend();
 
   private readonly tomcat?: TomcatDiagnostics;
+  private readonly spring?: SpringBootDiagnostics;
   private readonly errorLevel: string;
   private readonly warningLevel: string;
 
   constructor(errorLevel = 'ERROR', warningLevel = 'WARN') {
     this.errorLevel = errorLevel;
     if (errorLevel === 'SEVERE' && warningLevel === 'WARNING') this.tomcat = new TomcatDiagnostics();
+    else if (errorLevel === 'ERROR' && warningLevel === 'WARN') this.spring = new SpringBootDiagnostics();
     this.warningLevel = warningLevel;
   }
 
   add(entry: LogEntry) {
     this.tomcat?.add(entry);
+    this.spring?.add(entry);
     if (entry.level === this.errorLevel) {
       this.loggers.add(entry.metadata.logger);
       this.exceptions.add(entry.metadata.exceptionClass);
@@ -68,6 +73,7 @@ export class SpringBootDashboardAggregator {
   result(): SpringBootDashboardSummary {
     return {
       ...(this.tomcat ? {tomcat: this.tomcat.result()} : {}),
+      ...(this.spring ? {spring: this.spring.result()} : {}),
       loggers: this.loggers.result(),
       exceptions: this.exceptions.result(),
       trends: [this.utc.result('utc'), this.wall.result('wall')].filter((trend) => trend !== null),
