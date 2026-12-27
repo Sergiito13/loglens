@@ -15,6 +15,11 @@ export const mongodbJsonEditorAdapter: EditorAdapter = {
   ],
   classifyProblem: () => null,
   filters: [
+    { id: 'mongoRecord', label: 'Registro MongoDB', allLabel: 'Todos los registros',
+      options: [{value:'valid',label:'Registros válidos'},{value:'timed',label:'Consultas lentas con duración'}],
+      matches: (entry,value) => value === 'valid' || (value === 'timed' && entry.metadata.slowQuery === true && typeof entry.metadata.durationMillis === 'number') },
+    { id: 'planSummary', label: 'Plan de ejecución', allLabel: 'Todos los planes', options: [], acceptsText:exactText,
+      matches: (entry,value) => entry.metadata.planSummary === value },
     { id: 'level', label: 'Nivel', allLabel: 'Todos los niveles',
       options: [{ value: '@mongo-errors', label: 'Error y fatal' }, ...MONGODB_LEVELS.map(value => ({ value, label: value }))],
       matches: (entry, value) => value === '@mongo-errors' ? isMongoError(entry.level) : entry.level === value },
