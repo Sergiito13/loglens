@@ -1,4 +1,5 @@
 import { tomcatCatalinaDetector } from './tomcatCatalina.detector';
+import { rabbitmqJsonDetector } from './rabbitmqJson.detector';
 import { mongodbJsonDetector } from './mongodbJson.detector';
 import { redisServerDetector } from './redisServer.detector';
 import { criDetector } from './cri.detector';
@@ -48,6 +49,7 @@ export const logDetectors: readonly LogDetector[] = [
   laravelDetector,
   dockerComposeDetector,
   dockerJsonDetector,
+  rabbitmqJsonDetector,
   mongodbJsonDetector,
   criDetector,
   cloudflareHttpDetector,
