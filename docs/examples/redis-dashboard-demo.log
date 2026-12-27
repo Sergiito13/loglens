@@ -1,0 +1,514 @@
+326:M 27 Dec 2026 09:00:00.000 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition.
+326:M 27 Dec 2026 09:00:01.000 * Server initialized
+326:M 27 Dec 2026 09:00:02.000 * Ready to accept connections tcp
+326:M 27 Dec 2026 09:00:15.000 . 9 clients connected (1 replicas), 1000203 bytes in use
+326:M 27 Dec 2026 09:00:30.000 . 10 clients connected (1 replicas), 1017974 bytes in use
+326:M 27 Dec 2026 09:00:45.000 . 11 clients connected (1 replicas), 1035745 bytes in use
+326:M 27 Dec 2026 09:01:00.000 . 12 clients connected (1 replicas), 1053516 bytes in use
+326:M 27 Dec 2026 09:01:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:01:02.000 * Background saving started by pid 804
+804:C 27 Dec 2026 09:01:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:01:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:01:15.000 . 13 clients connected (1 replicas), 1071287 bytes in use
+326:M 27 Dec 2026 09:01:30.000 . 14 clients connected (1 replicas), 1089058 bytes in use
+326:M 27 Dec 2026 09:01:45.000 . 15 clients connected (1 replicas), 1106829 bytes in use
+326:M 27 Dec 2026 09:02:00.000 . 16 clients connected (1 replicas), 1124600 bytes in use
+326:M 27 Dec 2026 09:02:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:02:02.000 * Background saving started by pid 808
+808:C 27 Dec 2026 09:02:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:02:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:02:15.000 . 17 clients connected (1 replicas), 1142371 bytes in use
+326:M 27 Dec 2026 09:02:30.000 . 18 clients connected (1 replicas), 1160142 bytes in use
+326:M 27 Dec 2026 09:02:45.000 . 19 clients connected (1 replicas), 1177913 bytes in use
+326:M 27 Dec 2026 09:03:00.000 . 20 clients connected (1 replicas), 1195684 bytes in use
+326:M 27 Dec 2026 09:03:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:03:02.000 * Background saving started by pid 812
+812:C 27 Dec 2026 09:03:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:03:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:03:15.000 . 21 clients connected (1 replicas), 1213455 bytes in use
+326:M 27 Dec 2026 09:03:30.000 . 22 clients connected (1 replicas), 1231226 bytes in use
+326:M 27 Dec 2026 09:03:45.000 . 23 clients connected (1 replicas), 1248997 bytes in use
+328:S 27 Dec 2026 09:03:50.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:04:00.000 . 24 clients connected (1 replicas), 1266768 bytes in use
+326:M 27 Dec 2026 09:04:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:04:02.000 * Background saving started by pid 816
+816:C 27 Dec 2026 09:04:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:04:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:04:15.000 . 8 clients connected (1 replicas), 1284539 bytes in use
+326:M 27 Dec 2026 09:04:30.000 . 9 clients connected (1 replicas), 1302310 bytes in use
+326:M 27 Dec 2026 09:04:45.000 . 10 clients connected (1 replicas), 1320081 bytes in use
+326:M 27 Dec 2026 09:05:00.000 . 11 clients connected (1 replicas), 1337852 bytes in use
+326:M 27 Dec 2026 09:05:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:05:02.000 * Background saving started by pid 820
+820:C 27 Dec 2026 09:05:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:05:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:05:15.000 . 12 clients connected (1 replicas), 1355623 bytes in use
+326:M 27 Dec 2026 09:05:30.000 . 13 clients connected (1 replicas), 1373394 bytes in use
+326:M 27 Dec 2026 09:05:45.000 . 14 clients connected (1 replicas), 1391165 bytes in use
+326:M 27 Dec 2026 09:06:00.000 . 15 clients connected (1 replicas), 1408936 bytes in use
+326:M 27 Dec 2026 09:06:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:06:02.000 * Background saving started by pid 824
+824:C 27 Dec 2026 09:06:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:06:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:06:15.000 . 16 clients connected (1 replicas), 1426707 bytes in use
+326:M 27 Dec 2026 09:06:30.000 . 17 clients connected (1 replicas), 1444478 bytes in use
+326:M 27 Dec 2026 09:06:45.000 . 18 clients connected (1 replicas), 1462249 bytes in use
+326:M 27 Dec 2026 09:07:00.000 . 19 clients connected (1 replicas), 1480020 bytes in use
+326:M 27 Dec 2026 09:07:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:07:02.000 * Background saving started by pid 828
+828:C 27 Dec 2026 09:07:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:07:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:07:15.000 . 20 clients connected (1 replicas), 1497791 bytes in use
+326:M 27 Dec 2026 09:07:30.000 . 21 clients connected (1 replicas), 1515562 bytes in use
+328:S 27 Dec 2026 09:07:35.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:07:45.000 . 22 clients connected (1 replicas), 1533333 bytes in use
+326:M 27 Dec 2026 09:08:00.000 . 23 clients connected (1 replicas), 1551104 bytes in use
+326:M 27 Dec 2026 09:08:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:08:02.000 * Background saving started by pid 832
+832:C 27 Dec 2026 09:08:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:08:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:08:15.000 . 24 clients connected (1 replicas), 1568875 bytes in use
+326:M 27 Dec 2026 09:08:30.000 . 8 clients connected (1 replicas), 1586646 bytes in use
+326:M 27 Dec 2026 09:08:45.000 . 9 clients connected (1 replicas), 1604417 bytes in use
+326:M 27 Dec 2026 09:09:00.000 . 10 clients connected (1 replicas), 1622188 bytes in use
+326:M 27 Dec 2026 09:09:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:09:02.000 * Background saving started by pid 836
+836:C 27 Dec 2026 09:09:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:09:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:09:15.000 . 11 clients connected (1 replicas), 1639959 bytes in use
+326:M 27 Dec 2026 09:09:30.000 . 12 clients connected (1 replicas), 1657730 bytes in use
+326:M 27 Dec 2026 09:09:45.000 . 13 clients connected (1 replicas), 1675501 bytes in use
+326:M 27 Dec 2026 09:10:00.000 . 14 clients connected (1 replicas), 1693272 bytes in use
+326:M 27 Dec 2026 09:10:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:10:02.000 * Background saving started by pid 840
+840:C 27 Dec 2026 09:10:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:10:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:10:15.000 . 15 clients connected (1 replicas), 1711043 bytes in use
+326:M 27 Dec 2026 09:10:30.000 . 16 clients connected (1 replicas), 1728814 bytes in use
+326:M 27 Dec 2026 09:10:45.000 . 17 clients connected (1 replicas), 1746585 bytes in use
+326:M 27 Dec 2026 09:11:00.000 . 18 clients connected (1 replicas), 1764356 bytes in use
+326:M 27 Dec 2026 09:11:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:11:02.000 * Background saving started by pid 844
+844:C 27 Dec 2026 09:11:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:11:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:11:15.000 . 19 clients connected (1 replicas), 1782127 bytes in use
+328:S 27 Dec 2026 09:11:20.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:11:30.000 . 20 clients connected (1 replicas), 1799898 bytes in use
+326:M 27 Dec 2026 09:11:45.000 . 21 clients connected (1 replicas), 1817669 bytes in use
+326:M 27 Dec 2026 09:12:00.000 . 22 clients connected (1 replicas), 1835440 bytes in use
+326:M 27 Dec 2026 09:12:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:12:02.000 * Background saving started by pid 848
+848:C 27 Dec 2026 09:12:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:12:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:12:15.000 . 23 clients connected (1 replicas), 1853211 bytes in use
+326:M 27 Dec 2026 09:12:30.000 . 24 clients connected (1 replicas), 1870982 bytes in use
+326:M 27 Dec 2026 09:12:45.000 . 8 clients connected (1 replicas), 1888753 bytes in use
+326:M 27 Dec 2026 09:13:00.000 . 9 clients connected (1 replicas), 1906524 bytes in use
+326:M 27 Dec 2026 09:13:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:13:02.000 * Background saving started by pid 852
+852:C 27 Dec 2026 09:13:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:13:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:13:15.000 . 10 clients connected (1 replicas), 1924295 bytes in use
+326:M 27 Dec 2026 09:13:30.000 . 11 clients connected (1 replicas), 1942066 bytes in use
+326:M 27 Dec 2026 09:13:45.000 . 12 clients connected (1 replicas), 1959837 bytes in use
+326:M 27 Dec 2026 09:14:00.000 . 13 clients connected (1 replicas), 1977608 bytes in use
+326:M 27 Dec 2026 09:14:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:14:02.000 * Background saving started by pid 856
+856:C 27 Dec 2026 09:14:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:14:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:14:15.000 . 14 clients connected (1 replicas), 1995379 bytes in use
+326:M 27 Dec 2026 09:14:30.000 . 15 clients connected (1 replicas), 2013150 bytes in use
+326:M 27 Dec 2026 09:14:45.000 . 16 clients connected (1 replicas), 2030921 bytes in use
+326:M 27 Dec 2026 09:15:00.000 . 17 clients connected (1 replicas), 2048692 bytes in use
+326:M 27 Dec 2026 09:15:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:15:02.000 * Background saving started by pid 860
+860:C 27 Dec 2026 09:15:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:15:04.000 * Background saving terminated with success
+328:S 27 Dec 2026 09:15:05.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:15:15.000 . 18 clients connected (1 replicas), 2066463 bytes in use
+326:M 27 Dec 2026 09:15:30.000 . 19 clients connected (1 replicas), 2084234 bytes in use
+326:M 27 Dec 2026 09:15:45.000 . 20 clients connected (1 replicas), 2102005 bytes in use
+326:M 27 Dec 2026 09:16:00.000 . 21 clients connected (1 replicas), 2119776 bytes in use
+326:M 27 Dec 2026 09:16:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:16:02.000 * Background saving started by pid 864
+864:C 27 Dec 2026 09:16:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:16:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:16:15.000 . 22 clients connected (1 replicas), 2137547 bytes in use
+326:M 27 Dec 2026 09:16:30.000 . 23 clients connected (1 replicas), 2155318 bytes in use
+326:M 27 Dec 2026 09:16:45.000 . 24 clients connected (1 replicas), 2173089 bytes in use
+326:M 27 Dec 2026 09:17:00.000 . 8 clients connected (1 replicas), 2190860 bytes in use
+326:M 27 Dec 2026 09:17:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:17:02.000 * Background saving started by pid 868
+868:C 27 Dec 2026 09:17:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:17:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:17:15.000 . 9 clients connected (1 replicas), 2208631 bytes in use
+326:M 27 Dec 2026 09:17:30.000 . 10 clients connected (1 replicas), 2226402 bytes in use
+326:M 27 Dec 2026 09:17:45.000 . 11 clients connected (1 replicas), 2244173 bytes in use
+326:M 27 Dec 2026 09:18:00.000 . 12 clients connected (1 replicas), 2261944 bytes in use
+326:M 27 Dec 2026 09:18:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:18:02.000 * Background saving started by pid 872
+872:C 27 Dec 2026 09:18:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:18:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:18:15.000 . 13 clients connected (1 replicas), 2279715 bytes in use
+326:M 27 Dec 2026 09:18:30.000 . 14 clients connected (1 replicas), 2297486 bytes in use
+326:M 27 Dec 2026 09:18:45.000 . 15 clients connected (1 replicas), 2315257 bytes in use
+328:S 27 Dec 2026 09:18:50.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:19:00.000 . 16 clients connected (1 replicas), 2333028 bytes in use
+326:M 27 Dec 2026 09:19:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:19:02.000 * Background saving started by pid 876
+876:C 27 Dec 2026 09:19:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:19:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:19:15.000 . 17 clients connected (1 replicas), 2350799 bytes in use
+326:M 27 Dec 2026 09:19:30.000 . 18 clients connected (1 replicas), 2368570 bytes in use
+326:M 27 Dec 2026 09:19:45.000 . 19 clients connected (1 replicas), 2386341 bytes in use
+326:M 27 Dec 2026 09:20:00.000 . 20 clients connected (1 replicas), 2404112 bytes in use
+326:M 27 Dec 2026 09:20:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:20:02.000 * Background saving started by pid 880
+880:C 27 Dec 2026 09:20:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:20:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:20:15.000 . 21 clients connected (1 replicas), 2421883 bytes in use
+326:M 27 Dec 2026 09:20:30.000 . 22 clients connected (1 replicas), 2439654 bytes in use
+326:M 27 Dec 2026 09:20:45.000 . 23 clients connected (1 replicas), 2457425 bytes in use
+326:M 27 Dec 2026 09:21:00.000 . 24 clients connected (1 replicas), 2475196 bytes in use
+326:M 27 Dec 2026 09:21:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:21:02.000 * Background saving started by pid 884
+884:C 27 Dec 2026 09:21:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:21:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:21:15.000 . 8 clients connected (1 replicas), 2492967 bytes in use
+326:M 27 Dec 2026 09:21:30.000 . 9 clients connected (1 replicas), 2510738 bytes in use
+326:M 27 Dec 2026 09:21:45.000 . 10 clients connected (1 replicas), 2528509 bytes in use
+326:M 27 Dec 2026 09:22:00.000 . 11 clients connected (1 replicas), 2546280 bytes in use
+326:M 27 Dec 2026 09:22:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:22:02.000 * Background saving started by pid 888
+888:C 27 Dec 2026 09:22:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:22:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:22:15.000 . 12 clients connected (1 replicas), 2564051 bytes in use
+326:M 27 Dec 2026 09:22:30.000 . 13 clients connected (1 replicas), 2581822 bytes in use
+328:S 27 Dec 2026 09:22:35.000 * MASTER <-> REPLICA sync: Finished with success
+328:S 27 Dec 2026 09:22:36.000 # Connection with master lost.
+329:X 27 Dec 2026 09:22:37.000 # +sdown master cache-primary 192.0.2.10 6379
+329:X 27 Dec 2026 09:22:38.000 # +odown master cache-primary 192.0.2.10 6379 #quorum 2/2
+329:X 27 Dec 2026 09:22:39.000 * +try-failover master cache-primary 192.0.2.10 6379
+329:X 27 Dec 2026 09:22:40.000 * +switch-master cache-primary 192.0.2.10 6379 192.0.2.11 6379
+328:S 27 Dec 2026 09:22:41.000 * Connecting to MASTER 192.0.2.11:6379
+328:S 27 Dec 2026 09:22:42.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:22:45.000 . 14 clients connected (1 replicas), 12099593 bytes in use
+326:M 27 Dec 2026 09:23:00.000 . 15 clients connected (1 replicas), 12117364 bytes in use
+326:M 27 Dec 2026 09:23:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:23:02.000 * Background saving started by pid 892
+892:C 27 Dec 2026 09:23:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:23:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:23:15.000 . 16 clients connected (1 replicas), 12135135 bytes in use
+326:M 27 Dec 2026 09:23:30.000 . 17 clients connected (1 replicas), 12152906 bytes in use
+326:M 27 Dec 2026 09:23:45.000 . 18 clients connected (1 replicas), 12170677 bytes in use
+326:M 27 Dec 2026 09:24:00.000 . 19 clients connected (1 replicas), 12188448 bytes in use
+326:M 27 Dec 2026 09:24:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:24:02.000 * Background saving started by pid 896
+896:C 27 Dec 2026 09:24:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:24:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:24:15.000 . 20 clients connected (1 replicas), 12206219 bytes in use
+326:M 27 Dec 2026 09:24:30.000 . 21 clients connected (1 replicas), 12223990 bytes in use
+326:M 27 Dec 2026 09:24:45.000 . 22 clients connected (1 replicas), 12241761 bytes in use
+326:M 27 Dec 2026 09:25:00.000 . 23 clients connected (1 replicas), 12259532 bytes in use
+326:M 27 Dec 2026 09:25:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:25:02.000 * Background saving started by pid 900
+900:C 27 Dec 2026 09:25:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:25:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:25:15.000 . 24 clients connected (1 replicas), 12277303 bytes in use
+326:M 27 Dec 2026 09:25:30.000 . 8 clients connected (1 replicas), 10495074 bytes in use
+326:M 27 Dec 2026 09:25:45.000 . 9 clients connected (1 replicas), 10512845 bytes in use
+326:M 27 Dec 2026 09:26:00.000 . 10 clients connected (1 replicas), 10530616 bytes in use
+326:M 27 Dec 2026 09:26:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:26:02.000 * Background saving started by pid 904
+904:C 27 Dec 2026 09:26:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:26:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:26:15.000 . 11 clients connected (1 replicas), 10548387 bytes in use
+328:S 27 Dec 2026 09:26:20.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:26:30.000 . 12 clients connected (1 replicas), 10566158 bytes in use
+326:M 27 Dec 2026 09:26:45.000 . 13 clients connected (1 replicas), 10583929 bytes in use
+326:M 27 Dec 2026 09:27:00.000 . 14 clients connected (1 replicas), 10601700 bytes in use
+326:M 27 Dec 2026 09:27:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:27:02.000 * Background saving started by pid 908
+908:C 27 Dec 2026 09:27:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:27:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:27:15.000 . 15 clients connected (1 replicas), 10619471 bytes in use
+326:M 27 Dec 2026 09:27:30.000 . 16 clients connected (1 replicas), 10637242 bytes in use
+326:M 27 Dec 2026 09:27:45.000 . 17 clients connected (1 replicas), 10655013 bytes in use
+326:M 27 Dec 2026 09:28:00.000 . 18 clients connected (1 replicas), 10672784 bytes in use
+326:M 27 Dec 2026 09:28:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:28:02.000 * Background saving started by pid 912
+912:C 27 Dec 2026 09:28:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:28:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:28:15.000 . 19 clients connected (1 replicas), 10690555 bytes in use
+326:M 27 Dec 2026 09:28:30.000 . 20 clients connected (1 replicas), 10708326 bytes in use
+326:M 27 Dec 2026 09:28:45.000 . 21 clients connected (1 replicas), 10726097 bytes in use
+326:M 27 Dec 2026 09:29:00.000 . 22 clients connected (1 replicas), 10743868 bytes in use
+326:M 27 Dec 2026 09:29:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:29:02.000 * Background saving started by pid 916
+916:C 27 Dec 2026 09:29:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:29:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:29:15.000 . 23 clients connected (1 replicas), 10761639 bytes in use
+326:M 27 Dec 2026 09:29:30.000 . 24 clients connected (1 replicas), 10779410 bytes in use
+326:M 27 Dec 2026 09:29:45.000 . 8 clients connected (1 replicas), 10797181 bytes in use
+326:M 27 Dec 2026 09:30:00.000 . 9 clients connected (1 replicas), 1314952 bytes in use
+326:M 27 Dec 2026 09:30:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:30:02.000 * Background saving started by pid 920
+920:C 27 Dec 2026 09:30:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:30:04.000 * Background saving terminated with success
+328:S 27 Dec 2026 09:30:05.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:30:15.000 . 10 clients connected (1 replicas), 1332723 bytes in use
+326:M 27 Dec 2026 09:30:30.000 . 11 clients connected (1 replicas), 1350494 bytes in use
+326:M 27 Dec 2026 09:30:45.000 . 12 clients connected (1 replicas), 1368265 bytes in use
+326:M 27 Dec 2026 09:31:00.000 . 13 clients connected (1 replicas), 1386036 bytes in use
+326:M 27 Dec 2026 09:31:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:31:02.000 * Background saving started by pid 924
+924:C 27 Dec 2026 09:31:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:31:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:31:15.000 . 14 clients connected (1 replicas), 1403807 bytes in use
+326:M 27 Dec 2026 09:31:30.000 . 15 clients connected (1 replicas), 1421578 bytes in use
+326:M 27 Dec 2026 09:31:45.000 . 16 clients connected (1 replicas), 1439349 bytes in use
+326:M 27 Dec 2026 09:32:00.000 . 17 clients connected (1 replicas), 1457120 bytes in use
+326:M 27 Dec 2026 09:32:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:32:02.000 * Background saving started by pid 928
+928:C 27 Dec 2026 09:32:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:32:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:32:15.000 . 18 clients connected (1 replicas), 1474891 bytes in use
+326:M 27 Dec 2026 09:32:30.000 . 19 clients connected (1 replicas), 1492662 bytes in use
+326:M 27 Dec 2026 09:32:45.000 . 20 clients connected (1 replicas), 1510433 bytes in use
+326:M 27 Dec 2026 09:33:00.000 . 21 clients connected (1 replicas), 1528204 bytes in use
+326:M 27 Dec 2026 09:33:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:33:02.000 * Background saving started by pid 932
+932:C 27 Dec 2026 09:33:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:33:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:33:15.000 . 22 clients connected (1 replicas), 1545975 bytes in use
+326:M 27 Dec 2026 09:33:30.000 . 23 clients connected (1 replicas), 1563746 bytes in use
+326:M 27 Dec 2026 09:33:45.000 . 24 clients connected (1 replicas), 1581517 bytes in use
+328:S 27 Dec 2026 09:33:50.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:34:00.000 . 8 clients connected (1 replicas), 1599288 bytes in use
+326:M 27 Dec 2026 09:34:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:34:02.000 * Background saving started by pid 936
+936:C 27 Dec 2026 09:34:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:34:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:34:15.000 . 9 clients connected (1 replicas), 1617059 bytes in use
+326:M 27 Dec 2026 09:34:30.000 . 10 clients connected (1 replicas), 1634830 bytes in use
+326:M 27 Dec 2026 09:34:45.000 . 11 clients connected (1 replicas), 1652601 bytes in use
+326:M 27 Dec 2026 09:35:00.000 . 12 clients connected (1 replicas), 1670372 bytes in use
+326:M 27 Dec 2026 09:35:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:35:02.000 * Background saving started by pid 940
+940:C 27 Dec 2026 09:35:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:35:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:35:15.000 . 13 clients connected (1 replicas), 1688143 bytes in use
+326:M 27 Dec 2026 09:35:30.000 . 14 clients connected (1 replicas), 1705914 bytes in use
+326:M 27 Dec 2026 09:35:45.000 . 15 clients connected (1 replicas), 1723685 bytes in use
+326:M 27 Dec 2026 09:36:00.000 . 16 clients connected (1 replicas), 1741456 bytes in use
+326:M 27 Dec 2026 09:36:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:36:02.000 * Background saving started by pid 944
+944:C 27 Dec 2026 09:36:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:36:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:36:15.000 . 17 clients connected (1 replicas), 1759227 bytes in use
+326:M 27 Dec 2026 09:36:30.000 . 18 clients connected (1 replicas), 1776998 bytes in use
+326:M 27 Dec 2026 09:36:45.000 . 19 clients connected (1 replicas), 1794769 bytes in use
+326:M 27 Dec 2026 09:37:00.000 . 20 clients connected (1 replicas), 1812540 bytes in use
+326:M 27 Dec 2026 09:37:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:37:02.000 * Background saving started by pid 948
+948:C 27 Dec 2026 09:37:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:37:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:37:15.000 . 21 clients connected (1 replicas), 1830311 bytes in use
+326:M 27 Dec 2026 09:37:30.000 . 22 clients connected (1 replicas), 1848082 bytes in use
+328:S 27 Dec 2026 09:37:35.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:37:45.000 . 23 clients connected (1 replicas), 1865853 bytes in use
+326:M 27 Dec 2026 09:38:00.000 . 24 clients connected (1 replicas), 1883624 bytes in use
+326:M 27 Dec 2026 09:38:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:38:02.000 * Background saving started by pid 952
+952:C 27 Dec 2026 09:38:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:38:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:38:15.000 . 8 clients connected (1 replicas), 1901395 bytes in use
+326:M 27 Dec 2026 09:38:30.000 . 9 clients connected (1 replicas), 1919166 bytes in use
+326:M 27 Dec 2026 09:38:45.000 . 10 clients connected (1 replicas), 1936937 bytes in use
+326:M 27 Dec 2026 09:39:00.000 . 11 clients connected (1 replicas), 1954708 bytes in use
+326:M 27 Dec 2026 09:39:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:39:02.000 * Background saving started by pid 956
+956:C 27 Dec 2026 09:39:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:39:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:39:15.000 . 12 clients connected (1 replicas), 1972479 bytes in use
+326:M 27 Dec 2026 09:39:30.000 . 13 clients connected (1 replicas), 1990250 bytes in use
+326:M 27 Dec 2026 09:39:45.000 . 14 clients connected (1 replicas), 2008021 bytes in use
+326:M 27 Dec 2026 09:40:00.000 . 15 clients connected (1 replicas), 2025792 bytes in use
+326:M 27 Dec 2026 09:40:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:40:02.000 * Background saving started by pid 960
+960:C 27 Dec 2026 09:40:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:40:04.000 * Background saving terminated with success
+328:S 27 Dec 2026 09:40:06.000 # Connection with master lost.
+329:X 27 Dec 2026 09:40:07.000 # +sdown master cache-primary 192.0.2.10 6379
+329:X 27 Dec 2026 09:40:08.000 # +odown master cache-primary 192.0.2.10 6379 #quorum 2/2
+329:X 27 Dec 2026 09:40:09.000 * +try-failover master cache-primary 192.0.2.10 6379
+329:X 27 Dec 2026 09:40:10.000 * +switch-master cache-primary 192.0.2.10 6379 192.0.2.11 6379
+328:S 27 Dec 2026 09:40:11.000 * Connecting to MASTER 192.0.2.11:6379
+328:S 27 Dec 2026 09:40:12.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:40:15.000 . 16 clients connected (1 replicas), 2043563 bytes in use
+326:M 27 Dec 2026 09:40:30.000 . 17 clients connected (1 replicas), 2061334 bytes in use
+326:M 27 Dec 2026 09:40:45.000 . 18 clients connected (1 replicas), 2079105 bytes in use
+326:M 27 Dec 2026 09:41:00.000 . 19 clients connected (1 replicas), 2096876 bytes in use
+326:M 27 Dec 2026 09:41:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:41:02.000 * Background saving started by pid 964
+964:C 27 Dec 2026 09:41:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:41:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:41:15.000 . 20 clients connected (1 replicas), 2114647 bytes in use
+328:S 27 Dec 2026 09:41:20.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:41:30.000 . 21 clients connected (1 replicas), 2132418 bytes in use
+326:M 27 Dec 2026 09:41:45.000 . 22 clients connected (1 replicas), 2150189 bytes in use
+326:M 27 Dec 2026 09:42:00.000 . 23 clients connected (1 replicas), 2167960 bytes in use
+326:M 27 Dec 2026 09:42:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:42:02.000 * Background saving started by pid 968
+968:C 27 Dec 2026 09:42:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:42:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:42:15.000 . 24 clients connected (1 replicas), 2185731 bytes in use
+326:M 27 Dec 2026 09:42:30.000 . 8 clients connected (1 replicas), 2203502 bytes in use
+326:M 27 Dec 2026 09:42:45.000 . 9 clients connected (1 replicas), 2221273 bytes in use
+326:M 27 Dec 2026 09:43:00.000 . 10 clients connected (1 replicas), 2239044 bytes in use
+326:M 27 Dec 2026 09:43:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:43:02.000 * Background saving started by pid 972
+972:C 27 Dec 2026 09:43:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:43:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:43:15.000 . 11 clients connected (1 replicas), 2256815 bytes in use
+326:M 27 Dec 2026 09:43:30.000 . 12 clients connected (1 replicas), 2274586 bytes in use
+326:M 27 Dec 2026 09:43:45.000 . 13 clients connected (1 replicas), 2292357 bytes in use
+326:M 27 Dec 2026 09:44:00.000 . 14 clients connected (1 replicas), 2310128 bytes in use
+326:M 27 Dec 2026 09:44:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:44:02.000 * Background saving started by pid 976
+976:C 27 Dec 2026 09:44:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:44:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:44:15.000 . 15 clients connected (1 replicas), 2327899 bytes in use
+326:M 27 Dec 2026 09:44:30.000 . 16 clients connected (1 replicas), 2345670 bytes in use
+326:M 27 Dec 2026 09:44:45.000 . 17 clients connected (1 replicas), 2363441 bytes in use
+326:M 27 Dec 2026 09:45:00.000 . 18 clients connected (1 replicas), 2381212 bytes in use
+326:M 27 Dec 2026 09:45:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:45:02.000 * Background saving started by pid 980
+980:C 27 Dec 2026 09:45:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:45:04.000 * Background saving terminated with success
+328:S 27 Dec 2026 09:45:05.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:45:15.000 . 19 clients connected (1 replicas), 2398983 bytes in use
+326:M 27 Dec 2026 09:45:30.000 . 20 clients connected (1 replicas), 2416754 bytes in use
+326:M 27 Dec 2026 09:45:45.000 . 21 clients connected (1 replicas), 2434525 bytes in use
+326:M 27 Dec 2026 09:46:00.000 . 22 clients connected (1 replicas), 2452296 bytes in use
+326:M 27 Dec 2026 09:46:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:46:02.000 * Background saving started by pid 984
+984:C 27 Dec 2026 09:46:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:46:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:46:15.000 . 23 clients connected (1 replicas), 2470067 bytes in use
+326:M 27 Dec 2026 09:46:30.000 . 24 clients connected (1 replicas), 2487838 bytes in use
+326:M 27 Dec 2026 09:46:45.000 . 8 clients connected (1 replicas), 2505609 bytes in use
+326:M 27 Dec 2026 09:47:00.000 . 9 clients connected (1 replicas), 2523380 bytes in use
+326:M 27 Dec 2026 09:47:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:47:02.000 * Background saving started by pid 988
+988:C 27 Dec 2026 09:47:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:47:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:47:15.000 . 10 clients connected (1 replicas), 2541151 bytes in use
+326:M 27 Dec 2026 09:47:30.000 . 11 clients connected (1 replicas), 2558922 bytes in use
+326:M 27 Dec 2026 09:47:45.000 . 12 clients connected (1 replicas), 2576693 bytes in use
+326:M 27 Dec 2026 09:48:00.000 . 13 clients connected (1 replicas), 2594464 bytes in use
+326:M 27 Dec 2026 09:48:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:48:02.000 * Background saving started by pid 992
+992:C 27 Dec 2026 09:48:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:48:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:48:15.000 . 14 clients connected (1 replicas), 2612235 bytes in use
+326:M 27 Dec 2026 09:48:30.000 . 15 clients connected (1 replicas), 2630006 bytes in use
+326:M 27 Dec 2026 09:48:45.000 . 16 clients connected (1 replicas), 2647777 bytes in use
+328:S 27 Dec 2026 09:48:50.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:49:00.000 . 17 clients connected (1 replicas), 2665548 bytes in use
+326:M 27 Dec 2026 09:49:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:49:02.000 * Background saving started by pid 996
+996:C 27 Dec 2026 09:49:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:49:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:49:15.000 . 18 clients connected (1 replicas), 2683319 bytes in use
+326:M 27 Dec 2026 09:49:30.000 . 19 clients connected (1 replicas), 2701090 bytes in use
+326:M 27 Dec 2026 09:49:45.000 . 20 clients connected (1 replicas), 2718861 bytes in use
+326:M 27 Dec 2026 09:50:00.000 . 21 clients connected (1 replicas), 2736632 bytes in use
+326:M 27 Dec 2026 09:50:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:50:02.000 * Background saving started by pid 1000
+1000:C 27 Dec 2026 09:50:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:50:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:50:15.000 . 22 clients connected (1 replicas), 2754403 bytes in use
+326:M 27 Dec 2026 09:50:30.000 . 23 clients connected (1 replicas), 2772174 bytes in use
+326:M 27 Dec 2026 09:50:45.000 . 24 clients connected (1 replicas), 989945 bytes in use
+326:M 27 Dec 2026 09:51:00.000 . 8 clients connected (1 replicas), 1007716 bytes in use
+326:M 27 Dec 2026 09:51:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:51:02.000 * Background saving started by pid 1004
+1004:C 27 Dec 2026 09:51:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:51:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:51:15.000 . 9 clients connected (1 replicas), 1025487 bytes in use
+326:M 27 Dec 2026 09:51:30.000 . 10 clients connected (1 replicas), 1043258 bytes in use
+326:M 27 Dec 2026 09:51:45.000 . 11 clients connected (1 replicas), 1061029 bytes in use
+326:M 27 Dec 2026 09:52:00.000 . 12 clients connected (1 replicas), 1078800 bytes in use
+326:M 27 Dec 2026 09:52:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:52:02.000 * Background saving started by pid 1008
+1008:C 27 Dec 2026 09:52:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:52:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:52:15.000 . 13 clients connected (1 replicas), 1096571 bytes in use
+326:M 27 Dec 2026 09:52:30.000 . 14 clients connected (1 replicas), 1114342 bytes in use
+328:S 27 Dec 2026 09:52:35.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:52:36.000 # Can't save in background: fork: Cannot allocate memory
+326:M 27 Dec 2026 09:52:45.000 . 15 clients connected (1 replicas), 1132113 bytes in use
+326:M 27 Dec 2026 09:53:00.000 . 16 clients connected (1 replicas), 1149884 bytes in use
+326:M 27 Dec 2026 09:53:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:53:02.000 * Background saving started by pid 1012
+1012:C 27 Dec 2026 09:53:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:53:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:53:15.000 . 17 clients connected (1 replicas), 1167655 bytes in use
+326:M 27 Dec 2026 09:53:30.000 . 18 clients connected (1 replicas), 1185426 bytes in use
+326:M 27 Dec 2026 09:53:45.000 . 19 clients connected (1 replicas), 1203197 bytes in use
+326:M 27 Dec 2026 09:54:00.000 . 20 clients connected (1 replicas), 1220968 bytes in use
+326:M 27 Dec 2026 09:54:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:54:02.000 * Background saving started by pid 1016
+1016:C 27 Dec 2026 09:54:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:54:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:54:15.000 . 21 clients connected (1 replicas), 1238739 bytes in use
+326:M 27 Dec 2026 09:54:30.000 . 22 clients connected (1 replicas), 1256510 bytes in use
+326:M 27 Dec 2026 09:54:45.000 . 23 clients connected (1 replicas), 1274281 bytes in use
+326:M 27 Dec 2026 09:55:00.000 . 24 clients connected (1 replicas), 1292052 bytes in use
+326:M 27 Dec 2026 09:55:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:55:02.000 * Background saving started by pid 1020
+1020:C 27 Dec 2026 09:55:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:55:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:55:15.000 . 8 clients connected (1 replicas), 1309823 bytes in use
+326:M 27 Dec 2026 09:55:30.000 . 9 clients connected (1 replicas), 1327594 bytes in use
+326:M 27 Dec 2026 09:55:45.000 . 10 clients connected (1 replicas), 1345365 bytes in use
+326:M 27 Dec 2026 09:56:00.000 . 11 clients connected (1 replicas), 1363136 bytes in use
+326:M 27 Dec 2026 09:56:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:56:02.000 * Background saving started by pid 1024
+1024:C 27 Dec 2026 09:56:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:56:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:56:15.000 . 12 clients connected (1 replicas), 1380907 bytes in use
+328:S 27 Dec 2026 09:56:20.000 * MASTER <-> REPLICA sync: Finished with success
+326:M 27 Dec 2026 09:56:30.000 . 13 clients connected (1 replicas), 1398678 bytes in use
+326:M 27 Dec 2026 09:56:45.000 . 14 clients connected (1 replicas), 1416449 bytes in use
+326:M 27 Dec 2026 09:57:00.000 . 15 clients connected (1 replicas), 1434220 bytes in use
+326:M 27 Dec 2026 09:57:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:57:02.000 * Background saving started by pid 1028
+1028:C 27 Dec 2026 09:57:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:57:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:57:15.000 . 16 clients connected (1 replicas), 1451991 bytes in use
+326:M 27 Dec 2026 09:57:30.000 . 17 clients connected (1 replicas), 1469762 bytes in use
+326:M 27 Dec 2026 09:57:45.000 . 18 clients connected (1 replicas), 1487533 bytes in use
+326:M 27 Dec 2026 09:58:00.000 . 19 clients connected (1 replicas), 1505304 bytes in use
+326:M 27 Dec 2026 09:58:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:58:02.000 * Background saving started by pid 1032
+1032:C 27 Dec 2026 09:58:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:58:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:58:15.000 . 20 clients connected (1 replicas), 1523075 bytes in use
+326:M 27 Dec 2026 09:58:30.000 . 21 clients connected (1 replicas), 1540846 bytes in use
+326:M 27 Dec 2026 09:58:45.000 . 22 clients connected (1 replicas), 1558617 bytes in use
+326:M 27 Dec 2026 09:59:00.000 . 23 clients connected (1 replicas), 1576388 bytes in use
+326:M 27 Dec 2026 09:59:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 09:59:02.000 * Background saving started by pid 1036
+1036:C 27 Dec 2026 09:59:03.000 * DB saved on disk
+326:M 27 Dec 2026 09:59:04.000 * Background saving terminated with success
+326:M 27 Dec 2026 09:59:15.000 . 24 clients connected (1 replicas), 1594159 bytes in use
+326:M 27 Dec 2026 09:59:30.000 . 8 clients connected (1 replicas), 1611930 bytes in use
+326:M 27 Dec 2026 09:59:45.000 . 9 clients connected (1 replicas), 1629701 bytes in use
+326:M 27 Dec 2026 10:00:00.000 . 10 clients connected (1 replicas), 1647472 bytes in use
+326:M 27 Dec 2026 10:00:01.000 * 100 changes in 60 seconds. Saving...
+326:M 27 Dec 2026 10:00:02.000 * Background saving started by pid 1040
+1040:C 27 Dec 2026 10:00:03.000 * DB saved on disk
+326:M 27 Dec 2026 10:00:04.000 * Background saving terminated with success
+328:S 27 Dec 2026 10:00:05.000 * MASTER <-> REPLICA sync: Finished with success
