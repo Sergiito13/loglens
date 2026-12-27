@@ -20,6 +20,27 @@ export interface PostgresqlDashboardSummary {
   slowest: PostgresqlTiming[];
 }
 
+export function postgresqlTiming(entry: LogEntry) {
+  if (entry.level !== 'LOG') return null;
+  const match = durationPattern.exec(entry.message);
+  if (!match || !match[2].trim()) return null;
+  return { durationMs: Number(match[1]), sql: match[2].trimStart() };
+}
+
+export function postgresqlClock(entry: LogEntry) {
+  if (!entry.timestamp) return null;
+  const utc = entry.timestamp.endsWith('Z');
+  const time = Date.parse(utc ? entry.timestamp : entry.timestamp + 'Z');
+  return Number.isFinite(time) ? { time, clock: utc ? 'utc' : 'local:' + String(entry.metadata.logTimezone ?? 'desconocida') } : null;
+}
+
+export function postgresqlWindow(value: string) {
+  const match = /^(utc|local:[A-Za-z0-9_+/-]{1,32}):(-?\d{1,15}):(-?\d{1,15})$/u.exec(value);
+  if (!match) return null;
+  const start = Number(match[2]), end = Number(match[3]);
+  return end > start ? { clock: match[1], start, end } : null;
+}
+
 export function isPostgresqlError(level: string): boolean {
   return level === 'ERROR' || level === 'FATAL' || level === 'PANIC';
 }
@@ -30,7 +51,7 @@ class Ranking {
 
   add(name: unknown) {
     if (typeof name !== 'string' || name === '') return;
-    if (name.length > 256 || (!this.counts.has(name) && this.counts.size >= MAX_GROUPS)) {
+    if (name.length > 256 || /[\r\n]/u.test(name) || (!this.counts.has(name) && this.counts.size >= MAX_GROUPS)) {
       this.omittedEvents++;
       return;
     }
@@ -93,11 +114,9 @@ export class PostgresqlDashboardAggregator {
   }
 
   private addTiming(entry: LogEntry) {
-    const match = durationPattern.exec(entry.message);
-    if (!match) return;
-    const durationMs = Number(match[1]);
-    const sql = match[2].trimStart();
-    if (!sql) return;
+    const timing = postgresqlTiming(entry);
+    if (!timing) return;
+    const { durationMs, sql } = timing;
     this.timedStatements++;
     const tail = this.slowest.at(-1);
     if (tail && this.slowest.length === MAX_VISIBLE && durationMs <= tail.durationMs) return;
