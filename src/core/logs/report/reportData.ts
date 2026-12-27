@@ -87,6 +87,19 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   if (result.traefikAccess) add('Peticiones con reintentos', result.traefikAccess.retriedRequests);
   if (result.cloudflareHttp) add('Estados de origen no presentes', result.cloudflareHttp.originMissingStatus);
   if (result.joomla) add('Categoría Joomla', result.joomla.categories[0]?.name);
+  if (result.linuxAuditd) {
+    const summary = result.linuxAuditd;
+    add('Registros Auditd válidos', summary.records);
+    add('Eventos Auditd agrupados', summary.groupedEvents);
+    add('Eventos agrupados con éxito explícito', summary.outcomes.success);
+    add('Eventos agrupados con fallo explícito (no severidad)', summary.outcomes.failure);
+    add('Eventos agrupados con resultado contradictorio', summary.outcomes.mixed);
+    add('Eventos agrupados sin resultado explícito', summary.outcomes.unknown);
+    add('Registros sin agrupar por límite', summary.ungroupedRecords);
+    if (summary.ungroupedRecords > 0) add('Agrupación Auditd', 'Parcial');
+    const latest = summary.latestEvents[0];
+    if (latest) add('Primera línea física del evento agrupado más reciente', latest.firstLine);
+  }
   if (result.rabbitmqJson) {
     const summary = result.rabbitmqJson;
     add('Errores de conexión RabbitMQ (dominio explícito)', summary.connectionErrors);

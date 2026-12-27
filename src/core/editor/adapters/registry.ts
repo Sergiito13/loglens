@@ -1,3 +1,4 @@
+import { linuxAuditdEditorAdapter } from './linuxAuditd.adapter';
 import { haproxyHttpEditorAdapter } from './haproxyHttp.adapter';
 import { tomcatCatalinaEditorAdapter } from './tomcatCatalina.adapter';
 import { elasticsearchServerEditorAdapter } from './elasticsearchServer.adapter';
@@ -50,6 +51,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [haproxyHttpEditorAdapter.format, haproxyHttpEditorAdapter],
   [dockerJsonEditorAdapter.format, dockerJsonEditorAdapter],
   [rabbitmqJsonEditorAdapter.format, rabbitmqJsonEditorAdapter],
+  [linuxAuditdEditorAdapter.format, linuxAuditdEditorAdapter],
   [mongodbJsonEditorAdapter.format, mongodbJsonEditorAdapter],
   [elasticsearchServerEditorAdapter.format, elasticsearchServerEditorAdapter],
   [criEditorAdapter.format, criEditorAdapter],
