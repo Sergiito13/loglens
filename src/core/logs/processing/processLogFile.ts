@@ -1,3 +1,9 @@
+import { LinuxAuditdAggregator } from '../analysis/linuxAuditdSummary';
+import { LINUX_AUDITD_FORMAT } from '../parsers/linuxAuditd.parser';
+import { processCloudTrail } from './processCloudTrail';
+import { CLOUDTRAIL_FORMAT } from '../parsers/cloudTrailSyntax';
+import { PhpErrorAggregator } from '../analysis/phpErrorSummary';
+import { createPhpErrorRecordReader, isPhpError, PHP_ERROR_FORMAT } from '../parsers/phpError.parser';
 import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../parsers/tomcatCatalina.parser';
 import { ElasticsearchAggregator } from '../analysis/elasticsearchServerSummary';
 import { ELASTICSEARCH_SERVER_FORMAT, isElasticsearchError } from '../parsers/elasticsearchServer.parser';
@@ -234,9 +240,16 @@ export async function processLogFile(
   }
   if (detection.format === WINDOWS_EVENT_XML_FORMAT) return processWindowsEventXml(file, detection, options, maxEntries, maxIssues);
   if ('name' in file && typeof file.name === 'string' && file.name.toLowerCase().endsWith('.xml')) throw new Error('Se esperaba una exportación XML de Windows Event Log.');
+  if (detection.format === CLOUDTRAIL_FORMAT) {
+    if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name)) {
+      throw new Error('CloudTrail es un documento JSON, no un registro NDJSON.');
+    }
+    return processCloudTrail(file, detection, options, maxEntries, maxIssues);
+  }
   if (detection.format === KUBERNETES_EVENTS_FORMAT) {
     return processKubernetesEvents(file, detection, options, maxEntries, maxIssues);
   }
+  const isPhpErrorLog = detection.format === PHP_ERROR_FORMAT;
   const isPhpFpmSlow = detection.format === PHP_FPM_SLOW_FORMAT;
   if ('name' in file && typeof file.name === 'string' && isPhpFpmSlowLogFilename(file.name) && !isPhpFpmSlow) {
     throw new Error('Para importar un .slow o .slowlog, usa el registro nativo de PHP-FPM para peticiones lentas.');
@@ -300,6 +313,7 @@ export async function processLogFile(
   const cri = detection.format === CRI_FORMAT ? new CriAggregator() : undefined;
   const dockerJson = detection.format === DOCKER_JSON_FORMAT ? new DockerJsonAggregator() : undefined;
   const elasticsearch = detection.format === ELASTICSEARCH_SERVER_FORMAT ? new ElasticsearchAggregator() : undefined;
+  const linuxAuditd = detection.format === LINUX_AUDITD_FORMAT ? new LinuxAuditdAggregator() : undefined;
   const rabbitmq = isRabbitmq ? new RabbitmqAggregator() : undefined;
   const mongodb = detection.format === MONGODB_JSON_FORMAT ? new MongodbAggregator() : undefined;
   const sqlServer = detection.format === SQL_SERVER_FORMAT ? new SqlServerAggregator() : undefined;
@@ -313,10 +327,10 @@ export async function processLogFile(
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(haproxyHttp || elasticsearch || rabbitmq || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
-  const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
+  const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || isPhpErrorLog || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
   const laravel: LaravelProcessingSummary | undefined = isLaravel ? {
     events: 0, eventsWithTrace: 0, eventsWithExceptionClass: 0, truncatedTraceEvents: 0,
   } : undefined;
@@ -438,8 +452,33 @@ export async function processLogFile(
     },
   });
 
+  const phpErrorDashboard = isPhpErrorLog ? new PhpErrorAggregator() : undefined;
+  const phpErrorReader = phpErrorDashboard && createPhpErrorRecordReader({
+    onRecord({ entry, byte, nonEmptyLines }) {
+      reportAggregator.add(entry);
+      parsedLines += nonEmptyLines;
+      phpErrorDashboard.add(entry, nonEmptyLines);
+      levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
+      if (entry.timestamp?.endsWith('Z')) timeAggregator.addTime(Date.parse(entry.timestamp),
+        isPhpError(entry.level) ? 'error' : entry.level === 'Warning' ? 'warn' : 'other');
+      onValidLine?.(entry.lineNumber, byte, entry.format);
+      if (entries.length < retainedEntriesLimit) entries.push(entry.raw.length > LINE_PREVIEW_CHARS ? {
+        ...entry, raw: entry.raw.slice(0, LINE_PREVIEW_CHARS), message: entry.message.slice(0, LINE_PREVIEW_CHARS),
+        metadata: { ...entry.metadata, previewTruncated: true },
+      } : entry);
+    },
+    onIssue(issue) {
+      invalidLines++;
+      if (issues.length < maxIssues) issues.push({ ...issue, raw: issue.raw.slice(0, LINE_PREVIEW_CHARS) });
+    },
+  });
+
   const handleLine = (raw: string, lineNumber: number, byte: number): void => {
     reportAggregator.observeLine(lineNumber);
+    if (phpErrorReader) {
+      if (phpErrorReader.push(raw, lineNumber, byte)) totalNonEmptyLines++;
+      return;
+    }
     if (phpFpmReader) {
       if (raw.trim()) totalNonEmptyLines++;
       phpFpmReader.push(raw, lineNumber, byte);
@@ -490,6 +529,7 @@ export async function processLogFile(
       joomla?.add(entry);
       sqlServer?.add(entry);
       rabbitmq?.add(entry);
+      linuxAuditd?.add(entry);
       redisServer?.add(entry);
       haproxyHttp?.add(entry);
       dockerJson?.add(entry);
@@ -523,6 +563,7 @@ export async function processLogFile(
         timeAggregator.addTime(time, status >= 500 ? 'error' : status >= 400 ? 'warn' : status >= 300 ? 'critical' : 'other');
       }
       if (elasticsearch && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), isElasticsearchError(entry.level) ? 'error' : entry.level === 'WARN' ? 'warn' : 'other');
+      if (linuxAuditd && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), 'other');
       if (rabbitmq && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), isRabbitmqError(entry.level) ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other');
       if (mongodb && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), isMongoError(entry.level) ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other');
       if (joomla && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), isJoomlaError(entry.level) ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other');
@@ -539,7 +580,7 @@ export async function processLogFile(
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
       if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
-      if (!haproxyHttp && !elasticsearch && !rabbitmq && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -598,6 +639,7 @@ export async function processLogFile(
   javaReader?.finish();
   mysqlSlowReader?.finish();
   phpFpmReader?.finish();
+  phpErrorReader?.finish();
   report('completed');
 
   /* ========================================================
@@ -635,6 +677,7 @@ export async function processLogFile(
     ...(joomla ? { joomla: joomla.result() } : {}),
     ...(sqlServer ? { sqlServer: sqlServer.result() } : {}),
     ...(rabbitmq ? { rabbitmqJson: rabbitmq.result() } : {}),
+    ...(linuxAuditd ? { linuxAuditd: linuxAuditd.result() } : {}),
     ...(redisServer ? { redisServer: redisServer.result() } : {}),
     ...(haproxyHttp ? { haproxyHttp: haproxyHttp.result() } : {}),
     ...(dockerJson ? { dockerJson: dockerJson.result() } : {}),
@@ -654,7 +697,8 @@ export async function processLogFile(
     ...(journalDashboard ? { systemdJournalDashboard: journalDashboard.result() } : {}),
     ...(mysqlSlowQuery && mysqlSlowDashboard ? { mysqlSlowQuery, mysqlSlowQueryDashboard: mysqlSlowDashboard.result() } : {}),
     ...(phpFpmSlow && phpFpmDashboard ? { phpFpmSlow, phpFpmSlowDashboard: phpFpmDashboard.result() } : {}),
-    truncatedEntries: entries.length < (laravel?.events ?? javaSummary?.events ?? mysqlSlowQuery?.events ?? phpFpmSlow?.events ?? parsedLines),
+    ...(phpErrorDashboard ? { phpError: phpErrorDashboard.result() } : {}),
+    truncatedEntries: entries.length < (phpErrorDashboard?.events ?? laravel?.events ?? javaSummary?.events ?? mysqlSlowQuery?.events ?? phpFpmSlow?.events ?? parsedLines),
 
     truncatedIssues: issues.length < invalidLines,
   };

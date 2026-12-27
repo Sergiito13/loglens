@@ -1,3 +1,9 @@
+import { LINUX_AUDITD_FORMAT } from '../../core/logs/parsers/linuxAuditd.parser';
+import { LinuxAuditdDashboard } from './formats/linux-auditd/LinuxAuditdDashboard';
+import { CLOUDTRAIL_FORMAT } from '../../core/logs/parsers/cloudTrailSyntax';
+import { CloudTrailDashboard } from './formats/aws-cloudtrail/CloudTrailDashboard';
+import { PHP_ERROR_FORMAT } from '../../core/logs/parsers/phpError.parser';
+import { PhpErrorDashboard } from './formats/php-error/PhpErrorDashboard';
 import { HAPROXY_HTTP_FORMAT } from '../../core/logs/parsers/haproxyHttp.parser';
 import { HaproxyHttpDashboard } from './formats/haproxy-http/HaproxyHttpDashboard';
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
@@ -78,6 +84,9 @@ function DashboardContent(props: DashboardProps) {
     case ELASTICSEARCH_SERVER_FORMAT:
       if (props.result.elasticsearchServer) return <ElasticsearchDashboard {...props} summary={props.result.elasticsearchServer} />;
       break;
+    case LINUX_AUDITD_FORMAT:
+      if (props.result.linuxAuditd) return <LinuxAuditdDashboard {...props} summary={props.result.linuxAuditd} />;
+      break;
     case RABBITMQ_JSON_FORMAT:
       if (props.result.rabbitmqJson) return <RabbitmqDashboard {...props} summary={props.result.rabbitmqJson} />;
       break;
@@ -120,8 +129,14 @@ function DashboardContent(props: DashboardProps) {
     case TRAEFIK_ACCESS_FORMAT:
       if (props.result.traefikAccess) return <TraefikAccessDashboard {...props} summary={props.result.traefikAccess} />;
       break;
+    case CLOUDTRAIL_FORMAT:
+      if (props.result.cloudTrail) return <CloudTrailDashboard {...props} summary={props.result.cloudTrail} />;
+      break;
     case KUBERNETES_EVENTS_FORMAT:
       if (props.result.kubernetesEvents) return <KubernetesEventsDashboard {...props} summary={props.result.kubernetesEvents} />;
+      break;
+    case PHP_ERROR_FORMAT:
+      if (props.result.phpError) return <PhpErrorDashboard {...props} summary={props.result.phpError} />;
       break;
     case PHP_FPM_SLOW_FORMAT:
       if (props.result.phpFpmSlow && props.result.phpFpmSlowDashboard)

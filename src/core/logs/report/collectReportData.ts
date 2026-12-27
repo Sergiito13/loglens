@@ -13,7 +13,7 @@ export async function collectReportData(file: File, result: LogProcessingResult,
   if (!result.reportAnalysis && result.parsedLines > 0) throw new Error('No hay estadísticas de informe para este análisis.');
   const analysis = result.reportAnalysis ?? new ReportAggregator().result();
   const context: ReportData['context'] = [];
-  if (analysis.mainError) {
+  if (analysis.mainError && result.format !== 'aws-cloudtrail') {
     let source: Blob = file;
     if (result.format === 'sql-server-error') source = await sqlServerTextFile(file, signal);
     if (result.format === 'windows-event-xml') source = await windowsXmlEditorFile(file);

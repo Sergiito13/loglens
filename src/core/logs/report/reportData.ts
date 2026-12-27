@@ -34,6 +34,16 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
       if (summary.overflowStatements || summary.ungroupableStatements) add('Ranking de consultas', 'Parcial');
     }
   }
+  if (result.cloudTrail) {
+    const summary = result.cloudTrail;
+    add('Eventos CloudTrail', summary.events);
+    add('Eventos con código de error explícito', summary.explicitErrors);
+    add('Eventos sin código de error (no implica éxito)', summary.withoutErrorCode);
+    add('Elementos omitidos CloudTrail', summary.invalidItems);
+    if (!summary.omitted.services) add('Servicio CloudTrail más frecuente', summary.services[0]?.name);
+    if (Object.values(summary.omitted).some(value => value > 0)) add('Ranking CloudTrail', 'Parcial');
+    add('Contexto original', 'Omitido para evitar incluir datos de identidad, petición o respuesta.');
+  }
   if (result.kubernetesEvents) {
     add('Eventos Warning (no equivalen a errores)', result.kubernetesEvents.warnings);
     add('Recurso con más eventos Warning', result.kubernetesEvents.resources[0]?.name);
@@ -87,6 +97,19 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   if (result.traefikAccess) add('Peticiones con reintentos', result.traefikAccess.retriedRequests);
   if (result.cloudflareHttp) add('Estados de origen no presentes', result.cloudflareHttp.originMissingStatus);
   if (result.joomla) add('Categoría Joomla', result.joomla.categories[0]?.name);
+  if (result.linuxAuditd) {
+    const summary = result.linuxAuditd;
+    add('Registros Auditd válidos', summary.records);
+    add('Eventos Auditd agrupados', summary.groupedEvents);
+    add('Eventos agrupados con éxito explícito', summary.outcomes.success);
+    add('Eventos agrupados con fallo explícito (no severidad)', summary.outcomes.failure);
+    add('Eventos agrupados con resultado contradictorio', summary.outcomes.mixed);
+    add('Eventos agrupados sin resultado explícito', summary.outcomes.unknown);
+    add('Registros sin agrupar por límite', summary.ungroupedRecords);
+    if (summary.ungroupedRecords > 0) add('Agrupación Auditd', 'Parcial');
+    const latest = summary.latestEvents[0];
+    if (latest) add('Primera línea física del evento agrupado más reciente', latest.firstLine);
+  }
   if (result.rabbitmqJson) {
     const summary = result.rabbitmqJson;
     add('Errores de conexión RabbitMQ (dominio explícito)', summary.connectionErrors);
@@ -106,6 +129,14 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   if (result.laravel) add('Eventos Laravel con traza', result.laravel.eventsWithTrace);
   if (result.springBoot) add('Eventos Spring Boot con traza', result.springBoot.eventsWithTrace);
   if (result.tomcatCatalina) add('Eventos Catalina con traza', result.tomcatCatalina.eventsWithTrace);
+  if (result.phpError) {
+    add('Eventos PHP con traza', result.phpError.eventsWithTrace);
+    add('Diagnósticos Deprecated', result.phpError.deprecated);
+    add('Eventos PHP sin zona resuelta', result.phpError.unresolvedTimezones);
+    add('Archivo PHP afectado', result.phpError.files.find(group => group.errors > 0)?.name);
+    const sourceLine = result.reportAnalysis?.mainError?.metadata.sourceLine;
+    if (typeof sourceLine === 'number') add('Línea de código fuente PHP', sourceLine);
+  }
   if (result.phpFpmSlow) add('Peticiones lentas PHP-FPM', result.phpFpmSlow.events);
   if (result.postgresqlDashboard) add('Sentencias con duración', result.postgresqlDashboard.timedStatements);
   if (result.aspnetCoreDashboard) add('Excepciones ASP.NET Core', result.aspnetCoreDashboard.exceptions);

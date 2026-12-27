@@ -1,3 +1,6 @@
+import { linuxAuditdEditorAdapter } from './linuxAuditd.adapter';
+import { cloudTrailEditorAdapter } from './cloudTrail.adapter';
+import { phpErrorEditorAdapter } from './phpError.adapter';
 import { haproxyHttpEditorAdapter } from './haproxyHttp.adapter';
 import { tomcatCatalinaEditorAdapter } from './tomcatCatalina.adapter';
 import { elasticsearchServerEditorAdapter } from './elasticsearchServer.adapter';
@@ -33,6 +36,8 @@ import type { EditorAdapter } from './types';
 const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [apacheErrorEditorAdapter.format, apacheErrorEditorAdapter],
   [phpFpmSlowEditorAdapter.format, phpFpmSlowEditorAdapter],
+  [cloudTrailEditorAdapter.format, cloudTrailEditorAdapter],
+  [phpErrorEditorAdapter.format, phpErrorEditorAdapter],
   [kubernetesEventsEditorAdapter.format, kubernetesEventsEditorAdapter],
   [nginxErrorEditorAdapter.format, nginxErrorEditorAdapter],
   [httpAccessEditorAdapter.format, httpAccessEditorAdapter],
@@ -50,6 +55,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [haproxyHttpEditorAdapter.format, haproxyHttpEditorAdapter],
   [dockerJsonEditorAdapter.format, dockerJsonEditorAdapter],
   [rabbitmqJsonEditorAdapter.format, rabbitmqJsonEditorAdapter],
+  [linuxAuditdEditorAdapter.format, linuxAuditdEditorAdapter],
   [mongodbJsonEditorAdapter.format, mongodbJsonEditorAdapter],
   [elasticsearchServerEditorAdapter.format, elasticsearchServerEditorAdapter],
   [criEditorAdapter.format, criEditorAdapter],
