@@ -5,6 +5,8 @@ import { RabbitmqAggregator } from '../analysis/rabbitmqJsonSummary';
 import { RABBITMQ_JSON_FORMAT, isRabbitmqError } from '../parsers/rabbitmqJson.parser';
 import { MongodbAggregator } from '../analysis/mongodbJsonSummary';
 import { MONGODB_JSON_FORMAT, isMongoError } from '../parsers/mongodbJson.parser';
+import { HaproxyHttpAggregator } from '../analysis/haproxyHttpSummary';
+import { HAPROXY_HTTP_FORMAT } from '../parsers/haproxyHttp.parser';
 import { RedisServerAggregator } from '../analysis/redisServerSummary';
 import { REDIS_SERVER_FORMAT } from '../parsers/redisServer.parser';
 import { ReportAggregator } from '../report/reportAnalysis';
@@ -302,6 +304,7 @@ export async function processLogFile(
   const mongodb = detection.format === MONGODB_JSON_FORMAT ? new MongodbAggregator() : undefined;
   const sqlServer = detection.format === SQL_SERVER_FORMAT ? new SqlServerAggregator() : undefined;
   const redisServer = detection.format === REDIS_SERVER_FORMAT ? new RedisServerAggregator() : undefined;
+  const haproxyHttp = detection.format === HAPROXY_HTTP_FORMAT ? new HaproxyHttpAggregator() : undefined;
   const joomla = detection.format === JOOMLA_FORMAT ? new JoomlaAggregator() : undefined;
   const readJoomlaLine = joomla ? createJoomlaLineReader() : undefined;
   const iisW3c = detection.format === IIS_W3C_FORMAT ? new IisW3cAggregator() : undefined;
@@ -310,7 +313,7 @@ export async function processLogFile(
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(elasticsearch || rabbitmq || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(haproxyHttp || elasticsearch || rabbitmq || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -488,6 +491,7 @@ export async function processLogFile(
       sqlServer?.add(entry);
       rabbitmq?.add(entry);
       redisServer?.add(entry);
+      haproxyHttp?.add(entry);
       dockerJson?.add(entry);
       mongodb?.add(entry);
       elasticsearch?.add(entry);
@@ -534,7 +538,8 @@ export async function processLogFile(
       }
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
-      if (!elasticsearch && !rabbitmq && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
+      if (!haproxyHttp && !elasticsearch && !rabbitmq && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -631,6 +636,7 @@ export async function processLogFile(
     ...(sqlServer ? { sqlServer: sqlServer.result() } : {}),
     ...(rabbitmq ? { rabbitmqJson: rabbitmq.result() } : {}),
     ...(redisServer ? { redisServer: redisServer.result() } : {}),
+    ...(haproxyHttp ? { haproxyHttp: haproxyHttp.result() } : {}),
     ...(dockerJson ? { dockerJson: dockerJson.result() } : {}),
     ...(mongodb ? { mongodbJson: mongodb.result() } : {}),
     ...(elasticsearch ? { elasticsearchServer: elasticsearch.result() } : {}),

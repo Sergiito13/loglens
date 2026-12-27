@@ -8,6 +8,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 - **RabbitMQ / JSON log**: niveles nativos, dominios y PID Erlang, errores de conexión/canal observados y acceso a la línea original. [Guía](docs/rabbitmq-json.md).
 
+- **HAProxy HTTP**: registro nativo httplog, fases de latencia, colas, frontends/backends/servidores, códigos HTTP y terminación con navegación exacta. [Guía](docs/haproxy-http.md).
+
 - **MongoDB / JSON log**: niveles, componentes, contextos, consultas lentas observadas y navegación física del registro estructurado. [Guía](docs/mongodb-json.md).
 
 - **Kubernetes CRI Logs**: fragmentos P/F, flujos y mensajes finalizados observados, UTC y navegación física. [Guía](docs/kubernetes-cri.md).

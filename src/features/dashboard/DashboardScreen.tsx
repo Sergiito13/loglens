@@ -1,3 +1,5 @@
+import { HAPROXY_HTTP_FORMAT } from '../../core/logs/parsers/haproxyHttp.parser';
+import { HaproxyHttpDashboard } from './formats/haproxy-http/HaproxyHttpDashboard';
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
 import { ELASTICSEARCH_SERVER_FORMAT } from '../../core/logs/parsers/elasticsearchServer.parser';
 import { ElasticsearchDashboard } from './formats/elasticsearch-server/ElasticsearchDashboard';
@@ -87,6 +89,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case DOCKER_JSON_FORMAT:
       if (props.result.dockerJson) return <DockerJsonDashboard {...props} summary={props.result.dockerJson} />;
+      break;
+    case HAPROXY_HTTP_FORMAT:
+      if (props.result.haproxyHttp) return <HaproxyHttpDashboard {...props} summary={props.result.haproxyHttp} />;
       break;
     case REDIS_SERVER_FORMAT:
       if (props.result.redisServer) return <RedisServerDashboard {...props} summary={props.result.redisServer} />;

@@ -69,6 +69,21 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   if (result.dockerCompose) add('Contenedor registrado', result.dockerCompose.containers[0]?.container);
   if (result.iisW3c) add('Latencia p95 IIS (ms)', result.iisW3c.p95Ms);
   if (result.caddyAccess) add('Latencia p95 Caddy (ms)', result.caddyAccess.p95Ms);
+  if (result.haproxyHttp) {
+    const summary = result.haproxyHttp;
+    add('HAProxy HTTP 4xx', summary.client4xx);
+    add('HAProxy HTTP 5xx', summary.server5xx);
+    add('HAProxy sin respuesta HTTP', summary.noResponse);
+    add('HAProxy peticiones con cola', summary.queued);
+    add('HAProxy peticiones con reintento', summary.retried);
+    add('HAProxy p95 de cola Tw (ms)', summary.phases.queueMs.p95MsUpperBound);
+    add('HAProxy p95 de conexión Tc (ms)', summary.phases.connectMs.p95MsUpperBound);
+    add('HAProxy p95 de respuesta Tr (ms)', summary.phases.responseMs.p95MsUpperBound);
+    add('HAProxy p95 activo Ta (ms)', summary.phases.activeMs.p95MsUpperBound);
+    add('HAProxy tiempos activos parciales excluidos', summary.partialActive);
+    add('Servidor HAProxy afectado', summary.servers.find(group => group.server5xx > 0)?.name);
+    if (Object.values(summary.omitted).some(value => value > 0)) add('Ranking HAProxy', 'Parcial');
+  }
   if (result.traefikAccess) add('Peticiones con reintentos', result.traefikAccess.retriedRequests);
   if (result.cloudflareHttp) add('Estados de origen no presentes', result.cloudflareHttp.originMissingStatus);
   if (result.joomla) add('Categoría Joomla', result.joomla.categories[0]?.name);

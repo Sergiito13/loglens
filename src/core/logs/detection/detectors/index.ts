@@ -1,3 +1,4 @@
+import { haproxyHttpDetector } from './haproxyHttp.detector';
 import { tomcatCatalinaDetector } from './tomcatCatalina.detector';
 import { elasticsearchServerDetector } from './elasticsearchServer.detector';
 import { rabbitmqJsonDetector } from './rabbitmqJson.detector';
@@ -71,4 +72,5 @@ export const logDetectors: readonly LogDetector[] = [
   mysqlSlowQueryDetector,
   phpFpmSlowDetector,
   redisServerDetector,
+  haproxyHttpDetector,
 ];
