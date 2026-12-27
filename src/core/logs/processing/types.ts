@@ -1,3 +1,4 @@
+import type { CloudTrailSummary } from '../analysis/cloudTrailSummary';
 import type { ElasticsearchSummary } from '../analysis/elasticsearchServerSummary';
 import type { RabbitmqSummary } from '../analysis/rabbitmqJsonSummary';
 import type { MongoSummary } from '../analysis/mongodbJsonSummary';
@@ -137,6 +138,7 @@ export interface PhpFpmSlowProcessingSummary {
 
 export interface LogProcessingResult {
   reportAnalysis?: ReportAnalysis;
+  cloudTrail?: CloudTrailSummary;
   kubernetesEvents?: KubernetesEventsSummary;
   windowsEventXml?: WindowsEventXmlSummary;
   detection: LogDetectionResult;
