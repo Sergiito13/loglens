@@ -1,3 +1,4 @@
+import { CLOUDTRAIL_FORMAT, CLOUDTRAIL_NAME, detectCloudTrail } from '../parsers/cloudTrailSyntax';
 import { SQL_SERVER_FORMAT } from '../parsers/sqlServerError.parser';
 import { detectKubernetesEvents, KUBERNETES_EVENTS_FORMAT, KUBERNETES_EVENTS_NAME } from '../parsers/kubernetesEventsSyntax';
 import { logDetectors } from './detectors';
@@ -100,6 +101,9 @@ export function detectLogFormat(
 
   const sampledLines = lines.length;
   if (detectWindowsEventXml(content)) return { format: WINDOWS_EVENT_XML_FORMAT, name: WINDOWS_EVENT_XML_NAME, confidence: 1, matchedLines: sampledLines, sampledLines };
+  if (detectCloudTrail(content.slice(0, MAX_SAMPLE_BYTES), byteSampleTruncated)) {
+    return { format: CLOUDTRAIL_FORMAT, name: CLOUDTRAIL_NAME, confidence: 1, matchedLines: sampledLines, sampledLines };
+  }
   if (detectKubernetesEvents(content.slice(0, MAX_SAMPLE_BYTES), byteSampleTruncated)) {
     return { format: KUBERNETES_EVENTS_FORMAT, name: KUBERNETES_EVENTS_NAME, confidence: 1, matchedLines: sampledLines, sampledLines };
   }
@@ -217,7 +221,7 @@ export async function detectFileFormat(
    * when the sample does not include the whole file.
    */
   if (file.size > MAX_SAMPLE_BYTES) {
-    if (detectKubernetesEvents(sample, true)) return detectLogFormat(sample, true);
+    if (detectCloudTrail(sample, true) || detectKubernetesEvents(sample, true)) return detectLogFormat(sample, true);
     const lastNewline = Math.max(
       sample.lastIndexOf('\n'),
       sample.lastIndexOf('\r'),

@@ -1,5 +1,7 @@
 import { LINUX_AUDITD_FORMAT } from '../../core/logs/parsers/linuxAuditd.parser';
 import { LinuxAuditdDashboard } from './formats/linux-auditd/LinuxAuditdDashboard';
+import { CLOUDTRAIL_FORMAT } from '../../core/logs/parsers/cloudTrailSyntax';
+import { CloudTrailDashboard } from './formats/aws-cloudtrail/CloudTrailDashboard';
 import { HAPROXY_HTTP_FORMAT } from '../../core/logs/parsers/haproxyHttp.parser';
 import { HaproxyHttpDashboard } from './formats/haproxy-http/HaproxyHttpDashboard';
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
@@ -124,6 +126,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case TRAEFIK_ACCESS_FORMAT:
       if (props.result.traefikAccess) return <TraefikAccessDashboard {...props} summary={props.result.traefikAccess} />;
+      break;
+    case CLOUDTRAIL_FORMAT:
+      if (props.result.cloudTrail) return <CloudTrailDashboard {...props} summary={props.result.cloudTrail} />;
       break;
     case KUBERNETES_EVENTS_FORMAT:
       if (props.result.kubernetesEvents) return <KubernetesEventsDashboard {...props} summary={props.result.kubernetesEvents} />;

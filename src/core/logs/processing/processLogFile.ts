@@ -1,5 +1,7 @@
 import { LinuxAuditdAggregator } from '../analysis/linuxAuditdSummary';
 import { LINUX_AUDITD_FORMAT } from '../parsers/linuxAuditd.parser';
+import { processCloudTrail } from './processCloudTrail';
+import { CLOUDTRAIL_FORMAT } from '../parsers/cloudTrailSyntax';
 import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../parsers/tomcatCatalina.parser';
 import { ElasticsearchAggregator } from '../analysis/elasticsearchServerSummary';
 import { ELASTICSEARCH_SERVER_FORMAT, isElasticsearchError } from '../parsers/elasticsearchServer.parser';
@@ -236,6 +238,12 @@ export async function processLogFile(
   }
   if (detection.format === WINDOWS_EVENT_XML_FORMAT) return processWindowsEventXml(file, detection, options, maxEntries, maxIssues);
   if ('name' in file && typeof file.name === 'string' && file.name.toLowerCase().endsWith('.xml')) throw new Error('Se esperaba una exportación XML de Windows Event Log.');
+  if (detection.format === CLOUDTRAIL_FORMAT) {
+    if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name)) {
+      throw new Error('CloudTrail es un documento JSON, no un registro NDJSON.');
+    }
+    return processCloudTrail(file, detection, options, maxEntries, maxIssues);
+  }
   if (detection.format === KUBERNETES_EVENTS_FORMAT) {
     return processKubernetesEvents(file, detection, options, maxEntries, maxIssues);
   }
