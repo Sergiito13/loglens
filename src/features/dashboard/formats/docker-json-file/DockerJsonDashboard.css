@@ -1,0 +1,38 @@
+.ll-docker-file { min-width:0; overflow-wrap:anywhere; }
+.ll-docker-metric { position:relative; min-width:0; }.ll-docker-metric > article {height:100%}
+.ll-docker-metric-action {position:absolute;inset:0;border:0;border-radius:14px;background:transparent;cursor:pointer}
+.ll-docker-metric-action:disabled {cursor:default}.ll-docker-metric-action:not(:disabled):hover{box-shadow:inset 0 0 0 1px #bc84fa88}
+.ll-docker-panels{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.ll-docker-panels>*{min-width:0}.ll-docker-wide{grid-column:1/-1}
+.ll-docker-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ll-docker-heading>span{flex-shrink:0;border:1px solid #a68ad733;background:#8270d51a;color:#bcb3ed;padding:5px 9px;border-radius:6px;font-size:10px;letter-spacing:.06em}
+.ll-docker-heading p,.ll-docker-panels .ll-dash-muted{color:#a9b5d5;font-size:12px;margin-top:5px}
+.ll-docker-stdout{background:#a18bfa}.ll-docker-stderr{background:#ffb36b}
+.ll-docker-legend{display:flex;align-items:center;gap:15px;margin-top:16px;font-size:12px;color:#c9cce9}
+.ll-docker-legend>span{display:flex;gap:6px;align-items:center}.ll-docker-legend i,.ll-docker-dot{height:9px;width:9px;border-radius:3px;display:inline-block}
+.ll-docker-legend small{margin-left:auto;color:#a9b5d5}.ll-docker-chart-scroll{overflow-x:auto}
+.ll-docker-chart{display:grid;gap:3px;margin-top:15px;min-width:360px}.ll-docker-bucket{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;border:0;background:transparent;cursor:pointer}
+.ll-docker-column{display:flex;height:170px;flex-direction:column-reverse;justify-content:flex-start;background:#7363b00d;border-bottom:1px solid #9080c844}
+.ll-docker-column i{display:block;width:100%;border-radius:2px 2px 0 0}.ll-docker-bucket small{font-size:10px;color:#a9b5d5;min-height:15px;white-space:nowrap;overflow:visible;text-align:left;margin-top:5px}
+.ll-docker-bucket:disabled{opacity:.5;cursor:default}.ll-docker-bucket:not(:disabled):hover i{filter:brightness(1.3)}
+.ll-docker-axis{display:flex;justify-content:space-between;color:#a9b5d5;font-size:11px;margin-top:5px;flex-wrap:wrap}
+.ll-docker-peak{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #ffb36b55;background:#ffb36b0d;color:#ffcb98;border-radius:9px;padding:12px;margin-top:14px;text-align:left;cursor:pointer}
+.ll-docker-peak small,.ll-docker-peak strong{display:block}.ll-docker-peak small{font-size:11px}.ll-docker-peak strong{font-size:19px}.ll-docker-peak>span:last-child{font-size:11px;text-align:right}
+.ll-docker-list{list-style:none;padding:0;margin:10px 0 0}
+.ll-docker-sharebar{height:25px;border-radius:8px;display:flex;overflow:hidden;background:#9b8dcf24;margin-top:20px}
+.ll-docker-flow,.ll-docker-shape-row,.ll-docker-recent-row{width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #a38cd826;background:transparent;color:inherit;cursor:pointer;padding:12px 3px;font-size:13px}
+.ll-docker-flow>span:first-child,.ll-docker-shape-row>span{display:flex;gap:8px;align-items:center}.ll-docker-flow>span:last-child{text-align:right}
+.ll-docker-flow small,.ll-docker-recent-row small{display:block;color:#a9b5d5;font-size:11px;margin-top:3px}
+.ll-docker-flow:disabled,.ll-docker-shape-row:disabled,.ll-docker-shape-total:disabled{opacity:.5;cursor:default}
+.ll-docker-flow:not(:disabled):hover,.ll-docker-shape-row:not(:disabled):hover,.ll-docker-recent-row:hover{background:#995edc19}
+.ll-docker-shapes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.ll-docker-shape{border:1px solid #a38cd832;border-radius:12px;padding:12px;background:#251b493f}
+.ll-docker-shape-total{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;border:0;background:transparent;color:inherit;cursor:pointer;text-align:left}
+.ll-docker-shape-total strong{font-size:22px;color:#d7c6ff}
+.ll-docker-stream-badge{width:4.5rem;flex-shrink:0;text-align:center;padding:5px 8px;border-radius:6px;font:12px ui-monospace,Consolas,monospace}
+.ll-docker-label-stdout{color:#c3b4ff;background:#a18bfa17}.ll-docker-label-stderr{color:#ffcb98;background:#ffb36b17}
+.ll-docker-recent-row>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.ll-docker-recent-row code{white-space:pre-wrap;font:12px/1.5 ui-monospace,Consolas,monospace}.ll-docker-recent-row strong{flex-shrink:0;color:#cab4fa;font-size:12px}
+.ll-docker-link{border:0;background:transparent;color:#cab4fa;font:inherit;cursor:pointer}.ll-docker-link:disabled{opacity:.5;cursor:default}
+.ll-docker-metric-action:focus-visible,.ll-docker-bucket:focus-visible,.ll-docker-peak:focus-visible,.ll-docker-flow:focus-visible,.ll-docker-shape-total:focus-visible,.ll-docker-shape-row:focus-visible,.ll-docker-recent-row:focus-visible,.ll-docker-link:focus-visible{outline:2px solid #d5a5ff;outline-offset:3px}
+@media(max-width:900px){.ll-docker-panels{grid-template-columns:1fr}}
+@media(max-width:540px){.ll-docker-heading{flex-wrap:wrap}.ll-docker-shapes{grid-template-columns:1fr}.ll-docker-recent-row{flex-wrap:wrap}.ll-docker-recent-row strong{margin-left:auto}}
