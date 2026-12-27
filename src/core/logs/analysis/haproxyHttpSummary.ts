@@ -1,3 +1,4 @@
+import { ErrorWarningTrend, type ErrorWarningSeries } from './errorWarningTrend';
 import { LatencyHistogram } from './LatencyHistogram';
 import type { LogEntry } from '../parsers/types';
 
@@ -7,6 +8,7 @@ export interface HaproxyPhase { samples: number; p95MsUpperBound: number | null;
 export interface HaproxyGroup { name: string; count: number; client4xx: number; server5xx: number; firstLine: number }
 export interface HaproxyServerGroup extends HaproxyGroup { backend: string; server: string; maxServerQueue: number; maxBackendQueue: number; p95MsUpperBound: number | null; samples: number }
 export interface HaproxyHttpSummary {
+  trend: ErrorWarningSeries<'wall'> | null;
   requests: number;
   client4xx: number;
   server5xx: number;
@@ -50,6 +52,7 @@ function addGroup(groups: Map<string, HaproxyGroup>, name: string, entry: LogEnt
 }
 
 export class HaproxyHttpAggregator {
+  private readonly trend = new ErrorWarningTrend();
   private requests = 0;
   private client4xx = 0;
   private server5xx = 0;
@@ -73,6 +76,8 @@ export class HaproxyHttpAggregator {
     if (code === 0) this.noResponse++;
     if (code >= 400 && code < 500) this.client4xx++;
     if (code >= 500) this.server5xx++;
+    const time=entry.timestamp?Date.parse(entry.timestamp+'Z'):NaN;
+    if(code>=400&&Number.isFinite(time))this.trend.add(time,code>=500?'ERROR':'WARN');
     this.statuses[code] = (this.statuses[code] ?? 0) + 1;
     if (Number(retries) > 0) this.retried++;
     if (Number(queueMs) > 0 || Number(serverQueue) > 0 || Number(backendQueue) > 0) this.queued++;
@@ -106,7 +111,7 @@ export class HaproxyHttpAggregator {
 
   result(): HaproxyHttpSummary {
     return {
-      requests: this.requests, client4xx: this.client4xx, server5xx: this.server5xx,
+      trend:this.trend.result('wall'), requests: this.requests, client4xx: this.client4xx, server5xx: this.server5xx,
       noResponse: this.noResponse, queued: this.queued, retried: this.retried, partialActive: this.partialActive,
       statuses: { ...this.statuses },
       phases: Object.fromEntries(HAPROXY_PHASES.map(phase => {
