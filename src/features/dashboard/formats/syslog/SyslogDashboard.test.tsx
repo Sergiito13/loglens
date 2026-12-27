@@ -20,3 +20,10 @@ describe('Syslog dashboard', () => {
     expect(html).not.toContain('SECRET-MESSAGE');
   });
 });
+
+it('does not chart undated or informational events as incidents',async()=>{
+ const file=new File(['<134>1 2026-12-22T13:34:56Z demo service 42 EVT - informational\nDec 22 13:34:57 demo daemon: legacy record\nbroken'],'syslog');
+ const result=await processLogFile(file);
+ expect(result.syslog).toMatchObject({events:2,errors:0,warnings:0,unknownPriority:1,trend:null,recent:[]});
+ expect(result.invalidLines).toBe(1);
+});

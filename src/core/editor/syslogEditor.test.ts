@@ -26,3 +26,9 @@ describe('Syslog editor', () => {
     expect(await scanMatches(file, { text: '', problem: null, filters: {}, peakRange: createSyslogErrorPeakRange(start, start) }, adapter)).toEqual([1, 2]);
   });
 });
+
+it('includes warnings in exact UTC windows but never guesses RFC3164 year',async()=>{
+ const start=Date.parse('2026-12-22T13:34:56Z');
+ expect(await scanMatches(file,{text:'',problem:null,filters:{syslogWindow:start+':'+(start+1000)}},adapter)).toEqual([1,2,3]);
+ expect(await scanMatches(file,{text:'',problem:null,filters:{syslogRecord:'valid'}},adapter)).toEqual([1,2,3,4,5]);
+});
