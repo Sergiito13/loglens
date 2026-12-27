@@ -1,0 +1,704 @@
+[Sun Dec 27 00:00:00.123456 2026] [mpm_event:notice] [pid 3100:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 00:02:01.123456 2026] [core:error] [pid 3101:tid 84001] AH00126: Invalid URI in request
+[Sun Dec 27 00:05:02.123456 2026] [ssl:warn] [pid 3102:tid 84002] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 00:08:03.123456 2026] [core:info] [pid 3103:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 00:10:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 00:13:05.123456 2026] [rewrite:warn] [pid 3100:tid 84005] rewrite rule skipped: empty target
+[Sun Dec 27 00:16:06.123456 2026] [core:info] [pid 3101:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 00:18:07.123456 2026] [core:info] [pid 3102:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 00:21:08.123456 2026] [authz_core:error] [pid 3103:tid 84008] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 00:24:09.123456 2026] [mpm_event:notice] [pid 3104:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 00:26:10.123456 2026] [mpm_event:notice] [pid 3100:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 00:29:11.123456 2026] [core:error] [pid 3101:tid 84011] AH00126: Invalid URI in request
+[Sun Dec 27 00:32:12.123456 2026] [ssl:warn] [pid 3102:tid 84000] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 00:34:13.123456 2026] [core:info] [pid 3103:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 00:37:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 00:40:15.123456 2026] [rewrite:warn] [pid 3100:tid 84003] rewrite rule skipped: empty target
+[Sun Dec 27 00:42:16.123456 2026] [core:info] [pid 3101:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 00:45:17.123456 2026] [core:info] [pid 3102:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 00:48:18.123456 2026] [authz_core:error] [pid 3103:tid 84006] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 00:50:19.123456 2026] [mpm_event:notice] [pid 3104:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 00:53:20.123456 2026] [mpm_event:notice] [pid 3100:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 00:56:21.123456 2026] [core:error] [pid 3101:tid 84009] AH00126: Invalid URI in request
+[Sun Dec 27 01:00:00.123456 2026] [core:info] [pid 3100:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 01:02:01.123456 2026] [mpm_event:notice] [pid 3101:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 01:05:02.123456 2026] [rewrite:warn] [pid 3102:tid 84002] rewrite rule skipped: empty target
+[Sun Dec 27 01:08:03.123456 2026] [core:info] [pid 3103:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 01:10:04.123456 2026] [core:info] [pid 3104:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 01:13:05.123456 2026] [authz_core:error] [pid 3100:tid 84005] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 01:16:06.123456 2026] [mpm_event:notice] [pid 3101:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 01:18:07.123456 2026] [mpm_event:notice] [pid 3102:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 01:21:08.123456 2026] [core:error] [pid 3103:tid 84008] AH00126: Invalid URI in request
+[Sun Dec 27 01:24:09.123456 2026] [ssl:warn] [pid 3104:tid 84009] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 01:26:10.123456 2026] [core:info] [pid 3100:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 01:29:11.123456 2026] [mpm_event:notice] [pid 3101:tid 84011] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 01:32:12.123456 2026] [rewrite:warn] [pid 3102:tid 84000] rewrite rule skipped: empty target
+[Sun Dec 27 01:34:13.123456 2026] [core:info] [pid 3103:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 01:37:14.123456 2026] [core:info] [pid 3104:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 01:40:15.123456 2026] [authz_core:error] [pid 3100:tid 84003] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 01:42:16.123456 2026] [mpm_event:notice] [pid 3101:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 01:45:17.123456 2026] [mpm_event:notice] [pid 3102:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 01:48:18.123456 2026] [core:error] [pid 3103:tid 84006] AH00126: Invalid URI in request
+[Sun Dec 27 01:50:19.123456 2026] [ssl:warn] [pid 3104:tid 84007] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 01:53:20.123456 2026] [core:info] [pid 3100:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 01:56:21.123456 2026] [mpm_event:notice] [pid 3101:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 02:00:00.123456 2026] [core:info] [pid 3100:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 02:02:01.123456 2026] [core:info] [pid 3101:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 02:05:02.123456 2026] [authz_core:error] [pid 3102:tid 84002] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 02:08:03.123456 2026] [mpm_event:notice] [pid 3103:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 02:10:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 02:13:05.123456 2026] [core:error] [pid 3100:tid 84005] AH00126: Invalid URI in request
+[Sun Dec 27 02:16:06.123456 2026] [ssl:warn] [pid 3101:tid 84006] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 02:18:07.123456 2026] [core:info] [pid 3102:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 02:21:08.123456 2026] [mpm_event:notice] [pid 3103:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 02:24:09.123456 2026] [rewrite:warn] [pid 3104:tid 84009] rewrite rule skipped: empty target
+[Sun Dec 27 02:26:10.123456 2026] [core:info] [pid 3100:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 02:29:11.123456 2026] [core:info] [pid 3101:tid 84011] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 02:32:12.123456 2026] [authz_core:error] [pid 3102:tid 84000] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 02:34:13.123456 2026] [mpm_event:notice] [pid 3103:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 02:37:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 02:40:15.123456 2026] [core:error] [pid 3100:tid 84003] AH00126: Invalid URI in request
+[Sun Dec 27 02:42:16.123456 2026] [ssl:warn] [pid 3101:tid 84004] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 02:45:17.123456 2026] [core:info] [pid 3102:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 02:48:18.123456 2026] [mpm_event:notice] [pid 3103:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 02:50:19.123456 2026] [rewrite:warn] [pid 3104:tid 84007] rewrite rule skipped: empty target
+[Sun Dec 27 02:53:20.123456 2026] [core:info] [pid 3100:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 02:56:21.123456 2026] [core:info] [pid 3101:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 03:00:00.123456 2026] [mpm_event:notice] [pid 3100:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 03:02:01.123456 2026] [mpm_event:notice] [pid 3101:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 03:05:02.123456 2026] [core:error] [pid 3102:tid 84002] AH00126: Invalid URI in request
+[Sun Dec 27 03:08:03.123456 2026] [ssl:warn] [pid 3103:tid 84003] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 03:10:04.123456 2026] [core:info] [pid 3104:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 03:13:05.123456 2026] [mpm_event:notice] [pid 3100:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 03:16:06.123456 2026] [rewrite:warn] [pid 3101:tid 84006] rewrite rule skipped: empty target
+[Sun Dec 27 03:18:07.123456 2026] [core:info] [pid 3102:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 03:21:08.123456 2026] [core:info] [pid 3103:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 03:24:09.123456 2026] [authz_core:error] [pid 3104:tid 84009] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 03:26:10.123456 2026] [mpm_event:notice] [pid 3100:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 03:29:11.123456 2026] [mpm_event:notice] [pid 3101:tid 84011] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 03:32:12.123456 2026] [core:error] [pid 3102:tid 84000] AH00126: Invalid URI in request
+[Sun Dec 27 03:34:13.123456 2026] [ssl:warn] [pid 3103:tid 84001] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 03:37:14.123456 2026] [core:info] [pid 3104:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 03:40:15.123456 2026] [mpm_event:notice] [pid 3100:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 03:42:16.123456 2026] [rewrite:warn] [pid 3101:tid 84004] rewrite rule skipped: empty target
+[Sun Dec 27 03:45:17.123456 2026] [core:info] [pid 3102:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 03:48:18.123456 2026] [core:info] [pid 3103:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 03:50:19.123456 2026] [authz_core:error] [pid 3104:tid 84007] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 03:53:20.123456 2026] [mpm_event:notice] [pid 3100:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 03:56:21.123456 2026] [mpm_event:notice] [pid 3101:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 04:00:00.123456 2026] [ssl:warn] [pid 3100:tid 84000] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 04:02:01.123456 2026] [core:info] [pid 3101:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 04:05:02.123456 2026] [mpm_event:notice] [pid 3102:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 04:08:03.123456 2026] [rewrite:warn] [pid 3103:tid 84003] rewrite rule skipped: empty target
+[Sun Dec 27 04:10:04.123456 2026] [core:info] [pid 3104:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 04:13:05.123456 2026] [core:info] [pid 3100:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 04:16:06.123456 2026] [authz_core:error] [pid 3101:tid 84006] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 04:18:07.123456 2026] [mpm_event:notice] [pid 3102:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 04:21:08.123456 2026] [mpm_event:notice] [pid 3103:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 04:24:09.123456 2026] [core:error] [pid 3104:tid 84009] AH00126: Invalid URI in request
+[Sun Dec 27 04:26:10.123456 2026] [ssl:warn] [pid 3100:tid 84010] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 04:29:11.123456 2026] [core:info] [pid 3101:tid 84011] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 04:32:12.123456 2026] [mpm_event:notice] [pid 3102:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 04:34:13.123456 2026] [rewrite:warn] [pid 3103:tid 84001] rewrite rule skipped: empty target
+[Sun Dec 27 04:37:14.123456 2026] [core:info] [pid 3104:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 04:40:15.123456 2026] [core:info] [pid 3100:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 04:42:16.123456 2026] [authz_core:error] [pid 3101:tid 84004] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 04:45:17.123456 2026] [mpm_event:notice] [pid 3102:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 04:48:18.123456 2026] [mpm_event:notice] [pid 3103:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 04:50:19.123456 2026] [core:error] [pid 3104:tid 84007] AH00126: Invalid URI in request
+[Sun Dec 27 04:53:20.123456 2026] [ssl:warn] [pid 3100:tid 84008] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 04:56:21.123456 2026] [core:info] [pid 3101:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 05:00:00.123456 2026] [rewrite:warn] [pid 3100:tid 84000] rewrite rule skipped: empty target
+[Sun Dec 27 05:02:01.123456 2026] [core:info] [pid 3101:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 05:05:02.123456 2026] [core:info] [pid 3102:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 05:08:03.123456 2026] [authz_core:error] [pid 3103:tid 84003] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 05:10:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 05:13:05.123456 2026] [mpm_event:notice] [pid 3100:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 05:16:06.123456 2026] [core:error] [pid 3101:tid 84006] AH00126: Invalid URI in request
+[Sun Dec 27 05:18:07.123456 2026] [ssl:warn] [pid 3102:tid 84007] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 05:21:08.123456 2026] [core:info] [pid 3103:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 05:24:09.123456 2026] [mpm_event:notice] [pid 3104:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 05:26:10.123456 2026] [rewrite:warn] [pid 3100:tid 84010] rewrite rule skipped: empty target
+[Sun Dec 27 05:29:11.123456 2026] [core:info] [pid 3101:tid 84011] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 05:32:12.123456 2026] [core:info] [pid 3102:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 05:34:13.123456 2026] [authz_core:error] [pid 3103:tid 84001] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 05:37:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 05:40:15.123456 2026] [mpm_event:notice] [pid 3100:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 05:42:16.123456 2026] [core:error] [pid 3101:tid 84004] AH00126: Invalid URI in request
+[Sun Dec 27 05:45:17.123456 2026] [ssl:warn] [pid 3102:tid 84005] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 05:48:18.123456 2026] [core:info] [pid 3103:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 05:50:19.123456 2026] [mpm_event:notice] [pid 3104:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 05:53:20.123456 2026] [rewrite:warn] [pid 3100:tid 84008] rewrite rule skipped: empty target
+[Sun Dec 27 05:56:21.123456 2026] [core:info] [pid 3101:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 06:00:00.123456 2026] [authz_core:error] [pid 3100:tid 84000] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 06:02:01.123456 2026] [mpm_event:notice] [pid 3101:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 06:05:02.123456 2026] [mpm_event:notice] [pid 3102:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 06:08:03.123456 2026] [core:error] [pid 3103:tid 84003] AH00126: Invalid URI in request
+[Sun Dec 27 06:10:04.123456 2026] [ssl:warn] [pid 3104:tid 84004] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 06:13:05.123456 2026] [core:info] [pid 3100:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 06:16:06.123456 2026] [mpm_event:notice] [pid 3101:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 06:18:07.123456 2026] [rewrite:warn] [pid 3102:tid 84007] rewrite rule skipped: empty target
+[Sun Dec 27 06:21:08.123456 2026] [core:info] [pid 3103:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 06:24:09.123456 2026] [core:info] [pid 3104:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 06:26:10.123456 2026] [authz_core:error] [pid 3100:tid 84010] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 06:29:11.123456 2026] [mpm_event:notice] [pid 3101:tid 84011] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 06:32:12.123456 2026] [mpm_event:notice] [pid 3102:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 06:34:13.123456 2026] [core:error] [pid 3103:tid 84001] AH00126: Invalid URI in request
+[Sun Dec 27 06:37:14.123456 2026] [ssl:warn] [pid 3104:tid 84002] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 06:40:15.123456 2026] [core:info] [pid 3100:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 06:42:16.123456 2026] [mpm_event:notice] [pid 3101:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 06:45:17.123456 2026] [rewrite:warn] [pid 3102:tid 84005] rewrite rule skipped: empty target
+[Sun Dec 27 06:48:18.123456 2026] [core:info] [pid 3103:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 06:50:19.123456 2026] [core:info] [pid 3104:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 06:53:20.123456 2026] [authz_core:error] [pid 3100:tid 84008] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 06:56:21.123456 2026] [mpm_event:notice] [pid 3101:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 07:00:00.123456 2026] [core:error] [pid 3100:tid 84000] AH00126: Invalid URI in request
+[Sun Dec 27 07:02:01.123456 2026] [ssl:warn] [pid 3101:tid 84001] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 07:05:02.123456 2026] [core:info] [pid 3102:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 07:08:03.123456 2026] [mpm_event:notice] [pid 3103:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 07:10:04.123456 2026] [rewrite:warn] [pid 3104:tid 84004] rewrite rule skipped: empty target
+[Sun Dec 27 07:13:05.123456 2026] [core:info] [pid 3100:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 07:16:06.123456 2026] [core:info] [pid 3101:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 07:18:07.123456 2026] [authz_core:error] [pid 3102:tid 84007] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 07:21:08.123456 2026] [mpm_event:notice] [pid 3103:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 07:24:09.123456 2026] [mpm_event:notice] [pid 3104:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 07:26:10.123456 2026] [core:error] [pid 3100:tid 84010] AH00126: Invalid URI in request
+[Sun Dec 27 07:29:11.123456 2026] [ssl:warn] [pid 3101:tid 84011] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 07:32:12.123456 2026] [core:info] [pid 3102:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 07:34:13.123456 2026] [mpm_event:notice] [pid 3103:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 07:37:14.123456 2026] [rewrite:warn] [pid 3104:tid 84002] rewrite rule skipped: empty target
+[Sun Dec 27 07:40:15.123456 2026] [core:info] [pid 3100:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 07:42:16.123456 2026] [core:info] [pid 3101:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 07:45:17.123456 2026] [authz_core:error] [pid 3102:tid 84005] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 07:48:18.123456 2026] [mpm_event:notice] [pid 3103:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 07:50:19.123456 2026] [mpm_event:notice] [pid 3104:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 07:53:20.123456 2026] [core:error] [pid 3100:tid 84008] AH00126: Invalid URI in request
+[Sun Dec 27 07:56:21.123456 2026] [ssl:warn] [pid 3101:tid 84009] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 08:00:00.123456 2026] [mpm_event:notice] [pid 3100:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 08:02:01.123456 2026] [rewrite:warn] [pid 3101:tid 84001] rewrite rule skipped: empty target
+[Sun Dec 27 08:05:02.123456 2026] [core:info] [pid 3102:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 08:08:03.123456 2026] [core:info] [pid 3103:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 08:10:04.123456 2026] [authz_core:error] [pid 3104:tid 84004] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 08:13:05.123456 2026] [mpm_event:notice] [pid 3100:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 08:16:06.123456 2026] [mpm_event:notice] [pid 3101:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 08:18:07.123456 2026] [core:error] [pid 3102:tid 84007] AH00126: Invalid URI in request
+[Sun Dec 27 08:21:08.123456 2026] [ssl:warn] [pid 3103:tid 84008] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 08:24:09.123456 2026] [core:info] [pid 3104:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 08:26:10.123456 2026] [mpm_event:notice] [pid 3100:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 08:29:11.123456 2026] [rewrite:warn] [pid 3101:tid 84011] rewrite rule skipped: empty target
+[Sun Dec 27 08:32:12.123456 2026] [core:info] [pid 3102:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 08:34:13.123456 2026] [core:info] [pid 3103:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 08:37:14.123456 2026] [authz_core:error] [pid 3104:tid 84002] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 08:40:15.123456 2026] [mpm_event:notice] [pid 3100:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 08:42:16.123456 2026] [mpm_event:notice] [pid 3101:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 08:45:17.123456 2026] [core:error] [pid 3102:tid 84005] AH00126: Invalid URI in request
+[Sun Dec 27 08:48:18.123456 2026] [ssl:warn] [pid 3103:tid 84006] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 08:50:19.123456 2026] [core:info] [pid 3104:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 08:53:20.123456 2026] [mpm_event:notice] [pid 3100:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 08:56:21.123456 2026] [rewrite:warn] [pid 3101:tid 84009] rewrite rule skipped: empty target
+[Sun Dec 27 09:00:00.123456 2026] [core:info] [pid 3100:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:00:01.123456 2026] [ssl:warn] [pid 3101:tid 84001] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:00:02.123456 2026] [proxy:error] [pid 3102:tid 84002] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:01:03.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84003] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:01:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:02:05.123456 2026] [mpm_event:crit] [pid 3100:tid 84005] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:02:06.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84006] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:02:07.123456 2026] [core:error] [pid 3102:tid 84007] AH00126: Invalid URI in request
+[Sun Dec 27 09:03:08.123456 2026] [authz_core:error] [pid 3103:tid 84008] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:03:09.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84009] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:04:10.123456 2026] [core:info] [pid 3100:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:04:11.123456 2026] [ssl:warn] [pid 3101:tid 84011] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:04:12.123456 2026] [proxy:error] [pid 3102:tid 84000] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:05:13.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84001] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:05:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:06:15.123456 2026] [mpm_event:crit] [pid 3100:tid 84003] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:06:16.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84004] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:07:17.123456 2026] [core:error] [pid 3102:tid 84005] AH00126: Invalid URI in request
+[Sun Dec 27 09:07:18.123456 2026] [authz_core:error] [pid 3103:tid 84006] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:07:19.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84007] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:08:20.123456 2026] [core:info] [pid 3100:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:08:21.123456 2026] [ssl:warn] [pid 3101:tid 84009] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:09:22.123456 2026] [proxy:error] [pid 3102:tid 84010] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:09:23.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84011] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:09:24.123456 2026] [mpm_event:notice] [pid 3104:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:10:25.123456 2026] [mpm_event:crit] [pid 3100:tid 84001] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:10:26.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84002] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:11:27.123456 2026] [core:error] [pid 3102:tid 84003] AH00126: Invalid URI in request
+[Sun Dec 27 09:11:28.123456 2026] [authz_core:error] [pid 3103:tid 84004] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:12:29.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84005] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:12:30.123456 2026] [core:info] [pid 3100:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:12:31.123456 2026] [ssl:warn] [pid 3101:tid 84007] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:13:32.123456 2026] [proxy:error] [pid 3102:tid 84008] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:13:33.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84009] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:14:34.123456 2026] [mpm_event:notice] [pid 3104:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:14:35.123456 2026] [mpm_event:crit] [pid 3100:tid 84011] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:14:36.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84000] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:15:37.123456 2026] [core:error] [pid 3102:tid 84001] AH00126: Invalid URI in request
+[Sun Dec 27 09:15:38.123456 2026] [authz_core:error] [pid 3103:tid 84002] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:16:39.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84003] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:16:40.123456 2026] [core:info] [pid 3100:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:17:41.123456 2026] [ssl:warn] [pid 3101:tid 84005] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:17:42.123456 2026] [proxy:error] [pid 3102:tid 84006] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:17:43.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84007] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:18:44.123456 2026] [mpm_event:notice] [pid 3104:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:18:45.123456 2026] [mpm_event:crit] [pid 3100:tid 84009] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:19:46.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84010] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:19:47.123456 2026] [core:error] [pid 3102:tid 84011] AH00126: Invalid URI in request
+[Sun Dec 27 09:19:48.123456 2026] [authz_core:error] [pid 3103:tid 84000] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:20:49.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84001] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:20:50.123456 2026] [core:info] [pid 3100:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:21:51.123456 2026] [ssl:warn] [pid 3101:tid 84003] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:21:52.123456 2026] [proxy:error] [pid 3102:tid 84004] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:22:53.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84005] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:22:54.123456 2026] [mpm_event:notice] [pid 3104:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:22:55.123456 2026] [mpm_event:crit] [pid 3100:tid 84007] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:23:56.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84008] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:23:57.123456 2026] [core:error] [pid 3102:tid 84009] AH00126: Invalid URI in request
+[Sun Dec 27 09:24:58.123456 2026] [authz_core:error] [pid 3103:tid 84010] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:24:59.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84011] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:24:00.123456 2026] [core:info] [pid 3100:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:25:01.123456 2026] [ssl:warn] [pid 3101:tid 84001] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:25:02.123456 2026] [proxy:error] [pid 3102:tid 84002] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:26:03.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84003] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:26:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:27:05.123456 2026] [mpm_event:crit] [pid 3100:tid 84005] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:27:06.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84006] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:27:07.123456 2026] [core:error] [pid 3102:tid 84007] AH00126: Invalid URI in request
+[Sun Dec 27 09:28:08.123456 2026] [authz_core:error] [pid 3103:tid 84008] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:28:09.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84009] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:29:10.123456 2026] [core:info] [pid 3100:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:29:11.123456 2026] [ssl:warn] [pid 3101:tid 84011] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:29:12.123456 2026] [proxy:error] [pid 3102:tid 84000] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:30:13.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84001] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:30:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:31:15.123456 2026] [mpm_event:crit] [pid 3100:tid 84003] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:31:16.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84004] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:31:17.123456 2026] [core:error] [pid 3102:tid 84005] AH00126: Invalid URI in request
+[Sun Dec 27 09:32:18.123456 2026] [authz_core:error] [pid 3103:tid 84006] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:32:19.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84007] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:33:20.123456 2026] [core:info] [pid 3100:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:33:21.123456 2026] [ssl:warn] [pid 3101:tid 84009] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:34:22.123456 2026] [proxy:error] [pid 3102:tid 84010] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:34:23.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84011] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:34:24.123456 2026] [mpm_event:notice] [pid 3104:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:35:25.123456 2026] [mpm_event:crit] [pid 3100:tid 84001] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:35:26.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84002] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:36:27.123456 2026] [core:error] [pid 3102:tid 84003] AH00126: Invalid URI in request
+[Sun Dec 27 09:36:28.123456 2026] [authz_core:error] [pid 3103:tid 84004] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:36:29.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84005] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:37:30.123456 2026] [core:info] [pid 3100:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:37:31.123456 2026] [ssl:warn] [pid 3101:tid 84007] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:38:32.123456 2026] [proxy:error] [pid 3102:tid 84008] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:38:33.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84009] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:39:34.123456 2026] [mpm_event:notice] [pid 3104:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:39:35.123456 2026] [mpm_event:crit] [pid 3100:tid 84011] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:39:36.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84000] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:40:37.123456 2026] [core:error] [pid 3102:tid 84001] AH00126: Invalid URI in request
+[Sun Dec 27 09:40:38.123456 2026] [authz_core:error] [pid 3103:tid 84002] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:41:39.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84003] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:41:40.123456 2026] [core:info] [pid 3100:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:41:41.123456 2026] [ssl:warn] [pid 3101:tid 84005] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:42:42.123456 2026] [proxy:error] [pid 3102:tid 84006] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:42:43.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84007] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:43:44.123456 2026] [mpm_event:notice] [pid 3104:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:43:45.123456 2026] [mpm_event:crit] [pid 3100:tid 84009] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:44:46.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84010] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:44:47.123456 2026] [core:error] [pid 3102:tid 84011] AH00126: Invalid URI in request
+[Sun Dec 27 09:44:48.123456 2026] [authz_core:error] [pid 3103:tid 84000] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:45:49.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84001] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:45:50.123456 2026] [core:info] [pid 3100:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:46:51.123456 2026] [ssl:warn] [pid 3101:tid 84003] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:46:52.123456 2026] [proxy:error] [pid 3102:tid 84004] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:46:53.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84005] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:47:54.123456 2026] [mpm_event:notice] [pid 3104:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:47:55.123456 2026] [mpm_event:crit] [pid 3100:tid 84007] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:48:56.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84008] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:48:57.123456 2026] [core:error] [pid 3102:tid 84009] AH00126: Invalid URI in request
+[Sun Dec 27 09:49:58.123456 2026] [authz_core:error] [pid 3103:tid 84010] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:49:59.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84011] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:49:00.123456 2026] [core:info] [pid 3100:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:50:01.123456 2026] [ssl:warn] [pid 3101:tid 84001] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:50:02.123456 2026] [proxy:error] [pid 3102:tid 84002] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:51:03.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84003] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:51:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:51:05.123456 2026] [mpm_event:crit] [pid 3100:tid 84005] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:52:06.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84006] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:52:07.123456 2026] [core:error] [pid 3102:tid 84007] AH00126: Invalid URI in request
+[Sun Dec 27 09:53:08.123456 2026] [authz_core:error] [pid 3103:tid 84008] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:53:09.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84009] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:54:10.123456 2026] [core:info] [pid 3100:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:54:11.123456 2026] [ssl:warn] [pid 3101:tid 84011] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 09:54:12.123456 2026] [proxy:error] [pid 3102:tid 84000] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 09:55:13.123456 2026] [proxy_fcgi:error] [pid 3103:tid 84001] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:55:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 09:56:15.123456 2026] [mpm_event:crit] [pid 3100:tid 84003] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 09:56:16.123456 2026] [proxy_fcgi:error] [pid 3101:tid 84004] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 09:56:17.123456 2026] [core:error] [pid 3102:tid 84005] AH00126: Invalid URI in request
+[Sun Dec 27 09:57:18.123456 2026] [authz_core:error] [pid 3103:tid 84006] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 09:57:19.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84007] AH01071: Got error Primary script unknown
+[Sun Dec 27 09:58:20.123456 2026] [core:info] [pid 3100:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 09:58:21.123456 2026] [ssl:warn] [pid 3101:tid 84009] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 10:00:00.123456 2026] [mpm_event:notice] [pid 3100:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 10:02:01.123456 2026] [core:error] [pid 3101:tid 84001] AH00126: Invalid URI in request
+[Sun Dec 27 10:05:02.123456 2026] [ssl:warn] [pid 3102:tid 84002] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 10:08:03.123456 2026] [core:info] [pid 3103:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 10:10:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 10:13:05.123456 2026] [rewrite:warn] [pid 3100:tid 84005] rewrite rule skipped: empty target
+[Sun Dec 27 10:16:06.123456 2026] [core:info] [pid 3101:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 10:18:07.123456 2026] [core:info] [pid 3102:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 10:21:08.123456 2026] [authz_core:error] [pid 3103:tid 84008] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 10:24:09.123456 2026] [mpm_event:notice] [pid 3104:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 10:26:10.123456 2026] [mpm_event:notice] [pid 3100:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 10:29:11.123456 2026] [core:error] [pid 3101:tid 84011] AH00126: Invalid URI in request
+[Sun Dec 27 10:32:12.123456 2026] [ssl:warn] [pid 3102:tid 84000] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 10:34:13.123456 2026] [core:info] [pid 3103:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 10:37:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 10:40:15.123456 2026] [rewrite:warn] [pid 3100:tid 84003] rewrite rule skipped: empty target
+[Sun Dec 27 10:42:16.123456 2026] [core:info] [pid 3101:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 10:45:17.123456 2026] [core:info] [pid 3102:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 10:48:18.123456 2026] [authz_core:error] [pid 3103:tid 84006] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 10:50:19.123456 2026] [mpm_event:notice] [pid 3104:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 10:53:20.123456 2026] [mpm_event:notice] [pid 3100:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 10:56:21.123456 2026] [core:error] [pid 3101:tid 84009] AH00126: Invalid URI in request
+[Sun Dec 27 11:00:00.123456 2026] [core:info] [pid 3100:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 11:02:01.123456 2026] [mpm_event:notice] [pid 3101:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 11:05:02.123456 2026] [rewrite:warn] [pid 3102:tid 84002] rewrite rule skipped: empty target
+[Sun Dec 27 11:08:03.123456 2026] [core:info] [pid 3103:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 11:10:04.123456 2026] [core:info] [pid 3104:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 11:13:05.123456 2026] [authz_core:error] [pid 3100:tid 84005] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 11:16:06.123456 2026] [mpm_event:notice] [pid 3101:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 11:18:07.123456 2026] [mpm_event:notice] [pid 3102:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 11:21:08.123456 2026] [core:error] [pid 3103:tid 84008] AH00126: Invalid URI in request
+[Sun Dec 27 11:24:09.123456 2026] [ssl:warn] [pid 3104:tid 84009] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 11:26:10.123456 2026] [core:info] [pid 3100:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 11:29:11.123456 2026] [mpm_event:notice] [pid 3101:tid 84011] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 11:32:12.123456 2026] [rewrite:warn] [pid 3102:tid 84000] rewrite rule skipped: empty target
+[Sun Dec 27 11:34:13.123456 2026] [core:info] [pid 3103:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 11:37:14.123456 2026] [core:info] [pid 3104:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 11:40:15.123456 2026] [authz_core:error] [pid 3100:tid 84003] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 11:42:16.123456 2026] [mpm_event:notice] [pid 3101:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 11:45:17.123456 2026] [mpm_event:notice] [pid 3102:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 11:48:18.123456 2026] [core:error] [pid 3103:tid 84006] AH00126: Invalid URI in request
+[Sun Dec 27 11:50:19.123456 2026] [ssl:warn] [pid 3104:tid 84007] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 11:53:20.123456 2026] [core:info] [pid 3100:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 11:56:21.123456 2026] [mpm_event:notice] [pid 3101:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 12:00:00.123456 2026] [core:info] [pid 3100:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 12:02:01.123456 2026] [core:info] [pid 3101:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 12:05:02.123456 2026] [authz_core:error] [pid 3102:tid 84002] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 12:08:03.123456 2026] [mpm_event:notice] [pid 3103:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 12:10:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 12:13:05.123456 2026] [core:error] [pid 3100:tid 84005] AH00126: Invalid URI in request
+[Sun Dec 27 12:16:06.123456 2026] [ssl:warn] [pid 3101:tid 84006] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 12:18:07.123456 2026] [core:info] [pid 3102:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 12:21:08.123456 2026] [mpm_event:notice] [pid 3103:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 12:24:09.123456 2026] [rewrite:warn] [pid 3104:tid 84009] rewrite rule skipped: empty target
+[Sun Dec 27 12:26:10.123456 2026] [core:info] [pid 3100:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 12:29:11.123456 2026] [core:info] [pid 3101:tid 84011] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 12:32:12.123456 2026] [authz_core:error] [pid 3102:tid 84000] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 12:34:13.123456 2026] [mpm_event:notice] [pid 3103:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 12:37:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 12:40:15.123456 2026] [core:error] [pid 3100:tid 84003] AH00126: Invalid URI in request
+[Sun Dec 27 12:42:16.123456 2026] [ssl:warn] [pid 3101:tid 84004] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 12:45:17.123456 2026] [core:info] [pid 3102:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 12:48:18.123456 2026] [mpm_event:notice] [pid 3103:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 12:50:19.123456 2026] [rewrite:warn] [pid 3104:tid 84007] rewrite rule skipped: empty target
+[Sun Dec 27 12:53:20.123456 2026] [core:info] [pid 3100:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 12:56:21.123456 2026] [core:info] [pid 3101:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 13:00:00.123456 2026] [mpm_event:notice] [pid 3100:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 13:02:01.123456 2026] [mpm_event:notice] [pid 3101:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 13:05:02.123456 2026] [core:error] [pid 3102:tid 84002] AH00126: Invalid URI in request
+[Sun Dec 27 13:08:03.123456 2026] [ssl:warn] [pid 3103:tid 84003] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 13:10:04.123456 2026] [core:info] [pid 3104:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 13:13:05.123456 2026] [mpm_event:notice] [pid 3100:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 13:16:06.123456 2026] [rewrite:warn] [pid 3101:tid 84006] rewrite rule skipped: empty target
+[Sun Dec 27 13:18:07.123456 2026] [core:info] [pid 3102:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 13:21:08.123456 2026] [core:info] [pid 3103:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 13:24:09.123456 2026] [authz_core:error] [pid 3104:tid 84009] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 13:26:10.123456 2026] [mpm_event:notice] [pid 3100:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 13:29:11.123456 2026] [mpm_event:notice] [pid 3101:tid 84011] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 13:32:12.123456 2026] [core:error] [pid 3102:tid 84000] AH00126: Invalid URI in request
+[Sun Dec 27 13:34:13.123456 2026] [ssl:warn] [pid 3103:tid 84001] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 13:37:14.123456 2026] [core:info] [pid 3104:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 13:40:15.123456 2026] [mpm_event:notice] [pid 3100:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 13:42:16.123456 2026] [rewrite:warn] [pid 3101:tid 84004] rewrite rule skipped: empty target
+[Sun Dec 27 13:45:17.123456 2026] [core:info] [pid 3102:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 13:48:18.123456 2026] [core:info] [pid 3103:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 13:50:19.123456 2026] [authz_core:error] [pid 3104:tid 84007] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 13:53:20.123456 2026] [mpm_event:notice] [pid 3100:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 13:56:21.123456 2026] [mpm_event:notice] [pid 3101:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 14:00:00.123456 2026] [ssl:warn] [pid 3100:tid 84000] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 14:02:01.123456 2026] [core:info] [pid 3101:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 14:05:02.123456 2026] [mpm_event:notice] [pid 3102:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 14:08:03.123456 2026] [rewrite:warn] [pid 3103:tid 84003] rewrite rule skipped: empty target
+[Sun Dec 27 14:10:04.123456 2026] [core:info] [pid 3104:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 14:13:05.123456 2026] [core:info] [pid 3100:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 14:16:06.123456 2026] [authz_core:error] [pid 3101:tid 84006] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 14:18:07.123456 2026] [mpm_event:notice] [pid 3102:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 14:21:08.123456 2026] [mpm_event:notice] [pid 3103:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 14:24:09.123456 2026] [core:error] [pid 3104:tid 84009] AH00126: Invalid URI in request
+[Sun Dec 27 14:26:10.123456 2026] [ssl:warn] [pid 3100:tid 84010] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 14:29:11.123456 2026] [core:info] [pid 3101:tid 84011] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 14:32:12.123456 2026] [mpm_event:notice] [pid 3102:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 14:34:13.123456 2026] [rewrite:warn] [pid 3103:tid 84001] rewrite rule skipped: empty target
+[Sun Dec 27 14:37:14.123456 2026] [core:info] [pid 3104:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 14:40:15.123456 2026] [core:info] [pid 3100:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 14:42:16.123456 2026] [authz_core:error] [pid 3101:tid 84004] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 14:45:17.123456 2026] [mpm_event:notice] [pid 3102:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 14:48:18.123456 2026] [mpm_event:notice] [pid 3103:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 14:50:19.123456 2026] [core:error] [pid 3104:tid 84007] AH00126: Invalid URI in request
+[Sun Dec 27 14:53:20.123456 2026] [ssl:warn] [pid 3100:tid 84008] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 14:56:21.123456 2026] [core:info] [pid 3101:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 15:00:00.123456 2026] [rewrite:warn] [pid 3100:tid 84000] rewrite rule skipped: empty target
+[Sun Dec 27 15:02:01.123456 2026] [core:info] [pid 3101:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 15:05:02.123456 2026] [core:info] [pid 3102:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 15:08:03.123456 2026] [authz_core:error] [pid 3103:tid 84003] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 15:10:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 15:13:05.123456 2026] [mpm_event:notice] [pid 3100:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 15:16:06.123456 2026] [core:error] [pid 3101:tid 84006] AH00126: Invalid URI in request
+[Sun Dec 27 15:18:07.123456 2026] [ssl:warn] [pid 3102:tid 84007] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 15:21:08.123456 2026] [core:info] [pid 3103:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 15:24:09.123456 2026] [mpm_event:notice] [pid 3104:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 15:26:10.123456 2026] [rewrite:warn] [pid 3100:tid 84010] rewrite rule skipped: empty target
+[Sun Dec 27 15:29:11.123456 2026] [core:info] [pid 3101:tid 84011] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 15:32:12.123456 2026] [core:info] [pid 3102:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 15:34:13.123456 2026] [authz_core:error] [pid 3103:tid 84001] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 15:37:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 15:40:15.123456 2026] [mpm_event:notice] [pid 3100:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 15:42:16.123456 2026] [core:error] [pid 3101:tid 84004] AH00126: Invalid URI in request
+[Sun Dec 27 15:45:17.123456 2026] [ssl:warn] [pid 3102:tid 84005] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 15:48:18.123456 2026] [core:info] [pid 3103:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 15:50:19.123456 2026] [mpm_event:notice] [pid 3104:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 15:53:20.123456 2026] [rewrite:warn] [pid 3100:tid 84008] rewrite rule skipped: empty target
+[Sun Dec 27 15:56:21.123456 2026] [core:info] [pid 3101:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 16:00:00.123456 2026] [authz_core:error] [pid 3100:tid 84000] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 16:02:01.123456 2026] [mpm_event:notice] [pid 3101:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 16:05:02.123456 2026] [mpm_event:notice] [pid 3102:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 16:08:03.123456 2026] [core:error] [pid 3103:tid 84003] AH00126: Invalid URI in request
+[Sun Dec 27 16:10:04.123456 2026] [ssl:warn] [pid 3104:tid 84004] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 16:13:05.123456 2026] [core:info] [pid 3100:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 16:16:06.123456 2026] [mpm_event:notice] [pid 3101:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 16:18:07.123456 2026] [rewrite:warn] [pid 3102:tid 84007] rewrite rule skipped: empty target
+[Sun Dec 27 16:21:08.123456 2026] [core:info] [pid 3103:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 16:24:09.123456 2026] [core:info] [pid 3104:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 16:26:10.123456 2026] [authz_core:error] [pid 3100:tid 84010] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 16:29:11.123456 2026] [mpm_event:notice] [pid 3101:tid 84011] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 16:32:12.123456 2026] [mpm_event:notice] [pid 3102:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 16:34:13.123456 2026] [core:error] [pid 3103:tid 84001] AH00126: Invalid URI in request
+[Sun Dec 27 16:37:14.123456 2026] [ssl:warn] [pid 3104:tid 84002] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 16:40:15.123456 2026] [core:info] [pid 3100:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 16:42:16.123456 2026] [mpm_event:notice] [pid 3101:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 16:45:17.123456 2026] [rewrite:warn] [pid 3102:tid 84005] rewrite rule skipped: empty target
+[Sun Dec 27 16:48:18.123456 2026] [core:info] [pid 3103:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 16:50:19.123456 2026] [core:info] [pid 3104:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 16:53:20.123456 2026] [authz_core:error] [pid 3100:tid 84008] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 16:56:21.123456 2026] [mpm_event:notice] [pid 3101:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 17:00:00.123456 2026] [mpm_event:notice] [pid 3100:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 17:00:01.123456 2026] [mpm_event:crit] [pid 3101:tid 84001] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 17:01:02.123456 2026] [proxy_fcgi:error] [pid 3102:tid 84002] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:02:03.123456 2026] [core:error] [pid 3103:tid 84003] AH00126: Invalid URI in request
+[Sun Dec 27 17:03:04.123456 2026] [authz_core:error] [pid 3104:tid 84004] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 17:03:05.123456 2026] [proxy_fcgi:error] [pid 3100:tid 84005] AH01071: Got error Primary script unknown
+[Sun Dec 27 17:04:06.123456 2026] [core:info] [pid 3101:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 17:05:07.123456 2026] [ssl:warn] [pid 3102:tid 84007] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 17:06:08.123456 2026] [proxy:error] [pid 3103:tid 84008] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 17:06:09.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84009] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:07:10.123456 2026] [mpm_event:notice] [pid 3100:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 17:08:11.123456 2026] [mpm_event:crit] [pid 3101:tid 84011] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 17:09:12.123456 2026] [proxy_fcgi:error] [pid 3102:tid 84000] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:09:13.123456 2026] [core:error] [pid 3103:tid 84001] AH00126: Invalid URI in request
+[Sun Dec 27 17:10:14.123456 2026] [authz_core:error] [pid 3104:tid 84002] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 17:11:15.123456 2026] [proxy_fcgi:error] [pid 3100:tid 84003] AH01071: Got error Primary script unknown
+[Sun Dec 27 17:12:16.123456 2026] [core:info] [pid 3101:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 17:12:17.123456 2026] [ssl:warn] [pid 3102:tid 84005] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 17:13:18.123456 2026] [proxy:error] [pid 3103:tid 84006] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 17:14:19.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84007] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:15:20.123456 2026] [mpm_event:notice] [pid 3100:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 17:15:21.123456 2026] [mpm_event:crit] [pid 3101:tid 84009] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 17:16:22.123456 2026] [proxy_fcgi:error] [pid 3102:tid 84010] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:17:23.123456 2026] [core:error] [pid 3103:tid 84011] AH00126: Invalid URI in request
+[Sun Dec 27 17:18:24.123456 2026] [authz_core:error] [pid 3104:tid 84000] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 17:18:25.123456 2026] [proxy_fcgi:error] [pid 3100:tid 84001] AH01071: Got error Primary script unknown
+[Sun Dec 27 17:19:26.123456 2026] [core:info] [pid 3101:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 17:20:27.123456 2026] [ssl:warn] [pid 3102:tid 84003] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 17:21:28.123456 2026] [proxy:error] [pid 3103:tid 84004] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 17:21:29.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84005] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:22:30.123456 2026] [mpm_event:notice] [pid 3100:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 17:23:31.123456 2026] [mpm_event:crit] [pid 3101:tid 84007] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 17:24:32.123456 2026] [proxy_fcgi:error] [pid 3102:tid 84008] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:24:33.123456 2026] [core:error] [pid 3103:tid 84009] AH00126: Invalid URI in request
+[Sun Dec 27 17:25:34.123456 2026] [authz_core:error] [pid 3104:tid 84010] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 17:26:35.123456 2026] [proxy_fcgi:error] [pid 3100:tid 84011] AH01071: Got error Primary script unknown
+[Sun Dec 27 17:27:36.123456 2026] [core:info] [pid 3101:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 17:27:37.123456 2026] [ssl:warn] [pid 3102:tid 84001] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 17:28:38.123456 2026] [proxy:error] [pid 3103:tid 84002] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 17:29:39.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84003] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:30:40.123456 2026] [mpm_event:notice] [pid 3100:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 17:31:41.123456 2026] [mpm_event:crit] [pid 3101:tid 84005] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 17:31:42.123456 2026] [proxy_fcgi:error] [pid 3102:tid 84006] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:32:43.123456 2026] [core:error] [pid 3103:tid 84007] AH00126: Invalid URI in request
+[Sun Dec 27 17:33:44.123456 2026] [authz_core:error] [pid 3104:tid 84008] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 17:34:45.123456 2026] [proxy_fcgi:error] [pid 3100:tid 84009] AH01071: Got error Primary script unknown
+[Sun Dec 27 17:34:46.123456 2026] [core:info] [pid 3101:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 17:35:47.123456 2026] [ssl:warn] [pid 3102:tid 84011] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 17:36:48.123456 2026] [proxy:error] [pid 3103:tid 84000] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 17:37:49.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84001] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:37:50.123456 2026] [mpm_event:notice] [pid 3100:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 17:38:51.123456 2026] [mpm_event:crit] [pid 3101:tid 84003] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 17:39:52.123456 2026] [proxy_fcgi:error] [pid 3102:tid 84004] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:40:53.123456 2026] [core:error] [pid 3103:tid 84005] AH00126: Invalid URI in request
+[Sun Dec 27 17:40:54.123456 2026] [authz_core:error] [pid 3104:tid 84006] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 17:41:55.123456 2026] [proxy_fcgi:error] [pid 3100:tid 84007] AH01071: Got error Primary script unknown
+[Sun Dec 27 17:42:56.123456 2026] [core:info] [pid 3101:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 17:43:57.123456 2026] [ssl:warn] [pid 3102:tid 84009] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 17:43:58.123456 2026] [proxy:error] [pid 3103:tid 84010] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 17:44:59.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84011] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:45:00.123456 2026] [mpm_event:notice] [pid 3100:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 17:46:01.123456 2026] [mpm_event:crit] [pid 3101:tid 84001] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 17:46:02.123456 2026] [proxy_fcgi:error] [pid 3102:tid 84002] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:47:03.123456 2026] [core:error] [pid 3103:tid 84003] AH00126: Invalid URI in request
+[Sun Dec 27 17:48:04.123456 2026] [authz_core:error] [pid 3104:tid 84004] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 17:49:05.123456 2026] [proxy_fcgi:error] [pid 3100:tid 84005] AH01071: Got error Primary script unknown
+[Sun Dec 27 17:49:06.123456 2026] [core:info] [pid 3101:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 17:50:07.123456 2026] [ssl:warn] [pid 3102:tid 84007] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 17:51:08.123456 2026] [proxy:error] [pid 3103:tid 84008] AH00957: HTTP: attempt to connect to 127.0.0.1:8080 failed
+[Sun Dec 27 17:52:09.123456 2026] [proxy_fcgi:error] [pid 3104:tid 84009] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:52:10.123456 2026] [mpm_event:notice] [pid 3100:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 17:53:11.123456 2026] [mpm_event:crit] [pid 3101:tid 84011] AH00485: scoreboard is full, not at MaxRequestWorkers
+[Sun Dec 27 17:54:12.123456 2026] [proxy_fcgi:error] [pid 3102:tid 84000] AH01079: failed to make connection to backend: localhost
+[Sun Dec 27 17:55:13.123456 2026] [core:error] [pid 3103:tid 84001] AH00126: Invalid URI in request
+[Sun Dec 27 17:55:14.123456 2026] [authz_core:error] [pid 3104:tid 84002] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 17:56:15.123456 2026] [proxy_fcgi:error] [pid 3100:tid 84003] AH01071: Got error Primary script unknown
+[Sun Dec 27 17:57:16.123456 2026] [core:info] [pid 3101:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 17:58:17.123456 2026] [ssl:warn] [pid 3102:tid 84005] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 18:00:00.123456 2026] [mpm_event:notice] [pid 3100:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 18:02:01.123456 2026] [rewrite:warn] [pid 3101:tid 84001] rewrite rule skipped: empty target
+[Sun Dec 27 18:05:02.123456 2026] [core:info] [pid 3102:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 18:08:03.123456 2026] [core:info] [pid 3103:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 18:10:04.123456 2026] [authz_core:error] [pid 3104:tid 84004] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 18:13:05.123456 2026] [mpm_event:notice] [pid 3100:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 18:16:06.123456 2026] [mpm_event:notice] [pid 3101:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 18:18:07.123456 2026] [core:error] [pid 3102:tid 84007] AH00126: Invalid URI in request
+[Sun Dec 27 18:21:08.123456 2026] [ssl:warn] [pid 3103:tid 84008] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 18:24:09.123456 2026] [core:info] [pid 3104:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 18:26:10.123456 2026] [mpm_event:notice] [pid 3100:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 18:29:11.123456 2026] [rewrite:warn] [pid 3101:tid 84011] rewrite rule skipped: empty target
+[Sun Dec 27 18:32:12.123456 2026] [core:info] [pid 3102:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 18:34:13.123456 2026] [core:info] [pid 3103:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 18:37:14.123456 2026] [authz_core:error] [pid 3104:tid 84002] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 18:40:15.123456 2026] [mpm_event:notice] [pid 3100:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 18:42:16.123456 2026] [mpm_event:notice] [pid 3101:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 18:45:17.123456 2026] [core:error] [pid 3102:tid 84005] AH00126: Invalid URI in request
+[Sun Dec 27 18:48:18.123456 2026] [ssl:warn] [pid 3103:tid 84006] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 18:50:19.123456 2026] [core:info] [pid 3104:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 18:53:20.123456 2026] [mpm_event:notice] [pid 3100:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 18:56:21.123456 2026] [rewrite:warn] [pid 3101:tid 84009] rewrite rule skipped: empty target
+[Sun Dec 27 19:00:00.123456 2026] [core:info] [pid 3100:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 19:02:01.123456 2026] [authz_core:error] [pid 3101:tid 84001] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 19:05:02.123456 2026] [mpm_event:notice] [pid 3102:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 19:08:03.123456 2026] [mpm_event:notice] [pid 3103:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 19:10:04.123456 2026] [core:error] [pid 3104:tid 84004] AH00126: Invalid URI in request
+[Sun Dec 27 19:13:05.123456 2026] [ssl:warn] [pid 3100:tid 84005] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 19:16:06.123456 2026] [core:info] [pid 3101:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 19:18:07.123456 2026] [mpm_event:notice] [pid 3102:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 19:21:08.123456 2026] [rewrite:warn] [pid 3103:tid 84008] rewrite rule skipped: empty target
+[Sun Dec 27 19:24:09.123456 2026] [core:info] [pid 3104:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 19:26:10.123456 2026] [core:info] [pid 3100:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 19:29:11.123456 2026] [authz_core:error] [pid 3101:tid 84011] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 19:32:12.123456 2026] [mpm_event:notice] [pid 3102:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 19:34:13.123456 2026] [mpm_event:notice] [pid 3103:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 19:37:14.123456 2026] [core:error] [pid 3104:tid 84002] AH00126: Invalid URI in request
+[Sun Dec 27 19:40:15.123456 2026] [ssl:warn] [pid 3100:tid 84003] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 19:42:16.123456 2026] [core:info] [pid 3101:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 19:45:17.123456 2026] [mpm_event:notice] [pid 3102:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 19:48:18.123456 2026] [rewrite:warn] [pid 3103:tid 84006] rewrite rule skipped: empty target
+[Sun Dec 27 19:50:19.123456 2026] [core:info] [pid 3104:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 19:53:20.123456 2026] [core:info] [pid 3100:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 19:56:21.123456 2026] [authz_core:error] [pid 3101:tid 84009] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 20:00:00.123456 2026] [mpm_event:notice] [pid 3100:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 20:02:01.123456 2026] [core:error] [pid 3101:tid 84001] AH00126: Invalid URI in request
+[Sun Dec 27 20:05:02.123456 2026] [ssl:warn] [pid 3102:tid 84002] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 20:08:03.123456 2026] [core:info] [pid 3103:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 20:10:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 20:13:05.123456 2026] [rewrite:warn] [pid 3100:tid 84005] rewrite rule skipped: empty target
+[Sun Dec 27 20:16:06.123456 2026] [core:info] [pid 3101:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 20:18:07.123456 2026] [core:info] [pid 3102:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 20:21:08.123456 2026] [authz_core:error] [pid 3103:tid 84008] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 20:24:09.123456 2026] [mpm_event:notice] [pid 3104:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 20:26:10.123456 2026] [mpm_event:notice] [pid 3100:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 20:29:11.123456 2026] [core:error] [pid 3101:tid 84011] AH00126: Invalid URI in request
+[Sun Dec 27 20:32:12.123456 2026] [ssl:warn] [pid 3102:tid 84000] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 20:34:13.123456 2026] [core:info] [pid 3103:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 20:37:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 20:40:15.123456 2026] [rewrite:warn] [pid 3100:tid 84003] rewrite rule skipped: empty target
+[Sun Dec 27 20:42:16.123456 2026] [core:info] [pid 3101:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 20:45:17.123456 2026] [core:info] [pid 3102:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 20:48:18.123456 2026] [authz_core:error] [pid 3103:tid 84006] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 20:50:19.123456 2026] [mpm_event:notice] [pid 3104:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 20:53:20.123456 2026] [mpm_event:notice] [pid 3100:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 20:56:21.123456 2026] [core:error] [pid 3101:tid 84009] AH00126: Invalid URI in request
+[Sun Dec 27 21:00:00.123456 2026] [core:info] [pid 3100:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 21:02:01.123456 2026] [mpm_event:notice] [pid 3101:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 21:05:02.123456 2026] [rewrite:warn] [pid 3102:tid 84002] rewrite rule skipped: empty target
+[Sun Dec 27 21:08:03.123456 2026] [core:info] [pid 3103:tid 84003] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 21:10:04.123456 2026] [core:info] [pid 3104:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 21:13:05.123456 2026] [authz_core:error] [pid 3100:tid 84005] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 21:16:06.123456 2026] [mpm_event:notice] [pid 3101:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 21:18:07.123456 2026] [mpm_event:notice] [pid 3102:tid 84007] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 21:21:08.123456 2026] [core:error] [pid 3103:tid 84008] AH00126: Invalid URI in request
+[Sun Dec 27 21:24:09.123456 2026] [ssl:warn] [pid 3104:tid 84009] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 21:26:10.123456 2026] [core:info] [pid 3100:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 21:29:11.123456 2026] [mpm_event:notice] [pid 3101:tid 84011] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 21:32:12.123456 2026] [rewrite:warn] [pid 3102:tid 84000] rewrite rule skipped: empty target
+[Sun Dec 27 21:34:13.123456 2026] [core:info] [pid 3103:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 21:37:14.123456 2026] [core:info] [pid 3104:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 21:40:15.123456 2026] [authz_core:error] [pid 3100:tid 84003] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 21:42:16.123456 2026] [mpm_event:notice] [pid 3101:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 21:45:17.123456 2026] [mpm_event:notice] [pid 3102:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 21:48:18.123456 2026] [core:error] [pid 3103:tid 84006] AH00126: Invalid URI in request
+[Sun Dec 27 21:50:19.123456 2026] [ssl:warn] [pid 3104:tid 84007] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 21:53:20.123456 2026] [core:info] [pid 3100:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 21:56:21.123456 2026] [mpm_event:notice] [pid 3101:tid 84009] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 22:00:00.123456 2026] [core:info] [pid 3100:tid 84000] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 22:02:01.123456 2026] [core:info] [pid 3101:tid 84001] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 22:05:02.123456 2026] [authz_core:error] [pid 3102:tid 84002] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 22:08:03.123456 2026] [mpm_event:notice] [pid 3103:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 22:10:04.123456 2026] [mpm_event:notice] [pid 3104:tid 84004] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 22:13:05.123456 2026] [core:error] [pid 3100:tid 84005] AH00126: Invalid URI in request
+[Sun Dec 27 22:16:06.123456 2026] [ssl:warn] [pid 3101:tid 84006] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 22:18:07.123456 2026] [core:info] [pid 3102:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 22:21:08.123456 2026] [mpm_event:notice] [pid 3103:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 22:24:09.123456 2026] [rewrite:warn] [pid 3104:tid 84009] rewrite rule skipped: empty target
+[Sun Dec 27 22:26:10.123456 2026] [core:info] [pid 3100:tid 84010] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 22:29:11.123456 2026] [core:info] [pid 3101:tid 84011] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 22:32:12.123456 2026] [authz_core:error] [pid 3102:tid 84000] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 22:34:13.123456 2026] [mpm_event:notice] [pid 3103:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 22:37:14.123456 2026] [mpm_event:notice] [pid 3104:tid 84002] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 22:40:15.123456 2026] [core:error] [pid 3100:tid 84003] AH00126: Invalid URI in request
+[Sun Dec 27 22:42:16.123456 2026] [ssl:warn] [pid 3101:tid 84004] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 22:45:17.123456 2026] [core:info] [pid 3102:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 22:48:18.123456 2026] [mpm_event:notice] [pid 3103:tid 84006] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 22:50:19.123456 2026] [rewrite:warn] [pid 3104:tid 84007] rewrite rule skipped: empty target
+[Sun Dec 27 22:53:20.123456 2026] [core:info] [pid 3100:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 22:56:21.123456 2026] [core:info] [pid 3101:tid 84009] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 23:00:00.123456 2026] [mpm_event:notice] [pid 3100:tid 84000] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 23:02:01.123456 2026] [mpm_event:notice] [pid 3101:tid 84001] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 23:05:02.123456 2026] [core:error] [pid 3102:tid 84002] AH00126: Invalid URI in request
+[Sun Dec 27 23:08:03.123456 2026] [ssl:warn] [pid 3103:tid 84003] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 23:10:04.123456 2026] [core:info] [pid 3104:tid 84004] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 23:13:05.123456 2026] [mpm_event:notice] [pid 3100:tid 84005] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 23:16:06.123456 2026] [rewrite:warn] [pid 3101:tid 84006] rewrite rule skipped: empty target
+[Sun Dec 27 23:18:07.123456 2026] [core:info] [pid 3102:tid 84007] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 23:21:08.123456 2026] [core:info] [pid 3103:tid 84008] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 23:24:09.123456 2026] [authz_core:error] [pid 3104:tid 84009] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 23:26:10.123456 2026] [mpm_event:notice] [pid 3100:tid 84010] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 23:29:11.123456 2026] [mpm_event:notice] [pid 3101:tid 84011] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 23:32:12.123456 2026] [core:error] [pid 3102:tid 84000] AH00126: Invalid URI in request
+[Sun Dec 27 23:34:13.123456 2026] [ssl:warn] [pid 3103:tid 84001] AH01909: certificate does NOT include an ID which matches the server name
+[Sun Dec 27 23:37:14.123456 2026] [core:info] [pid 3104:tid 84002] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 23:40:15.123456 2026] [mpm_event:notice] [pid 3100:tid 84003] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 23:42:16.123456 2026] [rewrite:warn] [pid 3101:tid 84004] rewrite rule skipped: empty target
+[Sun Dec 27 23:45:17.123456 2026] [core:info] [pid 3102:tid 84005] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 23:48:18.123456 2026] [core:info] [pid 3103:tid 84006] AH00128: File does not exist: /srv/www/favicon.ico
+[Sun Dec 27 23:50:19.123456 2026] [authz_core:error] [pid 3104:tid 84007] AH01630: client denied by server configuration: /srv/www/private
+[Sun Dec 27 23:53:20.123456 2026] [mpm_event:notice] [pid 3100:tid 84008] AH00489: Apache configured -- resuming normal operations
+[Sun Dec 27 23:56:21.123456 2026] [mpm_event:notice] [pid 3101:tid 84009] AH00489: Apache configured -- resuming normal operations

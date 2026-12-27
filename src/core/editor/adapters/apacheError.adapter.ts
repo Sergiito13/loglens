@@ -1,8 +1,8 @@
-import { isApacheFailure } from '../../logs/analysis/apacheErrorDashboardSummary';
+import { APACHE_LEVELS, apacheServerHour, isApacheCritical, isApacheFailure } from '../../logs/analysis/apacheErrorDashboardSummary';
 import { apacheErrorParser } from '../../logs/parsers/apacheError.parser';
 import type { EditorAdapter } from './types';
 
-const levels = ['emerg', 'alert', 'crit', 'error', 'warn', 'notice', 'info', 'debug', 'trace1', 'trace2', 'trace3', 'trace4', 'trace5', 'trace6', 'trace7', 'trace8'];
+const levels = APACHE_LEVELS;
 const modulePattern = /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$/u;
 const codePattern = /^AH\d{5}$/u;
 const levelKind = (level: string) => isApacheFailure(level)
@@ -14,7 +14,11 @@ export const apacheErrorEditorAdapter: EditorAdapter = {
   problems: [],
   filters: [
     { id: 'severity', label: 'Gravedad', allLabel: 'Todas las gravedades',
-      options: [{ value: 'failure', label: 'Solo errores' }], matches: (entry, value) => value === 'failure' && isApacheFailure(entry.level) },
+      options: [{ value: 'failure', label: 'Solo errores' }, { value: 'critical', label: 'Críticos' }, { value: 'recognized', label: 'Registros válidos' }],
+      matches: (entry, value) => value === 'recognized' || (value === 'critical' ? isApacheCritical(entry.level) : value === 'failure' && isApacheFailure(entry.level)) },
+    { id: 'serverHour', label: 'Hora del servidor', allLabel: 'Todas las horas',
+      options: Array.from({ length: 24 }, (_, hour) => ({ value: String(hour), label: String(hour).padStart(2, '0') + ':00' })),
+      matches: (entry, value) => apacheServerHour(entry.timestamp) === Number(value) },
     { id: 'level', label: 'Nivel', allLabel: 'Todos los niveles',
       options: levels.map((value) => ({ value, label: value })), matches: (entry, value) => entry.level === value },
     { id: 'module', label: 'Módulo', allLabel: 'Todos los módulos', options: [],

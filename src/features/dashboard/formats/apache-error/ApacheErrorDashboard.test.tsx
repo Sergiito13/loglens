@@ -32,3 +32,38 @@ it('bounds high-cardinality rankings and does not change totals', async () => {
   });
   expect(result.apacheErrorDashboard?.recent.map(({ line }) => line)).toEqual([1003, 1002, 1001, 1000, 999, 998, 997, 996, 995, 994]);
 });
+
+it('uses native critical levels, local server hours and exact editor selections', async () => {
+  const { getEditorAdapter } = await import('../../../../core/editor/adapters/registry');
+  const { scanMatches } = await import('../../../../core/editor/relatedIndex');
+  const file = new File([
+    '[Sun Dec 27 09:00:00 2026] [proxy_fcgi:crit] [pid 42] AH01079: backend unavailable\n',
+    '[Sun Dec 27 09:01:00 2026] [PROXY_FCGI:error] [pid 42] AH01079: backend unavailable\n',
+    '[Sun Dec 27 09:02:00 2026] [proxy_fcgi:warn] [pid 42] warning\n',
+    '[Sun Dec 27 17:00:00 2026] [core:alert] [pid 42] AH00126: bad request\n',
+    'not interpretable\n',
+  ], 'error.log');
+  const result = await processLogFile(file);
+  const summary = result.apacheErrorDashboard!;
+  expect(summary.critical).toBe(2);
+  expect(summary.failures).toBe(3);
+  expect(summary.failureHours[9]).toBe(2);
+  expect(summary.failureHours[17]).toBe(1);
+  expect(summary.modules.groups[0]).toEqual({ name: 'proxy_fcgi', count: 2 });
+  expect(result.invalidLines).toBe(1);
+  const adapter = getEditorAdapter('apache-error');
+  const match = (filters: Record<string, string>) => scanMatches(file, { problem: null, text: '', filters }, adapter);
+  expect(await match({ severity: 'critical' })).toEqual([1, 4]);
+  expect(await match({ severity: 'failure', serverHour: '9' })).toEqual([1, 2]);
+  expect(await match({ severity: 'failure', module: 'proxy_fcgi' })).toEqual([1, 2]);
+  expect(await match({ severity: 'recognized' })).toEqual([1, 2, 3, 4]);
+});
+
+it('keeps empty and warning-only summaries honest', async () => {
+  const { ApacheErrorDashboardAggregator } = await import('../../../../core/logs/analysis/apacheErrorDashboardSummary');
+  const { parseApacheErrorLine } = await import('../../../../core/logs/parsers/apacheError.parser');
+  const aggregator = new ApacheErrorDashboardAggregator();
+  expect(aggregator.result()).toMatchObject({ failures: 0, critical: 0, warnings: 0, levels: {}, failureHours: Array(24).fill(0) });
+  aggregator.add(parseApacheErrorLine('[Sun Dec 27 09:02:00 2026] [proxy_fcgi:warn] [pid 42] warning', 1)!);
+  expect(aggregator.result()).toMatchObject({ failures: 0, critical: 0, warnings: 1, levels: { warn: 1 }, failureHours: Array(24).fill(0) });
+});
