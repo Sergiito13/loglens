@@ -1,4 +1,6 @@
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
+import { ELASTICSEARCH_SERVER_FORMAT } from '../../core/logs/parsers/elasticsearchServer.parser';
+import { ElasticsearchDashboard } from './formats/elasticsearch-server/ElasticsearchDashboard';
 import { MONGODB_JSON_FORMAT } from '../../core/logs/parsers/mongodbJson.parser';
 import { MongodbDashboard } from './formats/mongodb-json/MongodbDashboard';
 import { REDIS_SERVER_FORMAT } from '../../core/logs/parsers/redisServer.parser';
@@ -69,6 +71,9 @@ export function DashboardScreen(props: DashboardProps) {
 
 function DashboardContent(props: DashboardProps) {
   switch (props.result.format) {
+    case ELASTICSEARCH_SERVER_FORMAT:
+      if (props.result.elasticsearchServer) return <ElasticsearchDashboard {...props} summary={props.result.elasticsearchServer} />;
+      break;
     case MONGODB_JSON_FORMAT:
       if (props.result.mongodbJson) return <MongodbDashboard {...props} summary={props.result.mongodbJson} />;
       break;

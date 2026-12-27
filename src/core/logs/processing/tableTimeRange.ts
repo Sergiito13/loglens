@@ -1,3 +1,4 @@
+import { ELASTICSEARCH_SERVER_FORMAT, isElasticsearchError } from '../parsers/elasticsearchServer.parser';
 import { MONGODB_JSON_FORMAT, isMongoError } from '../parsers/mongodbJson.parser';
 import { SQL_SERVER_FORMAT } from '../parsers/sqlServerError.parser';
 import { JOOMLA_FORMAT, isJoomlaError } from '../parsers/joomlaSyntax';
@@ -10,7 +11,7 @@ import type { LogEntry } from '../parsers/types';
 export type TableTimeRange = Readonly<{
   from: string;
   through: string;
-  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak' | 'nextcloud-error-peak' | 'syslog-error-peak' | 'joomla-error-peak' | 'sql-server-error-peak' | 'mongodb-error-peak';
+  kind?: 'error-peak' | 'http-5xx-peak' | 'laravel-error-peak' | 'nextcloud-error-peak' | 'syslog-error-peak' | 'joomla-error-peak' | 'sql-server-error-peak' | 'mongodb-error-peak' | 'elasticsearch-error-peak';
 }>;
 
 export function createErrorPeakRange(start: number, end: number): TableTimeRange {
@@ -46,7 +47,15 @@ export function createMongoErrorPeakRange(start: number, end: number): TableTime
   return { ...createErrorPeakRange(start, end), kind: 'mongodb-error-peak' };
 }
 
+export function createElasticsearchErrorPeakRange(start: number, end: number): TableTimeRange {
+  return { ...createErrorPeakRange(start, end), kind: 'elasticsearch-error-peak' };
+}
+
 export function isWithinErrorPeak(entry: LogEntry, { from, through, kind }: TableTimeRange) {
+  if (kind === 'elasticsearch-error-peak') {
+    const timestamp = entry.timestamp?.slice(0, 19);
+    return entry.format === ELASTICSEARCH_SERVER_FORMAT && isElasticsearchError(entry.level) && timestamp != null && timestamp >= from && timestamp <= through;
+  }
   if (kind === 'mongodb-error-peak') {
     const timestamp = entry.timestamp?.slice(0, 19);
     return entry.format === MONGODB_JSON_FORMAT && isMongoError(entry.level) && timestamp != null && timestamp >= from && timestamp <= through;
