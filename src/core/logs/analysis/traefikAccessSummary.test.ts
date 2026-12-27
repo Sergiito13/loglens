@@ -1,3 +1,5 @@
+import { scanMatches } from '../../editor/relatedIndex';
+import { traefikAccessEditorAdapter } from '../../editor/adapters/traefikAccess.adapter';
 import { describe, expect, it } from 'vitest';
 import { traefikRow } from '../parsers/fixtures/traefikAccessFixture';
 import { processLogFile } from '../processing/processLogFile';
@@ -34,4 +36,18 @@ describe('Traefik aggregate regressions', () => {
     const { traefikAccess } = await processLogFile(new File([rows.join('\n')], 'access.log'));
     expect(traefikAccess?.services).toEqual([{ name: 'api@docker', samples: 20, p95MsUpperBound: 20 }]);
   });
+});
+
+it('separates proxy and client outcomes, retries and exact normalized paths',async()=>{
+ const rows=[traefikRow({DownstreamStatus:503,OriginStatus:0,RequestPath:'/api?private=1',RetryAttempts:1,RouterName:'a'}),
+ traefikRow({DownstreamStatus:200,OriginStatus:502,RequestPath:'/api',RetryAttempts:0,RouterName:'a'}),
+ traefikRow({DownstreamStatus:503,OriginStatus:undefined,RequestPath:'/api-other',RouterName:'b'}),
+ 'invalid'];
+ const file=new File([rows.join('\n')],'access.ndjson');
+ const result=await processLogFile(file);
+ expect(result.invalidLines).toBe(1);
+ expect(result.traefikAccess).toMatchObject({client5xx:2,proxyOutcome5xx:1,outcomes:{zero:{client5xx:1,other:0},missing:{client5xx:1,other:0},'5xx':{client5xx:0,other:1}}});
+ expect(await scanMatches(file,{problem:null,text:'',filters:{originStatus:'zero',downstreamStatus:'5xx'}},traefikAccessEditorAdapter)).toEqual([1]);
+ expect(await scanMatches(file,{problem:null,text:'',filters:{traefikRoute:'GET /api',downstreamStatus:'5xx'}},traefikAccessEditorAdapter)).toEqual([1]);
+ expect(await scanMatches(file,{problem:null,text:'',filters:{traefikRecord:'retry',router:'a'}},traefikAccessEditorAdapter)).toEqual([1]);
 });

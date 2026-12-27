@@ -15,6 +15,9 @@ export const traefikAccessEditorAdapter: EditorAdapter = {
   syntax: [],
   classifyProblem: () => null,
   filters: [
+    {id:'traefikRecord',label:'Registro',allLabel:'Todos los registros',options:[{value:'valid',label:'Peticiones válidas'},{value:'timed',label:'Con duración'},{value:'retry',label:'Con reintento'},{value:'non5xx',label:'Cliente no 5xx'}],matches:({metadata},value)=>value==='valid'||(value==='timed'&&typeof metadata.durationMs==='number')||(value==='retry'&&typeof metadata.retries==='number'&&metadata.retries>0)||(value==='non5xx'&&typeof metadata.downstreamStatus==='number'&&metadata.downstreamStatus<500)},
+    {id:'traefikRoute',label:'Método y ruta',allLabel:'Todas las rutas',options:[],acceptsOption:value=>value.length>0&&value.length<=2081&&!/[\r\n]/u.test(value),
+      matches:(entry,value)=>entry.message===value},
     { id: 'downstreamStatus', label: 'HTTP al cliente', allLabel: 'Cliente: todos', options: families,
       matches: ({ metadata }, value) => statusMatches(metadata.downstreamStatus, value) },
     { id: 'originStatus', label: 'Resultado del proxy', allLabel: 'Origen: todos',
