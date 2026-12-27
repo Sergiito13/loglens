@@ -9,6 +9,7 @@ import { DashboardLayout } from '../../components/DashboardLayout';
 import { MetricCard } from '../../components/MetricCard';
 import type { DashboardProps } from '../../types';
 import '../syslog/SyslogDashboard.css';
+import '../windows-event-xml/WindowsEventXmlDashboard.css';
 
 type Target = { trigger: HTMLButtonElement; line?: number; filters?: EditorFilterValues };
 const nf = new Intl.NumberFormat('es-ES');
@@ -27,6 +28,30 @@ function AuditRanking({ title, groups, omitted, onOpen }: {
         <code>{group.name}</code><strong>{nf.format(group.count)}</strong>
       </button></li>)}</ol> : <p className="ll-dash-muted">Sin datos registrados.</p>}
     {omitted > 0 && <p className="ll-dash-muted">{nf.format(omitted)} registros de grupos no retenidos por el límite.</p>}
+  </section>;
+}
+
+function AuditActivity({ temporal }: { temporal: DashboardProps['result']['temporal'] }) {
+  const [period, setPeriod] = useState<'all' | 'lastHour' | 'lastSixHours' | 'lastDay'>('all');
+  const series = temporal?.[period];
+  const buckets = series?.buckets ?? [];
+  const peak = Math.max(1, ...buckets.map(bucket => bucket.counts.other));
+  return <section className="ll-dash-panel ll-win-timeline" aria-label="Actividad Auditd">
+    <div className="ll-dash-panel-heading"><div><h2>Actividad de registros</h2><p>Líneas físicas válidas · UTC</p></div>
+      <div className="ll-win-periods">{([['all','Todo'],['lastHour','1 h'],['lastSixHours','6 h'],['lastDay','24 h']] as const).map(([id,label]) =>
+        <button key={id} type="button" aria-pressed={id === period} onClick={() => setPeriod(id)}>{label}</button>)}</div>
+    </div>
+    {buckets.length ? <>
+      <div className="ll-win-legend"><small>{nf.format((series?.stepMs ?? 0) / 1000)} s por tramo</small></div>
+      <div className="ll-win-chart" aria-hidden="true">{buckets.map(bucket => <div key={bucket.time} className="ll-win-column"
+        title={new Date(bucket.time).toISOString() + ': ' + bucket.counts.other + ' registros'}>
+        <i style={{ height: bucket.counts.other / peak * 100 + '%' }} />
+      </div>)}</div>
+      <div className="ll-win-axis"><time>{new Date(buckets[0].time).toISOString()}</time><time>{new Date(buckets[buckets.length-1].time).toISOString()}</time></div>
+      <details className="ll-win-data"><summary>Ver datos del gráfico</summary><div><table><thead><tr><th>Tramo UTC</th><th>Registros</th></tr></thead>
+        <tbody>{buckets.map(bucket => <tr key={bucket.time}><th scope="row">{new Date(bucket.time).toISOString()}</th><td>{nf.format(bucket.counts.other)}</td></tr>)}</tbody>
+      </table></div></details>
+    </> : <p className="ll-dash-muted">Sin registros en este intervalo.</p>}
   </section>;
 }
 
@@ -49,7 +74,7 @@ export function LinuxAuditdDashboard({ file, result, summary, onNewFile }: Dashb
       <MetricCard label="Fallo explícito" value={summary.outcomes.failure} detail="Resultado observado, no severidad" icon="warning" tone="orange" />
     </section>
     {summary.ungroupedRecords > 0 && <p className="ll-dash-muted">{nf.format(summary.ungroupedRecords)} registros válidos sin agrupar por límite de cardinalidad. Los totales de eventos y resultados son parciales.</p>}
-    <div className="ll-syslog-overview">
+    <div className="ll-syslog-overview"><AuditActivity temporal={result.temporal} />
       <section className="ll-dash-panel" aria-label="Resultados observados">
         <div className="ll-dash-panel-heading"><div><h2>Resultados observados</h2><p>Solo campos explícitos; el recuento se refiere a eventos agrupados.</p></div></div>
         <ul className="ll-syslog-ranking">{Object.entries(summary.outcomes).map(([outcome, count]) =>

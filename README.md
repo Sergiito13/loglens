@@ -4,6 +4,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **Linux Auditd**: registros nativos, agrupación por host e ID exactos, resultados observados y acceso a sus líneas físicas. [Guía](docs/linux-auditd.md).
+
 - **Elasticsearch Server JSON**: diagnósticos ECS nativos del servidor, agrupación por clúster, nodo, logger y excepción, gráfica UTC y navegación física. [Guía](docs/elasticsearch-server-json.md).
 
 - **RabbitMQ / JSON log**: niveles nativos, dominios y PID Erlang, errores de conexión/canal observados y acceso a la línea original. [Guía](docs/rabbitmq-json.md).
