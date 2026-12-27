@@ -48,6 +48,14 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Registros Docker JSON', result.dockerJson.records);
     add('Registros stderr (sin severidad inferida)', result.dockerJson.stderr);
   }
+  if (result.elasticsearchServer) {
+    const summary = result.elasticsearchServer;
+    add('Eventos con tipo de excepción Elasticsearch', summary.exceptionEvents);
+    add('Clúster Elasticsearch afectado', summary.groups.cluster.find(group => group.errors > 0)?.name);
+    add('Nodo Elasticsearch afectado', summary.groups.node.find(group => group.errors > 0)?.name);
+    const type = result.reportAnalysis?.mainError?.metadata.exceptionType;
+    if (typeof type === 'string') add('Tipo de excepción Elasticsearch', type);
+  }
   if (result.mongodbJson) {
     const summary = result.mongodbJson;
     add('Consultas lentas registradas por MongoDB', summary.slowQueries);

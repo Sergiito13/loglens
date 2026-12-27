@@ -1,4 +1,5 @@
 import { tomcatCatalinaEditorAdapter } from './tomcatCatalina.adapter';
+import { elasticsearchServerEditorAdapter } from './elasticsearchServer.adapter';
 import { mongodbJsonEditorAdapter } from './mongodbJson.adapter';
 import { redisServerEditorAdapter } from './redisServer.adapter';
 import { criEditorAdapter } from './cri.adapter';
@@ -46,6 +47,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [redisServerEditorAdapter.format, redisServerEditorAdapter],
   [dockerJsonEditorAdapter.format, dockerJsonEditorAdapter],
   [mongodbJsonEditorAdapter.format, mongodbJsonEditorAdapter],
+  [elasticsearchServerEditorAdapter.format, elasticsearchServerEditorAdapter],
   [criEditorAdapter.format, criEditorAdapter],
   [traefikAccessEditorAdapter.format, traefikAccessEditorAdapter],
   [springBootEditorAdapter.format, springBootEditorAdapter],
