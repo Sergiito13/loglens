@@ -1,3 +1,4 @@
+import type { AuditSummary } from '../analysis/linuxAuditdSummary';
 import type { ElasticsearchSummary } from '../analysis/elasticsearchServerSummary';
 import type { RabbitmqSummary } from '../analysis/rabbitmqJsonSummary';
 import type { MongoSummary } from '../analysis/mongodbJsonSummary';
@@ -175,6 +176,7 @@ export interface LogProcessingResult {
   mongodbJson?: MongoSummary;
   elasticsearchServer?: ElasticsearchSummary;
   rabbitmqJson?: RabbitmqSummary;
+  linuxAuditd?: AuditSummary;
   cri?: CriSummary;
   /** Physical lines in the Compose export, not inferred application events. */
   dockerCompose?: DockerComposeSummary;
