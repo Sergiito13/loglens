@@ -17,7 +17,7 @@ function activityPeak(activity: HttpActivity) {
     bin.counts['5xx'] > (activity.bins[best]?.counts['5xx'] ?? 0) ? index : best, -1);
 }
 
-function HttpActivityChart({ activity, peak }: { activity: HttpActivity; peak: number }) {
+function HttpActivityChart({ activity, peak, stacked }: { activity: HttpActivity; peak: number; stacked: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,9 +53,9 @@ function HttpActivityChart({ activity, peak }: { activity: HttpActivity; peak: n
       },
       series: httpSeries.filter(({ id }) => id !== '1xx' || activity.bins.some((bin) => bin.counts[id] > 0))
         .map(({ id, color }) => ({
-          type: 'line', name: id, stack: 'peticiones', smooth: false, symbol: 'circle',
+          type: 'line', name: id, ...(stacked ? { stack: 'peticiones' } : {}), smooth: false, symbol: 'circle',
           showSymbol: activity.bins.length === 1, symbolSize: 7,
-          areaStyle: { opacity: id === '2xx' ? .34 : .25 }, lineStyle: { width: 2, color },
+          areaStyle: { opacity: stacked ? (id === '2xx' ? .34 : .25) : .13 }, lineStyle: { width: 2, color },
           itemStyle: { color }, data: activity.bins.map((bin) => bin.counts[id]),
           ...(id === '5xx' && peak >= 0 ? { markLine: {
             symbol: 'none', label: { show: false }, silent: true,
@@ -64,7 +64,7 @@ function HttpActivityChart({ activity, peak }: { activity: HttpActivity; peak: n
           }, markPoint: {
             symbol: 'circle', symbolSize: 11, silent: true, label: { show: false },
             itemStyle: { color, borderColor: '#fbe5f0', borderWidth: 2 },
-            data: [{ coord: [peak, Object.values(activity.bins[peak].counts).reduce((sum, count) => sum + count, 0)] }],
+            data: [{ coord: [peak, stacked ? Object.values(activity.bins[peak].counts).reduce((sum, count) => sum + count, 0) : activity.bins[peak].counts[id]] }],
           } } : {}),
         })),
     });
@@ -72,15 +72,16 @@ function HttpActivityChart({ activity, peak }: { activity: HttpActivity; peak: n
     const observer = new ResizeObserver(() => chart.resize());
     observer.observe(element);
     return () => { observer.disconnect(); chart.dispose(); };
-  }, [activity, peak]);
+  }, [activity, peak, stacked]);
 
   return <div ref={ref} className="ll-http-chart" role="img"
-    aria-label="Gráfico de áreas apiladas por familia HTTP en UTC" />;
+    aria-label={stacked ? "Gráfico de áreas apiladas por familia HTTP en UTC" : "Evolución de respuestas por familia HTTP en UTC"} />;
 }
 
-export function HttpAccessActivityPanel({ activity, onOpenPeak }: {
+export function HttpAccessActivityPanel({ activity, onOpenPeak, stacked = true }: {
   activity: HttpActivity | null;
-  onOpenPeak: (line: number, trigger: HTMLButtonElement) => void;
+  onOpenPeak: (line: number, trigger: HTMLButtonElement, start: number, end: number) => void;
+  stacked?: boolean;
 }) {
   const index = activity ? activityPeak(activity) : -1;
   const peak = activity?.bins[index];
@@ -94,15 +95,15 @@ export function HttpAccessActivityPanel({ activity, onOpenPeak }: {
         <p>{activity ? 'Peticiones por intervalo de ' + httpInterval(activity.stepMs) + ' · UTC' : 'Peticiones por intervalo · UTC'}</p>
       </div>
       {peak && firstLine != null && <button className="ll-http-pill ll-http-peak" type="button"
-        title="Abrir el primer 5xx del pico en el editor"
+        title={stacked ? "Abrir el primer 5xx del pico en el editor" : "Abrir los errores del intervalo en el editor"}
         aria-label={'Pico 5xx a las ' + time.format(peak.time) + ' UTC: ' + peak.counts['5xx'] + ' respuestas. Abrir en el editor.'}
-        onClick={(event) => onOpenPeak(firstLine, event.currentTarget)}>
-        <span aria-hidden="true">●</span> 5xx · pico a las {time.format(peak.time)}
+        onClick={(event) => onOpenPeak(firstLine, event.currentTarget, peak.time, peak.time + activity!.stepMs - 1)}>
+        <span aria-hidden="true">●</span> {stacked ? "5xx · pico a las" : httpNumber.format(peak.counts["5xx"]) + " respuestas 5xx ·"} {time.format(peak.time)}
       </button>}
       </div>
       {!activity ? <p className="ll-dash-muted">No hay peticiones con una fecha interpretable.</p> : (
         <>
-          <HttpActivityChart activity={activity} peak={index} />
+          <HttpActivityChart activity={activity} peak={index} stacked={stacked} />
           <ul className="ll-http-chart-legend" aria-label="Familias de respuestas">
             {series.map(({ id, color }) => <li key={id}><i style={{ backgroundColor: color }} aria-hidden="true" />{id}</li>)}
           </ul>
