@@ -36,6 +36,14 @@ export const nextcloudEditorAdapter: EditorAdapter = {
     { id: 'level', label: 'Nivel', allLabel: 'Todos los niveles',
       options: [{ value: '@nextcloud-errors', label: 'Error y fatal' }, ...NEXTCLOUD_LEVELS.map(value => ({ value, label: value }))],
       matches: (entry, value) => value === '@nextcloud-errors' ? isError(entry) : entry.level === value },
+    { id: 'nextcloudRecord', label: 'Registro Nextcloud', allLabel: 'Todos los registros',
+      options: [{ value: 'valid', label: 'Eventos válidos' }, { value: 'affected-app', label: 'Avisos o errores con app identificada' },
+        { value: 'missing-app', label: 'Sin app' }, { value: 'missing-request', label: 'Sin petición' }],
+      matches: (entry, value) => value === 'valid' ||
+        (value === 'affected-app' && typeof entry.metadata.app === 'string' && (isError(entry) || entry.level === 'WARNING')) ||
+        (value === 'missing-app' && entry.metadata.app === null) || (value === 'missing-request' && entry.metadata.reqId === null) },
+    { id: 'app', label: 'Aplicación', allLabel: 'Todas las aplicaciones', options: [],
+      acceptsText: exactText(128), matches: (entry, value) => entry.metadata.app === value },
     { id: 'reqId', label: 'ID de petición', allLabel: 'Todas las peticiones', options: [],
       acceptsText: exactText(256), matches: (entry, value) => entry.metadata.reqId === value },
     { id: 'incident', label: 'Excepción por app', allLabel: 'Todas las excepciones', options: [],

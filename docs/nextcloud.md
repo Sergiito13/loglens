@@ -31,3 +31,16 @@ IPs ni argumentos de la traza; el archivo original puede contenerlos.
 No compartas registros o capturas sin revisar datos sensibles.
 
 [Manual oficial de registro de Nextcloud](https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html)
+
+## Dashboard de diagnóstico
+
+La [demostración sintética](examples/nextcloud-dashboard-demo.log) se genera con
+`node scripts/generate-nextcloud-dashboard-demo.mjs`. Los niveles y las apps
+abren filtros exactos; las peticiones muestran hasta 12 IDs con incidencias
+y sus eventos informativos relacionados, sin deducir causa, duración ni estado.
+Solo se conservan hasta 500 apps y 500 IDs para el desglose de volumen;
+los registros omitidos cuentan en los totales y se indican en la pantalla.
+Los seis últimos errores con fecha UTC válida enlazan a la línea física.
+El resumen no muestra mensajes, usuarios, IPs, rutas ni argumentos de trazas;
+los IDs de petición son datos del archivo y deben revisarse antes de compartir
+capturas. El informe común y el análisis local permanecen intactos.
