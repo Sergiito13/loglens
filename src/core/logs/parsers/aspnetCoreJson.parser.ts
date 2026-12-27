@@ -33,6 +33,27 @@ function parseTimestamp(source: string): string | null {
   return instant.toISOString();
 }
 
+const validRequestId = (value: unknown): value is string =>
+  typeof value === 'string' && value.length > 0 && value.length <= 256 && /^[A-Za-z0-9._:-]+$/u.test(value);
+
+function requestId(state: unknown, scopes: unknown): string | undefined {
+  // Native structured fields only, never parse a message/path or guess from TraceId.
+  if (Array.isArray(scopes) && scopes.length > 64) return;
+  const fields = [state, ...(Array.isArray(scopes) ? scopes : [])];
+  let found: string | undefined;
+  for (const field of fields) {
+    if (!isRecord(field) || !Object.hasOwn(field, 'RequestId')) continue;
+    if (!validRequestId(field.RequestId) || (found && found !== field.RequestId)) return;
+    found = field.RequestId;
+  }
+  return found;
+}
+
+function exceptionType(exception: string): string | undefined {
+  // Only an explicit qualified .NET exception type at the beginning of the rendered exception.
+  const type = /^((?:[\w+]+.)+[\w+]*Exception)(?=:|\r?\n|$)/u.exec(exception.slice(0, 257))?.[1];
+  return type && type.length <= 256 ? type : undefined;
+}
 export function parseAspnetCoreJsonLine(raw: string, lineNumber: number): LogEntry | null {
   const line = raw.trim();
   if (!line.startsWith('{') || !line.endsWith('}')) return null;
@@ -61,7 +82,13 @@ export function parseAspnetCoreJsonLine(raw: string, lineNumber: number): LogEnt
       (scopes !== undefined && !Array.isArray(scopes))) return null;
 
   const metadata: Record<string, LogMetadataValue> = { eventId, category };
-  if (typeof exception === 'string') metadata.exception = exception;
+  if (typeof exception === 'string') {
+    metadata.exception = exception;
+    const type = exceptionType(exception);
+    if (type) metadata.exceptionType = type;
+  }
+  const id = requestId(state, scopes);
+  if (id) metadata.requestId = id;
   if (typeof sourceTimestamp === 'string') metadata.sourceTimestamp = sourceTimestamp;
   if (isRecord(state) && typeof state['{OriginalFormat}'] === 'string') {
     metadata.originalFormat = state['{OriginalFormat}'];

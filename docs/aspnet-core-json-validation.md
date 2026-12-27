@@ -39,3 +39,18 @@ comparable y quedaron fuera de la gráfica. El editor localizó el registro
 
 Esta validación ejercita los workers y el procesamiento/filtrado. No mide la
 duración de una sesión interactiva en el navegador.
+
+## Dashboard de diagnóstico
+
+La [demo sintética](examples/aspnet-core-dashboard-demo.log) se genera con
+`node scripts/generate-aspnet-core-dashboard-demo.mjs`. Los niveles y los pares
+exactos categoría/EventId abren el editor con sus filtros. Se agrupan únicamente
+tipos de excepción .NET cualificados explícitos al inicio de Exception. Los
+RequestId se leen solo de las propiedades estructuradas State/Scopes (hasta 64
+scopes), deben ser inequívocos y de hasta 256 caracteres de identificador.
+No se infiere RequestId desde texto, ruta ni TraceId. Los rankings siguen hasta
+512 claves y muestran hasta 10; los registros que quedan fuera siguen en los
+totales. Las barras UTC abren intervalos semiabiertos; sin zona no se adivina
+la fecha. Los últimos errores son por orden físico del archivo. Todos los datos
+se procesan localmente y las capturas pueden mostrar mensajes e identificadores
+del archivo original; revísalas antes de compartirlas.
