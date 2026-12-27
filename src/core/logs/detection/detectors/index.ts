@@ -1,3 +1,4 @@
+import { linuxAuditdDetector } from './linuxAuditd.detector';
 import { haproxyHttpDetector } from './haproxyHttp.detector';
 import { tomcatCatalinaDetector } from './tomcatCatalina.detector';
 import { elasticsearchServerDetector } from './elasticsearchServer.detector';
@@ -73,4 +74,5 @@ export const logDetectors: readonly LogDetector[] = [
   phpFpmSlowDetector,
   redisServerDetector,
   haproxyHttpDetector,
+  linuxAuditdDetector,
 ];
