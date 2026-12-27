@@ -62,4 +62,3 @@ export function PhpErrorDashboard({ file, result, summary, onNewFile }: Dashboar
     onBack={() => { setEditor(null); requestAnimationFrame(() => editor.trigger.focus({ preventScroll: true })); }} />}
   </>;
 }
-

@@ -39,6 +39,15 @@ describe('native PHP Error Log', () => {
     expect(result.issues.map(i => i.lineNumber)).toEqual([5, 7, 8]);
     expect(parsePhpErrorText([phpErrorRows[1], 'Stack trace:', '', '#0 gap'].join('\n')).issues.map(i => i.lineNumber)).toEqual([4]);
   });
+  it('recognizes explicit native parse locations, namespaced exception classes and mixed-format rejection', () => {
+    const prefix = '[27-Dec-2026 10:11:12 UTC] PHP ';
+    expect(parsePhpErrorLine(prefix + 'Parse error: demo in Unknown on line 0', 1)?.metadata)
+      .toMatchObject({ sourceFile: 'Unknown', sourceLine: 0 });
+    expect(parsePhpErrorLine(prefix + 'Fatal error: Uncaught Demo\\Failure: test in C:\\demo\\test.php:15', 1)?.metadata)
+      .toMatchObject({ sourceFile: 'C:\\demo\\test.php', sourceLine: 15, exceptionClass: 'Demo\\Failure' });
+    expect(detectLogFormat([phpErrorRows[0], '[2026-12-27 10:11:12] local.ERROR: example'].join('\n')).format)
+      .toBe('unknown');
+  });
   it('bounds retained trace but keeps counts and physical range', () => {
     const records: { nonEmptyLines: number; entry: ReturnType<typeof parsePhpErrorLine> }[] = [];
     const reader = createPhpErrorRecordReader({ maxTraceChars: 12, onRecord: record => records.push(record), onIssue() {} });
@@ -48,4 +57,3 @@ describe('native PHP Error Log', () => {
     expect(records[0].entry?.metadata).toMatchObject({ endLineNumber: 6, traceTruncated: true });
   });
 });
-

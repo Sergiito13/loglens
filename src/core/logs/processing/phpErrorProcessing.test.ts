@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { acceptsLogFilename } from './logFileExtensions';
 import { processLogFile } from './processLogFile';
 import { phpErrorRows } from '../parsers/fixtures/phpErrorFixture';
 
@@ -20,6 +21,12 @@ describe('native PHP diagnostic processing', () => {
     expect(result.phpError?.files[0]).toMatchObject({ name: '/srv/demo/app.php', errors: 1 });
     expect(result.phpError?.exceptions).toEqual([{ name: 'TypeError', count: 1, errors: 1, firstLine: 2 }]);
   });
+  it('accepts specific PHP log rotations without accepting arbitrary rotations, and rejects PHP files', async () => {
+    expect(acceptsLogFilename('php_error_log.1')).toBe(true);
+    expect(acceptsLogFilename('php-error.log.4')).toBe(true);
+    expect(acceptsLogFilename('random.log.2')).toBe(false);
+    await expect(processLogFile(new File([phpErrorRows[0]], 'php-errors.php'))).rejects.toThrow('Joomla');
+  });
   it('counts 50,000 synthetic events and preserves final original line beyond bounded preview', async () => {
     const file = new File([(phpErrorRows[0] + '\n').repeat(49_999), phpErrorRows.slice(1,6).join('\n')], 'php-error.log');
     const result = await processLogFile(file);
@@ -31,4 +38,3 @@ describe('native PHP diagnostic processing', () => {
     expect(result.phpError?.latestErrors[0]?.line).toBe(50_000);
   });
 });
-

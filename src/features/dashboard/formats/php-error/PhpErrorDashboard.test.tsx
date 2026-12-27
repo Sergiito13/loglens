@@ -12,4 +12,3 @@ it('renders native PHP diagnostics with UTC-only activity, sources, explicit sev
   for (const label of ['PHP Error Log', 'Deprecated', 'Archivos de origen', 'Clases de excepción',
     'TypeError', 'Línea 2', '/srv/demo/app.php', '2 eventos sin zona resuelta', '1 eventos con traza', 'Generar informe']) expect(html).toContain(label);
 });
-

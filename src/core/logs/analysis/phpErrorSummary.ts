@@ -81,4 +81,3 @@ export class PhpErrorAggregator {
       latestErrors: this.latestErrors.slice().reverse() };
   }
 }
-

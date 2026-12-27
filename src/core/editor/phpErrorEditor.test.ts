@@ -58,4 +58,3 @@ describe('native PHP diagnostic editor', () => {
     } finally { vi.unstubAllGlobals(); }
   });
 });
-

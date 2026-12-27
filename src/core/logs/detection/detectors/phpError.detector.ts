@@ -6,4 +6,3 @@ export const phpErrorDetector: LogDetector = {
   matches: line => Boolean(parsePhpErrorLine(line, 1)),
   countSampleMatches: countPhpErrorSampleMatches,
 };
-

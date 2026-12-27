@@ -1,4 +1,4 @@
-import type { LogEntry, LogParseIssue, LogParser, LogParseResult } from './types';
+import type { LogEntry, LogMetadataValue, LogParseIssue, LogParser, LogParseResult } from './types';
 
 export const PHP_ERROR_FORMAT = 'php-error';
 export const PHP_ERROR_NAME = 'PHP Error Log';
@@ -9,7 +9,7 @@ export const isPhpError = (level: string): boolean => fatalLevels.has(level);
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const header = /^\[(\d{2})-([A-Z][a-z]{2})-(\d{4}) (\d{2}:\d{2}:\d{2})(?: ([A-Za-z][A-Za-z0-9_+/-]{0,63}|[+-]\d{2}:?\d{2}))?\][ \t]+(.*)$/u;
 const diagnostic = /^PHP (Fatal error|Parse error|Recoverable fatal error|Catchable fatal error|Warning|Notice|Deprecated|Strict Standards):[ \t]*(.+)$/u;
-const explicitLocation = /(?: in |^thrown in )((?:\/|[A-Za-z]:[\\/]|\\\\|Unknown(?:$| )|Command line code(?:$| )).+?)(?: on line |:)(\d{1,10})[ \t]*$/u;
+const explicitLocation = /(?: in |^thrown in )((?:\/|[A-Za-z]:[\\/]|\\\\).+?|Unknown|Command line code)(?: on line |:)(\d{1,10})[ \t]*$/u;
 const clean = (line: string) => line.replace(/^\uFEFF/u, '');
 const frame = /^#\d{1,10}[ \t]+.+$/u;
 const thrown = /^thrown in .+ on line \d{1,10}$/u;
@@ -35,7 +35,7 @@ function parsePrefix(raw: string) {
   return { timestamp, timezone: zone ?? '', body };
 }
 
-function location(value: string) {
+function location(value: string): Record<string, LogMetadataValue> {
   const match = explicitLocation.exec(value.trim());
   return match && match[1].length <= 4096
     ? { sourceFile: match[1], sourceLine: +match[2] }
@@ -48,7 +48,7 @@ export function parsePhpErrorLine(raw: string, lineNumber: number): LogEntry | n
   const match = diagnostic.exec(prefix.body);
   if (!match || !match[2].trim()) return null;
   const [, level, message] = match;
-  const exception = /^Uncaught ((?:[\w\\]+)(?:Error|Exception)|Error|Exception)(?::|[ \t])/u.exec(message)?.[1];
+  const exception = /^Uncaught ((?:[\p{L}_][\p{L}\p{N}_]*\\)*[\p{L}_][\p{L}\p{N}_]*)(?=:| in )/u.exec(message)?.[1];
   return { format: PHP_ERROR_FORMAT, lineNumber, level, timestamp: prefix.timestamp, message, raw,
     metadata: { logTimezone: prefix.timezone, ...location(message), ...(exception ? { exceptionClass: exception } : {}) } };
 }
@@ -155,4 +155,3 @@ export function parsePhpErrorText(content: string): LogParseResult {
 export const phpErrorParser: LogParser = {
   format: PHP_ERROR_FORMAT, parseLine: parsePhpErrorLine, parseText: parsePhpErrorText,
 };
-

@@ -8,4 +8,3 @@ export const phpErrorRows = [
   '[27-Dec-2026 10:13:14 Europe/Madrid] PHP Deprecated: Example legacy call in /srv/demo/index.php on line 25',
   '[27-Dec-2026 10:14:15] PHP Notice: Text mentions error but remains a notice in /srv/demo/index.php on line 12',
 ];
-
