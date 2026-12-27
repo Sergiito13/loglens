@@ -66,3 +66,22 @@ describe('MySQL slow-query grouping', () => {
     expect(result.ranking[1]).toMatchObject({ database: 'db2', count: 1, lineNumber: 2 });
   });
 });
+
+it('accounts for exact boundary durations, positive locks and rows, including empty input', () => {
+  const agg = new MysqlSlowQueryDashboardAggregator();
+  expect(agg.result()).toMatchObject({ statements: 0, lockStatements: 0, scanningStatements: 0,
+    durationBands: { under1: 0, '1to5': 0, '5to15': 0, over15: 0 }, scanRanking: [] });
+  const entry = (message: string, queryTimeUs: number, rowsExamined: number, lockTimeUs: number, statementKind = 'sql'): LogEntry => ({
+    message, raw: message, lineNumber: 1, timestamp: null, format: 'mysql-slow-query', level: 'SLOW',
+    metadata: { statementKind, queryTimeUs, rowsExamined, lockTimeUs },
+  });
+  agg.add(entry('SELECT a;', 999_999, 0, 0));
+  agg.add(entry('SELECT b;', 1_000_000, 1, 2));
+  agg.add(entry('SELECT c;', 5_000_000, 50, 0));
+  agg.add(entry('SELECT d;', 15_000_000, 3, 10));
+  agg.add(entry('QUIT;', 24_000_000, 200, 1, 'administrator-command'));
+  expect(agg.result()).toMatchObject({ statements: 4, lockStatements: 2, scanningStatements: 3,
+    durationBands: { under1: 1, '1to5': 1, '5to15': 1, over15: 1 },
+    scanRanking: [{ fingerprint: 'SELECT c', rowsExamined: '50' }, { fingerprint: 'SELECT d' }, { fingerprint: 'SELECT b' }, { fingerprint: 'SELECT a' }],
+  });
+});

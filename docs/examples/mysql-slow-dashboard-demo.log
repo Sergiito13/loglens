@@ -1,0 +1,2082 @@
+# Time: 2026-12-27T09:00:00.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.910000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798362000;
+SELECT id, total FROM orders WHERE customer_id = 1 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:00:29.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 1.001000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798362029;
+SELECT id, total FROM orders WHERE customer_id = 2 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:00:58.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 1.092000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798362058;
+SELECT id, total FROM orders WHERE customer_id = 3 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:01:27.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 1.183000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798362087;
+SELECT id, total FROM orders WHERE customer_id = 4 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:01:56.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 1.274000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798362116;
+SELECT id, total FROM orders WHERE customer_id = 5 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:02:25.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 1.365000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798362145;
+SELECT id, total FROM orders WHERE customer_id = 6 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:02:54.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 1.456000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798362174;
+SELECT id, total FROM orders WHERE customer_id = 7 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:03:23.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 1.547000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798362203;
+SELECT id, total FROM orders WHERE customer_id = 8 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:03:52.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 1.638000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798362232;
+SELECT id, total FROM orders WHERE customer_id = 9 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:04:21.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 1.729000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798362261;
+SELECT id, total FROM orders WHERE customer_id = 10 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:04:50.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 1.820000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798362290;
+SELECT id, total FROM orders WHERE customer_id = 11 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:05:19.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.910000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798362319;
+SELECT id, total FROM orders WHERE customer_id = 12 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:05:48.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 1.001000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798362348;
+SELECT id, total FROM orders WHERE customer_id = 13 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:06:17.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 1.092000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798362377;
+SELECT id, total FROM orders WHERE customer_id = 14 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:06:46.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 1.183000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798362406;
+SELECT id, total FROM orders WHERE customer_id = 15 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:07:15.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 1.274000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798362435;
+SELECT id, total FROM orders WHERE customer_id = 16 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:07:44.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 1.365000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798362464;
+SELECT id, total FROM orders WHERE customer_id = 17 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:08:13.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 1.456000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798362493;
+SELECT id, total FROM orders WHERE customer_id = 18 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:08:42.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 1.547000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798362522;
+SELECT id, total FROM orders WHERE customer_id = 19 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:09:11.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 1.638000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798362551;
+SELECT id, total FROM orders WHERE customer_id = 20 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:09:40.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 1.729000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798362580;
+SELECT id, total FROM orders WHERE customer_id = 21 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:10:09.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 1.820000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798362609;
+SELECT id, total FROM orders WHERE customer_id = 22 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:10:38.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.910000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798362638;
+SELECT id, total FROM orders WHERE customer_id = 23 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:11:07.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 1.001000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798362667;
+SELECT id, total FROM orders WHERE customer_id = 24 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:11:36.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 1.092000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798362696;
+SELECT id, total FROM orders WHERE customer_id = 25 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:12:05.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 1.183000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798362725;
+SELECT id, total FROM orders WHERE customer_id = 26 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:12:34.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 1.274000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798362754;
+SELECT id, total FROM orders WHERE customer_id = 27 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:13:03.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 1.365000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798362783;
+SELECT id, total FROM orders WHERE customer_id = 28 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:13:32.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 1.456000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798362812;
+SELECT id, total FROM orders WHERE customer_id = 29 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:14:01.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 1.547000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798362841;
+SELECT id, total FROM orders WHERE customer_id = 30 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:14:30.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 1.638000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798362870;
+SELECT id, total FROM orders WHERE customer_id = 31 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:14:59.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 1.729000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798362899;
+SELECT id, total FROM orders WHERE customer_id = 32 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:15:28.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 1.820000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798362928;
+SELECT id, total FROM orders WHERE customer_id = 33 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:15:57.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.910000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798362957;
+SELECT id, total FROM orders WHERE customer_id = 34 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:16:26.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 1.001000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798362986;
+SELECT id, total FROM orders WHERE customer_id = 35 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:16:55.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 1.092000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798363015;
+SELECT id, total FROM orders WHERE customer_id = 36 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:17:24.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 1.183000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798363044;
+SELECT id, total FROM orders WHERE customer_id = 37 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:17:53.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 1.274000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798363073;
+SELECT id, total FROM orders WHERE customer_id = 38 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:18:22.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 1.365000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798363102;
+SELECT id, total FROM orders WHERE customer_id = 39 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:18:51.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 1.456000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798363131;
+SELECT id, total FROM orders WHERE customer_id = 40 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:19:20.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 1.547000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798363160;
+SELECT id, total FROM orders WHERE customer_id = 41 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:19:49.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 1.638000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798363189;
+SELECT id, total FROM orders WHERE customer_id = 42 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:20:18.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 1.729000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798363218;
+SELECT id, total FROM orders WHERE customer_id = 43 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:20:47.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 1.820000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798363247;
+SELECT id, total FROM orders WHERE customer_id = 44 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:21:16.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.910000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798363276;
+SELECT id, total FROM orders WHERE customer_id = 45 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:21:45.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 1.001000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798363305;
+SELECT id, total FROM orders WHERE customer_id = 46 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:22:14.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 1.092000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798363334;
+SELECT id, total FROM orders WHERE customer_id = 47 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:22:43.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 1.183000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798363363;
+SELECT id, total FROM orders WHERE customer_id = 48 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:23:12.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 1.274000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798363392;
+SELECT id, total FROM orders WHERE customer_id = 49 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:23:41.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 1.365000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798363421;
+SELECT id, total FROM orders WHERE customer_id = 50 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:24:10.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 1.456000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798363450;
+SELECT id, total FROM orders WHERE customer_id = 51 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:24:39.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 1.547000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798363479;
+SELECT id, total FROM orders WHERE customer_id = 52 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:25:08.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 1.638000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798363508;
+SELECT id, total FROM orders WHERE customer_id = 53 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:25:37.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 1.729000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798363537;
+SELECT id, total FROM orders WHERE customer_id = 54 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:26:06.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 1.820000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798363566;
+SELECT id, total FROM orders WHERE customer_id = 55 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:26:35.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.910000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798363595;
+SELECT id, total FROM orders WHERE customer_id = 56 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:27:04.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 1.001000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798363624;
+SELECT id, total FROM orders WHERE customer_id = 57 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:27:33.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 1.092000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798363653;
+SELECT id, total FROM orders WHERE customer_id = 58 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:28:02.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 1.183000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798363682;
+SELECT id, total FROM orders WHERE customer_id = 59 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:28:31.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 1.274000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798363711;
+SELECT id, total FROM orders WHERE customer_id = 60 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:29:00.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 1.365000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798363740;
+SELECT id, total FROM orders WHERE customer_id = 61 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:29:29.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 1.456000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798363769;
+SELECT id, total FROM orders WHERE customer_id = 62 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:29:58.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 1.547000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798363798;
+SELECT id, total FROM orders WHERE customer_id = 63 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:30:27.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 1.638000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798363827;
+SELECT id, total FROM orders WHERE customer_id = 64 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:30:56.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 1.729000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798363856;
+SELECT id, total FROM orders WHERE customer_id = 65 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:31:25.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 1.820000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798363885;
+SELECT id, total FROM orders WHERE customer_id = 66 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:31:54.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.910000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798363914;
+SELECT id, total FROM orders WHERE customer_id = 67 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:32:23.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 1.001000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798363943;
+SELECT id, total FROM orders WHERE customer_id = 68 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:32:52.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 1.092000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798363972;
+SELECT id, total FROM orders WHERE customer_id = 69 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:33:21.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 1.183000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798364001;
+SELECT id, total FROM orders WHERE customer_id = 70 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:33:50.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 1.274000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798364030;
+SELECT id, total FROM orders WHERE customer_id = 71 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:34:19.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 1.365000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798364059;
+SELECT id, total FROM orders WHERE customer_id = 72 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:34:48.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 1.456000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798364088;
+SELECT id, total FROM orders WHERE customer_id = 73 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:35:17.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 1.547000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798364117;
+SELECT id, total FROM orders WHERE customer_id = 74 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:35:46.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 1.638000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798364146;
+SELECT id, total FROM orders WHERE customer_id = 75 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:36:15.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 1.729000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 82800
+use store;
+SET timestamp=1798364175;
+SELECT id, total FROM orders WHERE customer_id = 76 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:36:44.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 1.820000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 84960
+use store;
+SET timestamp=1798364204;
+SELECT id, total FROM orders WHERE customer_id = 77 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:37:13.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.910000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 72000
+use store;
+SET timestamp=1798364233;
+SELECT id, total FROM orders WHERE customer_id = 78 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:37:42.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 1.001000 Lock_time: 0.000420 Rows_sent: 25 Rows_examined: 74160
+use store;
+SET timestamp=1798364262;
+SELECT id, total FROM orders WHERE customer_id = 79 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:38:11.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 1.092000 Lock_time: 0.000560 Rows_sent: 25 Rows_examined: 76320
+use store;
+SET timestamp=1798364291;
+SELECT id, total FROM orders WHERE customer_id = 80 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:38:40.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 1.183000 Lock_time: 0.000140 Rows_sent: 25 Rows_examined: 78480
+use store;
+SET timestamp=1798364320;
+SELECT id, total FROM orders WHERE customer_id = 81 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:39:09.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 1.274000 Lock_time: 0.000280 Rows_sent: 25 Rows_examined: 80640
+use store;
+SET timestamp=1798364349;
+SELECT id, total FROM orders WHERE customer_id = 82 ORDER BY created_at DESC;
+# Time: 2026-12-27T09:39:38.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 5.250000 Lock_time: 0.000600 Rows_sent: 480 Rows_examined: 830000
+use reporting;
+SET timestamp=1798364378;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-02' GROUP BY customer_id;
+# Time: 2026-12-27T09:40:07.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 5.775000 Lock_time: 0.001200 Rows_sent: 480 Rows_examined: 854900
+use reporting;
+SET timestamp=1798364407;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-03' GROUP BY customer_id;
+# Time: 2026-12-27T09:40:36.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 6.300000 Lock_time: 0.001800 Rows_sent: 480 Rows_examined: 879800
+use reporting;
+SET timestamp=1798364436;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-04' GROUP BY customer_id;
+# Time: 2026-12-27T09:41:05.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 6.825000 Lock_time: 0.002400 Rows_sent: 480 Rows_examined: 904700
+use reporting;
+SET timestamp=1798364465;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-05' GROUP BY customer_id;
+# Time: 2026-12-27T09:41:34.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 7.350000 Lock_time: 0.000600 Rows_sent: 480 Rows_examined: 929600
+use reporting;
+SET timestamp=1798364494;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-06' GROUP BY customer_id;
+# Time: 2026-12-27T09:42:03.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 20.875000 Lock_time: 0.001200 Rows_sent: 480 Rows_examined: 954500
+use reporting;
+SET timestamp=1798364523;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-07' GROUP BY customer_id;
+# Time: 2026-12-27T09:42:32.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 8.400000 Lock_time: 0.001800 Rows_sent: 480 Rows_examined: 979400
+use reporting;
+SET timestamp=1798364552;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-08' GROUP BY customer_id;
+# Time: 2026-12-27T09:43:01.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 8.925000 Lock_time: 0.002400 Rows_sent: 480 Rows_examined: 830000
+use reporting;
+SET timestamp=1798364581;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-09' GROUP BY customer_id;
+# Time: 2026-12-27T09:43:30.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 9.450000 Lock_time: 0.000600 Rows_sent: 480 Rows_examined: 854900
+use reporting;
+SET timestamp=1798364610;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-10' GROUP BY customer_id;
+# Time: 2026-12-27T09:43:59.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 9.975000 Lock_time: 0.001200 Rows_sent: 480 Rows_examined: 879800
+use reporting;
+SET timestamp=1798364639;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-11' GROUP BY customer_id;
+# Time: 2026-12-27T09:44:28.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 10.500000 Lock_time: 0.001800 Rows_sent: 480 Rows_examined: 904700
+use reporting;
+SET timestamp=1798364668;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-12' GROUP BY customer_id;
+# Time: 2026-12-27T09:44:57.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 5.250000 Lock_time: 0.002400 Rows_sent: 480 Rows_examined: 929600
+use reporting;
+SET timestamp=1798364697;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-13' GROUP BY customer_id;
+# Time: 2026-12-27T09:45:26.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 5.775000 Lock_time: 0.000600 Rows_sent: 480 Rows_examined: 954500
+use reporting;
+SET timestamp=1798364726;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-14' GROUP BY customer_id;
+# Time: 2026-12-27T09:45:55.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 6.300000 Lock_time: 0.001200 Rows_sent: 480 Rows_examined: 979400
+use reporting;
+SET timestamp=1798364755;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-15' GROUP BY customer_id;
+# Time: 2026-12-27T09:46:24.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 6.825000 Lock_time: 0.001800 Rows_sent: 480 Rows_examined: 830000
+use reporting;
+SET timestamp=1798364784;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-16' GROUP BY customer_id;
+# Time: 2026-12-27T09:46:53.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 7.350000 Lock_time: 0.002400 Rows_sent: 480 Rows_examined: 854900
+use reporting;
+SET timestamp=1798364813;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-17' GROUP BY customer_id;
+# Time: 2026-12-27T09:47:22.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 7.875000 Lock_time: 0.000600 Rows_sent: 480 Rows_examined: 879800
+use reporting;
+SET timestamp=1798364842;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-18' GROUP BY customer_id;
+# Time: 2026-12-27T09:47:51.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 8.400000 Lock_time: 0.001200 Rows_sent: 480 Rows_examined: 904700
+use reporting;
+SET timestamp=1798364871;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-19' GROUP BY customer_id;
+# Time: 2026-12-27T09:48:20.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 8.925000 Lock_time: 0.001800 Rows_sent: 480 Rows_examined: 929600
+use reporting;
+SET timestamp=1798364900;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-20' GROUP BY customer_id;
+# Time: 2026-12-27T09:48:49.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 9.450000 Lock_time: 0.002400 Rows_sent: 480 Rows_examined: 954500
+use reporting;
+SET timestamp=1798364929;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-21' GROUP BY customer_id;
+# Time: 2026-12-27T09:49:18.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 9.975000 Lock_time: 0.000600 Rows_sent: 480 Rows_examined: 979400
+use reporting;
+SET timestamp=1798364958;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-22' GROUP BY customer_id;
+# Time: 2026-12-27T09:49:47.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 10.500000 Lock_time: 0.001200 Rows_sent: 480 Rows_examined: 830000
+use reporting;
+SET timestamp=1798364987;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-23' GROUP BY customer_id;
+# Time: 2026-12-27T09:50:16.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 5.250000 Lock_time: 0.001800 Rows_sent: 480 Rows_examined: 854900
+use reporting;
+SET timestamp=1798365016;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-24' GROUP BY customer_id;
+# Time: 2026-12-27T09:50:45.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 5.775000 Lock_time: 0.002400 Rows_sent: 480 Rows_examined: 879800
+use reporting;
+SET timestamp=1798365045;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-25' GROUP BY customer_id;
+# Time: 2026-12-27T09:51:14.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 6.300000 Lock_time: 0.000600 Rows_sent: 480 Rows_examined: 904700
+use reporting;
+SET timestamp=1798365074;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-26' GROUP BY customer_id;
+# Time: 2026-12-27T09:51:43.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 6.825000 Lock_time: 0.001200 Rows_sent: 480 Rows_examined: 929600
+use reporting;
+SET timestamp=1798365103;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-27' GROUP BY customer_id;
+# Time: 2026-12-27T09:52:12.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 7.350000 Lock_time: 0.001800 Rows_sent: 480 Rows_examined: 954500
+use reporting;
+SET timestamp=1798365132;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-28' GROUP BY customer_id;
+# Time: 2026-12-27T09:52:41.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 7.875000 Lock_time: 0.002400 Rows_sent: 480 Rows_examined: 979400
+use reporting;
+SET timestamp=1798365161;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-01' GROUP BY customer_id;
+# Time: 2026-12-27T09:53:10.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 8.400000 Lock_time: 0.000600 Rows_sent: 480 Rows_examined: 830000
+use reporting;
+SET timestamp=1798365190;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-02' GROUP BY customer_id;
+# Time: 2026-12-27T09:53:39.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 8.925000 Lock_time: 0.001200 Rows_sent: 480 Rows_examined: 854900
+use reporting;
+SET timestamp=1798365219;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-03' GROUP BY customer_id;
+# Time: 2026-12-27T09:54:08.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 9.450000 Lock_time: 0.001800 Rows_sent: 480 Rows_examined: 879800
+use reporting;
+SET timestamp=1798365248;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-04' GROUP BY customer_id;
+# Time: 2026-12-27T09:54:37.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 9.975000 Lock_time: 0.002400 Rows_sent: 480 Rows_examined: 904700
+use reporting;
+SET timestamp=1798365277;
+SELECT customer_id, SUM(total) FROM orders WHERE created_at > '2026-12-05' GROUP BY customer_id;
+# Time: 2026-12-27T09:55:06.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 2.240000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365306;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 1;
+# Time: 2026-12-27T09:55:35.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 2.464000 Lock_time: 0.720000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365335;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 2;
+# Time: 2026-12-27T09:56:04.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 2.688000 Lock_time: 1.080000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365364;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 3;
+# Time: 2026-12-27T09:56:33.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 2.912000 Lock_time: 1.440000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365393;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 4;
+# Time: 2026-12-27T09:57:02.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 3.136000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365422;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 5;
+# Time: 2026-12-27T09:57:31.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 3.360000 Lock_time: 0.720000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365451;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 6;
+# Time: 2026-12-27T09:58:00.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 3.584000 Lock_time: 1.080000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365480;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 7;
+# Time: 2026-12-27T09:58:29.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 3.808000 Lock_time: 1.440000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365509;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 8;
+# Time: 2026-12-27T09:58:58.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 4.032000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365538;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 9;
+# Time: 2026-12-27T09:59:27.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 4.256000 Lock_time: 0.720000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365567;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 10;
+# Time: 2026-12-27T09:59:56.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 4.480000 Lock_time: 1.080000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365596;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 11;
+# Time: 2026-12-27T10:00:25.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 2.240000 Lock_time: 1.440000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365625;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 12;
+# Time: 2026-12-27T10:00:54.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 2.464000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365654;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 13;
+# Time: 2026-12-27T10:01:23.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 2.688000 Lock_time: 0.720000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365683;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 14;
+# Time: 2026-12-27T10:01:52.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 2.912000 Lock_time: 1.080000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365712;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 15;
+# Time: 2026-12-27T10:02:21.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 3.136000 Lock_time: 1.440000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365741;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 16;
+# Time: 2026-12-27T10:02:50.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 3.360000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365770;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 17;
+# Time: 2026-12-27T10:03:19.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 3.584000 Lock_time: 0.720000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365799;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 18;
+# Time: 2026-12-27T10:03:48.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 3.808000 Lock_time: 1.080000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365828;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 19;
+# Time: 2026-12-27T10:04:17.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 4.032000 Lock_time: 1.440000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365857;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 20;
+# Time: 2026-12-27T10:04:46.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 4.256000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365886;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 21;
+# Time: 2026-12-27T10:05:15.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 4.480000 Lock_time: 0.720000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365915;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 22;
+# Time: 2026-12-27T10:05:44.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 2.240000 Lock_time: 1.080000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365944;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 23;
+# Time: 2026-12-27T10:06:13.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 2.464000 Lock_time: 1.440000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798365973;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 24;
+# Time: 2026-12-27T10:06:42.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 2.688000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366002;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 25;
+# Time: 2026-12-27T10:07:11.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 2.912000 Lock_time: 0.720000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366031;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 26;
+# Time: 2026-12-27T10:07:40.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 3.136000 Lock_time: 1.080000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366060;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 27;
+# Time: 2026-12-27T10:08:09.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 3.360000 Lock_time: 1.440000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366089;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 28;
+# Time: 2026-12-27T10:08:38.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 3.584000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366118;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 29;
+# Time: 2026-12-27T10:09:07.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 3.808000 Lock_time: 0.720000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366147;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 30;
+# Time: 2026-12-27T10:09:36.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 4.032000 Lock_time: 1.080000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366176;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 31;
+# Time: 2026-12-27T10:10:05.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 4.256000 Lock_time: 1.440000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366205;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 32;
+# Time: 2026-12-27T10:10:34.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 4.480000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366234;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 33;
+# Time: 2026-12-27T10:11:03.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 2.240000 Lock_time: 0.720000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366263;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 34;
+# Time: 2026-12-27T10:11:32.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 2.464000 Lock_time: 1.080000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366292;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 35;
+# Time: 2026-12-27T10:12:01.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 2.688000 Lock_time: 1.440000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366321;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 36;
+# Time: 2026-12-27T10:12:30.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 2.912000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366350;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 37;
+# Time: 2026-12-27T10:12:59.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 3.136000 Lock_time: 0.720000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366379;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 38;
+# Time: 2026-12-27T10:13:28.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 3.360000 Lock_time: 1.080000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366408;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 39;
+# Time: 2026-12-27T10:13:57.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 3.584000 Lock_time: 1.440000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366437;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 40;
+# Time: 2026-12-27T10:14:26.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 3.808000 Lock_time: 0.360000 Rows_sent: 0 Rows_examined: 1
+use store;
+SET timestamp=1798366466;
+UPDATE inventory SET stock = stock - 1 WHERE product_id = 41;
+# Time: 2026-12-27T10:14:55.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.420000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 186000
+use reporting;
+SET timestamp=1798366495;
+SELECT id FROM product_events WHERE product_id = 1 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:15:24.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.462000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 191580
+use reporting;
+SET timestamp=1798366524;
+SELECT id FROM product_events WHERE product_id = 2 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:15:53.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.504000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 197160
+use reporting;
+SET timestamp=1798366553;
+SELECT id FROM product_events WHERE product_id = 3 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:16:22.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.546000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 202740
+use reporting;
+SET timestamp=1798366582;
+SELECT id FROM product_events WHERE product_id = 4 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:16:51.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.588000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 208320
+use reporting;
+SET timestamp=1798366611;
+SELECT id FROM product_events WHERE product_id = 5 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:17:20.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.630000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 213900
+use reporting;
+SET timestamp=1798366640;
+SELECT id FROM product_events WHERE product_id = 6 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:17:49.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.672000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 219480
+use reporting;
+SET timestamp=1798366669;
+SELECT id FROM product_events WHERE product_id = 7 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:18:18.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.714000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 186000
+use reporting;
+SET timestamp=1798366698;
+SELECT id FROM product_events WHERE product_id = 8 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:18:47.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.756000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 191580
+use reporting;
+SET timestamp=1798366727;
+SELECT id FROM product_events WHERE product_id = 9 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:19:16.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.798000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 197160
+use reporting;
+SET timestamp=1798366756;
+SELECT id FROM product_events WHERE product_id = 10 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:19:45.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.840000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 202740
+use reporting;
+SET timestamp=1798366785;
+SELECT id FROM product_events WHERE product_id = 11 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:20:14.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.420000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 208320
+use reporting;
+SET timestamp=1798366814;
+SELECT id FROM product_events WHERE product_id = 12 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:20:43.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.462000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 213900
+use reporting;
+SET timestamp=1798366843;
+SELECT id FROM product_events WHERE product_id = 13 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:21:12.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.504000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 219480
+use reporting;
+SET timestamp=1798366872;
+SELECT id FROM product_events WHERE product_id = 14 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:21:41.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.546000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 186000
+use reporting;
+SET timestamp=1798366901;
+SELECT id FROM product_events WHERE product_id = 15 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:22:10.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.588000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 191580
+use reporting;
+SET timestamp=1798366930;
+SELECT id FROM product_events WHERE product_id = 16 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:22:39.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.630000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 197160
+use reporting;
+SET timestamp=1798366959;
+SELECT id FROM product_events WHERE product_id = 17 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:23:08.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.672000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 202740
+use reporting;
+SET timestamp=1798366988;
+SELECT id FROM product_events WHERE product_id = 18 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:23:37.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.714000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 208320
+use reporting;
+SET timestamp=1798367017;
+SELECT id FROM product_events WHERE product_id = 19 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:24:06.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.756000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 213900
+use reporting;
+SET timestamp=1798367046;
+SELECT id FROM product_events WHERE product_id = 20 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:24:35.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.798000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 219480
+use reporting;
+SET timestamp=1798367075;
+SELECT id FROM product_events WHERE product_id = 21 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:25:04.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.840000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 186000
+use reporting;
+SET timestamp=1798367104;
+SELECT id FROM product_events WHERE product_id = 22 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:25:33.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.420000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 191580
+use reporting;
+SET timestamp=1798367133;
+SELECT id FROM product_events WHERE product_id = 23 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:26:02.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.462000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 197160
+use reporting;
+SET timestamp=1798367162;
+SELECT id FROM product_events WHERE product_id = 24 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:26:31.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.504000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 202740
+use reporting;
+SET timestamp=1798367191;
+SELECT id FROM product_events WHERE product_id = 25 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:27:00.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.546000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 208320
+use reporting;
+SET timestamp=1798367220;
+SELECT id FROM product_events WHERE product_id = 26 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:27:29.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.588000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 213900
+use reporting;
+SET timestamp=1798367249;
+SELECT id FROM product_events WHERE product_id = 27 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:27:58.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.630000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 219480
+use reporting;
+SET timestamp=1798367278;
+SELECT id FROM product_events WHERE product_id = 28 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:28:27.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.672000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 186000
+use reporting;
+SET timestamp=1798367307;
+SELECT id FROM product_events WHERE product_id = 29 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:28:56.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.714000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 191580
+use reporting;
+SET timestamp=1798367336;
+SELECT id FROM product_events WHERE product_id = 30 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:29:25.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.756000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 197160
+use reporting;
+SET timestamp=1798367365;
+SELECT id FROM product_events WHERE product_id = 31 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:29:54.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.798000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 202740
+use reporting;
+SET timestamp=1798367394;
+SELECT id FROM product_events WHERE product_id = 32 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:30:23.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.840000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 208320
+use reporting;
+SET timestamp=1798367423;
+SELECT id FROM product_events WHERE product_id = 33 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:30:52.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.420000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 213900
+use reporting;
+SET timestamp=1798367452;
+SELECT id FROM product_events WHERE product_id = 34 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:31:21.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.462000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 219480
+use reporting;
+SET timestamp=1798367481;
+SELECT id FROM product_events WHERE product_id = 35 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:31:50.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.504000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 186000
+use reporting;
+SET timestamp=1798367510;
+SELECT id FROM product_events WHERE product_id = 36 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:32:19.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.546000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 191580
+use reporting;
+SET timestamp=1798367539;
+SELECT id FROM product_events WHERE product_id = 37 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:32:48.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.588000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 197160
+use reporting;
+SET timestamp=1798367568;
+SELECT id FROM product_events WHERE product_id = 38 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:33:17.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.630000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 202740
+use reporting;
+SET timestamp=1798367597;
+SELECT id FROM product_events WHERE product_id = 39 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:33:46.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.672000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 208320
+use reporting;
+SET timestamp=1798367626;
+SELECT id FROM product_events WHERE product_id = 40 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:34:15.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.714000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 213900
+use reporting;
+SET timestamp=1798367655;
+SELECT id FROM product_events WHERE product_id = 41 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:34:44.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.756000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 219480
+use reporting;
+SET timestamp=1798367684;
+SELECT id FROM product_events WHERE product_id = 42 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:35:13.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.798000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 186000
+use reporting;
+SET timestamp=1798367713;
+SELECT id FROM product_events WHERE product_id = 43 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:35:42.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.840000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 191580
+use reporting;
+SET timestamp=1798367742;
+SELECT id FROM product_events WHERE product_id = 44 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:36:11.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.420000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 197160
+use reporting;
+SET timestamp=1798367771;
+SELECT id FROM product_events WHERE product_id = 45 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:36:40.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.462000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 202740
+use reporting;
+SET timestamp=1798367800;
+SELECT id FROM product_events WHERE product_id = 46 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:37:09.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.504000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 208320
+use reporting;
+SET timestamp=1798367829;
+SELECT id FROM product_events WHERE product_id = 47 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:37:38.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.546000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 213900
+use reporting;
+SET timestamp=1798367858;
+SELECT id FROM product_events WHERE product_id = 48 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:38:07.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.588000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 219480
+use reporting;
+SET timestamp=1798367887;
+SELECT id FROM product_events WHERE product_id = 49 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:38:36.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.630000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 186000
+use reporting;
+SET timestamp=1798367916;
+SELECT id FROM product_events WHERE product_id = 50 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:39:05.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.672000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 191580
+use reporting;
+SET timestamp=1798367945;
+SELECT id FROM product_events WHERE product_id = 51 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:39:34.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.714000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 197160
+use reporting;
+SET timestamp=1798367974;
+SELECT id FROM product_events WHERE product_id = 52 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:40:03.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.756000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 202740
+use reporting;
+SET timestamp=1798368003;
+SELECT id FROM product_events WHERE product_id = 53 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:40:32.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.798000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 208320
+use reporting;
+SET timestamp=1798368032;
+SELECT id FROM product_events WHERE product_id = 54 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:41:01.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.840000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 213900
+use reporting;
+SET timestamp=1798368061;
+SELECT id FROM product_events WHERE product_id = 55 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:41:30.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.420000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 219480
+use reporting;
+SET timestamp=1798368090;
+SELECT id FROM product_events WHERE product_id = 56 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:41:59.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.462000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 186000
+use reporting;
+SET timestamp=1798368119;
+SELECT id FROM product_events WHERE product_id = 57 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:42:28.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.504000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 191580
+use reporting;
+SET timestamp=1798368148;
+SELECT id FROM product_events WHERE product_id = 58 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:42:57.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.546000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 197160
+use reporting;
+SET timestamp=1798368177;
+SELECT id FROM product_events WHERE product_id = 59 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:43:26.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.588000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 202740
+use reporting;
+SET timestamp=1798368206;
+SELECT id FROM product_events WHERE product_id = 60 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:43:55.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.630000 Lock_time: 0.000040 Rows_sent: 40 Rows_examined: 208320
+use reporting;
+SET timestamp=1798368235;
+SELECT id FROM product_events WHERE product_id = 61 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:44:24.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.672000 Lock_time: 0.000080 Rows_sent: 40 Rows_examined: 213900
+use reporting;
+SET timestamp=1798368264;
+SELECT id FROM product_events WHERE product_id = 62 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:44:53.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.714000 Lock_time: 0.000120 Rows_sent: 40 Rows_examined: 219480
+use reporting;
+SET timestamp=1798368293;
+SELECT id FROM product_events WHERE product_id = 63 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:45:22.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.756000 Lock_time: 0.000160 Rows_sent: 40 Rows_examined: 186000
+use reporting;
+SET timestamp=1798368322;
+SELECT id FROM product_events WHERE product_id = 64 ORDER BY recorded_at DESC;
+# Time: 2026-12-27T10:45:51.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.294000 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798368351;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 1;
+# Time: 2026-12-27T10:46:20.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.323400 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798368380;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 2;
+# Time: 2026-12-27T10:46:49.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.352800 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798368409;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 3;
+# Time: 2026-12-27T10:47:18.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.382200 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798368438;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 4;
+# Time: 2026-12-27T10:47:47.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.411600 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798368467;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 5;
+# Time: 2026-12-27T10:48:16.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.441000 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798368496;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 6;
+# Time: 2026-12-27T10:48:45.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.470400 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798368525;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 7;
+# Time: 2026-12-27T10:49:14.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.499800 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798368554;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 8;
+# Time: 2026-12-27T10:49:43.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.529200 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798368583;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 9;
+# Time: 2026-12-27T10:50:12.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.558600 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798368612;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 10;
+# Time: 2026-12-27T10:50:41.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.588000 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798368641;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 11;
+# Time: 2026-12-27T10:51:10.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.294000 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798368670;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 12;
+# Time: 2026-12-27T10:51:39.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.323400 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798368699;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 13;
+# Time: 2026-12-27T10:52:08.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.352800 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798368728;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 14;
+# Time: 2026-12-27T10:52:37.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.382200 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798368757;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 15;
+# Time: 2026-12-27T10:53:06.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.411600 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798368786;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 16;
+# Time: 2026-12-27T10:53:35.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.441000 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798368815;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 17;
+# Time: 2026-12-27T10:54:04.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.470400 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798368844;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 18;
+# Time: 2026-12-27T10:54:33.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.499800 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798368873;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 19;
+# Time: 2026-12-27T10:55:02.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.529200 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798368902;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 20;
+# Time: 2026-12-27T10:55:31.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.558600 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798368931;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 21;
+# Time: 2026-12-27T10:56:00.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.588000 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798368960;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 22;
+# Time: 2026-12-27T10:56:29.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.294000 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798368989;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 23;
+# Time: 2026-12-27T10:56:58.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.323400 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798369018;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 24;
+# Time: 2026-12-27T10:57:27.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.352800 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798369047;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 25;
+# Time: 2026-12-27T10:57:56.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.382200 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798369076;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 26;
+# Time: 2026-12-27T10:58:25.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.411600 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798369105;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 27;
+# Time: 2026-12-27T10:58:54.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.441000 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798369134;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 28;
+# Time: 2026-12-27T10:59:23.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.470400 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798369163;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 29;
+# Time: 2026-12-27T10:59:52.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.499800 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798369192;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 30;
+# Time: 2026-12-27T11:00:21.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.529200 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798369221;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 31;
+# Time: 2026-12-27T11:00:50.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.558600 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798369250;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 32;
+# Time: 2026-12-27T11:01:19.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.588000 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798369279;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 33;
+# Time: 2026-12-27T11:01:48.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.294000 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798369308;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 34;
+# Time: 2026-12-27T11:02:17.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.323400 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798369337;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 35;
+# Time: 2026-12-27T11:02:46.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.352800 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798369366;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 36;
+# Time: 2026-12-27T11:03:15.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.382200 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798369395;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 37;
+# Time: 2026-12-27T11:03:44.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.411600 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798369424;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 38;
+# Time: 2026-12-27T11:04:13.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.441000 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798369453;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 39;
+# Time: 2026-12-27T11:04:42.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.470400 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798369482;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 40;
+# Time: 2026-12-27T11:05:11.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.499800 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798369511;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 41;
+# Time: 2026-12-27T11:05:40.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.529200 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798369540;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 42;
+# Time: 2026-12-27T11:06:09.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.558600 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798369569;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 43;
+# Time: 2026-12-27T11:06:38.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.588000 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798369598;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 44;
+# Time: 2026-12-27T11:07:07.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.294000 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798369627;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 45;
+# Time: 2026-12-27T11:07:36.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.323400 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798369656;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 46;
+# Time: 2026-12-27T11:08:05.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.352800 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798369685;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 47;
+# Time: 2026-12-27T11:08:34.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.382200 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798369714;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 48;
+# Time: 2026-12-27T11:09:03.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.411600 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798369743;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 49;
+# Time: 2026-12-27T11:09:32.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.441000 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798369772;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 50;
+# Time: 2026-12-27T11:10:01.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.470400 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798369801;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 51;
+# Time: 2026-12-27T11:10:30.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.499800 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798369830;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 52;
+# Time: 2026-12-27T11:10:59.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.529200 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798369859;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 53;
+# Time: 2026-12-27T11:11:28.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.558600 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798369888;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 54;
+# Time: 2026-12-27T11:11:57.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.588000 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798369917;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 55;
+# Time: 2026-12-27T11:12:26.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.294000 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798369946;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 56;
+# Time: 2026-12-27T11:12:55.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.323400 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798369975;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 57;
+# Time: 2026-12-27T11:13:24.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.352800 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798370004;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 58;
+# Time: 2026-12-27T11:13:53.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.382200 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798370033;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 59;
+# Time: 2026-12-27T11:14:22.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.411600 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798370062;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 60;
+# Time: 2026-12-27T11:14:51.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.441000 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798370091;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 61;
+# Time: 2026-12-27T11:15:20.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.470400 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798370120;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 62;
+# Time: 2026-12-27T11:15:49.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.499800 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798370149;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 63;
+# Time: 2026-12-27T11:16:18.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.529200 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798370178;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 64;
+# Time: 2026-12-27T11:16:47.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.558600 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798370207;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 65;
+# Time: 2026-12-27T11:17:16.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.588000 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798370236;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 66;
+# Time: 2026-12-27T11:17:45.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.294000 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798370265;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 67;
+# Time: 2026-12-27T11:18:14.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.323400 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798370294;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 68;
+# Time: 2026-12-27T11:18:43.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.352800 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798370323;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 69;
+# Time: 2026-12-27T11:19:12.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.382200 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798370352;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 70;
+# Time: 2026-12-27T11:19:41.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.411600 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798370381;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 71;
+# Time: 2026-12-27T11:20:10.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.441000 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798370410;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 72;
+# Time: 2026-12-27T11:20:39.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.470400 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798370439;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 73;
+# Time: 2026-12-27T11:21:08.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.499800 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798370468;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 74;
+# Time: 2026-12-27T11:21:37.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.529200 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798370497;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 75;
+# Time: 2026-12-27T11:22:06.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.558600 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798370526;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 76;
+# Time: 2026-12-27T11:22:35.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.588000 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798370555;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 77;
+# Time: 2026-12-27T11:23:04.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.294000 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798370584;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 78;
+# Time: 2026-12-27T11:23:33.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.323400 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798370613;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 79;
+# Time: 2026-12-27T11:24:02.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.352800 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798370642;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 80;
+# Time: 2026-12-27T11:24:31.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.382200 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798370671;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 81;
+# Time: 2026-12-27T11:25:00.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.411600 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798370700;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 82;
+# Time: 2026-12-27T11:25:29.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.441000 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798370729;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 83;
+# Time: 2026-12-27T11:25:58.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.470400 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798370758;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 84;
+# Time: 2026-12-27T11:26:27.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.499800 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798370787;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 85;
+# Time: 2026-12-27T11:26:56.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 0.529200 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798370816;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 86;
+# Time: 2026-12-27T11:27:25.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 0.558600 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798370845;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 87;
+# Time: 2026-12-27T11:27:54.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 0.588000 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798370874;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 88;
+# Time: 2026-12-27T11:28:23.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 0.294000 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798370903;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 89;
+# Time: 2026-12-27T11:28:52.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 0.323400 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798370932;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 90;
+# Time: 2026-12-27T11:29:21.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 0.352800 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 20650
+use store;
+SET timestamp=1798370961;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 91;
+# Time: 2026-12-27T11:29:50.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 0.382200 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 17500
+use store;
+SET timestamp=1798370990;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 92;
+# Time: 2026-12-27T11:30:19.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 0.411600 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 18025
+use store;
+SET timestamp=1798371019;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 93;
+# Time: 2026-12-27T11:30:48.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 0.441000 Lock_time: 0.000040 Rows_sent: 22 Rows_examined: 18550
+use store;
+SET timestamp=1798371048;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 94;
+# Time: 2026-12-27T11:31:17.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 0.470400 Lock_time: 0.000060 Rows_sent: 22 Rows_examined: 19075
+use store;
+SET timestamp=1798371077;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 95;
+# Time: 2026-12-27T11:31:46.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 0.499800 Lock_time: 0.000080 Rows_sent: 22 Rows_examined: 19600
+use store;
+SET timestamp=1798371106;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 96;
+# Time: 2026-12-27T11:32:15.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 0.529200 Lock_time: 0.000020 Rows_sent: 22 Rows_examined: 20125
+use store;
+SET timestamp=1798371135;
+SELECT sku FROM products WHERE is_active = 1 AND category_id = 97;
+# Time: 2026-12-27T11:32:44.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 10.150000 Lock_time: 0.000200 Rows_sent: 1 Rows_examined: 3100000
+use analytics;
+SET timestamp=1798371164;
+SELECT COUNT(*) FROM session_events WHERE session_id = 1;
+# Time: 2026-12-27T11:33:13.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 11.165000 Lock_time: 0.000400 Rows_sent: 1 Rows_examined: 3193000
+use analytics;
+SET timestamp=1798371193;
+SELECT COUNT(*) FROM session_events WHERE session_id = 2;
+# Time: 2026-12-27T11:33:42.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 12.180000 Lock_time: 0.000600 Rows_sent: 1 Rows_examined: 3286000
+use analytics;
+SET timestamp=1798371222;
+SELECT COUNT(*) FROM session_events WHERE session_id = 3;
+# Time: 2026-12-27T11:34:11.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 13.195000 Lock_time: 0.000800 Rows_sent: 1 Rows_examined: 3379000
+use analytics;
+SET timestamp=1798371251;
+SELECT COUNT(*) FROM session_events WHERE session_id = 4;
+# Time: 2026-12-27T11:34:40.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 14.210000 Lock_time: 0.000200 Rows_sent: 1 Rows_examined: 3472000
+use analytics;
+SET timestamp=1798371280;
+SELECT COUNT(*) FROM session_events WHERE session_id = 5;
+# Time: 2026-12-27T11:35:09.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 28.225000 Lock_time: 0.000400 Rows_sent: 1 Rows_examined: 3565000
+use analytics;
+SET timestamp=1798371309;
+SELECT COUNT(*) FROM session_events WHERE session_id = 6;
+# Time: 2026-12-27T11:35:38.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 16.240000 Lock_time: 0.000600 Rows_sent: 1 Rows_examined: 3658000
+use analytics;
+SET timestamp=1798371338;
+SELECT COUNT(*) FROM session_events WHERE session_id = 7;
+# Time: 2026-12-27T11:36:07.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 17.255000 Lock_time: 0.000800 Rows_sent: 1 Rows_examined: 3100000
+use analytics;
+SET timestamp=1798371367;
+SELECT COUNT(*) FROM session_events WHERE session_id = 8;
+# Time: 2026-12-27T11:36:36.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 18.270000 Lock_time: 0.000200 Rows_sent: 1 Rows_examined: 3193000
+use analytics;
+SET timestamp=1798371396;
+SELECT COUNT(*) FROM session_events WHERE session_id = 9;
+# Time: 2026-12-27T11:37:05.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 1.960000 Lock_time: 0.070000 Rows_sent: 0 Rows_examined: 5100
+use store;
+SET timestamp=1798371425;
+DELETE FROM checkout_tokens WHERE expires_at < 1;
+# Time: 2026-12-27T11:37:34.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 2.156000 Lock_time: 0.140000 Rows_sent: 0 Rows_examined: 5253
+use store;
+SET timestamp=1798371454;
+DELETE FROM checkout_tokens WHERE expires_at < 2;
+# Time: 2026-12-27T11:38:03.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 2.352000 Lock_time: 0.210000 Rows_sent: 0 Rows_examined: 5406
+use store;
+SET timestamp=1798371483;
+DELETE FROM checkout_tokens WHERE expires_at < 3;
+# Time: 2026-12-27T11:38:32.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 2.548000 Lock_time: 0.280000 Rows_sent: 0 Rows_examined: 5559
+use store;
+SET timestamp=1798371512;
+DELETE FROM checkout_tokens WHERE expires_at < 4;
+# Time: 2026-12-27T11:39:01.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 2.744000 Lock_time: 0.070000 Rows_sent: 0 Rows_examined: 5712
+use store;
+SET timestamp=1798371541;
+DELETE FROM checkout_tokens WHERE expires_at < 5;
+# Time: 2026-12-27T11:39:30.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 2.940000 Lock_time: 0.140000 Rows_sent: 0 Rows_examined: 5865
+use store;
+SET timestamp=1798371570;
+DELETE FROM checkout_tokens WHERE expires_at < 6;
+# Time: 2026-12-27T11:39:59.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 3.136000 Lock_time: 0.210000 Rows_sent: 0 Rows_examined: 6018
+use store;
+SET timestamp=1798371599;
+DELETE FROM checkout_tokens WHERE expires_at < 7;
+# Time: 2026-12-27T11:40:28.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 3.332000 Lock_time: 0.280000 Rows_sent: 0 Rows_examined: 5100
+use store;
+SET timestamp=1798371628;
+DELETE FROM checkout_tokens WHERE expires_at < 8;
+# Time: 2026-12-27T11:40:57.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 3.528000 Lock_time: 0.070000 Rows_sent: 0 Rows_examined: 5253
+use store;
+SET timestamp=1798371657;
+DELETE FROM checkout_tokens WHERE expires_at < 9;
+# Time: 2026-12-27T11:41:26.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 3.724000 Lock_time: 0.140000 Rows_sent: 0 Rows_examined: 5406
+use store;
+SET timestamp=1798371686;
+DELETE FROM checkout_tokens WHERE expires_at < 10;
+# Time: 2026-12-27T11:41:55.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 430
+# Query_time: 3.920000 Lock_time: 0.210000 Rows_sent: 0 Rows_examined: 5559
+use store;
+SET timestamp=1798371715;
+DELETE FROM checkout_tokens WHERE expires_at < 11;
+# Time: 2026-12-27T11:42:24.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 431
+# Query_time: 1.960000 Lock_time: 0.280000 Rows_sent: 0 Rows_examined: 5712
+use store;
+SET timestamp=1798371744;
+DELETE FROM checkout_tokens WHERE expires_at < 12;
+# Time: 2026-12-27T11:42:53.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 420
+# Query_time: 2.156000 Lock_time: 0.070000 Rows_sent: 0 Rows_examined: 5865
+use store;
+SET timestamp=1798371773;
+DELETE FROM checkout_tokens WHERE expires_at < 13;
+# Time: 2026-12-27T11:43:22.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 421
+# Query_time: 2.352000 Lock_time: 0.140000 Rows_sent: 0 Rows_examined: 6018
+use store;
+SET timestamp=1798371802;
+DELETE FROM checkout_tokens WHERE expires_at < 14;
+# Time: 2026-12-27T11:43:51.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 422
+# Query_time: 2.548000 Lock_time: 0.210000 Rows_sent: 0 Rows_examined: 5100
+use store;
+SET timestamp=1798371831;
+DELETE FROM checkout_tokens WHERE expires_at < 15;
+# Time: 2026-12-27T11:44:20.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 423
+# Query_time: 2.744000 Lock_time: 0.280000 Rows_sent: 0 Rows_examined: 5253
+use store;
+SET timestamp=1798371860;
+DELETE FROM checkout_tokens WHERE expires_at < 16;
+# Time: 2026-12-27T11:44:49.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 424
+# Query_time: 2.940000 Lock_time: 0.070000 Rows_sent: 0 Rows_examined: 5406
+use store;
+SET timestamp=1798371889;
+DELETE FROM checkout_tokens WHERE expires_at < 17;
+# Time: 2026-12-27T11:45:18.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 425
+# Query_time: 3.136000 Lock_time: 0.140000 Rows_sent: 0 Rows_examined: 5559
+use store;
+SET timestamp=1798371918;
+DELETE FROM checkout_tokens WHERE expires_at < 18;
+# Time: 2026-12-27T11:45:47.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 426
+# Query_time: 3.332000 Lock_time: 0.210000 Rows_sent: 0 Rows_examined: 5712
+use store;
+SET timestamp=1798371947;
+DELETE FROM checkout_tokens WHERE expires_at < 19;
+# Time: 2026-12-27T11:46:16.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 427
+# Query_time: 3.528000 Lock_time: 0.280000 Rows_sent: 0 Rows_examined: 5865
+use store;
+SET timestamp=1798371976;
+DELETE FROM checkout_tokens WHERE expires_at < 20;
+# Time: 2026-12-27T11:46:45.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 428
+# Query_time: 3.724000 Lock_time: 0.070000 Rows_sent: 0 Rows_examined: 6018
+use store;
+SET timestamp=1798372005;
+DELETE FROM checkout_tokens WHERE expires_at < 21;
+# Time: 2026-12-27T11:47:14.000000Z
+# User@Host: app[app] @ localhost [::1]  Id: 429
+# Query_time: 3.920000 Lock_time: 0.140000 Rows_sent: 0 Rows_examined: 5100
+use store;
+SET timestamp=1798372034;
+DELETE FROM checkout_tokens WHERE expires_at < 22;

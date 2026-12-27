@@ -1,11 +1,52 @@
-.ll-slow-query { display: grid; gap: 1.25rem; }
-.ll-slow-query__heading, .ll-slow-query__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-.ll-slow-query__heading { justify-content: space-between; }
-.ll-slow-query__cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(10rem,1fr)); gap: .75rem; margin: 0; }
-.ll-slow-query__cards > div { min-width: 0; padding: 1rem; border: 1px solid #536075; border-radius: .75rem; }
-.ll-slow-query__cards dd { margin: .4rem 0 0; font-size: 1.35rem; font-weight: 650; overflow-wrap: anywhere; }
-.ll-slow-query__table { overflow-x: auto; }
-.ll-slow-query__table table { border-collapse: collapse; width: 100%; }
-.ll-slow-query__table :is(th,td) { text-align: left; padding: .65rem; border-bottom: 1px solid #536075; vertical-align: top; }
-.ll-slow-query__table td:first-child { min-width: 15rem; overflow-wrap: anywhere; }
-.ll-slow-query__table td:nth-child(n+3) { white-space: nowrap; }
+.ll-mysql-file { min-width: 0; overflow-wrap: anywhere; }
+.ll-mysql-metric { position: relative; min-width: 0; }
+.ll-mysql-metric > article { height: 100%; }
+.ll-mysql-metric strong { overflow-wrap: anywhere; }
+.ll-mysql-metric-action { position: absolute; inset: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; }
+.ll-mysql-metric-action:disabled { cursor: default; }
+.ll-mysql-metric-action:not(:disabled):hover { box-shadow: inset 0 0 0 1px #bc84fa88; }
+.ll-mysql-panels { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: stretch; gap: 16px; margin-top: 16px; }
+.ll-mysql-panels > * { min-width: 0; }
+.ll-mysql-wide { grid-column: 1 / -1; }
+.ll-mysql-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ll-mysql-heading > span { flex-shrink: 0; border: 1px solid #a68ad733; background: #8270d51a; color: #bcb3ed; padding: 5px 9px; border-radius: 6px; font-size: 10px; letter-spacing: .06em; }
+.ll-mysql-heading p { color: #a9b5d5; font-size: 12px; margin-top: 5px; }
+.ll-mysql-bands { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+.ll-mysql-band { display: flex; flex-direction: column; text-align: left; padding: 14px; background: #251b493f; border: 1px solid #a38cd832; border-radius: 12px; color: var(--mysql-color); cursor: pointer; gap: 7px; }
+.ll-mysql-band strong { font-size: 25px; color: #edebff; }
+.ll-mysql-band small { color: #a9b5d5; font-size: 11px; }
+.ll-mysql-band:disabled { opacity: .6; cursor: default; }
+.ll-mysql-band-0 { --mysql-color: #9c8bff; }
+.ll-mysql-band-1 { --mysql-color: #8dacf7; }
+.ll-mysql-band-2 { --mysql-color: #ffaa65; }
+.ll-mysql-band-3 { --mysql-color: #ff7599; }
+.ll-mysql-track { display: block; width: 100%; height: 5px; background: #9b8dcf24; border-radius: 20px; overflow: hidden; margin-top: 6px; }
+.ll-mysql-track i { display: block; height: 100%; background: var(--mysql-color,#b18cfc); border-radius: inherit; }
+.ll-mysql-read { margin: 10px 0 0; padding: 0; list-style: none; }
+.ll-mysql-read button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; text-align: left; padding: 13px 3px; border: 0; border-bottom: 1px solid #a38cd826; background: transparent; color: inherit; cursor: pointer; }
+.ll-mysql-read-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ll-mysql-read code,.ll-mysql-query code { color: #d7c6ff; font: 12px/1.6 ui-monospace,Consolas,monospace; }
+.ll-mysql-read small,.ll-mysql-query small { display: block; color: #a9b5d5; font-size: 11px; margin-top: 3px; }
+.ll-mysql-read strong { color: #c6adff; font-size: 13px; white-space: nowrap; }
+.ll-mysql-max { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; margin-top: 20px; padding: 18px; border: 1px solid #d45e9c66; background: linear-gradient(135deg,#d45e9c1b,#553e8526); border-radius: 12px; cursor: pointer; color: #ff9db9; }
+.ll-mysql-max > span { font-size: 10px; letter-spacing: .08em; }
+.ll-mysql-max strong { font-size: 31px; font-weight: 650; }
+.ll-mysql-max small { color: #d9c6ed; font-size: 12px; }
+.ll-mysql-context { margin: 12px 0; }
+.ll-mysql-context div { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #a38cd826; font-size: 13px; }
+.ll-mysql-context dt { color: #a9b5d5; }.ll-mysql-context dd { margin: 0; font-weight: 600; }
+.ll-mysql-focal .ll-dash-muted { margin-top: 12px; font-size: 12px; }
+.ll-mysql-table-scroll { overflow-x: auto; margin-top: 8px; }
+.ll-mysql-table { border-collapse: collapse; width: 100%; font-size: 13px; text-align: right; }
+.ll-mysql-table thead th { padding: 12px 10px; color: #a9b5d5; font-size: 11px; text-transform: uppercase; }
+.ll-mysql-table th:first-child { text-align: left; width: 44%; }
+.ll-mysql-table tbody th,.ll-mysql-table td { padding: 12px 10px; border-top: 1px solid #a38cd826; overflow-wrap: anywhere; }
+.ll-mysql-table td:nth-child(3) { min-width: 6rem; }
+.ll-mysql-query,.ll-mysql-source { background: transparent; color: inherit; border: 0; text-align: inherit; cursor: pointer; font: inherit; }
+.ll-mysql-query { overflow-wrap: anywhere; text-align: left; }.ll-mysql-source { color: #cab4fa; white-space: nowrap; }
+.ll-mysql-cost { color: #ffabce; }.ll-mysql-table td:nth-child(3) .ll-mysql-track i { background: #e879ad; }
+.ll-mysql-query:hover,.ll-mysql-source:hover { text-decoration: underline; }
+.ll-mysql-band:not(:disabled):hover,.ll-mysql-read button:hover,.ll-mysql-table tr:hover { background: #995edc19; }
+.ll-mysql-metric-action:focus-visible,.ll-mysql-band:focus-visible,.ll-mysql-read button:focus-visible,.ll-mysql-max:focus-visible,.ll-mysql-query:focus-visible,.ll-mysql-source:focus-visible { outline: 2px solid #d5a5ff; outline-offset: 3px; }
+@media(max-width:900px){.ll-mysql-panels{grid-template-columns:1fr}.ll-mysql-bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.ll-mysql-table{min-width:760px}.ll-mysql-heading{flex-wrap:wrap}}

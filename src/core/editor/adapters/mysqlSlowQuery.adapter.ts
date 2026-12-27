@@ -1,3 +1,4 @@
+import { MYSQL_SLOW_BANDS, mysqlSlowBand, mysqlSlowGroupKey, validMysqlSlowGroupKey } from '../../logs/analysis/mysqlSlowQueryDashboardSummary';
 import { mysqlSlowQueryParser } from '../../logs/parsers/mysqlSlowQuery.parser';
 import type { EditorAdapter } from './types';
 
@@ -15,6 +16,15 @@ export const mysqlSlowQueryEditorAdapter: EditorAdapter = {
   parser: mysqlSlowQueryParser,
   problems: [],
   filters: [
+    { id: 'queryGroup', label: 'Grupo SQL exacto', allLabel: 'Todas las formas', options: [], acceptsText: validMysqlSlowGroupKey,
+      matches: (entry, value) => mysqlSlowGroupKey(entry) === value },
+    { id: 'queryBand', label: 'Tramo de duración', allLabel: 'Todas las duraciones',
+      options: MYSQL_SLOW_BANDS.map(({ id, label }) => ({ value: id, label })),
+      matches: (entry, value) => entry.metadata.statementKind === 'sql' && typeof entry.metadata.queryTimeUs === 'number' && mysqlSlowBand(entry.metadata.queryTimeUs) === value },
+    { id: 'queryActivity', label: 'Actividad SQL', allLabel: 'Toda actividad',
+      options: [{ value: 'lock', label: 'Con espera de bloqueo' }, { value: 'scan', label: 'Con filas examinadas' }],
+      matches: (entry, value) => entry.metadata.statementKind === 'sql' && (value === 'lock'
+        ? Number(entry.metadata.lockTimeUs) > 0 : value === 'scan' && Number(entry.metadata.rowsExamined) > 0) },
     {
       id: 'statementKind', label: 'Tipo', allLabel: 'Todos los tipos',
       options: [{ value: 'sql', label: 'SQL' }, { value: 'administrator-command', label: 'Comando administrativo' }],
