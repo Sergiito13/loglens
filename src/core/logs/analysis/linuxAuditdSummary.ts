@@ -1,5 +1,6 @@
 import { outcomeFromBits, type AuditOutcome } from '../parsers/linuxAuditd.parser';
 import type { LogEntry } from '../parsers/types';
+import { LinuxAuditdDiagnostics, type LinuxAuditdDiagnosticsSummary } from './linuxAuditdDiagnostics';
 
 export const MAX_AUDIT_EVENT_GROUPS = 50_000;
 const MAX_GROUPS = 500;
@@ -15,6 +16,7 @@ export interface AuditEventGroup {
   outcome: AuditOutcome;
 }
 export interface AuditSummary {
+  diagnostics: LinuxAuditdDiagnosticsSummary;
   records: number;
   groupedEvents: number;
   ungroupedRecords: number;
@@ -47,6 +49,7 @@ type PendingEvent = AuditEventGroup & { bits: number };
  * No eviction/reopening or approximate event counts. */
 export class LinuxAuditdAggregator {
   private records = 0;
+  private readonly diagnostics=new LinuxAuditdDiagnostics();
   private ungroupedRecords = 0;
   private readonly events = new Map<string, PendingEvent>();
   private recordsWithoutHost = 0;
@@ -57,6 +60,7 @@ export class LinuxAuditdAggregator {
     const { eventKey, auditId, host, recordType, resultBits } = entry.metadata;
     if (typeof eventKey !== 'string' || typeof auditId !== 'string' || typeof recordType !== 'string' || !entry.timestamp) return;
     this.records++;
+    this.diagnostics.add(entry);
     this.types.add(recordType, entry.lineNumber);
     if (typeof host === 'string') this.hosts.add(host, entry.lineNumber);
     else this.recordsWithoutHost++;
@@ -84,7 +88,7 @@ export class LinuxAuditdAggregator {
       recent.sort((a, b) => b.timestamp.localeCompare(a.timestamp) || b.lastLine - a.lastLine);
       if (recent.length > 12) recent.pop();
     }
-    return { records: this.records, groupedEvents: this.events.size, ungroupedRecords: this.ungroupedRecords,
+    return { diagnostics: this.diagnostics.result(), records: this.records, groupedEvents: this.events.size, ungroupedRecords: this.ungroupedRecords,
       outcomes, recordTypes: this.types.result(), hosts: this.hosts.result(), omittedTypes: this.types.omitted,
       omittedHosts: this.hosts.omitted, recordsWithoutHost: this.recordsWithoutHost, latestEvents: recent };
   }
