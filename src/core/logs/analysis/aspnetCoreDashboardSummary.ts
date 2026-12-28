@@ -1,4 +1,5 @@
 import type { LogEntry } from '../parsers/types';
+import { AspnetCoreDiagnostics, type AspnetCoreDiagnosticsSummary } from './aspnetCoreDiagnostics';
 import { ErrorWarningTrend, type ErrorWarningSeries } from './errorWarningTrend';
 
 const MAX_GROUPS = 512;
@@ -11,6 +12,7 @@ export interface AspnetRank {
 }
 
 export interface AspnetCoreDashboardSummary {
+  diagnostics: AspnetCoreDiagnosticsSummary;
   errors: number;
   warnings: number;
   exceptions: number;
@@ -43,6 +45,7 @@ class ErrorRank {
 
 /** Full-file counts with bounded memory. Only explicit UTC/offset times are comparable. */
 export class AspnetCoreDashboardAggregator {
+  private readonly diagnostics = new AspnetCoreDiagnostics();
   private errors = 0;
   private warnings = 0;
   private exceptions = 0;
@@ -53,6 +56,7 @@ export class AspnetCoreDashboardAggregator {
   private readonly recent: AspnetCoreDashboardSummary['recentErrors'] = [];
 
   add(entry: LogEntry) {
+    this.diagnostics.add(entry);
     const { category, eventId, exception } = entry.metadata;
     if (typeof exception === 'string' && exception.length > 0) this.exceptions++;
     const isError = entry.level === 'Error' || entry.level === 'Critical';
@@ -84,7 +88,7 @@ export class AspnetCoreDashboardAggregator {
 
   result(): AspnetCoreDashboardSummary {
     return {
-      errors: this.errors, warnings: this.warnings, exceptions: this.exceptions,
+      diagnostics: this.diagnostics.result(), errors: this.errors, warnings: this.warnings, exceptions: this.exceptions,
       withoutComparableDate: this.withoutComparableDate,
       categories: this.categories.result(), eventIds: this.eventIds.result(),
       trend: this.trend.result('utc'), recentErrors: [...this.recent].reverse(),
