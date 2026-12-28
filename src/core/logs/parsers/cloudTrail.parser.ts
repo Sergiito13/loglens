@@ -1,3 +1,4 @@
+import { identityEvidence } from '../analysis/cloudTrailDiagnostics';
 import { CLOUDTRAIL_FORMAT, cloudTrailTime, isCloudTrailRecord, objectValue, scanCloudTrail } from './cloudTrailSyntax';
 import type { LogEntry, LogParseIssue, LogParser } from './types';
 
@@ -21,6 +22,10 @@ function readEntry(value: unknown, raw: string, lineNumber: number, endLineNumbe
     metadata: {
       eventSource, action, errorCode, identityType: field(objectValue(event.userIdentity)?.type),
       region: field(event.awsRegion), recordNumber, endLineNumber,
+      eventID: String(event.eventID), eventType: field(event.eventType), eventCategory: field(event.eventCategory),
+      identityEvidence: identityEvidence(objectValue(event.userIdentity)),
+      readOnly: typeof event.readOnly === 'boolean' ? event.readOnly : null,
+      managementEvent: typeof event.managementEvent === 'boolean' ? event.managementEvent : null,
       previewTruncated: raw.length > MAX_PREVIEW,
     },
   };

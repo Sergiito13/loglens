@@ -1,3 +1,4 @@
+import { createCloudTrailDiagnostics, type CloudTrailDiagnostics } from './cloudTrailDiagnostics';
 import type { LogEntry } from '../parsers/types';
 
 type Group = { name: string; events: number; explicitErrors: number };
@@ -13,6 +14,7 @@ export interface CloudTrailRow {
   errorCode: string;
 }
 export interface CloudTrailSummary {
+  diagnostics: CloudTrailDiagnostics;
   events: number;
   explicitErrors: number;
   withoutErrorCode: number;
@@ -43,6 +45,7 @@ function ranked(groups: Map<string, Group>): Group[] {
 /** All bounded document records are retained as projected rows; raw events are never retained here. */
 export function createCloudTrailSummary() {
   const rows: CloudTrailRow[] = [];
+  const diagnostics = createCloudTrailDiagnostics();
   const services = new Map<string, Group>();
   const actions = new Map<string, Group>();
   const identityTypes = new Map<string, Group>();
@@ -58,6 +61,7 @@ export function createCloudTrailSummary() {
         errorCode: String(entry.metadata.errorCode),
       };
       rows.push(row);
+      diagnostics.add(entry);
       const error = row.errorCode.length > 0;
       explicitErrors += Number(error);
       if (!group(services, row.service, error)) omitted.services++;
@@ -66,7 +70,7 @@ export function createCloudTrailSummary() {
     },
     finish(invalidItems: number): CloudTrailSummary {
       return {
-        events: rows.length, explicitErrors, withoutErrorCode: rows.length - explicitErrors, invalidItems,
+        diagnostics: diagnostics.finish(), events: rows.length, explicitErrors, withoutErrorCode: rows.length - explicitErrors, invalidItems,
         rows, services: ranked(services), actions: ranked(actions), identityTypes: ranked(identityTypes), omitted,
       };
     },

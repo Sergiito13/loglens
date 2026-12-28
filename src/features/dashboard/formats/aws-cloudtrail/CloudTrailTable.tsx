@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type MouseEvent } from 'react';
 import { filterCloudTrailRows, type CloudTrailFilters } from './cloudTrailFilters';
 import type { CloudTrailRow } from '../../../../core/logs/analysis/cloudTrailSummary';
-const PAGE_SIZE = 25;
+const PAGE_SIZE = 12;
 
-export function CloudTrailTable({ rows, onOpen }: { rows: CloudTrailRow[]; onOpen: (line: number) => void }) {
+export function CloudTrailTable({ rows, onOpen }: { rows: CloudTrailRow[]; onOpen: (event: MouseEvent<HTMLButtonElement>, row: CloudTrailRow) => void }) {
   const [page, setPage] = useState(0);
   const [filters, setFilters] = useState<CloudTrailFilters>({ outcome: '', service: '', identity: '', query: '' });
   const filtered = useMemo(() => filterCloudTrailRows(rows, filters), [rows, filters]);
@@ -25,14 +25,14 @@ export function CloudTrailTable({ rows, onOpen }: { rows: CloudTrailRow[]; onOpe
       <label>Acción, región o código<input type="search" value={filters.query} maxLength={256} onChange={event => update('query', event.target.value)} /></label>
     </div>
     <p aria-live="polite">{filtered.length} de {rows.length} eventos.</p>
-    {filtered.length ? <div className="ll-ct-table-wrap"><table className="ll-ct-table"><thead><tr>
+    {filtered.length ? <div className="ll-ct-table-wrap" tabIndex={0} role="region" aria-label="Registros del documento"><table className="ll-ct-table"><thead><tr>
       <th scope="col">Hora UTC</th><th scope="col">Servicio / operación</th><th scope="col">Tipo de identidad / región</th>
       <th scope="col">Código de error</th><th scope="col">Original</th>
     </tr></thead><tbody>
       {filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).map(row => <tr key={row.record}>
         <td>{row.timestamp}</td><td><strong>{row.service}</strong><br />{row.action}</td>
         <td>{row.identityType}<br />{row.region}</td><td>{row.errorCode || 'Sin código'}</td>
-        <td>Registro #{row.record}<br /><button type="button" className="ll-dash-new" onClick={() => onOpen(row.line)}>
+        <td>Registro #{row.record}<br /><button type="button" className="ll-dash-new" onClick={event => onOpen(event,row)}>
           Línea {row.line}{row.line !== row.endLine ? '–' + row.endLine : ''}
         </button></td>
       </tr>)}

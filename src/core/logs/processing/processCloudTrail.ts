@@ -30,12 +30,14 @@ export async function processCloudTrail(
   const levelCounts: Record<string, number> = Object.create(null);
   let invalidItems = 0;
   const { nonEmptyLines } = readCloudTrail(input, (entry) => {
-    reportAggregator.add(entry);
+    const metadata = { ...entry.metadata };
+    delete metadata.eventID;
+    reportAggregator.add({ ...entry, metadata });
     summary.add(entry);
     levelCounts[entry.level] = (levelCounts[entry.level] ?? 0) + 1;
     if (entries.length < Math.min(maxEntries, PAGE_SIZE)) {
       // Preview omits the original identity, request, response and source IP; the editor reads the source locally.
-      entries.push({ ...entry, raw: entry.message });
+      entries.push({ ...entry, metadata, raw: entry.message });
     }
   }, (issue) => {
     invalidItems++;
