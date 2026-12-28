@@ -1,3 +1,5 @@
+import { LINUX_AUDITD_FORMAT, parseLinuxAuditdLine, outcomeFromBits } from '../logs/parsers/linuxAuditd.parser';
+import { MAX_AUDIT_EVENT_GROUPS } from '../logs/analysis/linuxAuditdSummary';
 import { readWindowsEventXml } from '../logs/parsers/windowsEventXml.parser';
 import { WINDOWS_EVENT_XML_FORMAT, MAX_WINDOWS_XML_BYTES } from '../logs/parsers/windowsEventXmlSyntax';
 import { MAX_KUBERNETES_EVENT_BYTES, readKubernetesEventList } from '../logs/parsers/kubernetesEvents.parser';
@@ -49,6 +51,31 @@ export async function scanMatches(
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
+  if (adapter.format === LINUX_AUDITD_FORMAT && query.filters.auditGrouped) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
+    const eventBits = new Map<string,number>();
+    const selected = query.filters.auditGrouped;
+    // The same first-retained event key cap and OR semantics as the dashboard.
+    await scanLines(file,(raw,line)=>{
+      const entry=parseLinuxAuditdLine(raw,line);
+      if(!entry)return;
+      const key=String(entry.metadata.eventKey),bits=Number(entry.metadata.resultBits)||0;
+      const previous=eventBits.get(key);
+      if(previous!==undefined)eventBits.set(key,previous|bits);
+      else if(eventBits.size<MAX_AUDIT_EVENT_GROUPS)eventBits.set(key,bits);
+    },{chunkSize:chunkBytes,progress:bytes=>progress?.(Math.floor(bytes/2))});
+    const physical = compileEditorFilters(adapter.filters,Object.fromEntries(Object.entries(query.filters).filter(([id])=>id!=='auditGrouped')));
+    await scanLines(file,(raw,line)=>{
+      const entry=parseLinuxAuditdLine(raw,line);
+      if(!entry)return;
+      const bits=eventBits.get(String(entry.metadata.eventKey));
+      if(bits===undefined||(selected!=='grouped'&&outcomeFromBits(bits)!==selected))return;
+      if(!physical.every(filter=>filter(entry)))return;
+      if(needle&&!adapter.searchValues?.(entry).some(value=>String(value??'').toLowerCase().includes(needle)))return;
+      matches.push(line);
+    },{chunkSize:chunkBytes,progress:bytes=>progress?.(Math.floor((file.size+bytes)/2))});
+    return matches;
+  }
   if (adapter.format === CRI_FORMAT && (query.filters.criGroup || query.filters.criWindow)) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
     const grouped = compileEditorFilters(adapter.filters, Object.fromEntries(Object.entries(query.filters).filter(([id])=>id==='criGroup'||id==='criWindow')));

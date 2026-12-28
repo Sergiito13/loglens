@@ -1,4 +1,4 @@
-import type { LogEntry, LogParser } from './types';
+import type { LogEntry, LogMetadataValue, LogParser } from './types';
 
 export const LINUX_AUDITD_FORMAT = 'linux-auditd';
 export const LINUX_AUDITD_NAME = 'Linux Auditd';
@@ -36,6 +36,36 @@ export function outcomeFromBits(bits: number): AuditOutcome {
   return bits === 1 ? 'success' : bits === 2 ? 'failure' : bits === 3 ? 'mixed' : 'unknown';
 }
 
+const boundedField=(value:string)=>value.length>0&&value.length<=512&&!/[\r\n\t]/u.test(value);
+export const auditAccountId=(value:string)=>/^(?:-1|0|[1-9]\d{0,9})$/u.test(value)&&Number(value)<=4294967295;
+export function auditSyscallIdentity(arch:unknown,syscall:unknown){
+  return typeof arch==='string'&&/^[a-fA-F0-9]{8}$/u.test(arch)&&typeof syscall==='string'&&/^(?:0|[1-9]\d{0,9})$/u.test(syscall)?
+    arch+':'+syscall:null;
+}
+/** Native evidence only, no hex decoding, numeric syscall names, argv or credential extraction. */
+function diagnosticFields(recordType:string,payload:string):Record<string,LogMetadataValue>{
+  const metadata:Record<string,LogMetadataValue>={};
+  const plain=payload.split('\x1d',1)[0];
+  const tokens=fields(plain);
+  const unique=(name:string)=>{
+    const values=tokens.filter(([key])=>key===name).map(([,value])=>value);
+    return values.length>0&&values.every(value=>value===values[0])&&boundedField(values[0])?values[0]:undefined;
+  };
+  if(recordType==='SYSCALL'){
+    const success=tokens.filter(([key])=>key==='success').reduce((bits,[,v])=>bits|(v==='yes'?1:v==='no'?2:0),0);
+    metadata.syscallOutcome=outcomeFromBits(success);
+    for(const key of ['auid','uid']){const value=unique(key);if(value!==undefined&&auditAccountId(value))metadata[key]=value;}
+    for(const key of ['exe','comm']){const value=unique(key);if(value!==undefined)metadata[key]=value;}
+    const arch=unique('arch'), syscall=unique('syscall'), identity=auditSyscallIdentity(arch,syscall);
+    if(identity){metadata.arch=arch!;metadata.syscall=syscall!;metadata.syscallIdentity=identity;}
+  }
+  if(recordType==='PATH'){const value=unique('name');if(value!==undefined&&value!=='(null)')metadata.pathName=value;}
+  if(recordType==='AVC'){
+    const decision=/^avc:[ \t]+(denied|granted)[ \t]+\{[^}\r\n]+\}(?:[ \t]|$)/u.exec(plain)?.[1];
+    if(decision)metadata.avcDecision=decision;
+  }
+  return metadata;
+}
 export function parseLinuxAuditdLine(raw: string, lineNumber: number): LogEntry | null {
   if (raw.length > 1024 * 1024) return null;
   const match = envelope.exec(raw.trim());
@@ -50,7 +80,7 @@ export function parseLinuxAuditdLine(raw: string, lineNumber: number): LogEntry 
   return {
     format: LINUX_AUDITD_FORMAT, lineNumber, timestamp, level: 'Sin nivel',
     message: payload, raw,
-    metadata: { recordType, auditId, eventKey, host: host ?? null, outcome: outcomeFromBits(bits), resultBits: bits },
+    metadata: { recordType, auditId, eventKey, host: host ?? null, outcome: outcomeFromBits(bits), resultBits: bits, ...diagnosticFields(recordType,payload) },
   };
 }
 
