@@ -1,3 +1,5 @@
+import { readCloudTrail, MAX_CLOUDTRAIL_BYTES } from '../logs/parsers/cloudTrail.parser';
+import { CLOUDTRAIL_FORMAT } from '../logs/parsers/cloudTrailSyntax';
 import { LINUX_AUDITD_FORMAT, parseLinuxAuditdLine, outcomeFromBits } from '../logs/parsers/linuxAuditd.parser';
 import { MAX_AUDIT_EVENT_GROUPS } from '../logs/analysis/linuxAuditdSummary';
 import { readWindowsEventXml } from '../logs/parsers/windowsEventXml.parser';
@@ -51,6 +53,26 @@ export async function scanMatches(
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
+  if (adapter.format === CLOUDTRAIL_FORMAT) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
+    if (file.size > MAX_CLOUDTRAIL_BYTES) throw new RangeError('CloudTrail supera 16 MiB.');
+    const input = await file.text();
+    const counts = new Map<string,number>();
+    if (query.filters.ctDuplicate) readCloudTrail(input, entry=>{
+      const id=String(entry.metadata.eventID);
+      counts.set(id,(counts.get(id)??0)+1);
+    },()=>{});
+    readCloudTrail(input, entry=>{
+      if (query.filters.ctDuplicate && (counts.get(String(entry.metadata.eventID))??0)<2) return;
+      if (!activeFilters.every(filter=>filter(entry))) return;
+      if (needle && !adapter.searchValues?.(entry).some(value=>String(value??'').toLowerCase().includes(needle))) return;
+      const start=Math.max(entry.lineNumber,(matches.at(-1)??0)+1);
+      const end=Number(entry.metadata.endLineNumber);
+      for(let line=start;line<=end;line++) matches.push(line);
+    },()=>{});
+    progress?.(file.size);
+    return matches;
+  }
   if (adapter.format === LINUX_AUDITD_FORMAT && query.filters.auditGrouped) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
     const eventBits = new Map<string,number>();

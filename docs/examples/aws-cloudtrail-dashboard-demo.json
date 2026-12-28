@@ -1,0 +1,3894 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T08:00:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0000",
+      "errorCode": "ThrottlingException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T08:02:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0001",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T08:04:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0002",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T08:06:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0003",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T08:08:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0004",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T08:10:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0005",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T08:12:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0006",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T08:14:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0007",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T08:16:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0008",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T08:18:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0009",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T08:20:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0010",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T08:22:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0011",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T08:24:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0012",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T08:26:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0013",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T08:28:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0014",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T08:30:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0015",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T08:32:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0016",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T08:34:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0017",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T08:36:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0018",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T08:38:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0019",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T08:40:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0020",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T08:42:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0021",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T08:44:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0022",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T08:46:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0023",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T08:48:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0024",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T08:50:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0025",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T08:52:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0026",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T08:54:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0027",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T08:56:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0028",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T08:58:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0029",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T09:00:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0030",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T09:02:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0031",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T09:04:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0032",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T09:06:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0033",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T09:08:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0034",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T09:10:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0035",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T09:12:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0036",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T09:14:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0037",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "ThrottlingException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T09:16:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0038",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T09:18:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0039",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:00:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0040",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:00:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0041",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:00:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0042",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:00:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0043",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:00:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0044",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:01:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0045",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:01:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0046",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:01:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0047",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:01:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0048",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:01:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0049",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:02:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0050",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:02:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0051",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:02:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0052",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:02:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0053",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:02:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0054",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:03:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0055",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:03:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0056",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:03:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0057",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false,
+      "errorCode": "AccessDeniedException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:03:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0058",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:03:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0059",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:04:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0060",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false,
+      "errorCode": "AccessDeniedException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:04:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0061",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:04:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0062",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:04:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0063",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDeniedException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:04:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0064",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:05:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0065",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:05:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0066",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDeniedException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:05:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0067",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:05:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0068",
+      "readOnly": false,
+      "managementEvent": false,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:05:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0069",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDeniedException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:06:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0070",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:06:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0071",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:06:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0072",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDeniedException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:06:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0073",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false,
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:06:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0074",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "ThrottlingException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:07:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0075",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:07:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0076",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:07:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0077",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:07:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0078",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:07:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0079",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:08:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0080",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:08:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0081",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:08:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0082",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:08:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0083",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:08:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0084",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:09:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0085",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:09:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0086",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:09:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0087",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:09:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0088",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:09:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0089",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:10:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0090",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:10:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0091",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:10:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0092",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:10:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0093",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:10:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0094",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:11:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0095",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:11:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0096",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:11:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0097",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:11:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0098",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:11:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0099",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:12:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0100",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:12:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0101",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:12:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0102",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:12:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0103",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:12:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0104",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:13:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0105",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:13:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0106",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:13:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0107",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:13:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0108",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:13:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0109",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:14:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0110",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:14:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0111",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "ThrottlingException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:14:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0112",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:14:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0113",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:14:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0114",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:15:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0115",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:15:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0116",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:15:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0117",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:15:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0118",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:15:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0119",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:16:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0120",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:16:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0121",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:16:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0122",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:16:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0123",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:16:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0124",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:17:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0125",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:17:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0126",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:17:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0127",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:17:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0128",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:17:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0129",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:18:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0130",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:18:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0131",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:18:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0132",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:18:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0133",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:18:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0134",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:19:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0135",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T10:19:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0136",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T10:19:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0137",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:19:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0138",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:19:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0139",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T11:00:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0140",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T11:02:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0141",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T11:04:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0142",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T11:06:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0143",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T11:08:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0144",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T11:10:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0145",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T11:12:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0146",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T11:14:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0147",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T11:16:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0148",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false,
+      "errorCode": "ThrottlingException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T11:18:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0149",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T11:20:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0150",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T11:22:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0151",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T11:24:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0152",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T11:26:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0153",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T11:28:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0154",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T11:30:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0155",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T11:32:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0156",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T11:34:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0157",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T11:36:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0158",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T11:38:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0159",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T11:40:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0160",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T11:42:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0161",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T11:44:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0162",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T11:46:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0163",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T11:48:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0164",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T11:50:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0165",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T11:52:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0166",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T11:54:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0167",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T11:56:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0168",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T11:58:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0169",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T12:00:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0170",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T12:02:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0171",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T12:04:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0172",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T12:06:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0173",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T12:08:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0174",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T12:10:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0175",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T12:12:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0176",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T12:14:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0177",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T12:16:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0178",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T12:18:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0179",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T12:20:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0180",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T12:22:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0181",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T12:24:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0182",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T12:26:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0183",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T12:28:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0184",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T12:30:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0185",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false,
+      "errorCode": "ThrottlingException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T12:32:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0186",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T12:34:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0187",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T12:36:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0188",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T12:38:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0189",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T12:40:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0190",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T12:42:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0191",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T12:44:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0192",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T12:46:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0193",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T12:48:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0194",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T12:50:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0195",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T12:52:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0196",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T12:54:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0197",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T12:56:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0198",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T12:58:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0199",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T13:00:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0200",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T13:02:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0201",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T13:04:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0202",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T13:06:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0203",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T13:08:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0204",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T13:10:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0205",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T13:12:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0206",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T13:14:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0207",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T13:16:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0208",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T13:18:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0209",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T13:20:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0210",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T13:22:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0211",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T13:24:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0212",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T13:26:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0213",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T13:28:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0214",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T13:30:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0215",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T13:32:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0216",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T13:34:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0217",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T13:36:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0218",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T13:38:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0219",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T13:40:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0220",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T13:42:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0221"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T13:44:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0222",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "ThrottlingException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T13:46:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0223",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T13:48:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0224",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T13:50:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0225",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T13:52:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0226",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T13:54:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0227",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T13:56:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0228",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T13:58:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0229",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T14:00:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0230",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T14:02:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0231",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T14:04:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0232",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T14:06:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0233",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": true,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T14:08:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0234",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T14:10:00Z",
+      "eventSource": "cloudwatch.amazonaws.com",
+      "eventName": "GetMetricData",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0235",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::000000000000:assumed-role/DemoRole/FictionalSession",
+        "principalId": "DEMO:SESSION"
+      },
+      "eventTime": "2026-12-27T14:12:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0236",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Data",
+      "readOnly": false,
+      "managementEvent": false
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::000000000000:user/DemoUser"
+      },
+      "eventTime": "2026-12-27T14:14:00Z",
+      "eventSource": "logs.amazonaws.com",
+      "eventName": "DescribeLogGroups",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0237",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T14:16:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-central-1",
+      "eventID": "synthetic-event-0238",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T14:18:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-east-1",
+      "eventID": "synthetic-event-0239",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "FederatedUser",
+        "principalId": "DEMO:FEDERATED"
+      },
+      "eventTime": "2026-12-27T10:04:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0063",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "readOnly": true,
+      "managementEvent": true,
+      "errorCode": "AccessDeniedException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "example.invalid"
+      },
+      "eventTime": "2026-12-27T10:12:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "eu-west-1",
+      "eventID": "synthetic-event-0102",
+      "readOnly": true,
+      "managementEvent": true
+    },
+    false
+  ]
+}

@@ -41,3 +41,15 @@ Referencias oficiales:
 - [Ejemplos de archivos de CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-examples.html)
 - [Campos de los registros de CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html)
 
+
+## Diagnóstico del dashboard
+
+Los contadores distinguen registros válidos, errores con código explícito, denegaciones literales conocidas y registros sin código. La lista de denegaciones es conservadora y no exhaustiva: AccessDenied, AccessDeniedException, UnauthorizedOperation, Client.UnauthorizedOperation, AuthorizationError, AuthorizationErrorException y VpceAccessDenied. No identifica causas, personas ni ataques.
+
+Las distribuciones de acceso y gestión leen únicamente los booleanos JSON readOnly y managementEvent; valores ausentes o no booleanos se muestran como no consta. Categoría y tipo proceden de eventCategory y eventType, sin deducirlos de los nombres. Los rankings de regiones, códigos, tipos y categorías retienen 500 claves y muestran hasta 8.
+
+El contexto de identidad indica únicamente presencia de los campos ARN y principalId en userIdentity, sin conservar sus valores en la proyección. Los IDs de evento se cuentan por igualdad literal dentro de este documento: cantidad distinta, IDs repetidos y registros asociados. No se eliminan duplicados, no se muestran IDs en el resumen ni se enlazan documentos. Tampoco se retienen en los datos del informe.
+
+El gráfico muestra intervalos UTC de duración uniforme, incluyendo huecos temporales, con recuento separado de errorCode. Las ventanas se alinean a minutos y los límites son semiabiertos. Los filtros y rankings abren las líneas físicas correspondientes a objetos Records, no las líneas inventadas por reformateo. En documentos compactos diferentes registros pueden compartir una misma línea; esta se selecciona una sola vez (la cifra del editor es líneas físicas, no registros). Filtrar una coincidencia no elimina del original otras estructuras que compartan la misma línea. En elementos omitidos se abre la primera línea disponible. Se mantienen los límites originales de importación y de proyección de campos.
+
+Demo reproducible: ejecutar node scripts/generate-aws-cloudtrail-dashboard-demo.mjs. Todos los identificadores, horas y datos son sintéticos y no representan ninguna cuenta. No se usa un SDK, conexión de red, credenciales ni consultas AWS.
