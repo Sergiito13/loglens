@@ -1,5 +1,6 @@
 import { isPhpError, phpErrorParser, PHP_ERROR_LEVELS } from '../../logs/parsers/phpError.parser';
 import type { EditorAdapter } from './types';
+import { acceptsPhpIncident, acceptsPhpLocation, phpIncidentKey, phpLocationKey } from '../../logs/analysis/phpErrorDiagnostics';
 
 const levelKind = (level: string) => isPhpError(level) ? 'level-error' : level === 'Warning' || level === 'Deprecated'
   ? 'level-warn' : 'level-info';
@@ -8,6 +9,17 @@ const valid = (value: string) => value.length > 0 && value.length <= 512 && !/[\
 export const phpErrorEditorAdapter: EditorAdapter = {
   format: phpErrorParser.format, parser: phpErrorParser, problems: [],
   filters: [
+    { id: 'phpRecord', label: 'Registro PHP', allLabel: 'Todos los registros',
+      options: [{value:'valid',label:'Eventos válidos'},{value:'errors',label:'Errores nativos'},
+        {value:'trace',label:'Con traza'},{value:'undated',label:'Zona no resuelta'},{value:'missing-location',label:'Sin origen explícito'}],
+      matches: (entry,value) => value==='valid' || (value==='errors' && isPhpError(entry.level)) ||
+        (value==='trace' && Number(entry.metadata.endLineNumber)>entry.lineNumber) ||
+        (value==='undated' && !entry.timestamp?.endsWith('Z')) ||
+        (value==='missing-location' && (typeof entry.metadata.sourceFile!=='string'||typeof entry.metadata.sourceLine!=='number')) },
+    { id:'phpLocation',label:'Ubicación de código',allLabel:'Todas las ubicaciones',options:[],
+      acceptsOption:acceptsPhpLocation,matches:(entry,value)=>phpLocationKey(entry)===value },
+    { id:'phpIncident',label:'Diagnóstico exacto',allLabel:'Todos los diagnósticos',options:[],
+      acceptsOption:acceptsPhpIncident,matches:(entry,value)=>phpIncidentKey(entry)===value },
     { id: 'phpLevel', label: 'Nivel PHP', allLabel: 'Todos los niveles',
       options: PHP_ERROR_LEVELS.map(value => ({ value, label: value })), matches: (entry, value) => entry.level === value },
     { id: 'phpFile', label: 'Archivo de origen exacto', allLabel: 'Todos los archivos',
