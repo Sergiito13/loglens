@@ -1,5 +1,6 @@
 import { phpFpmSlowParser } from '../../logs/parsers/phpFpmSlow.parser';
 import type { EditorAdapter, EditorFilterDefinition } from './types';
+import { acceptsFpmKey, acceptsFpmWindow, fpmFrameKey, fpmSignatureKey, matchesFpmWindow } from '../../logs/analysis/phpFpmSlowDiagnostics';
 
 function exact(id: string, label: string, key: string, maxLength: number): EditorFilterDefinition {
   return {
@@ -14,6 +15,15 @@ export const phpFpmSlowEditorAdapter: EditorAdapter = {
   parser: phpFpmSlowParser,
   problems: [],
   filters: [
+    {id:'fpmRecord',label:'Registro FPM',allLabel:'Todos los registros',
+      options:[{value:'valid',label:'Trazas válidas'},{value:'frames',label:'Con marcos'},{value:'no-frames',label:'Sin marcos'},{value:'partial-failure',label:'Volcado fallido con marcos'}],
+      matches:(entry,value)=>value==='valid'||(value==='frames'&&Number(entry.metadata.frames)>0)||
+        (value==='no-frames'&&Number(entry.metadata.frames)===0)||(value==='partial-failure'&&entry.metadata.dumpFailed===true&&Number(entry.metadata.frames)>0)},
+    {id:'fpmWindow',label:'Intervalo local',allLabel:'Todo el intervalo',options:[],acceptsOption:acceptsFpmWindow,matches:matchesFpmWindow},
+    {id:'fpmFrame',label:'Primer marco exacto',allLabel:'Todos los marcos',options:[],acceptsOption:value=>acceptsFpmKey(value,false),
+      matches:(entry,value)=>fpmFrameKey(entry)===value},
+    {id:'fpmSignature',label:'Script y marco',allLabel:'Todas las firmas',options:[],acceptsOption:value=>acceptsFpmKey(value,true),
+      matches:(entry,value)=>fpmSignatureKey(entry)===value},
     exact('fpmPool', 'Pool', 'pool', 128),
     exact('fpmScript', 'Script', 'script', 512),
     exact('fpmFunction', 'Primera función', 'topFunction', 512),

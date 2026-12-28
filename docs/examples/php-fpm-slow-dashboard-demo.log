@@ -1,0 +1,1152 @@
+[27-Dec-2026 08:00:00] [pool workers] pid 1200
+script_filename = /srv/demo/public/index.php
++++ dump failed
+
+[27-Dec-2026 08:17:00] [pool www] pid 1201
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[27-Dec-2026 08:34:00] [pool www] pid 1202
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[27-Dec-2026 08:51:00] [pool www] pid 1203
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 09:08:00] [pool www] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 09:25:00] [pool api] pid 1205
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[27-Dec-2026 09:42:00] [pool www] pid 1206
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 09:59:00] [pool workers] pid 1207
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[27-Dec-2026 10:16:00] [pool www] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 10:33:00] [pool www] pid 1209
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 10:50:00] [pool api] pid 1210
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[27-Dec-2026 11:07:00] [pool www] pid 1211
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[27-Dec-2026 11:24:00] [pool www] pid 1212
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 11:41:00] [pool www] pid 1213
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[27-Dec-2026 11:58:00] [pool workers] pid 1214
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[27-Dec-2026 12:15:00] [pool api] pid 1215
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 12:32:00] [pool www] pid 1216
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 12:49:00] [pool www] pid 1217
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[27-Dec-2026 13:06:00] [pool www] pid 1218
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 13:23:00] [pool www] pid 1219
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
++++ dump failed
+
+[27-Dec-2026 13:40:00] [pool api] pid 1200
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 13:57:00] [pool workers] pid 1201
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 14:14:00] [pool www] pid 1202
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[27-Dec-2026 14:31:00] [pool www] pid 1203
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[27-Dec-2026 14:48:00] [pool www] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 15:05:00] [pool api] pid 1205
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[27-Dec-2026 15:22:00] [pool www] pid 1206
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[27-Dec-2026 15:39:00] [pool www] pid 1207
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 15:56:00] [pool workers] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 16:13:00] [pool www] pid 1209
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[27-Dec-2026 16:30:00] [pool api] pid 1210
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 16:47:00] [pool www] pid 1211
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[27-Dec-2026 17:04:00] [pool www] pid 1212
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 17:21:00] [pool www] pid 1213
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 17:38:00] [pool www] pid 1214
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[27-Dec-2026 17:55:00] [pool workers] pid 1215
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[27-Dec-2026 18:12:00] [pool www] pid 1216
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 18:29:00] [pool www] pid 1217
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[27-Dec-2026 18:46:00] [pool www] pid 1218
+script_filename = /srv/demo/worker.php
++++ dump failed
+
+[27-Dec-2026 19:03:00] [pool www] pid 1219
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 19:20:00] [pool api] pid 1200
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 19:37:00] [pool www] pid 1201
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[27-Dec-2026 19:54:00] [pool workers] pid 1202
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 20:11:00] [pool www] pid 1203
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[27-Dec-2026 20:28:00] [pool www] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 20:45:00] [pool api] pid 1205
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 21:02:00] [pool www] pid 1206
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[27-Dec-2026 21:19:00] [pool www] pid 1207
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[27-Dec-2026 21:36:00] [pool www] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 21:53:00] [pool workers] pid 1209
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[27-Dec-2026 22:10:00] [pool api] pid 1210
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[27-Dec-2026 22:27:00] [pool www] pid 1211
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+malformed synthetic record
+
+[27-Dec-2026 22:44:00] [pool www] pid 1212
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[27-Dec-2026 23:01:00] [pool www] pid 1213
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[27-Dec-2026 23:18:00] [pool www] pid 1214
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[27-Dec-2026 23:35:00] [pool api] pid 1215
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[27-Dec-2026 23:52:00] [pool workers] pid 1216
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 00:09:00] [pool www] pid 1217
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
++++ dump failed
+
+[28-Dec-2026 00:26:00] [pool www] pid 1218
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 00:43:00] [pool www] pid 1219
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 01:00:00] [pool api] pid 1200
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 01:17:00] [pool www] pid 1201
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 01:34:00] [pool www] pid 1202
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 01:51:00] [pool workers] pid 1203
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 02:08:00] [pool www] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 02:25:00] [pool api] pid 1205
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 02:42:00] [pool www] pid 1206
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 02:59:00] [pool www] pid 1207
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 03:16:00] [pool www] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 03:33:00] [pool www] pid 1209
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 03:50:00] [pool workers] pid 1210
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 04:07:00] [pool www] pid 1211
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 04:24:00] [pool www] pid 1212
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 04:41:00] [pool www] pid 1213
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 04:58:00] [pool www] pid 1214
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 05:15:00] [pool api] pid 1215
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 05:32:00] [pool www] pid 1216
+script_filename = /srv/demo/public/index.php
++++ dump failed
+
+[28-Dec-2026 05:49:00] [pool workers] pid 1217
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 06:06:00] [pool www] pid 1218
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 06:23:00] [pool www] pid 1219
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 06:40:00] [pool api] pid 1200
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 06:57:00] [pool www] pid 1201
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 07:14:00] [pool www] pid 1202
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 07:31:00] [pool www] pid 1203
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 07:48:00] [pool workers] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 08:05:00] [pool api] pid 1205
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 08:22:00] [pool www] pid 1206
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 08:39:00] [pool www] pid 1207
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 08:56:00] [pool www] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 09:13:00] [pool www] pid 1209
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 09:30:00] [pool api] pid 1210
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 09:47:00] [pool workers] pid 1211
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 10:04:00] [pool www] pid 1212
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 10:21:00] [pool www] pid 1213
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 10:38:00] [pool www] pid 1214
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 10:55:00] [pool api] pid 1215
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
++++ dump failed
+
+[28-Dec-2026 11:12:00] [pool www] pid 1216
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 11:29:00] [pool www] pid 1217
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 11:46:00] [pool workers] pid 1218
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 12:03:00] [pool www] pid 1219
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 12:20:00] [pool api] pid 1200
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 12:37:00] [pool www] pid 1201
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 12:54:00] [pool www] pid 1202
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 13:11:00] [pool www] pid 1203
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 13:28:00] [pool www] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 13:45:00] [pool workers] pid 1205
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 14:02:00] [pool www] pid 1206
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 14:19:00] [pool www] pid 1207
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 14:36:00] [pool www] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 14:53:00] [pool www] pid 1209
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 15:10:00] [pool api] pid 1210
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 15:27:00] [pool www] pid 1211
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 15:44:00] [pool workers] pid 1212
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 16:01:00] [pool www] pid 1213
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 16:18:00] [pool www] pid 1214
+script_filename = /srv/demo/public/index.php
++++ dump failed
+
+[28-Dec-2026 16:35:00] [pool api] pid 1215
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 16:52:00] [pool www] pid 1216
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 17:09:00] [pool www] pid 1217
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 17:26:00] [pool www] pid 1218
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 17:43:00] [pool workers] pid 1219
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 18:00:00] [pool api] pid 1200
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 18:17:00] [pool www] pid 1201
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 18:34:00] [pool www] pid 1202
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 18:51:00] [pool www] pid 1203
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 19:08:00] [pool www] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 19:25:00] [pool api] pid 1205
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 19:42:00] [pool workers] pid 1206
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 19:59:00] [pool www] pid 1207
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 20:16:00] [pool www] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 20:33:00] [pool www] pid 1209
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 20:50:00] [pool api] pid 1210
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 21:07:00] [pool www] pid 1211
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 21:24:00] [pool www] pid 1212
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 21:41:00] [pool workers] pid 1213
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
++++ dump failed
+
+[28-Dec-2026 21:58:00] [pool www] pid 1214
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[28-Dec-2026 22:15:00] [pool api] pid 1215
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 22:32:00] [pool www] pid 1216
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 22:49:00] [pool www] pid 1217
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[28-Dec-2026 23:06:00] [pool www] pid 1218
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[28-Dec-2026 23:23:00] [pool www] pid 1219
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[28-Dec-2026 23:40:00] [pool workers] pid 1200
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[28-Dec-2026 23:57:00] [pool www] pid 1201
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 00:14:00] [pool www] pid 1202
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 00:31:00] [pool www] pid 1203
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 00:48:00] [pool www] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 01:05:00] [pool api] pid 1205
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 01:22:00] [pool www] pid 1206
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 01:39:00] [pool workers] pid 1207
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 01:56:00] [pool www] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 02:13:00] [pool www] pid 1209
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 02:30:00] [pool api] pid 1210
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 02:47:00] [pool www] pid 1211
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 03:04:00] [pool www] pid 1212
+script_filename = /srv/demo/public/index.php
++++ dump failed
+
+[29-Dec-2026 03:21:00] [pool www] pid 1213
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 03:38:00] [pool workers] pid 1214
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 03:55:00] [pool api] pid 1215
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 04:12:00] [pool www] pid 1216
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 04:29:00] [pool www] pid 1217
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 04:46:00] [pool www] pid 1218
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 05:03:00] [pool www] pid 1219
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 05:20:00] [pool api] pid 1200
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 05:37:00] [pool workers] pid 1201
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 05:54:00] [pool www] pid 1202
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 06:11:00] [pool www] pid 1203
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 06:28:00] [pool www] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 06:45:00] [pool api] pid 1205
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 07:02:00] [pool www] pid 1206
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 07:19:00] [pool www] pid 1207
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 07:36:00] [pool workers] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 07:53:00] [pool www] pid 1209
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 08:10:00] [pool api] pid 1210
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 08:27:00] [pool www] pid 1211
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
++++ dump failed
+
+[29-Dec-2026 08:44:00] [pool www] pid 1212
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 09:01:00] [pool www] pid 1213
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 09:18:00] [pool www] pid 1214
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 09:35:00] [pool workers] pid 1215
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 09:52:00] [pool www] pid 1216
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 10:09:00] [pool www] pid 1217
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 10:26:00] [pool www] pid 1218
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 10:43:00] [pool www] pid 1219
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 11:00:00] [pool api] pid 1200
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 11:17:00] [pool www] pid 1201
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 11:34:00] [pool workers] pid 1202
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 11:51:00] [pool www] pid 1203
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 12:08:00] [pool www] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 12:25:00] [pool api] pid 1205
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 12:42:00] [pool www] pid 1206
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 12:59:00] [pool www] pid 1207
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 13:16:00] [pool www] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 13:33:00] [pool workers] pid 1209
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 13:50:00] [pool api] pid 1210
+script_filename = /srv/demo/worker.php
++++ dump failed
+
+[29-Dec-2026 14:07:00] [pool www] pid 1211
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 14:24:00] [pool www] pid 1212
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 14:41:00] [pool www] pid 1213
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 14:58:00] [pool www] pid 1214
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 15:15:00] [pool api] pid 1215
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 15:32:00] [pool workers] pid 1216
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 15:49:00] [pool www] pid 1217
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 16:06:00] [pool www] pid 1218
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 16:23:00] [pool www] pid 1219
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 16:40:00] [pool api] pid 1200
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 16:57:00] [pool www] pid 1201
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 17:14:00] [pool www] pid 1202
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 17:31:00] [pool workers] pid 1203
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 17:48:00] [pool www] pid 1204
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 18:05:00] [pool api] pid 1205
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 18:22:00] [pool www] pid 1206
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 18:39:00] [pool www] pid 1207
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 18:56:00] [pool www] pid 1208
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 19:13:00] [pool www] pid 1209
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
++++ dump failed
+
+[29-Dec-2026 19:30:00] [pool workers] pid 1210
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 19:47:00] [pool www] pid 1211
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 20:04:00] [pool www] pid 1212
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 20:21:00] [pool www] pid 1213
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+
+[29-Dec-2026 20:38:00] [pool www] pid 1214
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 20:55:00] [pool api] pid 1215
+script_filename = /srv/demo/public/checkout.php
+[0x00007f0000001234] usleep() /srv/demo/src/QueueWorker.php:67
+[0x00007f0000001224] handle() /srv/demo/public/checkout.php:18
+
+[29-Dec-2026 21:12:00] [pool www] pid 1216
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
+[0x00007f0000001214] run() /srv/demo/src/Kernel.php:21
+
+[29-Dec-2026 21:29:00] [pool workers] pid 1217
+script_filename = /srv/demo/public/catalog.php
+[0x00007f0000001234] curl_exec() /srv/demo/src/PaymentClient.php:113
+[0x00007f0000001224] handle() /srv/demo/public/catalog.php:18
+
+[29-Dec-2026 21:46:00] [pool www] pid 1218
+script_filename = /srv/demo/worker.php
+[0x00007f0000001234] file_get_contents() /srv/demo/src/ConfigLoader.php:27
+[0x00007f0000001224] handle() /srv/demo/worker.php:18
+
+[29-Dec-2026 22:03:00] [pool www] pid 1219
+script_filename = /srv/demo/public/index.php
+[0x00007f0000001234] PDOStatement->execute() /srv/demo/src/CatalogRepository.php:42
+[0x00007f0000001224] handle() /srv/demo/public/index.php:18
