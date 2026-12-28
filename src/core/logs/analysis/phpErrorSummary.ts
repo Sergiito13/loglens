@@ -1,8 +1,10 @@
 import { isPhpError } from '../parsers/phpError.parser';
 import type { LogEntry } from '../parsers/types';
+import { PhpErrorDiagnostics, type PhpErrorDiagnosticsSummary } from './phpErrorDiagnostics';
 
 export interface PhpErrorGroup { name: string; count: number; errors: number; firstLine: number }
 export interface PhpErrorSummary {
+  diagnostics: PhpErrorDiagnosticsSummary;
   events: number;
   errors: number;
   warnings: number;
@@ -15,7 +17,7 @@ export interface PhpErrorSummary {
   exceptions: PhpErrorGroup[];
   omittedFiles: number;
   omittedExceptions: number;
-  latestErrors: Array<{ line: number; level: string; timestamp: string | null; message: string }>;
+  latestErrors: Array<{ line: number; level: string; timestamp: string | null; message: string; endLine: number; sourceFile: string | null; sourceLine: number | null; exception: string | null }>;
 }
 
 class Ranking {
@@ -23,7 +25,7 @@ class Ranking {
   omitted = 0;
   add(name: unknown, entry: LogEntry, error: boolean) {
     if (typeof name !== 'string' || name.length === 0) return;
-    if (name.length > 512 || (!this.groups.has(name) && this.groups.size >= 500)) {
+    if (name.length > 512 || /[\r\n\t]/u.test(name) || (!this.groups.has(name) && this.groups.size >= 500)) {
       this.omitted++;
       return;
     }
@@ -43,6 +45,7 @@ class Ranking {
 /** Full-file event counts, no severities inferred from the diagnostic message. */
 export class PhpErrorAggregator {
   events = 0;
+  private readonly diagnostics = new PhpErrorDiagnostics();
   private errors = 0;
   private warnings = 0;
   private deprecated = 0;
@@ -56,6 +59,7 @@ export class PhpErrorAggregator {
 
   add(entry: LogEntry, physicalLines: number) {
     this.events++;
+    this.diagnostics.add(entry);
     const error = isPhpError(entry.level);
     if (error) this.errors++;
     if (entry.level === 'Warning') this.warnings++;
@@ -68,13 +72,17 @@ export class PhpErrorAggregator {
     this.exceptions.add(entry.metadata.exceptionClass, entry, error);
     if (error) {
       this.latestErrors.push({ line: entry.lineNumber, level: entry.level, timestamp: entry.timestamp,
-        message: entry.message.slice(0, 512) });
+        message: entry.message.slice(0, 512),
+        endLine: typeof entry.metadata.endLineNumber === 'number' ? entry.metadata.endLineNumber : entry.lineNumber,
+        sourceFile: typeof entry.metadata.sourceFile === 'string' ? entry.metadata.sourceFile.slice(0,512) : null,
+        sourceLine: typeof entry.metadata.sourceLine === 'number' ? entry.metadata.sourceLine : null,
+        exception: typeof entry.metadata.exceptionClass === 'string' ? entry.metadata.exceptionClass.slice(0,256) : null });
       if (this.latestErrors.length > 10) this.latestErrors.shift();
     }
   }
 
   result(): PhpErrorSummary {
-    return { events: this.events, errors: this.errors, warnings: this.warnings, deprecated: this.deprecated,
+    return { diagnostics: this.diagnostics.result(), events: this.events, errors: this.errors, warnings: this.warnings, deprecated: this.deprecated,
       eventsWithTrace: this.eventsWithTrace, truncatedTraceEvents: this.truncatedTraceEvents,
       unresolvedTimezones: this.unresolvedTimezones, levels: this.levels.result(), files: this.files.result(),
       exceptions: this.exceptions.result(), omittedFiles: this.files.omitted, omittedExceptions: this.exceptions.omitted,

@@ -1,0 +1,17 @@
+.ll-php-file{min-width:0;overflow-wrap:anywhere}.ll-php-metric{position:relative;min-width:0}.ll-php-metric>article{height:100%}
+.ll-php-action{position:absolute;inset:0;border:0;border-radius:14px;background:transparent;cursor:pointer}.ll-php-action:disabled{cursor:default}
+.ll-php-action:not(:disabled):hover{box-shadow:inset 0 0 0 1px #bc84fa88}
+.ll-php-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}.ll-php-panels>*{min-width:0}.ll-php-wide{grid-column:1/-1}
+.ll-php-sub{font-size:12px;color:#a9b5d5;margin-top:5px}.ll-php-list{list-style:none;padding:0;margin:10px 0 0}.ll-php-group{display:flex;align-items:center;gap:6px}.ll-php-group .ll-php-row{flex:1;min-width:0}
+.ll-php-row{width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #a38cd826;background:transparent;color:inherit;cursor:pointer;padding:9px 3px;font-size:13px}
+.ll-php-row>span{display:grid;gap:6px;min-width:0;flex:1;overflow-wrap:anywhere}.ll-php-row code{font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ll-php-row small,.ll-php-legend{color:#a9b5d5;font-size:12px}.ll-php-row strong{flex-shrink:0;color:#d4beff;font-size:12px}
+.ll-php-track{display:flex;height:7px;background:#a18bfa17;border-radius:4px;overflow:hidden}.ll-php-track i{height:100%}
+.ll-php-error{background:#fa788a}.ll-php-other{background:#a78bfa}
+.ll-php-pill{padding:5px 8px;min-width:35px;border:1px solid #fa788a35;background:#fa788a12;color:#ff9bad;border-radius:6px;cursor:pointer}
+.ll-php-legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.ll-php-legend i{width:10px;height:10px;border-radius:3px}
+.ll-php-event b{flex-shrink:0;padding:5px 8px;border-radius:5px;font-size:11px}.ll-php-error-badge{color:#ff9bad;background:#fa788a18}.ll-php-warn-badge{color:#f3bd75;background:#f3bd7518}
+.ll-php-event code{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.ll-php-row:disabled,.ll-php-pill:disabled{opacity:.5;cursor:default}.ll-php-row:not(:disabled):hover,.ll-php-pill:not(:disabled):hover{background:#995edc19}
+.ll-php-row:focus-visible,.ll-php-action:focus-visible,.ll-php-pill:focus-visible{outline:2px solid #d5abff;outline-offset:2px}
+@media(max-width:850px){.ll-php-panels{grid-template-columns:minmax(0,1fr)}}@media(max-width:540px){.ll-php-event{flex-wrap:wrap}.ll-php-event>span{flex-basis:100%}.ll-php-event>strong{margin-left:auto}}

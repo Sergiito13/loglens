@@ -29,3 +29,17 @@ Stack trace:
 ```
 
 La prueba de volumen genera **50.000 eventos sintéticos** en memoria, incluido un fatal multilínea al final del archivo fuera de la vista previa, y verifica los recuentos, el editor y la numeración física. No contiene archivos reales de usuarios.
+
+## Dashboard de diagnóstico
+
+La [demo sintética](examples/php-error-dashboard-demo.log) se genera con
+`node scripts/generate-php-error-dashboard-demo.mjs`. Las tarjetas y los grupos
+abren filtros exactos. Los puntos de código agrupan el par archivo/línea
+explícitos (distinto del número de línea físico del registro). Los diagnósticos
+repetidos agrupan el par nivel/mensaje exacto, sin adivinar causas similares.
+Se siguen hasta 500 claves, se muestran ocho por desglose y las omisiones
+se indican. El mensaje para agrupación tiene un límite de 1.024 caracteres y
+la clave serializada de 4.096; no se agrupan mensajes truncados. Se puede abrir
+cada traza, fecha sin zona resuelta y registro sin ubicación explícita. Los
+errores recientes incluyen el rango físico de la traza reconocida. No se
+accede al archivo PHP citado. El informe común y la privacidad local se conservan.
