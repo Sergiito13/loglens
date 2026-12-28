@@ -25,3 +25,18 @@ Remove-Item Env:LOGLENS_PHP_FPM_FIXTURES
 ```
 
 El directorio debe ser nuevo y queda fuera de Git. Se generan 200, 15.000 y 1.000.000 trazas sintéticas. Incluyen BOM, CRLF, caracteres UTF-8, volcados fallidos, líneas dañadas y una última línea sin salto. Busca `LOGLENS_FPM_EOF_PROBE` para saltar a la última traza.
+
+## Dashboard de diagnóstico
+
+La [demo sintética](examples/php-fpm-slow-dashboard-demo.log) se genera con
+`node scripts/generate-php-fpm-slow-dashboard-demo.mjs`. Las tarjetas y los
+grupos abren trazas exactas en el editor. La gráfica usa intervalos
+semiabiertos de la hora del registro, sin adjudicar zona horaria. El primer
+marco exacto agrupa función, archivo y línea del código, ignorando la dirección
+de memoria. También se combina con script de entrada o se agrupa pool/script.
+Se siguen hasta 512 claves de cada nuevo desglose y se muestran ocho; las
+omisiones por límite se indican. Los volcados fallidos pueden incluir marcos
+parciales; se distinguen de los que no tienen ninguno. Las líneas físicas
+no reconocidas permiten abrir la primera disponible en el archivo. No se
+deducen duraciones, peticiones únicas, saturación, estado HTTP ni causas.
+El informe común no cambia y los datos se procesan solo en el navegador.
