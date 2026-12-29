@@ -30,6 +30,8 @@ import { SyslogAggregator } from '../analysis/syslogSummary';
 import { SYSLOG_FORMAT } from '../parsers/syslogSyntax';
 import { NextcloudAggregator } from '../analysis/nextcloudSummary';
 import { NEXTCLOUD_FORMAT } from '../parsers/nextcloudSyntax';
+import { ZeekConnAggregator } from '../analysis/zeekConnSummary';
+import { createZeekConnLineReader, ZEEK_CONN_FORMAT } from '../parsers/zeekConn.parser';
 import { IisW3cAggregator } from '../analysis/iisW3cSummary';
 import { createIisW3cLineReader } from '../parsers/iisW3c.parser';
 import { IIS_W3C_FORMAT } from '../parsers/iisW3cSyntax';
@@ -266,15 +268,16 @@ export async function processLogFile(
   const isSyslog = detection.format === SYSLOG_FORMAT;
   const isNextcloud = detection.format === NEXTCLOUD_FORMAT;
   const isRabbitmq = detection.format === RABBITMQ_JSON_FORMAT;
+  const isZeekConn = detection.format === ZEEK_CONN_FORMAT;
   const isPostgresql = detection.format === POSTGRESQL_JSON_FORMAT;
   const isAspnetCore = detection.format === ASPNET_CORE_JSON_FORMAT;
   const isCaddyAccess = detection.format === CADDY_ACCESS_FORMAT;
   const isTraefikAccess = detection.format === TRAEFIK_ACCESS_FORMAT;
   const isSystemdJournal = detection.format === SYSTEMD_JOURNAL_FORMAT;
-  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isNextcloud && !isAspnetCore && !isSystemdJournal && !isTraefikAccess && !isCaddyAccess && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT && detection.format !== ELASTICSEARCH_SERVER_FORMAT && !isRabbitmq) {
+  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isZeekConn && !isNextcloud && !isAspnetCore && !isSystemdJournal && !isTraefikAccess && !isCaddyAccess && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT && detection.format !== ELASTICSEARCH_SERVER_FORMAT && !isRabbitmq) {
     throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de Nextcloud, ASP.NET Core, systemd Journal, Traefik Access Log, Caddy Access Log, Docker JSON File, MongoDB, Elasticsearch Server o RabbitMQ: un evento por línea.');
   }
-  if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isPostgresql && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT && detection.format !== ELASTICSEARCH_SERVER_FORMAT && !isRabbitmq) {
+  if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isZeekConn && !isPostgresql && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT && detection.format !== ELASTICSEARCH_SERVER_FORMAT && !isRabbitmq) {
     throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL, Docker JSON File, MongoDB, Elasticsearch Server, RabbitMQ o una exportación JSON de Kubernetes Events.');
   }
   const isApache = detection.format === APACHE_ERROR_FORMAT;
@@ -323,11 +326,13 @@ export async function processLogFile(
   const readJoomlaLine = joomla ? createJoomlaLineReader() : undefined;
   const iisW3c = detection.format === IIS_W3C_FORMAT ? new IisW3cAggregator() : undefined;
   const readIisLine = iisW3c ? createIisW3cLineReader() : undefined;
+  const zeekConn = isZeekConn ? new ZeekConnAggregator() : undefined;
+  const readZeekLine = zeekConn ? createZeekConnLineReader() : undefined;
   const caddyAccess = isCaddyAccess ? new CaddyAccessAggregator() : undefined;
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || zeekConn || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || isPhpErrorLog || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -504,7 +509,7 @@ export async function processLogFile(
       return;
     }
 
-    const headerLine = readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber);
+    const headerLine = readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber) ?? readZeekLine?.(raw, lineNumber);
     if (headerLine?.kind === 'ignored') return;
 
     totalNonEmptyLines++;
@@ -526,6 +531,7 @@ export async function processLogFile(
       cloudflare?.add(entry);
       caddyAccess?.add(entry);
       iisW3c?.add(entry);
+      zeekConn?.add(entry);
       joomla?.add(entry);
       sqlServer?.add(entry);
       rabbitmq?.add(entry);
@@ -580,7 +586,7 @@ export async function processLogFile(
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
       if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
-      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !zeekConn && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -664,7 +670,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -674,6 +680,7 @@ export async function processLogFile(
     ...(access ? { httpAccess: access.result() } : {}),
     ...(compose ? { dockerCompose: compose.result() } : {}),
     ...(iisW3c ? { iisW3c: iisW3c.result() } : {}),
+    ...(zeekConn ? { zeekConn: zeekConn.result() } : {}),
     ...(joomla ? { joomla: joomla.result() } : {}),
     ...(sqlServer ? { sqlServer: sqlServer.result() } : {}),
     ...(rabbitmq ? { rabbitmqJson: rabbitmq.result() } : {}),

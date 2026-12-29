@@ -2,6 +2,8 @@ import { PHP_ERROR_FORMAT } from '../core/logs/parsers/phpError.parser';
 import { TOMCAT_CATALINA_FORMAT } from '../core/logs/parsers/tomcatCatalina.parser';
 import { parseJoomlaRow } from '../core/logs/parsers/joomla.parser';
 import { JOOMLA_FORMAT } from '../core/logs/parsers/joomlaSyntax';
+import { buildZeekLayoutIndex } from '../core/editor/zeekLayoutIndex';
+import { parseZeekConnRow, ZEEK_CONN_FORMAT } from '../core/logs/parsers/zeekConn.parser';
 import { buildIisFieldsIndex, buildJoomlaFieldsIndex } from '../core/editor/iisFieldsIndex';
 import { parseIisW3cRow } from '../core/logs/parsers/iisW3c.parser';
 import { IIS_W3C_FORMAT } from '../core/logs/parsers/iisW3cSyntax';
@@ -22,6 +24,7 @@ import type { EditorRequest, EditorResponse, EditorBlock, ExplorerLine } from '.
 let traceController: AbortController | undefined;
 let file: File | undefined;
 let index: LineIndex | undefined;
+let zeekLayouts: Awaited<ReturnType<typeof buildZeekLayoutIndex>> | undefined;
 let iisFields: Awaited<ReturnType<typeof buildIisFieldsIndex>> | undefined;
 let problem: string | null;
 let peakRange: Extract<EditorRequest, { type: 'open' }>['peakRange'];
@@ -35,7 +38,8 @@ const send = (message: EditorResponse) => self.postMessage(message);
 const mark = (row: EditorLine): ExplorerLine => {
   const item: ExplorerLine = { ...row, related: containsLine(base, row.number) };
   const fields = !row.truncated && iisFields?.(row.number);
-  const entry = fields && (adapter?.format === JOOMLA_FORMAT ? parseJoomlaRow(row.text, row.number, fields) : parseIisW3cRow(row.text, row.number, fields));
+  const layout = !row.truncated && zeekLayouts?.(row.number);
+  const entry = layout ? parseZeekConnRow(row.text,row.number,layout) : fields && (adapter?.format === JOOMLA_FORMAT ? parseJoomlaRow(row.text, row.number, fields) : parseIisW3cRow(row.text, row.number, fields));
   if (entry && adapter) item.inspection = adapter.inspect(entry);
   return item;
 };
@@ -60,6 +64,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       backend = request.backend;
       laravelException = request.laravelException;
       index = await buildLineIndex(file, reporter('index', file.size));
+      if (adapter.format === ZEEK_CONN_FORMAT) zeekLayouts = await buildZeekLayoutIndex(file);
       if (adapter.format === IIS_W3C_FORMAT) iisFields = await buildIisFieldsIndex(file);
       if (adapter.format === JOOMLA_FORMAT) iisFields = await buildJoomlaFieldsIndex(file);
       base = problem === null && !route && !backend && !peakRange && !laravelException ? [] : await scanMatches(file, { problem, route, backend, peakRange, laravelException, text: '', filters: {} }, adapter, reporter('matches', file.size));
