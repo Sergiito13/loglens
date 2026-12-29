@@ -31,6 +31,8 @@ import { SYSLOG_FORMAT } from '../../core/logs/parsers/syslogSyntax';
 import { SyslogDashboard } from './formats/syslog/SyslogDashboard';
 import { NEXTCLOUD_FORMAT } from '../../core/logs/parsers/nextcloudSyntax';
 import { NextcloudDashboard } from './formats/nextcloud/NextcloudDashboard';
+import { ZEEK_CONN_FORMAT } from '../../core/logs/parsers/zeekConn.parser';
+import { ZeekConnDashboard } from './formats/zeek-conn/ZeekConnDashboard';
 import { IIS_W3C_FORMAT } from '../../core/logs/parsers/iisW3cSyntax';
 import { IisW3cDashboard } from './formats/iis-w3c/IisW3cDashboard';
 import { CADDY_ACCESS_FORMAT } from '../../core/logs/parsers/caddyAccessSyntax';
@@ -120,6 +122,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case NEXTCLOUD_FORMAT:
       if (props.result.nextcloud) return <NextcloudDashboard {...props} summary={props.result.nextcloud} />;
+      break;
+    case ZEEK_CONN_FORMAT:
+      if (props.result.zeekConn) return <ZeekConnDashboard {...props} summary={props.result.zeekConn} />;
       break;
     case IIS_W3C_FORMAT:
       if (props.result.iisW3c) return <IisW3cDashboard {...props} summary={props.result.iisW3c} />;
