@@ -78,6 +78,19 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   }
   if (result.dockerCompose) add('Contenedor registrado', result.dockerCompose.containers[0]?.container);
   if (result.iisW3c) add('Latencia p95 IIS (ms)', result.iisW3c.p95Ms);
+  if (result.zeekConn) {
+    const s = result.zeekConn;
+    add('Conexiones Zeek registradas', s.connections);
+    add('Conexiones incompletas o interrumpidas (no son alertas IDS)', s.incomplete);
+    add('Sin respuesta observada', s.categories.noReply);
+    add('Conexiones rechazadas', s.categories.rejected);
+    add('Registros sin estado clasificable', s.categories.unknown);
+    add('Bytes de payload del origen observados', s.counters.origBytes.samples ? s.counters.origBytes.sum : 'Sin datos');
+    add('Bytes de payload de la respuesta observados', s.counters.respBytes.samples ? s.counters.respBytes.sum : 'Sin datos');
+    add('Conexiones con duración registrada', s.durationSamples);
+    add('Duración p95 estimada (s)', s.p95Seconds);
+    if (Object.values(s.omitted).some(n => n > 0)) add('Rankings Zeek', 'Parciales por cardinalidad');
+  }
   if (result.caddyAccess) add('Latencia p95 Caddy (ms)', result.caddyAccess.p95Ms);
   if (result.haproxyHttp) {
     const summary = result.haproxyHttp;

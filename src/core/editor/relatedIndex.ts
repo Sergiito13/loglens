@@ -10,6 +10,7 @@ import { createPhpErrorRecordReader, PHP_ERROR_FORMAT } from '../logs/parsers/ph
 import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../logs/parsers/tomcatCatalina.parser';
 import { createJoomlaLineReader } from '../logs/parsers/joomla.parser';
 import { JOOMLA_FORMAT } from '../logs/parsers/joomlaSyntax';
+import { createZeekConnLineReader, ZEEK_CONN_FORMAT } from '../logs/parsers/zeekConn.parser';
 import { createIisW3cLineReader } from '../logs/parsers/iisW3c.parser';
 import { IIS_W3C_FORMAT } from '../logs/parsers/iisW3cSyntax';
 import { matchesNginxBackend, nginxBackend, type NginxBackendFilter } from '../logs/analysis/nginxBackends';
@@ -140,6 +141,17 @@ export async function scanMatches(
       for (let line = start; line <= end; line++) matches.push(line);
     }, () => { /* Ignore malformed event objects, not raw source lines. */ });
     progress?.(file.size);
+    return matches;
+  }
+  if (adapter.format === ZEEK_CONN_FORMAT) {
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
+    const read=createZeekConnLineReader();
+    await scanLines(file,(raw,line)=>{
+      const parsed=read(raw,line);
+      if(parsed.kind!=='entry'||!activeFilters.every(filter=>filter(parsed.entry)))return;
+      if(needle&&!adapter.searchValues?.(parsed.entry).some(value=>String(value??'').toLowerCase().includes(needle)))return;
+      matches.push(line);
+    },{chunkSize:chunkBytes,progress});
     return matches;
   }
   if (adapter.format === IIS_W3C_FORMAT || adapter.format === JOOMLA_FORMAT) {
