@@ -1,0 +1,349 @@
+2026-12-30 08:00:00 OpenVPN 2.6.14 x86_64-pc-linux-gnu
+2026-12-30 08:00:01 Initialization Sequence Completed
+2026-12-30 08:00:00 192.0.2.1:45000 TLS: Initial packet from [AF_INET]192.0.2.1:45000, sid=synthetic
+2026-12-30 08:00:02 192.0.2.1:45000 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 08:03:00 192.0.2.2:45001 TLS: Initial packet from [AF_INET]192.0.2.2:45001, sid=synthetic
+2026-12-30 08:03:02 192.0.2.2:45001 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 08:03:03 192.0.2.2:45001 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.2:45001
+2026-12-30 08:03:04 demo-2/192.0.2.2:45001 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:03:50 demo-2/192.0.2.2:45001 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:06:00 192.0.2.3:45002 TLS: Initial packet from [AF_INET]192.0.2.3:45002, sid=synthetic
+2026-12-30 08:06:02 192.0.2.3:45002 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 08:06:03 192.0.2.3:45002 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.3:45002
+2026-12-30 08:06:04 demo-3/192.0.2.3:45002 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:06:50 demo-3/192.0.2.3:45002 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:09:00 192.0.2.4:45003 TLS: Initial packet from [AF_INET]192.0.2.4:45003, sid=synthetic
+2026-12-30 08:09:02 192.0.2.4:45003 TLS: Username/Password authentication succeeded for username 'demo-4'
+2026-12-30 08:09:03 192.0.2.4:45003 [demo-4] Peer Connection Initiated with [AF_INET]192.0.2.4:45003
+2026-12-30 08:09:04 demo-4/192.0.2.4:45003 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:09:50 demo-4/192.0.2.4:45003 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:12:00 192.0.2.5:45004 TLS: Initial packet from [AF_INET]192.0.2.5:45004, sid=synthetic
+2026-12-30 08:12:02 192.0.2.5:45004 TLS: Username/Password authentication succeeded for username 'demo-5'
+2026-12-30 08:12:03 192.0.2.5:45004 [demo-5] Peer Connection Initiated with [AF_INET]192.0.2.5:45004
+2026-12-30 08:12:04 demo-5/192.0.2.5:45004 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:12:50 demo-5/192.0.2.5:45004 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:15:00 192.0.2.6:45005 TLS: Initial packet from [AF_INET]192.0.2.6:45005, sid=synthetic
+2026-12-30 08:15:02 192.0.2.6:45005 TLS: Username/Password authentication succeeded for username 'demo-6'
+2026-12-30 08:15:03 192.0.2.6:45005 [demo-6] Peer Connection Initiated with [AF_INET]192.0.2.6:45005
+2026-12-30 08:15:04 demo-6/192.0.2.6:45005 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:15:50 demo-6/192.0.2.6:45005 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:18:00 192.0.2.7:45006 TLS: Initial packet from [AF_INET]192.0.2.7:45006, sid=synthetic
+2026-12-30 08:18:02 192.0.2.7:45006 TLS: Username/Password authentication succeeded for username 'demo-7'
+2026-12-30 08:18:03 192.0.2.7:45006 [demo-7] Peer Connection Initiated with [AF_INET]192.0.2.7:45006
+2026-12-30 08:18:04 demo-7/192.0.2.7:45006 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:18:50 demo-7/192.0.2.7:45006 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:21:00 192.0.2.8:45007 TLS: Initial packet from [AF_INET]192.0.2.8:45007, sid=synthetic
+2026-12-30 08:21:02 192.0.2.8:45007 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 08:24:00 192.0.2.9:45008 TLS: Initial packet from [AF_INET]192.0.2.9:45008, sid=synthetic
+2026-12-30 08:24:02 192.0.2.9:45008 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 08:24:03 192.0.2.9:45008 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.9:45008
+2026-12-30 08:24:04 demo-2/192.0.2.9:45008 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:24:50 demo-2/192.0.2.9:45008 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:27:00 192.0.2.10:45009 TLS: Initial packet from [AF_INET]192.0.2.10:45009, sid=synthetic
+2026-12-30 08:27:02 192.0.2.10:45009 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 08:27:03 192.0.2.10:45009 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.10:45009
+2026-12-30 08:27:04 demo-3/192.0.2.10:45009 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:27:50 demo-3/192.0.2.10:45009 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:30:00 192.0.2.11:45010 TLS: Initial packet from [AF_INET]192.0.2.11:45010, sid=synthetic
+2026-12-30 08:30:02 192.0.2.11:45010 TLS: Username/Password authentication succeeded for username 'demo-4'
+2026-12-30 08:30:03 192.0.2.11:45010 [demo-4] Peer Connection Initiated with [AF_INET]192.0.2.11:45010
+2026-12-30 08:30:04 demo-4/192.0.2.11:45010 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:30:50 demo-4/192.0.2.11:45010 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:33:00 192.0.2.12:45011 TLS: Initial packet from [AF_INET]192.0.2.12:45011, sid=synthetic
+2026-12-30 08:33:02 192.0.2.12:45011 TLS Error: TLS handshake failed
+2026-12-30 08:36:00 192.0.2.1:45012 TLS: Initial packet from [AF_INET]192.0.2.1:45012, sid=synthetic
+2026-12-30 08:36:02 192.0.2.1:45012 TLS: Username/Password authentication succeeded for username 'demo-6'
+2026-12-30 08:36:03 192.0.2.1:45012 [demo-6] Peer Connection Initiated with [AF_INET]192.0.2.1:45012
+2026-12-30 08:36:04 demo-6/192.0.2.1:45012 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:36:50 demo-6/192.0.2.1:45012 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:39:00 192.0.2.2:45013 TLS: Initial packet from [AF_INET]192.0.2.2:45013, sid=synthetic
+2026-12-30 08:39:02 192.0.2.2:45013 TLS: Username/Password authentication succeeded for username 'demo-7'
+2026-12-30 08:39:03 192.0.2.2:45013 [demo-7] Peer Connection Initiated with [AF_INET]192.0.2.2:45013
+2026-12-30 08:39:04 demo-7/192.0.2.2:45013 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:39:50 demo-7/192.0.2.2:45013 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:42:00 192.0.2.3:45014 TLS: Initial packet from [AF_INET]192.0.2.3:45014, sid=synthetic
+2026-12-30 08:42:02 192.0.2.3:45014 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 08:45:00 192.0.2.4:45015 TLS: Initial packet from [AF_INET]192.0.2.4:45015, sid=synthetic
+2026-12-30 08:45:02 192.0.2.4:45015 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 08:45:03 192.0.2.4:45015 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.4:45015
+2026-12-30 08:45:04 demo-2/192.0.2.4:45015 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:45:50 demo-2/192.0.2.4:45015 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:48:00 192.0.2.5:45016 TLS: Initial packet from [AF_INET]192.0.2.5:45016, sid=synthetic
+2026-12-30 08:48:02 192.0.2.5:45016 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 08:48:03 192.0.2.5:45016 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.5:45016
+2026-12-30 08:48:04 demo-3/192.0.2.5:45016 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:48:50 demo-3/192.0.2.5:45016 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:51:00 192.0.2.6:45017 TLS: Initial packet from [AF_INET]192.0.2.6:45017, sid=synthetic
+2026-12-30 08:51:02 192.0.2.6:45017 TLS: Username/Password authentication succeeded for username 'demo-4'
+2026-12-30 08:51:03 192.0.2.6:45017 [demo-4] Peer Connection Initiated with [AF_INET]192.0.2.6:45017
+2026-12-30 08:51:04 demo-4/192.0.2.6:45017 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:51:50 demo-4/192.0.2.6:45017 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:54:00 192.0.2.7:45018 TLS: Initial packet from [AF_INET]192.0.2.7:45018, sid=synthetic
+2026-12-30 08:54:02 192.0.2.7:45018 TLS: Username/Password authentication succeeded for username 'demo-5'
+2026-12-30 08:54:03 192.0.2.7:45018 [demo-5] Peer Connection Initiated with [AF_INET]192.0.2.7:45018
+2026-12-30 08:54:04 demo-5/192.0.2.7:45018 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:54:50 demo-5/192.0.2.7:45018 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 08:57:00 192.0.2.8:45019 TLS: Initial packet from [AF_INET]192.0.2.8:45019, sid=synthetic
+2026-12-30 08:57:02 192.0.2.8:45019 TLS: Username/Password authentication succeeded for username 'demo-6'
+2026-12-30 08:57:03 192.0.2.8:45019 [demo-6] Peer Connection Initiated with [AF_INET]192.0.2.8:45019
+2026-12-30 08:57:04 demo-6/192.0.2.8:45019 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 08:57:50 demo-6/192.0.2.8:45019 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:00:00 192.0.2.9:45020 TLS: Initial packet from [AF_INET]192.0.2.9:45020, sid=synthetic
+2026-12-30 09:00:02 192.0.2.9:45020 TLS: Username/Password authentication succeeded for username 'demo-7'
+2026-12-30 09:00:03 192.0.2.9:45020 [demo-7] Peer Connection Initiated with [AF_INET]192.0.2.9:45020
+2026-12-30 09:00:04 demo-7/192.0.2.9:45020 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:00:50 demo-7/192.0.2.9:45020 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:03:00 192.0.2.10:45021 TLS: Initial packet from [AF_INET]192.0.2.10:45021, sid=synthetic
+2026-12-30 09:03:02 192.0.2.10:45021 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 09:06:00 192.0.2.11:45022 TLS: Initial packet from [AF_INET]192.0.2.11:45022, sid=synthetic
+2026-12-30 09:06:02 192.0.2.11:45022 TLS Error: TLS handshake failed
+2026-12-30 09:09:00 192.0.2.12:45023 TLS: Initial packet from [AF_INET]192.0.2.12:45023, sid=synthetic
+2026-12-30 09:09:02 192.0.2.12:45023 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 09:09:03 192.0.2.12:45023 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.12:45023
+2026-12-30 09:09:04 demo-3/192.0.2.12:45023 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:09:50 demo-3/192.0.2.12:45023 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:12:00 192.0.2.1:45024 TLS: Initial packet from [AF_INET]192.0.2.1:45024, sid=synthetic
+2026-12-30 09:12:02 192.0.2.1:45024 TLS: Username/Password authentication succeeded for username 'demo-4'
+2026-12-30 09:12:03 192.0.2.1:45024 [demo-4] Peer Connection Initiated with [AF_INET]192.0.2.1:45024
+2026-12-30 09:12:04 demo-4/192.0.2.1:45024 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:12:50 demo-4/192.0.2.1:45024 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:15:00 192.0.2.2:45025 TLS: Initial packet from [AF_INET]192.0.2.2:45025, sid=synthetic
+2026-12-30 09:15:02 192.0.2.2:45025 TLS: Username/Password authentication succeeded for username 'demo-5'
+2026-12-30 09:15:03 192.0.2.2:45025 [demo-5] Peer Connection Initiated with [AF_INET]192.0.2.2:45025
+2026-12-30 09:15:04 demo-5/192.0.2.2:45025 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:15:50 demo-5/192.0.2.2:45025 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:18:00 192.0.2.3:45026 TLS: Initial packet from [AF_INET]192.0.2.3:45026, sid=synthetic
+2026-12-30 09:18:02 192.0.2.3:45026 TLS: Username/Password authentication succeeded for username 'demo-6'
+2026-12-30 09:18:03 192.0.2.3:45026 [demo-6] Peer Connection Initiated with [AF_INET]192.0.2.3:45026
+2026-12-30 09:18:04 demo-6/192.0.2.3:45026 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:18:50 demo-6/192.0.2.3:45026 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:21:00 192.0.2.4:45027 TLS: Initial packet from [AF_INET]192.0.2.4:45027, sid=synthetic
+2026-12-30 09:21:02 192.0.2.4:45027 TLS: Username/Password authentication succeeded for username 'demo-7'
+2026-12-30 09:21:03 192.0.2.4:45027 [demo-7] Peer Connection Initiated with [AF_INET]192.0.2.4:45027
+2026-12-30 09:21:04 demo-7/192.0.2.4:45027 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:21:50 demo-7/192.0.2.4:45027 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:24:00 192.0.2.5:45028 TLS: Initial packet from [AF_INET]192.0.2.5:45028, sid=synthetic
+2026-12-30 09:24:02 192.0.2.5:45028 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 09:27:00 192.0.2.6:45029 TLS: Initial packet from [AF_INET]192.0.2.6:45029, sid=synthetic
+2026-12-30 09:27:02 192.0.2.6:45029 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 09:27:03 192.0.2.6:45029 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.6:45029
+2026-12-30 09:27:04 demo-2/192.0.2.6:45029 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:27:50 demo-2/192.0.2.6:45029 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:30:00 192.0.2.7:45030 TLS: Initial packet from [AF_INET]192.0.2.7:45030, sid=synthetic
+2026-12-30 09:30:02 192.0.2.7:45030 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 09:30:03 192.0.2.7:45030 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.7:45030
+2026-12-30 09:30:04 demo-3/192.0.2.7:45030 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:30:50 demo-3/192.0.2.7:45030 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:33:00 192.0.2.8:45031 TLS: Initial packet from [AF_INET]192.0.2.8:45031, sid=synthetic
+2026-12-30 09:33:02 192.0.2.8:45031 TLS: Username/Password authentication succeeded for username 'demo-4'
+2026-12-30 09:33:03 192.0.2.8:45031 [demo-4] Peer Connection Initiated with [AF_INET]192.0.2.8:45031
+2026-12-30 09:33:04 demo-4/192.0.2.8:45031 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:33:50 demo-4/192.0.2.8:45031 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:36:00 192.0.2.9:45032 TLS: Initial packet from [AF_INET]192.0.2.9:45032, sid=synthetic
+2026-12-30 09:36:02 192.0.2.9:45032 TLS: Username/Password authentication succeeded for username 'demo-5'
+2026-12-30 09:36:03 192.0.2.9:45032 [demo-5] Peer Connection Initiated with [AF_INET]192.0.2.9:45032
+2026-12-30 09:36:04 demo-5/192.0.2.9:45032 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:36:50 demo-5/192.0.2.9:45032 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:39:00 192.0.2.10:45033 TLS: Initial packet from [AF_INET]192.0.2.10:45033, sid=synthetic
+2026-12-30 09:39:02 192.0.2.10:45033 TLS Error: TLS handshake failed
+2026-12-30 09:42:00 192.0.2.11:45034 TLS: Initial packet from [AF_INET]192.0.2.11:45034, sid=synthetic
+2026-12-30 09:42:02 192.0.2.11:45034 TLS: Username/Password authentication succeeded for username 'demo-7'
+2026-12-30 09:42:03 192.0.2.11:45034 [demo-7] Peer Connection Initiated with [AF_INET]192.0.2.11:45034
+2026-12-30 09:42:04 demo-7/192.0.2.11:45034 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:42:50 demo-7/192.0.2.11:45034 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:45:00 192.0.2.12:45035 TLS: Initial packet from [AF_INET]192.0.2.12:45035, sid=synthetic
+2026-12-30 09:45:02 192.0.2.12:45035 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 09:48:00 192.0.2.1:45036 TLS: Initial packet from [AF_INET]192.0.2.1:45036, sid=synthetic
+2026-12-30 09:48:02 192.0.2.1:45036 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 09:48:03 192.0.2.1:45036 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.1:45036
+2026-12-30 09:48:04 demo-2/192.0.2.1:45036 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:48:50 demo-2/192.0.2.1:45036 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:51:00 192.0.2.2:45037 TLS: Initial packet from [AF_INET]192.0.2.2:45037, sid=synthetic
+2026-12-30 09:51:02 192.0.2.2:45037 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 09:51:03 192.0.2.2:45037 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.2:45037
+2026-12-30 09:51:04 demo-3/192.0.2.2:45037 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:51:50 demo-3/192.0.2.2:45037 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:54:00 192.0.2.3:45038 TLS: Initial packet from [AF_INET]192.0.2.3:45038, sid=synthetic
+2026-12-30 09:54:02 192.0.2.3:45038 TLS: Username/Password authentication succeeded for username 'demo-4'
+2026-12-30 09:54:03 192.0.2.3:45038 [demo-4] Peer Connection Initiated with [AF_INET]192.0.2.3:45038
+2026-12-30 09:54:04 demo-4/192.0.2.3:45038 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:54:50 demo-4/192.0.2.3:45038 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 09:57:00 192.0.2.4:45039 TLS: Initial packet from [AF_INET]192.0.2.4:45039, sid=synthetic
+2026-12-30 09:57:02 192.0.2.4:45039 TLS: Username/Password authentication succeeded for username 'demo-5'
+2026-12-30 09:57:03 192.0.2.4:45039 [demo-5] Peer Connection Initiated with [AF_INET]192.0.2.4:45039
+2026-12-30 09:57:04 demo-5/192.0.2.4:45039 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 09:57:50 demo-5/192.0.2.4:45039 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:00:00 192.0.2.5:45040 TLS: Initial packet from [AF_INET]192.0.2.5:45040, sid=synthetic
+2026-12-30 10:00:02 192.0.2.5:45040 TLS: Username/Password authentication succeeded for username 'demo-6'
+2026-12-30 10:00:03 192.0.2.5:45040 [demo-6] Peer Connection Initiated with [AF_INET]192.0.2.5:45040
+2026-12-30 10:00:04 demo-6/192.0.2.5:45040 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:00:50 demo-6/192.0.2.5:45040 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:03:00 192.0.2.6:45041 TLS: Initial packet from [AF_INET]192.0.2.6:45041, sid=synthetic
+2026-12-30 10:03:02 192.0.2.6:45041 TLS: Username/Password authentication succeeded for username 'demo-7'
+2026-12-30 10:03:03 192.0.2.6:45041 [demo-7] Peer Connection Initiated with [AF_INET]192.0.2.6:45041
+2026-12-30 10:03:04 demo-7/192.0.2.6:45041 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:03:50 demo-7/192.0.2.6:45041 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:06:00 192.0.2.7:45042 TLS: Initial packet from [AF_INET]192.0.2.7:45042, sid=synthetic
+2026-12-30 10:06:02 192.0.2.7:45042 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 10:09:00 192.0.2.8:45043 TLS: Initial packet from [AF_INET]192.0.2.8:45043, sid=synthetic
+2026-12-30 10:09:02 192.0.2.8:45043 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 10:09:03 192.0.2.8:45043 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.8:45043
+2026-12-30 10:09:04 demo-2/192.0.2.8:45043 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:09:50 demo-2/192.0.2.8:45043 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:12:00 192.0.2.9:45044 TLS: Initial packet from [AF_INET]192.0.2.9:45044, sid=synthetic
+2026-12-30 10:12:02 192.0.2.9:45044 TLS Error: TLS handshake failed
+2026-12-30 10:15:00 192.0.2.10:45045 TLS: Initial packet from [AF_INET]192.0.2.10:45045, sid=synthetic
+2026-12-30 10:15:02 192.0.2.10:45045 TLS: Username/Password authentication succeeded for username 'demo-4'
+2026-12-30 10:15:03 192.0.2.10:45045 [demo-4] Peer Connection Initiated with [AF_INET]192.0.2.10:45045
+2026-12-30 10:15:04 demo-4/192.0.2.10:45045 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:15:50 demo-4/192.0.2.10:45045 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:18:00 192.0.2.11:45046 TLS: Initial packet from [AF_INET]192.0.2.11:45046, sid=synthetic
+2026-12-30 10:18:02 192.0.2.11:45046 TLS: Username/Password authentication succeeded for username 'demo-5'
+2026-12-30 10:18:03 192.0.2.11:45046 [demo-5] Peer Connection Initiated with [AF_INET]192.0.2.11:45046
+2026-12-30 10:18:04 demo-5/192.0.2.11:45046 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:18:50 demo-5/192.0.2.11:45046 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:21:00 192.0.2.12:45047 TLS: Initial packet from [AF_INET]192.0.2.12:45047, sid=synthetic
+2026-12-30 10:21:02 192.0.2.12:45047 TLS: Username/Password authentication succeeded for username 'demo-6'
+2026-12-30 10:21:03 192.0.2.12:45047 [demo-6] Peer Connection Initiated with [AF_INET]192.0.2.12:45047
+2026-12-30 10:21:04 demo-6/192.0.2.12:45047 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:21:50 demo-6/192.0.2.12:45047 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:24:00 192.0.2.1:45048 TLS: Initial packet from [AF_INET]192.0.2.1:45048, sid=synthetic
+2026-12-30 10:24:02 192.0.2.1:45048 TLS: Username/Password authentication succeeded for username 'demo-7'
+2026-12-30 10:24:03 192.0.2.1:45048 [demo-7] Peer Connection Initiated with [AF_INET]192.0.2.1:45048
+2026-12-30 10:24:04 demo-7/192.0.2.1:45048 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:24:50 demo-7/192.0.2.1:45048 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:27:00 192.0.2.2:45049 TLS: Initial packet from [AF_INET]192.0.2.2:45049, sid=synthetic
+2026-12-30 10:27:02 192.0.2.2:45049 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 10:30:00 192.0.2.3:45050 TLS: Initial packet from [AF_INET]192.0.2.3:45050, sid=synthetic
+2026-12-30 10:30:02 192.0.2.3:45050 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 10:30:03 192.0.2.3:45050 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.3:45050
+2026-12-30 10:30:04 demo-2/192.0.2.3:45050 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:30:50 demo-2/192.0.2.3:45050 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:33:00 192.0.2.4:45051 TLS: Initial packet from [AF_INET]192.0.2.4:45051, sid=synthetic
+2026-12-30 10:33:02 192.0.2.4:45051 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 10:33:03 192.0.2.4:45051 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.4:45051
+2026-12-30 10:33:04 demo-3/192.0.2.4:45051 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:33:50 demo-3/192.0.2.4:45051 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:36:00 192.0.2.5:45052 TLS: Initial packet from [AF_INET]192.0.2.5:45052, sid=synthetic
+2026-12-30 10:36:02 192.0.2.5:45052 TLS: Username/Password authentication succeeded for username 'demo-4'
+2026-12-30 10:36:03 192.0.2.5:45052 [demo-4] Peer Connection Initiated with [AF_INET]192.0.2.5:45052
+2026-12-30 10:36:04 demo-4/192.0.2.5:45052 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:36:50 demo-4/192.0.2.5:45052 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:39:00 192.0.2.6:45053 TLS: Initial packet from [AF_INET]192.0.2.6:45053, sid=synthetic
+2026-12-30 10:39:02 192.0.2.6:45053 TLS: Username/Password authentication succeeded for username 'demo-5'
+2026-12-30 10:39:03 192.0.2.6:45053 [demo-5] Peer Connection Initiated with [AF_INET]192.0.2.6:45053
+2026-12-30 10:39:04 demo-5/192.0.2.6:45053 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:39:50 demo-5/192.0.2.6:45053 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:42:00 192.0.2.7:45054 TLS: Initial packet from [AF_INET]192.0.2.7:45054, sid=synthetic
+2026-12-30 10:42:02 192.0.2.7:45054 TLS: Username/Password authentication succeeded for username 'demo-6'
+2026-12-30 10:42:03 192.0.2.7:45054 [demo-6] Peer Connection Initiated with [AF_INET]192.0.2.7:45054
+2026-12-30 10:42:04 demo-6/192.0.2.7:45054 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:42:50 demo-6/192.0.2.7:45054 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:45:00 192.0.2.8:45055 TLS: Initial packet from [AF_INET]192.0.2.8:45055, sid=synthetic
+2026-12-30 10:45:02 192.0.2.8:45055 TLS Error: TLS handshake failed
+2026-12-30 10:48:00 192.0.2.9:45056 TLS: Initial packet from [AF_INET]192.0.2.9:45056, sid=synthetic
+2026-12-30 10:48:02 192.0.2.9:45056 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 10:51:00 192.0.2.10:45057 TLS: Initial packet from [AF_INET]192.0.2.10:45057, sid=synthetic
+2026-12-30 10:51:02 192.0.2.10:45057 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 10:51:03 192.0.2.10:45057 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.10:45057
+2026-12-30 10:51:04 demo-2/192.0.2.10:45057 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:51:50 demo-2/192.0.2.10:45057 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:54:00 192.0.2.11:45058 TLS: Initial packet from [AF_INET]192.0.2.11:45058, sid=synthetic
+2026-12-30 10:54:02 192.0.2.11:45058 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 10:54:03 192.0.2.11:45058 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.11:45058
+2026-12-30 10:54:04 demo-3/192.0.2.11:45058 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:54:50 demo-3/192.0.2.11:45058 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 10:57:00 192.0.2.12:45059 TLS: Initial packet from [AF_INET]192.0.2.12:45059, sid=synthetic
+2026-12-30 10:57:02 192.0.2.12:45059 TLS: Username/Password authentication succeeded for username 'demo-4'
+2026-12-30 10:57:03 192.0.2.12:45059 [demo-4] Peer Connection Initiated with [AF_INET]192.0.2.12:45059
+2026-12-30 10:57:04 demo-4/192.0.2.12:45059 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 10:57:50 demo-4/192.0.2.12:45059 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:00:00 192.0.2.1:45060 TLS: Initial packet from [AF_INET]192.0.2.1:45060, sid=synthetic
+2026-12-30 11:00:02 192.0.2.1:45060 TLS: Username/Password authentication succeeded for username 'demo-5'
+2026-12-30 11:00:03 192.0.2.1:45060 [demo-5] Peer Connection Initiated with [AF_INET]192.0.2.1:45060
+2026-12-30 11:00:04 demo-5/192.0.2.1:45060 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:00:50 demo-5/192.0.2.1:45060 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:03:00 192.0.2.2:45061 TLS: Initial packet from [AF_INET]192.0.2.2:45061, sid=synthetic
+2026-12-30 11:03:02 192.0.2.2:45061 TLS: Username/Password authentication succeeded for username 'demo-6'
+2026-12-30 11:03:03 192.0.2.2:45061 [demo-6] Peer Connection Initiated with [AF_INET]192.0.2.2:45061
+2026-12-30 11:03:04 demo-6/192.0.2.2:45061 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:03:50 demo-6/192.0.2.2:45061 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:06:00 192.0.2.3:45062 TLS: Initial packet from [AF_INET]192.0.2.3:45062, sid=synthetic
+2026-12-30 11:06:02 192.0.2.3:45062 TLS: Username/Password authentication succeeded for username 'demo-7'
+2026-12-30 11:06:03 192.0.2.3:45062 [demo-7] Peer Connection Initiated with [AF_INET]192.0.2.3:45062
+2026-12-30 11:06:04 demo-7/192.0.2.3:45062 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:06:50 demo-7/192.0.2.3:45062 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:09:00 192.0.2.4:45063 TLS: Initial packet from [AF_INET]192.0.2.4:45063, sid=synthetic
+2026-12-30 11:09:02 192.0.2.4:45063 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 11:12:00 192.0.2.5:45064 TLS: Initial packet from [AF_INET]192.0.2.5:45064, sid=synthetic
+2026-12-30 11:12:02 192.0.2.5:45064 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 11:12:03 192.0.2.5:45064 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.5:45064
+2026-12-30 11:12:04 demo-2/192.0.2.5:45064 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:12:50 demo-2/192.0.2.5:45064 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:15:00 192.0.2.6:45065 TLS: Initial packet from [AF_INET]192.0.2.6:45065, sid=synthetic
+2026-12-30 11:15:02 192.0.2.6:45065 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 11:15:03 192.0.2.6:45065 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.6:45065
+2026-12-30 11:15:04 demo-3/192.0.2.6:45065 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:15:50 demo-3/192.0.2.6:45065 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:18:00 192.0.2.7:45066 TLS: Initial packet from [AF_INET]192.0.2.7:45066, sid=synthetic
+2026-12-30 11:18:02 192.0.2.7:45066 TLS Error: TLS handshake failed
+2026-12-30 11:21:00 192.0.2.8:45067 TLS: Initial packet from [AF_INET]192.0.2.8:45067, sid=synthetic
+2026-12-30 11:21:02 192.0.2.8:45067 TLS: Username/Password authentication succeeded for username 'demo-5'
+2026-12-30 11:21:03 192.0.2.8:45067 [demo-5] Peer Connection Initiated with [AF_INET]192.0.2.8:45067
+2026-12-30 11:21:04 demo-5/192.0.2.8:45067 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:21:50 demo-5/192.0.2.8:45067 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:24:00 192.0.2.9:45068 TLS: Initial packet from [AF_INET]192.0.2.9:45068, sid=synthetic
+2026-12-30 11:24:02 192.0.2.9:45068 TLS: Username/Password authentication succeeded for username 'demo-6'
+2026-12-30 11:24:03 192.0.2.9:45068 [demo-6] Peer Connection Initiated with [AF_INET]192.0.2.9:45068
+2026-12-30 11:24:04 demo-6/192.0.2.9:45068 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:24:50 demo-6/192.0.2.9:45068 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:27:00 192.0.2.10:45069 TLS: Initial packet from [AF_INET]192.0.2.10:45069, sid=synthetic
+2026-12-30 11:27:02 192.0.2.10:45069 TLS: Username/Password authentication succeeded for username 'demo-7'
+2026-12-30 11:27:03 192.0.2.10:45069 [demo-7] Peer Connection Initiated with [AF_INET]192.0.2.10:45069
+2026-12-30 11:27:04 demo-7/192.0.2.10:45069 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:27:50 demo-7/192.0.2.10:45069 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:30:00 192.0.2.11:45070 TLS: Initial packet from [AF_INET]192.0.2.11:45070, sid=synthetic
+2026-12-30 11:30:02 192.0.2.11:45070 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 11:33:00 192.0.2.12:45071 TLS: Initial packet from [AF_INET]192.0.2.12:45071, sid=synthetic
+2026-12-30 11:33:02 192.0.2.12:45071 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 11:33:03 192.0.2.12:45071 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.12:45071
+2026-12-30 11:33:04 demo-2/192.0.2.12:45071 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:33:50 demo-2/192.0.2.12:45071 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:36:00 192.0.2.1:45072 TLS: Initial packet from [AF_INET]192.0.2.1:45072, sid=synthetic
+2026-12-30 11:36:02 192.0.2.1:45072 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 11:36:03 192.0.2.1:45072 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.1:45072
+2026-12-30 11:36:04 demo-3/192.0.2.1:45072 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:36:50 demo-3/192.0.2.1:45072 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:39:00 192.0.2.2:45073 TLS: Initial packet from [AF_INET]192.0.2.2:45073, sid=synthetic
+2026-12-30 11:39:02 192.0.2.2:45073 TLS: Username/Password authentication succeeded for username 'demo-4'
+2026-12-30 11:39:03 192.0.2.2:45073 [demo-4] Peer Connection Initiated with [AF_INET]192.0.2.2:45073
+2026-12-30 11:39:04 demo-4/192.0.2.2:45073 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:39:50 demo-4/192.0.2.2:45073 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:42:00 192.0.2.3:45074 TLS: Initial packet from [AF_INET]192.0.2.3:45074, sid=synthetic
+2026-12-30 11:42:02 192.0.2.3:45074 TLS: Username/Password authentication succeeded for username 'demo-5'
+2026-12-30 11:42:03 192.0.2.3:45074 [demo-5] Peer Connection Initiated with [AF_INET]192.0.2.3:45074
+2026-12-30 11:42:04 demo-5/192.0.2.3:45074 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:42:50 demo-5/192.0.2.3:45074 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:45:00 192.0.2.4:45075 TLS: Initial packet from [AF_INET]192.0.2.4:45075, sid=synthetic
+2026-12-30 11:45:02 192.0.2.4:45075 TLS: Username/Password authentication succeeded for username 'demo-6'
+2026-12-30 11:45:03 192.0.2.4:45075 [demo-6] Peer Connection Initiated with [AF_INET]192.0.2.4:45075
+2026-12-30 11:45:04 demo-6/192.0.2.4:45075 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:45:50 demo-6/192.0.2.4:45075 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:48:00 192.0.2.5:45076 TLS: Initial packet from [AF_INET]192.0.2.5:45076, sid=synthetic
+2026-12-30 11:48:02 192.0.2.5:45076 TLS: Username/Password authentication succeeded for username 'demo-7'
+2026-12-30 11:48:03 192.0.2.5:45076 [demo-7] Peer Connection Initiated with [AF_INET]192.0.2.5:45076
+2026-12-30 11:48:04 demo-7/192.0.2.5:45076 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:48:50 demo-7/192.0.2.5:45076 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:51:00 192.0.2.6:45077 TLS: Initial packet from [AF_INET]192.0.2.6:45077, sid=synthetic
+2026-12-30 11:51:02 192.0.2.6:45077 TLS: Username/Password authentication failed for username 'demo-1'
+2026-12-30 11:54:00 192.0.2.7:45078 TLS: Initial packet from [AF_INET]192.0.2.7:45078, sid=synthetic
+2026-12-30 11:54:02 192.0.2.7:45078 TLS: Username/Password authentication succeeded for username 'demo-2'
+2026-12-30 11:54:03 192.0.2.7:45078 [demo-2] Peer Connection Initiated with [AF_INET]192.0.2.7:45078
+2026-12-30 11:54:04 demo-2/192.0.2.7:45078 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:54:50 demo-2/192.0.2.7:45078 SIGTERM[soft,ping-restart] received, client-instance exiting
+2026-12-30 11:57:00 192.0.2.8:45079 TLS: Initial packet from [AF_INET]192.0.2.8:45079, sid=synthetic
+2026-12-30 11:57:02 192.0.2.8:45079 TLS: Username/Password authentication succeeded for username 'demo-3'
+2026-12-30 11:57:03 192.0.2.8:45079 [demo-3] Peer Connection Initiated with [AF_INET]192.0.2.8:45079
+2026-12-30 11:57:04 demo-3/192.0.2.8:45079 Control Channel: TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+2026-12-30 11:57:50 demo-3/192.0.2.8:45079 SIGTERM[soft,ping-restart] received, client-instance exiting
+uninterpretable synthetic line
