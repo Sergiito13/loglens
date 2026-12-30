@@ -14,6 +14,7 @@ import { joomlaEditorAdapter } from './joomla.adapter';
 import { windowsEventXmlEditorAdapter } from './windowsEventXml.adapter';
 import { syslogEditorAdapter } from './syslog.adapter';
 import { nextcloudEditorAdapter } from './nextcloud.adapter';
+import { openvpnEditorAdapter } from './openvpn.adapter';
 import { zeekConnEditorAdapter } from './zeekConn.adapter';
 import { iisW3cEditorAdapter } from './iisW3c.adapter';
 import { kubernetesEventsEditorAdapter } from './kubernetesEvents.adapter';
@@ -51,6 +52,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [windowsEventXmlEditorAdapter.format, windowsEventXmlEditorAdapter],
   [iisW3cEditorAdapter.format, iisW3cEditorAdapter],
   [zeekConnEditorAdapter.format, zeekConnEditorAdapter],
+  [openvpnEditorAdapter.format, openvpnEditorAdapter],
   [joomlaEditorAdapter.format, joomlaEditorAdapter],
   [sqlServerEditorAdapter.format, sqlServerEditorAdapter],
   [redisServerEditorAdapter.format, redisServerEditorAdapter],
