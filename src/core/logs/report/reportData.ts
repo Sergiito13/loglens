@@ -155,6 +155,18 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     const latest = summary.latestEvents[0];
     if (latest) add('Primera línea física del evento agrupado más reciente', latest.firstLine);
   }
+  if (result.suricataEve) {
+    const eve = result.suricataEve;
+    add('Registros Suricata EVE', eve.events);
+    add('Alertas EVE (no equivalen a errores o ataques confirmados)', eve.alerts);
+    add('Alertas de prioridad 1', eve.priorityOne);
+    add('Alertas con acción de regla blocked', eve.ruleBlocked);
+    add('Alertas con veredicto explícito drop', eve.verdictDrops);
+    add('Registros sin alerta', eve.nonAlerts);
+    add('Registros con flow_id exacto', eve.eventsWithFlow);
+    if (!eve.signatures.omitted) add('Firma literal más frecuente', eve.signatures.rows[0]?.name);
+    if (eve.signatures.omitted || eve.flows.omitted || eve.sources.omitted || eve.destinations.omitted) add('Rankings de Suricata EVE', 'Parciales por límite');
+  }
   if (result.rabbitmqJson) {
     const summary = result.rabbitmqJson;
     add('Errores de conexión RabbitMQ (dominio explícito)', summary.connectionErrors);

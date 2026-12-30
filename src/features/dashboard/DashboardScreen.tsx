@@ -9,6 +9,8 @@ import { HaproxyHttpDashboard } from './formats/haproxy-http/HaproxyHttpDashboar
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
 import { ELASTICSEARCH_SERVER_FORMAT } from '../../core/logs/parsers/elasticsearchServer.parser';
 import { ElasticsearchDashboard } from './formats/elasticsearch-server/ElasticsearchDashboard';
+import { SURICATA_EVE_FORMAT } from '../../core/logs/parsers/suricataEve.parser';
+import { SuricataEveDashboard } from './formats/suricata-eve/SuricataEveDashboard';
 import { RABBITMQ_JSON_FORMAT } from '../../core/logs/parsers/rabbitmqJson.parser';
 import { RabbitmqDashboard } from './formats/rabbitmq-json/RabbitmqDashboard';
 import { MONGODB_JSON_FORMAT } from '../../core/logs/parsers/mongodbJson.parser';
@@ -97,6 +99,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case LINUX_AUDITD_FORMAT:
       if (props.result.linuxAuditd) return <LinuxAuditdDashboard {...props} summary={props.result.linuxAuditd} />;
+      break;
+    case SURICATA_EVE_FORMAT:
+      if (props.result.suricataEve) return <SuricataEveDashboard {...props} summary={props.result.suricataEve} />;
       break;
     case RABBITMQ_JSON_FORMAT:
       if (props.result.rabbitmqJson) return <RabbitmqDashboard {...props} summary={props.result.rabbitmqJson} />;
