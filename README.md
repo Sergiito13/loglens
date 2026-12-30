@@ -4,6 +4,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **AWS VPC Flow Logs**: registros v2, decisiones de red, contadores y calidad de captura. [Guía](docs/aws-vpc-flow.md).
+
 - **OpenVPN Community 2.6**: autenticación, eventos de conexión, errores TLS y navegación física. [Guía](docs/openvpn.md).
 
 - **Linux Auditd**: registros nativos, agrupación por host e ID exactos, resultados observados y acceso a sus líneas físicas. [Guía](docs/linux-auditd.md).

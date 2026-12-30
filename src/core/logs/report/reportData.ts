@@ -89,6 +89,14 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Registros con zona explícita',s.explicitZone);
     if(Object.values(s.omitted).some(n=>n>0))add('Rankings OpenVPN','Parciales por cardinalidad');
   }
+  if (result.awsVpcFlow) {
+    const s = result.awsVpcFlow;
+    add('Registros AWS VPC',s.records);
+    for(const category of ['ACCEPT','REJECT','NODATA','SKIPDATA'] as const) add(category,s.categories[category]);
+    add('Bytes observados',s.byteRecords?s.bytes:'Sin datos');
+    add('Paquetes observados',s.packetRecords?s.packets:'Sin datos');
+    if(Object.values(s.omitted).some(n=>n>0))add('Rankings AWS VPC','Parciales por cardinalidad');
+  }
   if (result.zeekConn) {
     const s = result.zeekConn;
     add('Conexiones Zeek registradas', s.connections);

@@ -32,6 +32,8 @@ import { NextcloudAggregator } from '../analysis/nextcloudSummary';
 import { NEXTCLOUD_FORMAT } from '../parsers/nextcloudSyntax';
 import { OpenvpnAggregator } from '../analysis/openvpnSummary';
 import { OPENVPN_FORMAT } from '../parsers/openvpn.parser';
+import { AwsVpcFlowAggregator } from '../analysis/awsVpcFlowSummary';
+import { VPC_FORMAT, readVpcLine } from '../parsers/awsVpcFlow.parser';
 import { ZeekConnAggregator } from '../analysis/zeekConnSummary';
 import { createZeekConnLineReader, ZEEK_CONN_FORMAT } from '../parsers/zeekConn.parser';
 import { IisW3cAggregator } from '../analysis/iisW3cSummary';
@@ -329,13 +331,14 @@ export async function processLogFile(
   const iisW3c = detection.format === IIS_W3C_FORMAT ? new IisW3cAggregator() : undefined;
   const readIisLine = iisW3c ? createIisW3cLineReader() : undefined;
   const openvpn = detection.format === OPENVPN_FORMAT ? new OpenvpnAggregator() : undefined;
+  const awsVpcFlow = detection.format === VPC_FORMAT ? new AwsVpcFlowAggregator() : undefined;
   const zeekConn = isZeekConn ? new ZeekConnAggregator() : undefined;
   const readZeekLine = zeekConn ? createZeekConnLineReader() : undefined;
   const caddyAccess = isCaddyAccess ? new CaddyAccessAggregator() : undefined;
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || zeekConn || openvpn || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || nextcloud || iisW3c || zeekConn || openvpn || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || isPhpErrorLog || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -512,7 +515,7 @@ export async function processLogFile(
       return;
     }
 
-    const headerLine = readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber) ?? readZeekLine?.(raw, lineNumber);
+    const headerLine = readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber) ?? readZeekLine?.(raw, lineNumber) ?? (awsVpcFlow ? readVpcLine(raw,lineNumber) : undefined);
     if (headerLine?.kind === 'ignored') return;
 
     totalNonEmptyLines++;
@@ -534,6 +537,7 @@ export async function processLogFile(
       cloudflare?.add(entry);
       caddyAccess?.add(entry);
       iisW3c?.add(entry);
+      awsVpcFlow?.add(entry);
       zeekConn?.add(entry);
       openvpn?.add(entry);
       joomla?.add(entry);
@@ -590,7 +594,7 @@ export async function processLogFile(
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
       if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
-      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !zeekConn && !openvpn && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !zeekConn && !openvpn && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -674,7 +678,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: openvpn || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: awsVpcFlow || openvpn || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -684,6 +688,7 @@ export async function processLogFile(
     ...(access ? { httpAccess: access.result() } : {}),
     ...(compose ? { dockerCompose: compose.result() } : {}),
     ...(iisW3c ? { iisW3c: iisW3c.result() } : {}),
+    ...(awsVpcFlow ? { awsVpcFlow: awsVpcFlow.result() } : {}),
     ...(zeekConn ? { zeekConn: zeekConn.result() } : {}),
     ...(openvpn ? { openvpn: openvpn.result() } : {}),
     ...(joomla ? { joomla: joomla.result() } : {}),
