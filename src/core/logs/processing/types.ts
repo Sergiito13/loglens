@@ -24,6 +24,7 @@ import type { MysqlSlowQueryDashboardSummary } from '../analysis/mysqlSlowQueryD
 import type { PostgresqlDashboardSummary } from '../analysis/postgresqlDashboardSummary';
 import type { SpringBootDashboardSummary } from '../analysis/springBootDashboardSummary';
 import type { OpenvpnSummary } from '../analysis/openvpnSummary';
+import type { AwsVpcFlowSummary } from '../analysis/awsVpcFlowSummary';
 import type { ZeekConnSummary } from '../analysis/zeekConnSummary';
 import type { IisW3cSummary } from '../analysis/iisW3cSummary';
 import type { CaddyAccessSummary } from '../analysis/caddyAccessSummary';
@@ -171,6 +172,7 @@ export interface LogProcessingResult {
   traefikAccess?: TraefikAccessSummary;
   caddyAccess?: CaddyAccessSummary;
   iisW3c?: IisW3cSummary;
+  awsVpcFlow?: AwsVpcFlowSummary;
   zeekConn?: ZeekConnSummary;
   openvpn?: OpenvpnSummary;
   nextcloud?: NextcloudSummary;
