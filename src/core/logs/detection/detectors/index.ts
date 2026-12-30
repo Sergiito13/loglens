@@ -14,6 +14,7 @@ import { syslogDetector } from './syslog.detector';
 import { nextcloudDetector } from './nextcloud.detector';
 import type { LogDetector } from '../types';
 
+import { openvpnDetector } from './openvpn.detector';
 import { zeekConnDetector } from './zeekConn.detector';
 import { iisW3cDetector } from './iisW3c.detector';
 import { caddyAccessDetector } from './caddyAccess.detector';
@@ -63,6 +64,7 @@ export const logDetectors: readonly LogDetector[] = [
   caddyAccessDetector,
   iisW3cDetector,
   zeekConnDetector,
+  openvpnDetector,
   joomlaDetector,
   sqlServerErrorDetector,
   nextcloudDetector,

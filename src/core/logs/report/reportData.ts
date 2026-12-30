@@ -78,6 +78,17 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   }
   if (result.dockerCompose) add('Contenedor registrado', result.dockerCompose.containers[0]?.container);
   if (result.iisW3c) add('Latencia p95 IIS (ms)', result.iisW3c.p95Ms);
+  if (result.openvpn) {
+    const s = result.openvpn;
+    add('Registros OpenVPN',s.records);
+    add('Inicios de conexión del peer',s.categories.connection);
+    add('Salidas de instancia',s.categories.disconnect);
+    add('Registros de fallo de autenticación',s.categories.authFailure);
+    add('Errores TLS',s.categories.tlsError);
+    add('Errores del daemon OpenVPN',s.categories.daemonError);
+    add('Registros con zona explícita',s.explicitZone);
+    if(Object.values(s.omitted).some(n=>n>0))add('Rankings OpenVPN','Parciales por cardinalidad');
+  }
   if (result.zeekConn) {
     const s = result.zeekConn;
     add('Conexiones Zeek registradas', s.connections);

@@ -31,6 +31,8 @@ import { SYSLOG_FORMAT } from '../../core/logs/parsers/syslogSyntax';
 import { SyslogDashboard } from './formats/syslog/SyslogDashboard';
 import { NEXTCLOUD_FORMAT } from '../../core/logs/parsers/nextcloudSyntax';
 import { NextcloudDashboard } from './formats/nextcloud/NextcloudDashboard';
+import { OPENVPN_FORMAT } from '../../core/logs/parsers/openvpn.parser';
+import { OpenvpnDashboard } from './formats/openvpn/OpenvpnDashboard';
 import { ZEEK_CONN_FORMAT } from '../../core/logs/parsers/zeekConn.parser';
 import { ZeekConnDashboard } from './formats/zeek-conn/ZeekConnDashboard';
 import { IIS_W3C_FORMAT } from '../../core/logs/parsers/iisW3cSyntax';
@@ -122,6 +124,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case NEXTCLOUD_FORMAT:
       if (props.result.nextcloud) return <NextcloudDashboard {...props} summary={props.result.nextcloud} />;
+      break;
+    case OPENVPN_FORMAT:
+      if (props.result.openvpn) return <OpenvpnDashboard {...props} summary={props.result.openvpn} />;
       break;
     case ZEEK_CONN_FORMAT:
       if (props.result.zeekConn) return <ZeekConnDashboard {...props} summary={props.result.zeekConn} />;
