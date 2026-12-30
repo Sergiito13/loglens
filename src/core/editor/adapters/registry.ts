@@ -12,6 +12,7 @@ import { dockerJsonEditorAdapter } from './dockerJson.adapter';
 import { sqlServerEditorAdapter } from './sqlServerError.adapter';
 import { joomlaEditorAdapter } from './joomla.adapter';
 import { windowsEventXmlEditorAdapter } from './windowsEventXml.adapter';
+import { pfsenseFilterlogEditorAdapter } from './pfsenseFilterlog.adapter';
 import { syslogEditorAdapter } from './syslog.adapter';
 import { nextcloudEditorAdapter } from './nextcloud.adapter';
 import { openvpnEditorAdapter } from './openvpn.adapter';
@@ -51,6 +52,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [caddyAccessEditorAdapter.format, caddyAccessEditorAdapter],
   [nextcloudEditorAdapter.format, nextcloudEditorAdapter],
   [syslogEditorAdapter.format, syslogEditorAdapter],
+  [pfsenseFilterlogEditorAdapter.format, pfsenseFilterlogEditorAdapter],
   [windowsEventXmlEditorAdapter.format, windowsEventXmlEditorAdapter],
   [iisW3cEditorAdapter.format, iisW3cEditorAdapter],
   [awsVpcFlowAdapter.format, awsVpcFlowAdapter],
