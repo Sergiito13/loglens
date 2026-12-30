@@ -2,7 +2,7 @@ import { openvpnParser, openvpnCategories, type OpenvpnCategory } from '../../lo
 import type { EditorAdapter, EditorFilterDefinition } from './types';
 export const openvpnLabels:Record<OpenvpnCategory,string>={connection:'Inicio de conexión',disconnect:'Salida de instancia',authSuccess:'Auth: éxito',authFailure:'Auth: fallo',authPending:'Auth: pendiente',tlsError:'Error TLS',daemonError:'Error del daemon',warning:'Aviso',other:'Diagnóstico'};
 const fields={openvpnReason:'reason',openvpnUsername:'username',openvpnPeer:'peer',openvpnEndpoint:'endpoint'} as const;
-const rankFilters:EditorFilterDefinition[]=Object.entries(fields).map(([id,key])=>({id,label:key,allLabel:'Todos',options:[],acceptsOption:v=>v.length>0&&v.length<=256&&!/[\x00-\x1f\x7f]/u.test(v),matches:({metadata},v)=>metadata[key]===v}));
+const rankFilters:EditorFilterDefinition[]=Object.entries(fields).map(([id,key])=>({id,label:key,allLabel:'Todos',options:[],acceptsOption:v=>v.length>0&&v.length<=256&&![...v].some(c=>c.charCodeAt(0)<32||c.charCodeAt(0)===127),matches:({metadata},v)=>metadata[key]===v}));
 export const openvpnEditorAdapter:EditorAdapter={
  format:openvpnParser.format,parser:openvpnParser,problems:[],classifyProblem:()=>null,
  syntax:[{pattern:/\b(?:AUTH_FAILED|TLS Error|VERIFY ERROR|WARNING)\b/gu,kind:'level'}],
