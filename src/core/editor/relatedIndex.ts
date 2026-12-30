@@ -1,3 +1,4 @@
+import { PFSENSE_FILTERLOG_FORMAT } from '../logs/parsers/pfsenseFilterlog.parser';
 import { readCloudTrail, MAX_CLOUDTRAIL_BYTES } from '../logs/parsers/cloudTrail.parser';
 import { CLOUDTRAIL_FORMAT } from '../logs/parsers/cloudTrailSyntax';
 import { LINUX_AUDITD_FORMAT, parseLinuxAuditdLine, outcomeFromBits } from '../logs/parsers/linuxAuditd.parser';
@@ -58,6 +59,15 @@ export async function scanMatches(
   if (adapter.format === FORTIGATE_TRAFFIC_FORMAT && query.filters.ftRecord === 'invalid') {
     if (activeFilters.length !== 1 || query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
     await scanLines(file,(raw,line)=>{if(raw.trim() && (!needle || raw.toLowerCase().includes(needle)) && !adapter.parser.parseLine(raw,line)) matches.push(line);},{chunkSize:chunkBytes,progress});
+    return matches;
+  }
+  if (adapter.format === PFSENSE_FILTERLOG_FORMAT && query.filters.pfAction === 'invalid') {
+    // Invalid records have no structured fields; only physical non-empty lines and raw text can match.
+    if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey ||
+      Object.keys(query.filters).some(id=>id!=='pfAction')) return matches;
+    await scanLines(file,(raw,line)=>{
+      if(raw.trim() && !adapter.parser.parseLine(raw,line) && (!needle||raw.toLowerCase().includes(needle))) matches.push(line);
+    },{chunkSize:chunkBytes,progress});
     return matches;
   }
   if (adapter.format === CLOUDTRAIL_FORMAT) {

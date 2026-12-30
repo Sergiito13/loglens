@@ -169,6 +169,17 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Rol Redis con más registros', result.redisServer.roles[0]?.name);
   }
   if (result.sqlServer) add('Proceso SQL Server', result.sqlServer.processes[0]?.name);
+  if (result.pfsenseFilterlog) {
+    const summary = result.pfsenseFilterlog;
+    add('Paquetes registrados pfSense', summary.records);
+    add('Paquetes permitidos', summary.actions.pass);
+    add('Paquetes bloqueados', summary.actions.block);
+    add('Paquetes rechazados explícitamente', summary.actions.reject);
+    add('Acción desconocida', summary.actions.unknown);
+    add('Registros sin fecha absoluta', summary.undated);
+    add('Líneas sin interpretar', result.invalidLines);
+    add('Interpretación', 'Decisiones observadas; no equivalen a errores o ataques.');
+  }
   if (result.syslog) add('Aplicación Syslog', result.syslog.apps[0]?.name);
   if (result.nextcloud) add('Aplicaciones Nextcloud afectadas', result.nextcloud.affectedApps);
   if (result.laravel) add('Eventos Laravel con traza', result.laravel.eventsWithTrace);

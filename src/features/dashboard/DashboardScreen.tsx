@@ -27,6 +27,8 @@ import { JOOMLA_FORMAT } from '../../core/logs/parsers/joomlaSyntax';
 import { JoomlaDashboard } from './formats/joomla/JoomlaDashboard';
 import { WINDOWS_EVENT_XML_FORMAT } from '../../core/logs/parsers/windowsEventXmlSyntax';
 import { WindowsEventXmlDashboard } from './formats/windows-event-xml/WindowsEventXmlDashboard';
+import { PFSENSE_FILTERLOG_FORMAT } from '../../core/logs/parsers/pfsenseFilterlog.parser';
+import { PfsenseFilterlogDashboard } from './formats/pfsense-filterlog/PfsenseFilterlogDashboard';
 import { SYSLOG_FORMAT } from '../../core/logs/parsers/syslogSyntax';
 import { SyslogDashboard } from './formats/syslog/SyslogDashboard';
 import { NEXTCLOUD_FORMAT } from '../../core/logs/parsers/nextcloudSyntax';
@@ -122,6 +124,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case WINDOWS_EVENT_XML_FORMAT:
       if (props.result.windowsEventXml) return <WindowsEventXmlDashboard {...props} summary={props.result.windowsEventXml} />;
+      break;
+    case PFSENSE_FILTERLOG_FORMAT:
+      if (props.result.pfsenseFilterlog) return <PfsenseFilterlogDashboard {...props} summary={props.result.pfsenseFilterlog} />;
       break;
     case SYSLOG_FORMAT:
       if (props.result.syslog) return <SyslogDashboard {...props} summary={props.result.syslog} />;
