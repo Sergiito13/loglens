@@ -16,6 +16,7 @@ import { syslogEditorAdapter } from './syslog.adapter';
 import { nextcloudEditorAdapter } from './nextcloud.adapter';
 import { openvpnEditorAdapter } from './openvpn.adapter';
 import { awsVpcFlowAdapter } from './awsVpcFlow.adapter';
+import { fortigateTrafficEditorAdapter } from './fortigateTraffic.adapter';
 import { zeekConnEditorAdapter } from './zeekConn.adapter';
 import { iisW3cEditorAdapter } from './iisW3c.adapter';
 import { kubernetesEventsEditorAdapter } from './kubernetesEvents.adapter';
@@ -55,6 +56,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [awsVpcFlowAdapter.format, awsVpcFlowAdapter],
   [zeekConnEditorAdapter.format, zeekConnEditorAdapter],
   [openvpnEditorAdapter.format, openvpnEditorAdapter],
+  [fortigateTrafficEditorAdapter.format, fortigateTrafficEditorAdapter],
   [joomlaEditorAdapter.format, joomlaEditorAdapter],
   [sqlServerEditorAdapter.format, sqlServerEditorAdapter],
   [redisServerEditorAdapter.format, redisServerEditorAdapter],

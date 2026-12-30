@@ -25,6 +25,7 @@ import type { PostgresqlDashboardSummary } from '../analysis/postgresqlDashboard
 import type { SpringBootDashboardSummary } from '../analysis/springBootDashboardSummary';
 import type { OpenvpnSummary } from '../analysis/openvpnSummary';
 import type { AwsVpcFlowSummary } from '../analysis/awsVpcFlowSummary';
+import type { FortigateTrafficSummary } from '../analysis/fortigateTrafficSummary';
 import type { ZeekConnSummary } from '../analysis/zeekConnSummary';
 import type { IisW3cSummary } from '../analysis/iisW3cSummary';
 import type { CaddyAccessSummary } from '../analysis/caddyAccessSummary';
@@ -175,6 +176,7 @@ export interface LogProcessingResult {
   awsVpcFlow?: AwsVpcFlowSummary;
   zeekConn?: ZeekConnSummary;
   openvpn?: OpenvpnSummary;
+  fortigateTraffic?: FortigateTrafficSummary;
   nextcloud?: NextcloudSummary;
   syslog?: SyslogSummary;
   joomla?: JoomlaSummary;

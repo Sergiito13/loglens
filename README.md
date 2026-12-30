@@ -36,6 +36,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 - **Nextcloud**: registro nativo `nextcloud.log`, errores por app y excepción, gráfica UTC y navegación por ID de petición. [Guía de importación](docs/nextcloud.md).
 
 - **IIS Access (W3C)**: columnas #Fields dinámicas, subestados IIS, p95 y rutas lentas con acceso al editor. [Guía de importación](docs/iis-w3c.md).
+- **FortiGate / FortiOS Traffic**: registros nativos key=value, acciones explícitas, políticas, interfaces y contadores exactos. [Guía y demo](docs/fortigate-traffic-dashboard.md).
 - **Zeek Conn.log**: conexiones ASCII y JSON, estados, protocolos, tráfico, destinos, duración y navegación a líneas físicas. [Guía de importación](docs/zeek-conn.md).
 - **Caddy Access Log (JSON)**: peticiones, 4xx/5xx, p95 estimado, desglose de rutas por dominio y acceso a la línea original. [Guía de importación](docs/caddy-access-json.md).
 - **Traefik Access Log (JSON)**: peticiones HTTP con estados de cliente y proxy, p95 por servicio, filtros y acceso al original. [Guía de importación](docs/traefik-access-json.md).

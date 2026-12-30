@@ -16,6 +16,7 @@ import type { LogDetector } from '../types';
 
 import { openvpnDetector } from './openvpn.detector';
 import { awsVpcFlowDetector } from './awsVpcFlow.detector';
+import { fortigateTrafficDetector } from './fortigateTraffic.detector';
 import { zeekConnDetector } from './zeekConn.detector';
 import { iisW3cDetector } from './iisW3c.detector';
 import { caddyAccessDetector } from './caddyAccess.detector';
@@ -67,6 +68,7 @@ export const logDetectors: readonly LogDetector[] = [
   awsVpcFlowDetector,
   zeekConnDetector,
   openvpnDetector,
+  fortigateTrafficDetector,
   joomlaDetector,
   sqlServerErrorDetector,
   nextcloudDetector,
