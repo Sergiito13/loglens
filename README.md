@@ -4,6 +4,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 ## Formatos compatibles
 
+- **Suricata EVE JSON**: eventos nativos NDJSON, alertas, prioridades, regla y veredicto, flujos correlacionados por `flow_id` exacto, editor e informe. [Guía](docs/suricata-eve-json.md).
+
 - **AWS VPC Flow Logs**: registros v2, decisiones de red, contadores y calidad de captura. [Guía](docs/aws-vpc-flow.md).
 
 - **OpenVPN Community 2.6**: autenticación, eventos de conexión, errores TLS y navegación física. [Guía](docs/openvpn.md).

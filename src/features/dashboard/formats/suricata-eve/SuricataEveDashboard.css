@@ -1,0 +1,41 @@
+.ll-eve-file{min-width:0;overflow-wrap:anywhere}
+.ll-eve-metric{position:relative;min-width:0}.ll-eve-metric>article{height:100%}
+.ll-eve-action{position:absolute;inset:0;border:0;border-radius:14px;background:transparent;cursor:pointer}
+.ll-eve-action:disabled{cursor:default}.ll-eve-action:not(:disabled):hover{box-shadow:inset 0 0 0 1px #bc84fa88}
+.ll-eve-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+.ll-eve-panels>*{min-width:0}.ll-eve-wide{grid-column:1/-1}
+.ll-eve-sub{font-size:12px;line-height:1.55;color:#a9b5d5;margin-top:5px}
+.ll-eve-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ll-eve-periods{display:flex;gap:6px;flex-wrap:wrap}
+.ll-eve-periods button{border:1px solid #a68ad733;border-radius:7px;background:#a18bfa0d;color:#d4beff;padding:6px 10px;cursor:pointer;font-size:12px}
+.ll-eve-periods button[aria-pressed=true]{background:#a18bfa33;border-color:#bc84fa88;color:#fff}
+.ll-eve-list{list-style:none;padding:0;margin:10px 0 0}
+.ll-eve-list li{display:flex;align-items:center;gap:8px}.ll-eve-list li .ll-eve-row{flex:1;min-width:0}
+.ll-eve-row{width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #a38cd826;background:transparent;color:inherit;cursor:pointer;padding:9px 3px;font-size:13px}
+.ll-eve-row>span{display:grid;gap:6px;min-width:0;flex:1;overflow-wrap:anywhere}
+.ll-eve-row code,.ll-eve-flow-link{font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ll-eve-row small{color:#a9b5d5;font-size:12px}
+.ll-eve-row strong{flex-shrink:0;color:#d4beff;font-size:12px}
+.ll-eve-track{display:flex;height:7px;background:#a18bfa17;border-radius:4px;overflow:hidden}.ll-eve-track i{height:100%}
+.ll-eve-alert{background:#fa788a}.ll-eve-P1{background:#f64b8b}.ll-eve-other{background:#a78bfa}
+.ll-eve-small{padding:5px 8px;min-width:45px;border:1px solid #fa788a35;background:#fa788a12;color:#ff9bad;border-radius:6px;cursor:pointer;font-size:11px;white-space:nowrap}
+.ll-eve-chart{height:160px;display:flex;gap:clamp(1px,.4vw,8px);margin-top:16px;border-bottom:1px solid #a38cd844;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#a38cd817 calc(25% - 1px) 25%)}
+.ll-eve-column{display:flex;flex:1 1 0;min-width:0;flex-direction:column-reverse;border:0;padding:0;background:#7363b00d;cursor:pointer}
+.ll-eve-column i{display:block;width:100%}
+.ll-eve-axis{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;color:#a9b5d5;font-size:11px}
+.ll-eve-legend{display:flex;gap:8px;align-items:center;margin-top:12px;color:#a9b5d5;font-size:12px;flex-wrap:wrap}
+.ll-eve-legend i{width:10px;height:10px;border-radius:3px}
+.ll-eve-data{font-size:12px;color:#a9b5d5;margin-top:8px}.ll-eve-data summary{cursor:pointer}
+.ll-eve-data table{width:100%;border-collapse:collapse;margin-top:8px}.ll-eve-data td,.ll-eve-data th{text-align:left;padding:5px;border-bottom:1px solid #a38cd822}
+.ll-eve-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.ll-eve-context button{display:grid;text-align:left;gap:10px;background:#a78bfa10;color:inherit;border:1px solid #a78bfa40;border-radius:10px;padding:12px;cursor:pointer}
+.ll-eve-context strong{font-size:24px;color:#d4beff}
+.ll-eve-alert-list{margin-top:12px}.ll-eve-alert-item{display:flex;align-items:center;gap:12px;border-bottom:1px solid #a38cd826}
+.ll-eve-alert-item .ll-eve-row{border:0;min-width:0;flex:1}.ll-eve-alert-row b{flex-shrink:0;padding:5px 8px;border-radius:5px;font-size:11px;color:#ffcba5;background:#fbad6718}
+.ll-eve-alert-row b.ll-eve-priority-1{color:#ff9bad;background:#fa788a18}
+.ll-eve-flow-link{font-size:11px;color:#d4beff;background:#a78bfa0e;border:1px solid #a78bfa50;padding:6px 8px;border-radius:7px;cursor:pointer}
+.ll-eve-column:disabled,.ll-eve-context button:disabled{opacity:.5;cursor:default}
+.ll-eve-row:hover,.ll-eve-column:not(:disabled):hover,.ll-eve-small:hover,.ll-eve-flow-link:hover,.ll-eve-context button:not(:disabled):hover{background:#995edc19}
+.ll-eve-row:focus-visible,.ll-eve-column:focus-visible,.ll-eve-action:focus-visible,.ll-eve-periods button:focus-visible,.ll-eve-small:focus-visible,.ll-eve-flow-link:focus-visible,.ll-eve-context button:focus-visible{outline:2px solid #d5abff;outline-offset:2px}
+@media(max-width:850px){.ll-eve-panels{grid-template-columns:minmax(0,1fr)}.ll-eve-alert-item{display:grid;gap:4px}.ll-eve-flow-link{justify-self:start;margin:0 3px 8px}}
+@media(max-width:540px){.ll-eve-alert-row{flex-wrap:wrap}.ll-eve-alert-row>span{flex-basis:100%}.ll-eve-alert-row>strong{margin-left:auto}.ll-eve-context{grid-template-columns:1fr}}
