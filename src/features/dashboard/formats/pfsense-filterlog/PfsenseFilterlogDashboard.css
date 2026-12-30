@@ -1,0 +1,29 @@
+.ll-pf-file{min-width:0;overflow-wrap:anywhere}
+.ll-pf-metric{position:relative;min-width:0}.ll-pf-metric>article{height:100%}
+.ll-pf-overlay{position:absolute;inset:0;border:0;border-radius:14px;background:transparent;cursor:pointer}
+.ll-pf-overlay:disabled{cursor:default}.ll-pf-overlay:not(:disabled):hover{box-shadow:inset 0 0 0 1px #bc84fa88}
+.ll-pf-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.ll-pf-panels>*{min-width:0}.ll-pf-wide{grid-column:1/-1}
+.ll-pf-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ll-pf-heading>span{flex-shrink:0;border:1px solid #a68ad733;background:#8270d51a;color:#bcb3ed;padding:5px 9px;border-radius:6px;font-size:10px;letter-spacing:.06em}
+.ll-pf-heading p,.ll-pf-quality p{color:#a9b5d5;font-size:12px;margin-top:5px}
+.ll-pf-quality{display:grid;gap:14px;margin-top:16px}.ll-pf-quality-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ll-pf-quality-actions button{display:grid;text-align:left;gap:6px;padding:12px;border:1px solid #a68ad733;border-radius:12px;background:#a18bfa0d;color:inherit;cursor:pointer;min-width:0}
+.ll-pf-quality-actions button:disabled{cursor:default;opacity:.65}.ll-pf-quality-actions small{color:#a9b5d5;font-size:11px;overflow-wrap:anywhere}.ll-pf-quality-actions strong{font-size:20px}
+.ll-pf-list{list-style:none;padding:0;margin:10px 0 0}
+.ll-pf-row{width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #a38cd826;background:transparent;color:inherit;cursor:pointer;padding:9px 3px;font-size:13px}
+.ll-pf-rank-label{display:grid;gap:6px;flex:1;min-width:0;overflow-wrap:anywhere}.ll-pf-rank-label code{font:12px/1.5 ui-monospace,Consolas,monospace}
+.ll-pf-track{display:flex;height:6px;background:#a18bfa17;border-radius:4px;overflow:hidden}.ll-pf-track i{height:100%;display:block;background:#ff829a}.ll-pf-track b{height:100%;display:block;background:#a88bff}
+.ll-pf-row-count{display:grid;gap:2px;text-align:right;font-size:12px}.ll-pf-row-count small{color:#a9b5d5}
+.ll-pf-chart{height:160px;display:flex;gap:clamp(1px,.4vw,6px);margin-top:16px;border-bottom:1px solid #a38cd844;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#a38cd817 calc(25% - 1px) 25%)}
+.ll-pf-chart button{display:flex;flex:1 1 0;min-width:0;flex-direction:column-reverse;border:0;padding:0;background:#7363b00d;cursor:pointer}
+.ll-pf-chart button i{display:block;width:100%;border-radius:2px 2px 0 0}.ll-pf-chart button:not(:disabled):hover{filter:brightness(1.3)}.ll-pf-chart button:disabled{cursor:default}
+.ll-pf-pass{background:#75cfbb}.ll-pf-block{background:#ff829a}.ll-pf-reject{background:#f3bd75}.ll-pf-unknown{background:#a78bfa}
+.ll-pf-axis{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;color:#a9b5d5;font-size:11px}
+.ll-pf-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;color:#a9b5d5;font-size:12px}.ll-pf-legend span{display:flex;align-items:center;gap:6px}.ll-pf-legend i{width:9px;height:9px;border-radius:3px}
+.ll-pf-table{overflow:auto;max-width:100%;margin-top:16px}.ll-pf-table table{border-collapse:collapse;width:100%;font-size:12px}.ll-pf-table th{text-align:left;color:#bdb1df}
+.ll-pf-table th,.ll-pf-table td{padding:10px;border-bottom:1px solid #a38cd826;vertical-align:middle}.ll-pf-table td code{white-space:nowrap}.ll-pf-table td small{display:block;color:#a9b5d5;margin-top:4px}.ll-pf-table .ll-dash-new{white-space:nowrap}
+.ll-pf-tag-block{color:#ff9bad}.ll-pf-tag-reject{color:#ffcb98}
+.ll-pf-row:hover,.ll-pf-quality-actions button:not(:disabled):hover{background:#995edc19}
+.ll-pf-overlay:focus-visible,.ll-pf-row:focus-visible,.ll-pf-quality-actions button:focus-visible,.ll-pf-chart button:focus-visible{outline:2px solid #d5a5ff;outline-offset:3px}
+@media(max-width:850px){.ll-pf-panels{grid-template-columns:minmax(0,1fr)}.ll-pf-quality-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.ll-pf-heading{flex-wrap:wrap}.ll-pf-quality-actions{grid-template-columns:1fr}}

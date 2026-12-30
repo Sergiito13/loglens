@@ -8,6 +8,8 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 - **OpenVPN Community 2.6**: autenticación, eventos de conexión, errores TLS y navegación física. [Guía](docs/openvpn.md).
 
+- **pfSense Filterlog**: CSV nativo con o sin encabezado Syslog; decisiones del cortafuegos, IPv4/IPv6, reglas, interfaces, protocolos, direcciones y puertos. [Guía](docs/pfsense-filterlog.md).
+
 - **Linux Auditd**: registros nativos, agrupación por host e ID exactos, resultados observados y acceso a sus líneas físicas. [Guía](docs/linux-auditd.md).
 - **AWS CloudTrail (JSON)**: exportación nativa Records, eventos por servicio y tipo de identidad, códigos de error explícitos, filtros y navegación por línea original. [Guía](docs/aws-cloudtrail.md).
 - **PHP Error Log**: diagnósticos nativos de PHP, niveles explícitos, archivos y líneas de origen, trazas multilínea, actividad UTC y navegación física. [Guía](docs/php-error-log.md).

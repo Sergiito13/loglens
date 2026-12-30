@@ -1,0 +1,15 @@
+# pfSense Filterlog
+
+Importa el archivo de texto nativo `filter.log` o una copia `.log` / `.txt`; todos los cálculos se realizan localmente en el navegador. Si has exportado registros de varios servicios Syslog, selecciona por separado los de paquetes `filterlog`. No se admite un PCAP ni el antiguo formato circular binario.
+
+El detector exige estructura de paquete, regla/tracker, decisión y dirección, versión, campos de red, protocolo y direcciones IP coherentes. Lee CSV sin encabezado, mensajes `filterlog:` y Syslog RFC 3164 (incluido el caso sin host) o RFC 5424 del servicio filterlog. No identifica texto genérico solo porque contenga esa palabra. Las filas de paquete dañadas no compiten como otro formato Syslog; otros servicios siguen siendo Syslog. Las mezclas de formatos reconocidos se rechazan.
+
+Se interpreta la decisión literal `pass` (permitido), `block` (bloqueado), `reject` solo si figura explícitamente y `unkn(...)` (desconocido). No se transforma automáticamente block en reject, ni los bloqueos en errores, intentos maliciosos o incidentes de seguridad. Las cantidades corresponden a **registros**, no a flujos únicos ni a todo el tráfico de una interfaz: el firewall puede no registrar todos los paquetes.
+
+Las direcciones se agrupan por valor literal registrado (no se normalizan representaciones IPv6). Se aplica un máximo de 64 KiB por línea de paquete para limitar entradas anómalas. Los campos de cabecera IPv4/IPv6 usan las posiciones distintas del formato original. TCP y UDP registran puertos únicamente si la sección de transporte existe; los campos que no constan se mantienen nulos. Se muestra el tipo ICMP observado sin atribuirle puertos TCP/UDP. Se conserva la línea original en el editor. No se asigna año ni zona a RFC 3164 o CSV sin fecha; la gráfica solo representa registros con instante absoluto RFC 5424, en UTC.
+
+El dashboard tiene cuatro KPIs, decisiones temporales, clasificaciones de reglas (tracker), interfaces, dirección, IP origen/destino, protocolo, puerto destino y motivos. Se conserva un máximo de 500 claves por clasificación; si se alcanza, se muestra el número de registros excluidos de ese ranking. Los totales son independientes de la vista previa y de ese límite. La gráfica limita a 48 intervalos y rebina a duraciones uniformes cuando hace falta. Los rankings se ordenan por denegaciones observadas y luego por número de registros, sin deduplicar ni inferir ataques. Las últimas denegaciones respetan orden de archivo. Todos los filtros navegan a líneas físicas originales (las no interpretadas se seleccionan por línea no vacía que no parsea). El informe agrega recuentos sin exponer direcciones IP en sus detalles.
+
+Ejemplo completamente sintético con redes documentales IPv4/IPv6 y un pico ficticio de bloqueos: `docs/examples/pfsense-filterlog-dashboard-demo.log`. Se puede regenerar con `node scripts/generate-pfsense-filterlog-demo.mjs`. No usa red, SDK ni datos reales.
+
+Referencia oficial: [Netgate – raw filter log format](https://docs.netgate.com/pfsense/en/latest/monitoring/logs/raw-filter-format.html).
