@@ -35,6 +35,8 @@ import { OPENVPN_FORMAT } from '../../core/logs/parsers/openvpn.parser';
 import { OpenvpnDashboard } from './formats/openvpn/OpenvpnDashboard';
 import { VPC_FORMAT } from '../../core/logs/parsers/awsVpcFlow.parser';
 import { AwsVpcFlowDashboard } from './formats/aws-vpc-flow/AwsVpcFlowDashboard';
+import { FORTIGATE_TRAFFIC_FORMAT } from '../../core/logs/parsers/fortigateTraffic.parser';
+import { FortigateTrafficDashboard } from './formats/fortigate-traffic/FortigateTrafficDashboard';
 import { ZEEK_CONN_FORMAT } from '../../core/logs/parsers/zeekConn.parser';
 import { ZeekConnDashboard } from './formats/zeek-conn/ZeekConnDashboard';
 import { IIS_W3C_FORMAT } from '../../core/logs/parsers/iisW3cSyntax';
@@ -126,6 +128,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case NEXTCLOUD_FORMAT:
       if (props.result.nextcloud) return <NextcloudDashboard {...props} summary={props.result.nextcloud} />;
+      break;
+    case FORTIGATE_TRAFFIC_FORMAT:
+      if (props.result.fortigateTraffic) return <FortigateTrafficDashboard {...props} summary={props.result.fortigateTraffic} />;
       break;
     case OPENVPN_FORMAT:
       if (props.result.openvpn) return <OpenvpnDashboard {...props} summary={props.result.openvpn} />;

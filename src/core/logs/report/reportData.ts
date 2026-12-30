@@ -78,6 +78,19 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   }
   if (result.dockerCompose) add('Contenedor registrado', result.dockerCompose.containers[0]?.container);
   if (result.iisW3c) add('Latencia p95 IIS (ms)', result.iisW3c.p95Ms);
+  if (result.fortigateTraffic) {
+    const s = result.fortigateTraffic;
+    add('Registros de tráfico FortiOS (no sesiones únicas)',s.records);
+    add('Denegaciones explícitas (action=deny)',s.categories.denied);
+    add('Registros permitidos (accept, close, timeout)',s.categories.allowed);
+    add('Bloqueos UTM explícitos (independientes de action)',s.utmBlocks);
+    add('Registros con hora absoluta',s.absoluteRecords);
+    add('Registros con bytes (sumas observadas, no tráfico único)',s.bytesRecords);
+    for (const [k,v] of Object.entries(s.counters)) { add(k+' (suma exacta)',v.sum); add(k+' (muestras)',v.samples); }
+    add('Política más frecuente',s.rankings.policy[0]?.name);
+    add('Servicio más frecuente',s.rankings.service[0]?.name);
+    add('Clasificación parcial: registros fuera del límite de políticas',s.omitted.policy);
+  }
   if (result.openvpn) {
     const s = result.openvpn;
     add('Registros OpenVPN',s.records);

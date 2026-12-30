@@ -10,6 +10,7 @@ import { createPhpErrorRecordReader, PHP_ERROR_FORMAT } from '../logs/parsers/ph
 import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../logs/parsers/tomcatCatalina.parser';
 import { createJoomlaLineReader } from '../logs/parsers/joomla.parser';
 import { JOOMLA_FORMAT } from '../logs/parsers/joomlaSyntax';
+import { FORTIGATE_TRAFFIC_FORMAT } from '../logs/parsers/fortigateTraffic.parser';
 import { createZeekConnLineReader, ZEEK_CONN_FORMAT } from '../logs/parsers/zeekConn.parser';
 import { createIisW3cLineReader } from '../logs/parsers/iisW3c.parser';
 import { IIS_W3C_FORMAT } from '../logs/parsers/iisW3cSyntax';
@@ -54,6 +55,11 @@ export async function scanMatches(
   const needle = query.text.trim().toLowerCase();
   const activeFilters = compileEditorFilters(adapter.filters, query.filters);
   const exceptionKey = query.laravelException && laravelExceptionKey(query.laravelException);
+  if (adapter.format === FORTIGATE_TRAFFIC_FORMAT && query.filters.ftRecord === 'invalid') {
+    if (activeFilters.length !== 1 || query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
+    await scanLines(file,(raw,line)=>{if(raw.trim() && (!needle || raw.toLowerCase().includes(needle)) && !adapter.parser.parseLine(raw,line)) matches.push(line);},{chunkSize:chunkBytes,progress});
+    return matches;
+  }
   if (adapter.format === CLOUDTRAIL_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
     if (file.size > MAX_CLOUDTRAIL_BYTES) throw new RangeError('CloudTrail supera 16 MiB.');
