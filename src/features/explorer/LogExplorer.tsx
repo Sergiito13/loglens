@@ -1,3 +1,6 @@
+import { AnonymizedExport } from '../export/AnonymizedExport';
+import { ExportMenu } from '../export/ExportMenu';
+import type { ExportSource } from '../../core/export/anonymize';
 import { CLOUDTRAIL_FORMAT } from '../../core/logs/parsers/cloudTrailSyntax';
 import { LINUX_AUDITD_FORMAT } from '../../core/logs/parsers/linuxAuditd.parser';
 import { PHP_ERROR_FORMAT } from '../../core/logs/parsers/phpError.parser';
@@ -410,6 +413,12 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     try { await navigator.clipboard.writeText(row.text); setNotice(`Línea ${nf.format(row.number)} copiada.`); }
     catch { setNotice('No se pudo acceder al portapapeles.'); }
   };
+  const [anonymousSource, setAnonymousSource] = useState<ExportSource | null>(null);
+  const exportAnonymized = () => {
+    const rows = page.blocks.flatMap((block) => block.kind === 'line' ? [block.row] : (gaps[`${block.first}-${block.last}`] ?? []));
+    if (!rows.length || rows.some(row => row.truncated)) { setNotice('No se puede anonimizar un tramo vacío o con líneas parciales.'); return; }
+    setAnonymousSource({ kind: 'rows', rows: rows.map(row => ({ number: row.number, text: row.text })) });
+  };
   const exportWindow = () => {
     const rows = page.blocks.flatMap((block) => block.kind === 'line' ? [block.row] : (gaps[`${block.first}-${block.last}`] ?? []));
     if (!rows.length || rows.some((row) => row.truncated)) { setNotice('No se puede exportar un tramo vacío o con líneas parciales.'); return; }
@@ -436,6 +445,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'g') { event.preventDefault(); document.getElementById('ll-editor-line-target')?.focus(); }
   }} aria-label="LogLens Editor">
     <AmbientBackground />
+    {anonymousSource && <AnonymizedExport source={anonymousSource} file={file} onClose={() => setAnonymousSource(null)} />}
     <div className="ll-editor__shell">
       <header className="ll-editor__header">
         <div className="ll-editor__identity">
@@ -591,7 +601,7 @@ export function LogExplorer({ file, formatId, format, problem, laravelException,
             </form>}
             {(query.text || hasEditorFilters(query.filters)) && <button type="button" disabled={disabled} onClick={() => { setSearch(''); setExceptionText(''); setLoggerText(''); setContainerText(''); setRayText(''); setTextFilterDrafts({}); setSavedLaravel(null); navigate({ ...query, text: '', filters: {} }); }}>Limpiar</button>}
             <form className="ll-editor__jump" onSubmit={goTo}><label htmlFor="ll-editor-line-target">Ir a línea</label><input id="ll-editor-line-target" inputMode="numeric" value={target} disabled={disabled} onChange={(event) => setTarget(event.target.value)} placeholder="N.º"/><button type="submit" disabled={disabled}>Ir</button></form>
-            <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><button type="button" disabled={disabled || !page.totalItems} onClick={exportWindow}>Exportar tramo</button>
+            <button type="button" aria-pressed={wrap} onClick={() => setWrap((value) => !value)}>Ajuste {wrap ? 'ON' : 'OFF'}</button><ExportMenu disabled={disabled || !page.totalItems} originalLabel="Exportar original" original={exportWindow} anonymized={exportAnonymized} />
           </div>
           <div className="ll-editor__scope"><span>{activeEndpoint ? 'Filtrado por backend' : isCompose && query.filters.container ? ('Contenedor: ' + query.filters.container) : query.mode === 'related' ? name : 'Archivo original'}{query.text ? ` · búsqueda: ${query.text}` : ''}</span><span>{busy ? (total === null ? `${progress.stage === 'matches' ? 'Localizando coincidencias' : 'Indexando archivo'}… ${progress.percent}%` : progress.stage === 'search' ? `Buscando… ${progress.percent}%` : progress.stage === 'context' ? 'Cargando contexto…' : 'Cargando registros…') : streaming ? 'Cargando registros…' : `${nf.format(page.totalItems)} ${label}`}</span></div>
           {activeEndpoint && <div className="ll-editor__backend-scope">

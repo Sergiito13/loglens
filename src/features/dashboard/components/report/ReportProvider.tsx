@@ -1,3 +1,7 @@
+import { AnonymizedExport } from '../../../export/AnonymizedExport';
+import { ExportMenu } from '../../../export/ExportMenu';
+import type { ReportData } from '../../../../core/logs/report/reportData';
+import type { ExportSource } from '../../../../core/export/anonymize';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { DashboardProps } from '../../types';
 import { collectReportData } from '../../../../core/logs/report/collectReportData';
@@ -10,6 +14,8 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
   const dialog = useRef<HTMLDialogElement>(null);
   const controller = useRef<AbortController | null>(null);
   const [markdown, setMarkdown] = useState('');
+  const [reportData, setReportData] = useState<ReportData | null>(null);
+  const [anonymousSource, setAnonymousSource] = useState<ExportSource | null>(null);
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
   const [opened, setOpened] = useState(false);
@@ -21,11 +27,13 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
     const next = new AbortController();
     controller.current = next;
     setMarkdown('');
+    setReportData(null);
+    setAnonymousSource(null);
     setStatus('');
     setLoading(true);
     setOpened(true);
     void collectReportData(file, result, next.signal).then(data => {
-      if (!next.signal.aborted) setMarkdown(generateMarkdownReport(data));
+      if (!next.signal.aborted) { setReportData(data); setMarkdown(generateMarkdownReport(data)); }
     }).catch(() => {
       if (!next.signal.aborted) setStatus('No se pudo generar el informe.');
     }).finally(() => {
@@ -48,12 +56,12 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
         <button type="button" className="ll-dash-new" disabled={!markdown} onClick={() => {
           void copyMarkdown(markdown).then(() => setStatus('Informe copiado.')).catch(() => setStatus('No se pudo copiar. Selecciona el texto y cópialo manualmente.'));
         }}>Copiar Markdown</button>
-        <button type="button" className="ll-dash-new" disabled={!markdown} onClick={() => {
+        <ExportMenu disabled={!markdown || !reportData} originalLabel="Exportar original (.md)" original={() => {
           try { downloadMarkdown(markdown, file.name); setStatus('Descarga del informe iniciada.'); }
           catch { setStatus('No se pudo descargar el informe.'); }
-        }}>Descargar .md</button>
+        }} anonymized={() => { if (reportData) setAnonymousSource({ kind: 'report', data: reportData }); }} />
       </footer>
-    </dialog>}
+    {anonymousSource && <AnonymizedExport source={anonymousSource} onClose={() => setAnonymousSource(null)} />}</dialog>}
   </ReportContext.Provider>;
 }
 

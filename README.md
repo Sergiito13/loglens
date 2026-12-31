@@ -214,3 +214,5 @@ npm run preview
 ```
 
 [Pruebas de volumen de ASP.NET Core JSON Console](docs/aspnet-core-json-validation.md).
+
+- [Exportación anonimizada local: reglas, alcance y límites](docs/anonymized-export.md)
