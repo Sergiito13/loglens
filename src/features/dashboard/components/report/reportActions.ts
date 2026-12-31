@@ -1,3 +1,4 @@
+import { renderPrintReport } from './printLayout';
 export async function copyMarkdown(markdown: string, clipboard: Pick<Clipboard, 'writeText'> = navigator.clipboard) {
   await clipboard.writeText(markdown);
 }
@@ -32,15 +33,7 @@ export function printReport(text: string, title: 'Informe de LogLens' | 'Informe
     const doc = frame.contentDocument;
     const view = frame.contentWindow;
     if (!doc || !view) throw new Error('Print document unavailable');
-    doc.title = title;
-    const style = doc.createElement('style');
-    style.textContent = '@page { margin: 16mm; } body { margin: 0; color: #141414; } h1 { font: bold 20px system-ui; } pre { font: 10pt/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }';
-    doc.head.append(style);
-    const heading = doc.createElement('h1');
-    heading.textContent = title;
-    const content = doc.createElement('pre');
-    content.textContent = text;
-    doc.body.replaceChildren(heading, content);
+    renderPrintReport(doc, text, title);
     view.addEventListener('afterprint', () => frame.remove(), { once: true });
     view.focus();
     view.print();
