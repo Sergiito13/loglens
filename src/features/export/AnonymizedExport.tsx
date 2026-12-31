@@ -1,3 +1,4 @@
+import { printReport } from '../dashboard/components/report/reportActions';
 import { useEffect, useRef, useState } from 'react';
 import { RULE_LABELS, type ExportResult, type ExportSource } from '../../core/export/anonymize';
 import type { AnonymizeResponse } from '../../workers/anonymize.worker';
@@ -60,6 +61,10 @@ export function AnonymizedExport({ source, file, onClose }: {
         <textarea readOnly value={result.text} aria-label="Vista previa anonimizada completa" spellCheck={false} />
         <label className="ll-anonymize-confirm"><input type="checkbox" checked={confirmed} onChange={event => setConfirmed(event.target.checked)} /> He revisado la salida y entiendo que puede contener datos sensibles no detectados.</label>
       </>}
-    <footer><div aria-live="polite">{status}</div><button type="button" className="ll-dash-new" disabled={!result?.text || !confirmed || failed} onClick={download}>Descargar anonimizado</button></footer>
+    <footer><div aria-live="polite">{status}</div>{source.kind === 'report' && <button type="button" className="ll-dash-new" disabled={!result?.text || !confirmed || failed} onClick={() => {
+      if (!result || !confirmed) return;
+      try { printReport(result.text, 'Informe redactado de LogLens'); }
+      catch { setStatus('No se pudo abrir la impresión local.'); }
+    }}>Imprimir / guardar PDF</button>}<button type="button" className="ll-dash-new" disabled={!result?.text || !confirmed || failed} onClick={download}>Descargar anonimizado</button></footer>
   </dialog>;
 }

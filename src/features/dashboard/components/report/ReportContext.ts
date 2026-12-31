@@ -1,3 +1,3 @@
 import { createContext } from 'react';
-export const ReportContext = createContext<(() => void) | null>(null);
-
+export type ReportMode = 'original' | 'anonymous';
+export const ReportContext = createContext<((mode: ReportMode) => void) | null>(null);
