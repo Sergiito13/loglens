@@ -12,3 +12,8 @@ it('renders primary original report and a closed accessible dropdown for direct 
   expect(html).toContain('<details');
   expect(open).not.toHaveBeenCalled();
 });
+it('offers original and anonymous CSV paths in the report menu', () => {
+  const html = renderToStaticMarkup(<ReportContext.Provider value={vi.fn()}><ReportButton /></ReportContext.Provider>);
+  expect(html).toContain('Exportar tablas CSV');
+  expect(html).toContain('Exportar CSV anonimizado');
+});

@@ -22,6 +22,8 @@ export function ReportButton() {
       <summary className="ll-dash-new" aria-label="Opciones de informe" title="Opciones de informe"><span aria-hidden="true">▾</span></summary>
       <div className="ll-report-split-options">
         <button type="button" onClick={() => { closeMenu(); open('anonymous'); }}>Generar informe anonimizado</button>
+        <button type="button" onClick={() => { closeMenu(); open('csv-original'); }}>Exportar tablas CSV</button>
+        <button type="button" onClick={() => { closeMenu(); open('csv-anonymous'); }}>Exportar CSV anonimizado</button>
       </div>
     </details>
   </div>;
