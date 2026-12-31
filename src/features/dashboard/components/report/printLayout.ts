@@ -129,6 +129,8 @@ pre { margin:10px 0;padding:10px 12px;border:1px solid #dedde7;border-left:3px s
 /** All dynamic values are assigned via textContent; no log-supplied HTML, links, CSS or resources. */
 export function renderPrintReport(doc: Document, markdown: string, title: 'Informe de LogLens' | 'Informe redactado de LogLens') {
   const model = parsePrintReport(markdown);
+  // Recognize only the fixed preset headings; document and iframe titles remain generic.
+  const heading = model.title === 'Informe ejecutivo de LogLens' || model.title === 'Informe de incidentes de LogLens' ? model.title : title;
   const element = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] => {
     const node=doc.createElement(tag);if(text !== undefined)node.textContent=text;if(className)node.className=className;return node;
   };
@@ -139,7 +141,7 @@ export function renderPrintReport(doc: Document, markdown: string, title: 'Infor
   const brand=element('div',undefined,'brand');
   const icon=element('span',undefined,'brand-icon');icon.setAttribute('aria-hidden','true');icon.append(element('i'),element('i'),element('i'));
   brand.append(icon,element('span','LogLens'));
-  header.append(brand,element('p',title==='Informe redactado de LogLens'?'EXPORTACIÓN REDACTADA · LOCAL':'ANÁLISIS DE REGISTROS · LOCAL','eyebrow'),element('h1',title),element('p','Resultados del análisis · formato A4','subtitle'));
+  header.append(brand,element('p',title==='Informe redactado de LogLens'?'EXPORTACIÓN REDACTADA · LOCAL':'ANÁLISIS DE REGISTROS · LOCAL','eyebrow'),element('h1',heading),element('p','Resultados del análisis · formato A4','subtitle'));
   const main=element('main');
   if(model.warning)main.append(element('p',model.warning,'warning'));
   if(model.metrics.length){
