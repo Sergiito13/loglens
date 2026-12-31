@@ -32,20 +32,24 @@ describe('local report exports', () => {
 });
 
 
-it('prints only a text-only isolated report with a generic title and no injected markup', () => {
-  const elements: { tag: string; textContent: string }[] = [];
-  const doc = { title: '', head: { append: vi.fn() }, body: { replaceChildren: vi.fn() },
-    createElement: (tag: string) => {const node = {tag,textContent:''}; elements.push(node); return node;} };
+it('prints a structured, isolated report with a generic title and no injected markup', () => {
+  type Node = {tag:string;textContent:string;className:string;children:Node[];style:{width?:string};append:(...children:Node[])=>void;setAttribute: ReturnType<typeof vi.fn>};
+  const elements: Node[] = [];
+  const doc = { title: '', documentElement:{lang:''}, head:{append:vi.fn()},body:{replaceChildren:vi.fn()},
+    createElement: (tag: string) => {
+      const node:Node={tag,textContent:'',className:'',children:[],style:{},append:(...children)=>node.children.push(...children),setAttribute:vi.fn()};elements.push(node);return node;
+    }};
   const view = { print: vi.fn(), focus: vi.fn(), addEventListener: vi.fn() };
   const frame = { title:'', setAttribute:vi.fn(), style:{cssText:''}, contentDocument:doc,contentWindow:view,remove:vi.fn() };
   vi.stubGlobal('document', {createElement:vi.fn(() => frame), body:{append:vi.fn()}});
   vi.stubGlobal('window', {setTimeout:vi.fn()});
-  const safe = 'redacted <img src="https://invalid.example/private">';
+  const safe = '# Informe de LogLens\n## Resumen\n- Líneas físicas: 42\n## Contexto\n    redacted <img src="https://invalid.example/private">';
   printReport(safe, 'Informe redactado de LogLens');
   expect(doc.title).toBe('Informe redactado de LogLens');
-  expect(elements.map(element => element.tag)).toEqual(['style','h1','pre']);
-  expect(elements[2].textContent).toBe(safe);
-  expect(doc.body.replaceChildren).toHaveBeenCalledWith(elements[1],elements[2]);
+  expect(elements.find(element=>element.tag==='pre')?.textContent).toBe('redacted <img src="https://invalid.example/private">');
+  expect(elements.some(element=>['img','a','script','link'].includes(element.tag))).toBe(false);
+  expect(elements.find(element=>element.className==='metric')?.children.map(node=>node.textContent)).toEqual(['Líneas físicas','42']);
+  expect(doc.body.replaceChildren).toHaveBeenCalledOnce();
   expect(frame.setAttribute).toHaveBeenCalledWith('sandbox','allow-same-origin allow-modals');
   expect(view.print).toHaveBeenCalledOnce();
 });
