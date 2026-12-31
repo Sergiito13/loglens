@@ -52,4 +52,15 @@ it('prints a structured, isolated report with a generic title and no injected ma
   expect(doc.body.replaceChildren).toHaveBeenCalledOnce();
   expect(frame.setAttribute).toHaveBeenCalledWith('sandbox','allow-same-origin allow-modals');
   expect(view.print).toHaveBeenCalledOnce();
+  elements.length = 0;
+  printReport('# Informe de incidentes de LogLens\n## Resumen', 'Informe redactado de LogLens');
+  expect(doc.title).toBe('Informe redactado de LogLens');
+  expect(elements.find(element=>element.tag==='h1')?.textContent).toBe('Informe de incidentes de LogLens');
+  elements.length = 0;
+  printReport('# Informe ejecutivo de LogLens\n## Resumen', 'Informe de LogLens');
+  expect(doc.title).toBe('Informe de LogLens');
+  expect(elements.find(element=>element.tag==='h1')?.textContent).toBe('Informe ejecutivo de LogLens');
+  elements.length = 0;
+  printReport('# private-client.log\n## Resumen', 'Informe redactado de LogLens');
+  expect(elements.find(element=>element.tag==='h1')?.textContent).toBe('Informe redactado de LogLens');
 });

@@ -3,22 +3,25 @@ import type { DashboardProps } from '../../types';
 import { collectReportData } from '../../../../core/logs/report/collectReportData';
 import { generateMarkdownReport } from '../../../../core/logs/report/generateMarkdownReport';
 import type { ReportData } from '../../../../core/logs/report/reportData';
+import { reportPreset, type ReportOptions } from '../../../../core/logs/report/reportOptions';
 import type { ExportSource } from '../../../../core/export/anonymize';
 import { AnonymizedExport } from '../../../export/AnonymizedExport';
 import { ExportMenu } from '../../../export/ExportMenu';
 import { copyMarkdown, downloadMarkdown, printReport } from './reportActions';
 import { ReportContext, type ReportMode } from './ReportContext';
+import { ReportOptionsControl } from './ReportOptionsControl';
 import './Report.css';
 
 export function ReportProvider({ file, result, children }: Pick<DashboardProps, 'file' | 'result'> & { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const controller = useRef<AbortController | null>(null);
-  const [markdown, setMarkdown] = useState('');
+  const [options, setOptions] = useState<ReportOptions>(() => reportPreset('technical'));
   const [reportData, setReportData] = useState<ReportData | null>(null);
   const [anonymousSource, setAnonymousSource] = useState<ExportSource | null>(null);
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState<ReportMode | null>(null);
+  const markdown = reportData ? generateMarkdownReport(reportData, options) : '';
 
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
@@ -26,13 +29,13 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
   }, [mode, anonymousSource]);
   const close = () => {
     controller.current?.abort();
-    setMode(null); setAnonymousSource(null); setMarkdown(''); setReportData(null);
+    setMode(null); setAnonymousSource(null); setReportData(null); setOptions(reportPreset('technical'));
   };
   const open = useCallback((nextMode: ReportMode) => {
     controller.current?.abort();
     const next = new AbortController();
     controller.current = next;
-    setMarkdown('');
+    setOptions(reportPreset('technical'));
     setReportData(null);
     setAnonymousSource(null);
     setStatus('');
@@ -44,7 +47,7 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
         // The direct anonymized route never renders or creates raw Markdown.
         setAnonymousSource({ kind: 'report', data });
       } else {
-        setReportData(data); setMarkdown(generateMarkdownReport(data));
+        setReportData(data);
       }
     }).catch(() => {
       if (!next.signal.aborted) setStatus('No se pudo generar el informe.');
@@ -68,6 +71,7 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
         <button type="button" className="ll-dash-new" onClick={() => dialog.current?.close()} aria-label="Cerrar informe">Cerrar</button>
       </header>
       <p className="ll-report-notice">Tu archivo no sale del navegador. Revisa si hay datos sensibles antes de compartir el informe.</p>
+      {reportData && <ReportOptionsControl options={options} onChange={value => { setOptions(value); setStatus(''); }} />}
       {loading ? <p role="status">Generando informe…</p> :
         <textarea readOnly value={markdown} aria-label="Vista previa del informe Markdown" spellCheck={false} />}
       <footer>
@@ -82,7 +86,7 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
         <ExportMenu disabled={!markdown || !reportData} originalLabel="Exportar original (.md)" original={() => {
           try { downloadMarkdown(markdown, file.name); setStatus('Descarga del informe iniciada.'); }
           catch { setStatus('No se pudo descargar el informe.'); }
-        }} anonymized={() => { if (reportData) setAnonymousSource({ kind: 'report', data: reportData }); }} />
+        }} anonymized={() => { if (reportData) setAnonymousSource({ kind: 'report', data: reportData, options }); }} />
       </footer>
       {anonymousSource && <AnonymizedExport source={anonymousSource} onClose={() => setAnonymousSource(null)} />}
     </dialog>}

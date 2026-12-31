@@ -1,0 +1,25 @@
+.ll-report-options {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid #393662;
+  border-radius: 12px;
+  background: #171b3d;
+}
+.ll-report-preset { display: grid; grid-template-columns: minmax(180px, 250px) 1fr; gap: 14px; align-items: end; }
+.ll-report-preset label { display: grid; gap: 6px; color: #e4ddf8; font-size: 13px; font-weight: 600; }
+.ll-report-preset select { min-width: 0; width: 100%; padding: 9px; color: #f0efff; background: #090e28; border: 1px solid #55477e; border-radius: 7px; font: inherit; }
+.ll-report-preset p { color: #c0c6e2; font-size: 13px; margin: 0 0 7px; line-height: 1.4; }
+.ll-report-sections { min-width: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 8px; border: 1px solid #393662; border-radius: 9px; padding: 10px; }
+.ll-report-sections legend { color: #c4a4fd; font-size: 12px; padding: 0 6px; }
+.ll-report-sections label { color:#e4ddf8; display: flex; align-items: center; gap: 7px; font-size: 13px; cursor: pointer; }
+.ll-report-sections input { accent-color: #aa7bf4; margin: 0; flex: none; }
+.ll-report-preset select:focus-visible, .ll-report-sections input:focus-visible { outline: 2px solid #c4a4fd; outline-offset: 3px; }
+@media (max-width: 520px) {
+  .ll-report-preset { grid-template-columns: 1fr; gap: 8px; }
+  .ll-report-sections { grid-template-columns: 1fr; }
+}
+
+.ll-report-dialog:has(.ll-report-options) textarea { height: min(40vh, 460px); }
+.ll-report-dialog.ll-anonymize:has(.ll-report-options) textarea { height: min(34vh, 370px); }
