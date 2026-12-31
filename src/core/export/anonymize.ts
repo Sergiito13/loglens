@@ -1,5 +1,6 @@
 import { generateMarkdownReport } from '../logs/report/generateMarkdownReport';
 import type { ReportData } from '../logs/report/reportData';
+import { normalizeReportOptions, type ReportOptions } from '../logs/report/reportOptions';
 
 export const MAX_EXPORT_CHARS = 4 * 1024 * 1024;
 export const RULE_LABELS = {
@@ -11,7 +12,7 @@ export type Counts = Record<Rule, number>;
 export type ExportSource =
   | { kind: 'rows'; rows: { number: number; text: string }[] }
   | { kind: 'file'; file: File }
-  | { kind: 'report'; data: ReportData };
+  | { kind: 'report'; data: ReportData; options?: ReportOptions };
 export type ExportResult = { text: string; counts: Counts; lines: number; filename: string };
 const emptyCounts = (): Counts => ({ ip: 0, email: 0, query: 0, auth: 0, jwt: 0, fields: 0, omitted: 0 });
 const sensitive = (key: string) => /^(?:password|passwd|passphrase|pwd|pass|secret|clientsecret|apikey|accesskey|accesskeyid|secretaccesskey|privatekey|token|accesstoken|refreshtoken|idtoken|sessiontoken|sessionid|authorization|proxyauthorization|cookie|setcookie|credentials?|credential|username|user|email|signature|sig|code|xapikey|auth|authtoken|securitytoken)$/iu.test(key.replace(/[-_.]/gu, ''));
@@ -123,21 +124,28 @@ export async function prepareExport(source: ExportSource): Promise<ExportResult>
   if (source.kind === 'report') {
     // Sanitize before Markdown escapes; never use the original filename or truncated raw context.
     const { data } = source;
+    const options = normalizeReportOptions(source.options);
+    const includes = (section: ReportOptions['sections'][number]) => options.sections.includes(section);
     const scrub = (value: string) => redactText(data.filename ? value.replaceAll(data.filename, () => { counts.omitted++; return '[Archivo omitido]'; }) : value, counts).text;
     const error = data.analysis.mainError;
     const levels: Record<string, number> = Object.create(null);
-    for (const [key, value] of Object.entries(data.analysis.levels)) { const safe = scrub(key); levels[safe] = (levels[safe] ?? 0) + value; }
+    if (includes('levels')) for (const [key, value] of Object.entries(data.analysis.levels)) { const safe = scrub(key); levels[safe] = (levels[safe] ?? 0) + value; }
     const analysis = { ...data.analysis, levels,
-      mainError: error && { ...error, message: scrub(error.message), level: scrub(error.level), first: error.first && scrub(error.first), last: error.last && scrub(error.last), metadata: {} },
+      mainError: error && { ...error,
+        message: includes('mainError') && options.preset !== 'executive' ? scrub(error.message) : '',
+        level: includes('mainError') ? scrub(error.level) : '',
+        first: includes('mainError') && error.first ? scrub(error.first) : null,
+        last: includes('mainError') && error.last ? scrub(error.last) : null, metadata: {} },
       first: data.analysis.first && scrub(data.analysis.first), last: data.analysis.last && scrub(data.analysis.last) };
     counts.omitted++; // source filename
-    text = generateMarkdownReport({ ...data, filename: 'Archivo omitido', analysis,
-      details: data.details.map(detail => ({ label: scrub(detail.label), value: typeof detail.value === 'string' ? scrub(detail.value) : detail.value })),
-      context: data.context.map(row => {
+    text = generateMarkdownReport({ ...data, filename: 'Archivo omitido', format: scrub(data.format), analysis,
+      // Unselected content must not contribute redaction counts or be passed to the renderer.
+      details: includes('details') ? data.details.map((detail,index) => options.preset === 'executive' && index >= 4 ? { label: '', value: '' } : { label: scrub(detail.label), value: typeof detail.value === 'string' ? scrub(detail.value) : detail.value }) : [],
+      context: includes('context') ? data.context.map(row => {
         if (row.truncated) { counts.omitted++; return { ...row, text: '[Contexto parcial omitido]' }; }
         return { ...row, text: scrub(row.text) };
-      }),
-    });
+      }) : [],
+    }, options);
     text = '> Exportación redactada: las reglas no garantizan anonimato. Revisa antes de compartir.\n\n' + text;
     lines = text.split('\n').length;
   } else {

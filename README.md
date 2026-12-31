@@ -216,3 +216,5 @@ npm run preview
 [Pruebas de volumen de ASP.NET Core JSON Console](docs/aspnet-core-json-validation.md).
 
 - [Exportación anonimizada local: reglas, alcance y límites](docs/anonymized-export.md)
+
+[Tipos de informe personalizables](docs/custom-report-types.md): ejecutivo, técnico e incidentes con selección de secciones y salida original o redactada localmente.

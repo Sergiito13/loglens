@@ -1,7 +1,9 @@
-import { printReport } from '../dashboard/components/report/reportActions';
+import { copyMarkdown, printReport } from '../dashboard/components/report/reportActions';
 import { useEffect, useRef, useState } from 'react';
 import { RULE_LABELS, type ExportResult, type ExportSource } from '../../core/export/anonymize';
 import type { AnonymizeResponse } from '../../workers/anonymize.worker';
+import { normalizeReportOptions, type ReportOptions } from '../../core/logs/report/reportOptions';
+import { ReportOptionsControl } from '../dashboard/components/report/ReportOptionsControl';
 import '../dashboard/components/report/Report.css';
 import './AnonymizedExport.css';
 
@@ -10,23 +12,31 @@ export function AnonymizedExport({ source, file, onClose }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [whole, setWhole] = useState(false);
-  const [result, setResult] = useState<ExportResult | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [confirmed, setConfirmed] = useState(false);
+  const [options, setOptions] = useState<ReportOptions>(() => normalizeReportOptions(source.kind === 'report' ? source.options : undefined));
+  const [snapshot, setSnapshot] = useState<{ source: ExportSource; file?: File; whole: boolean; options: ReportOptions; response: AnonymizeResponse } | null>(null);
+  const [confirmedResult, setConfirmedResult] = useState<ExportResult | null>(null);
+  const response = snapshot?.source === source && snapshot.file === file && snapshot.whole === whole && snapshot.options === options ? snapshot.response : null;
+  const result = response?.ok ? response.result : null;
+  const failed = response?.ok === false;
+  const confirmed = result !== null && confirmedResult === result;
   const [status, setStatus] = useState('');
   useEffect(() => { dialog.current?.showModal(); }, []);
   useEffect(() => {
     const worker = new Worker(new URL('../../workers/anonymize.worker.ts', import.meta.url), { type: 'module' });
+    let active = true;
     worker.onmessage = (event: MessageEvent<AnonymizeResponse>) => {
-      if (event.data.ok) setResult(event.data.result);
-      else setFailed(true);
+      if (!active) return;
+      setSnapshot({ source, file, whole, options, response: event.data });
     };
-    worker.onerror = () => setFailed(true);
-    worker.postMessage(whole && file ? { kind: 'file', file } satisfies ExportSource : source);
-    return () => worker.terminate();
-  }, [source, whole, file]);
+    worker.onerror = () => { if (active) setSnapshot({ source, file, whole, options, response: { ok: false } }); };
+    worker.postMessage(source.kind === 'report' ? { ...source, options } satisfies ExportSource : whole && file ? { kind: 'file', file } satisfies ExportSource : source);
+    return () => { active = false; worker.terminate(); };
+  }, [source, whole, file, options]);
   const changeScope = (value: boolean) => {
-    setResult(null); setFailed(false); setConfirmed(false); setStatus(''); setWhole(value);
+    setSnapshot(null); setConfirmedResult(null); setStatus(''); setWhole(value);
+  };
+  const changeOptions = (value: ReportOptions) => {
+    setSnapshot(null); setConfirmedResult(null); setStatus(''); setOptions(value);
   };
   const download = () => {
     if (!result || !confirmed) return;
@@ -50,6 +60,7 @@ export function AnonymizedExport({ source, file, onClose }: {
       <label><input type="radio" name="ll-export-scope" checked={!whole} onChange={() => changeScope(false)} /> Tramo cargado ({source.rows.length} líneas; conserva el orden, sin añadir huecos ocultos)</label>
       {file && <label><input type="radio" name="ll-export-scope" checked={whole} onChange={() => changeScope(true)} disabled={file.size > 4 * 1024 * 1024} /> Archivo completo UTF-8 (máximo 4 MiB; puede incluir líneas fuera del filtro)</label>}
     </fieldset>}
+    {source.kind === 'report' && <ReportOptionsControl options={options} onChange={changeOptions} />}
     {source.kind === 'report' && <p className="ll-report-notice">Alcance: informe del análisis completo; nombre de origen y contexto parcial omitidos.</p>}
     {failed ? <p role="alert">No se pudo preparar una salida segura dentro del límite de 4 MiB. Selecciona un tramo de texto completo más pequeño.</p> :
       !result ? <p role="status">Aplicando reglas en el navegador…</p> :
@@ -59,9 +70,12 @@ export function AnonymizedExport({ source, file, onClose }: {
         </div>
         <p className="ll-report-notice">{result.lines.toLocaleString()} líneas · {result.filename} · Los recuentos son sustituciones, no personas ni secretos únicos.</p>
         <textarea readOnly value={result.text} aria-label="Vista previa anonimizada completa" spellCheck={false} />
-        <label className="ll-anonymize-confirm"><input type="checkbox" checked={confirmed} onChange={event => setConfirmed(event.target.checked)} /> He revisado la salida y entiendo que puede contener datos sensibles no detectados.</label>
+        <label className="ll-anonymize-confirm"><input type="checkbox" checked={confirmed} onChange={event => setConfirmedResult(event.target.checked ? result : null)} /> He revisado la salida y entiendo que puede contener datos sensibles no detectados.</label>
       </>}
     <footer><div aria-live="polite">{status}</div>{source.kind === 'report' && <button type="button" className="ll-dash-new" disabled={!result?.text || !confirmed || failed} onClick={() => {
+      if (!result || !confirmed) return;
+      void copyMarkdown(result.text).then(() => setStatus('Informe redactado copiado.')).catch(() => setStatus('No se pudo copiar. Selecciona la salida redactada manualmente.'));
+    }}>Copiar Markdown redactado</button>}{source.kind === 'report' && <button type="button" className="ll-dash-new" disabled={!result?.text || !confirmed || failed} onClick={() => {
       if (!result || !confirmed) return;
       try { printReport(result.text, 'Informe redactado de LogLens'); }
       catch { setStatus('No se pudo abrir la impresión local.'); }
