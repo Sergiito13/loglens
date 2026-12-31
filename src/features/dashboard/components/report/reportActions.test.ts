@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { copyMarkdown, downloadMarkdown, markdownFilename } from './reportActions';
+import { copyMarkdown, downloadMarkdown, markdownFilename, printReport } from './reportActions';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -31,3 +31,21 @@ describe('local report exports', () => {
   });
 });
 
+
+it('prints only a text-only isolated report with a generic title and no injected markup', () => {
+  const elements: { tag: string; textContent: string }[] = [];
+  const doc = { title: '', head: { append: vi.fn() }, body: { replaceChildren: vi.fn() },
+    createElement: (tag: string) => {const node = {tag,textContent:''}; elements.push(node); return node;} };
+  const view = { print: vi.fn(), focus: vi.fn(), addEventListener: vi.fn() };
+  const frame = { title:'', setAttribute:vi.fn(), style:{cssText:''}, contentDocument:doc,contentWindow:view,remove:vi.fn() };
+  vi.stubGlobal('document', {createElement:vi.fn(() => frame), body:{append:vi.fn()}});
+  vi.stubGlobal('window', {setTimeout:vi.fn()});
+  const safe = 'redacted <img src="https://invalid.example/private">';
+  printReport(safe, 'Informe redactado de LogLens');
+  expect(doc.title).toBe('Informe redactado de LogLens');
+  expect(elements.map(element => element.tag)).toEqual(['style','h1','pre']);
+  expect(elements[2].textContent).toBe(safe);
+  expect(doc.body.replaceChildren).toHaveBeenCalledWith(elements[1],elements[2]);
+  expect(frame.setAttribute).toHaveBeenCalledWith('sandbox','allow-same-origin allow-modals');
+  expect(view.print).toHaveBeenCalledOnce();
+});

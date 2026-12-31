@@ -1,0 +1,8 @@
+2026/12/30 20:00:00 [error] 123#123: *1 upstream timed out, client: 192.0.2.4, server: example.test, request: "GET /api?access_token=SYNTHETIC_SECRET&ok=1 HTTP/1.1", host: "example.test", user=user@example.test
+2026/12/30 20:00:01 [warn] 123#123: *2 Login failed user=demo-user client: 198.51.100.3, server: example.test, request: "POST /auth?password=trial-password HTTP/1.1", host: "example.test"
+2026/12/30 20:00:02 [error] 123#123: *3 Authorization: Bearer synthetic-auth-token
+2026/12/30 20:00:03 [error] 123#123: *4 Cookie: session=synthetic-cookie; id=synthetic-id
+2026/12/30 20:00:04 [error] 123#123: *5 request failed, client: [2001:db8::4]:443, server: example.test, request: "GET /api?token=second-token HTTP/1.1", host: "example.test"
+2026/12/30 20:00:05 [notice] 123#123: *6 status=200 elapsed=51ms
+2026/12/30 20:00:06 [warn] 123#123: *7 Delivery to reviewer@example.test failed; retry=2
+2026/12/30 20:00:07 [notice] 123#123: *8 JWT presented eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.syntheticSig

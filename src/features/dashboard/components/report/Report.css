@@ -37,3 +37,18 @@
 .ll-report-dialog footer div { flex: 1; min-width: 150px; color: #c4a4fd; font-size: 13px; }
 .ll-report-dialog button:disabled { opacity: .5; cursor: not-allowed; }
 
+.ll-report-split { display:inline-flex; position:relative; flex:none; align-items:stretch; max-width:100%; }
+.ll-report-split > .ll-report-button { border-top-right-radius:0; border-bottom-right-radius:0; }
+.ll-report-split-menu { position:relative; display:flex; }
+.ll-report-split-menu summary { height:100%; padding-inline:11px; display:flex; align-items:center; justify-content:center; list-style:none; cursor:pointer; border-left:0; border-top-left-radius:0; border-bottom-left-radius:0; }
+.ll-report-split-menu summary::-webkit-details-marker { display:none; }
+.ll-report-split-options { position:absolute; right:0; top:calc(100% + 6px); z-index:40; width:min(248px, calc(100vw - 32px)); padding:6px; border:1px solid #55477e; background:#141837; border-radius:10px; box-shadow:0 12px 30px #080a23c9; }
+.ll-report-split-options button { width:100%; padding:11px; border:0; border-radius:6px; background:transparent; color:#f0efff; cursor:pointer; text-align:left; font:inherit; }
+.ll-report-split-options button:hover, .ll-report-split-options button:focus-visible { background:#31264e; outline:1px solid #c4a4fd; }
+.ll-report-split-menu summary:focus-visible { outline:2px solid #c4a4fd; outline-offset:2px; }
+@media (max-width: 700px) {
+  .ll-dash-header:has(.ll-report-split) { flex-wrap:wrap; }
+  .ll-dash-header:has(.ll-report-split) .ll-dash-header-actions { width:100%; position:relative; }
+  .ll-report-split, .ll-report-split-menu { position:static; }
+  .ll-report-split-options { right:0; top:calc(100% + 6px); }
+}
