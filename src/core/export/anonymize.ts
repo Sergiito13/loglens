@@ -1,5 +1,6 @@
 import { BIND9_QUERY_FORMAT, parseBind9QueryLine } from '../logs/parsers/bind9Query.parser';
 import { FAIL2BAN_FORMAT, FAIL2BAN_NAME, parseFail2banLine } from '../logs/parsers/fail2ban.parser';
+import { UFW_FORMAT, parseUfwLine } from '../logs/parsers/ufw.parser';
 import { MODSECURITY_FORMAT, parseModsecurityLine } from '../logs/parsers/modsecurity.parser';
 import { generateMarkdownReport } from '../logs/report/generateMarkdownReport';
 import type { ReportData } from '../logs/report/reportData';
@@ -190,6 +191,22 @@ export async function prepareExport(source: ExportSource): Promise<ExportResult>
         counts.omitted++;
         const entry = parseModsecurityLine(line, 1);
         return entry ? JSON.stringify({transaction:{time_stamp:entry.timestamp, is_interrupted:entry.metadata.interrupted??null, message_count:entry.metadata.messageCount??null, http_code:entry.metadata.status??null}}) : '[Registro no interpretado omitido]';
+      }).join('');
+    } else if (source.format === UFW_FORMAT) {
+      // UFW kernel fields can include identifying MAC, interfaces, hosts,
+      // and arbitrary additional values. Only project a closed set of
+      // protocol labels plus validated numeric observations and UTC.
+      const supportedProtocols = new Set(['TCP','UDP','ICMP','ICMPV6','IPV6-ICMP','IGMP','SCTP','DCCP','GRE','ESP','AH']);
+      text = raw.split(/(\r\n|\r|\n)/u).map((line, index) => {
+        if (index % 2 || !line.trim()) return line;
+        counts.omitted++;
+        const entry = parseUfwLine(line, 1);
+        if (!entry) return '[Registro no interpretado omitido]';
+        const m = entry.metadata;
+        const protocol = String(m.protocol).toUpperCase();
+        return JSON.stringify({timestamp:entry.timestamp,action:m.nativeAction,ipVersion:m.ipVersion,
+          protocol:supportedProtocols.has(protocol)?protocol:null,length:m.length,
+          sourcePort:m.sourcePort,destinationPort:m.destinationPort,icmpType:m.icmpType,icmpCode:m.icmpCode});
       }).join('');
     } else text = redactText(raw, counts).text;
   }
