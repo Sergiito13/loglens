@@ -20,6 +20,7 @@ import { nextcloudEditorAdapter } from './nextcloud.adapter';
 import { openvpnEditorAdapter } from './openvpn.adapter';
 import { awsVpcFlowAdapter } from './awsVpcFlow.adapter';
 import { fortigateTrafficEditorAdapter } from './fortigateTraffic.adapter';
+import { windowsFirewallEditorAdapter } from './windowsFirewall.adapter';
 import { zeekConnEditorAdapter } from './zeekConn.adapter';
 import { iisW3cEditorAdapter } from './iisW3c.adapter';
 import { kubernetesEventsEditorAdapter } from './kubernetesEvents.adapter';
@@ -59,6 +60,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [iisW3cEditorAdapter.format, iisW3cEditorAdapter],
   [awsVpcFlowAdapter.format, awsVpcFlowAdapter],
   [zeekConnEditorAdapter.format, zeekConnEditorAdapter],
+  [windowsFirewallEditorAdapter.format, windowsFirewallEditorAdapter],
   [openvpnEditorAdapter.format, openvpnEditorAdapter],
   [fortigateTrafficEditorAdapter.format, fortigateTrafficEditorAdapter],
   [joomlaEditorAdapter.format, joomlaEditorAdapter],

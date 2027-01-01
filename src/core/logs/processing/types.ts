@@ -29,6 +29,7 @@ import type { SpringBootDashboardSummary } from '../analysis/springBootDashboard
 import type { OpenvpnSummary } from '../analysis/openvpnSummary';
 import type { AwsVpcFlowSummary } from '../analysis/awsVpcFlowSummary';
 import type { FortigateTrafficSummary } from '../analysis/fortigateTrafficSummary';
+import type { WindowsFirewallSummary } from '../analysis/windowsFirewallSummary';
 import type { ZeekConnSummary } from '../analysis/zeekConnSummary';
 import type { IisW3cSummary } from '../analysis/iisW3cSummary';
 import type { CaddyAccessSummary } from '../analysis/caddyAccessSummary';
@@ -178,6 +179,7 @@ export interface LogProcessingResult {
   iisW3c?: IisW3cSummary;
   awsVpcFlow?: AwsVpcFlowSummary;
   zeekConn?: ZeekConnSummary;
+  windowsFirewall?: WindowsFirewallSummary;
   openvpn?: OpenvpnSummary;
   fortigateTraffic?: FortigateTrafficSummary;
   nextcloud?: NextcloudSummary;
