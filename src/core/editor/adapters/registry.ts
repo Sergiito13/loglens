@@ -18,6 +18,7 @@ import { windowsDhcpAuditEditorAdapter } from './windowsDhcpAudit.adapter';
 import { pfsenseFilterlogEditorAdapter } from './pfsenseFilterlog.adapter';
 import { syslogEditorAdapter } from './syslog.adapter';
 import { nextcloudEditorAdapter } from './nextcloud.adapter';
+import { bind9QueryEditorAdapter } from './bind9Query.adapter';
 import { openvpnEditorAdapter } from './openvpn.adapter';
 import { awsVpcFlowAdapter } from './awsVpcFlow.adapter';
 import { fortigateTrafficEditorAdapter } from './fortigateTraffic.adapter';
@@ -63,6 +64,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [awsVpcFlowAdapter.format, awsVpcFlowAdapter],
   [zeekConnEditorAdapter.format, zeekConnEditorAdapter],
   [windowsFirewallEditorAdapter.format, windowsFirewallEditorAdapter],
+  [bind9QueryEditorAdapter.format, bind9QueryEditorAdapter],
   [openvpnEditorAdapter.format, openvpnEditorAdapter],
   [fortigateTrafficEditorAdapter.format, fortigateTrafficEditorAdapter],
   [joomlaEditorAdapter.format, joomlaEditorAdapter],

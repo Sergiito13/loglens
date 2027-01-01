@@ -91,6 +91,17 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Servicio más frecuente',s.rankings.service[0]?.name);
     add('Clasificación parcial: registros fuera del límite de políticas',s.omitted.policy);
   }
+  if (result.bind9Query) {
+    const s = result.bind9Query;
+    add('Consultas DNS BIND 9', s.records);
+    add('Consultas con bandera TCP', s.tcp);
+    add('Consultas con Recursion Desired', s.recursionDesired);
+    add('Consultas con opción ECS', s.ecs);
+    add('Consultas con fecha', s.dated);
+    add('Consultas con zona explícita', s.explicitZone);
+    if(Object.values(s.omitted).some(n=>n>0))add('Rankings BIND 9','Parciales por cardinalidad');
+    add('Alcance BIND 9','Solo consultas observadas; no se deducen respuestas, bloqueos ni ataques.');
+  }
   if (result.openvpn) {
     const s = result.openvpn;
     add('Registros OpenVPN',s.records);

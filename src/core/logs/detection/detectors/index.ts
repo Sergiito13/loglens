@@ -18,6 +18,7 @@ import { syslogDetector } from './syslog.detector';
 import { nextcloudDetector } from './nextcloud.detector';
 import type { LogDetector } from '../types';
 
+import { bind9QueryDetector } from './bind9Query.detector';
 import { openvpnDetector } from './openvpn.detector';
 import { awsVpcFlowDetector } from './awsVpcFlow.detector';
 import { fortigateTrafficDetector } from './fortigateTraffic.detector';
@@ -75,6 +76,7 @@ export const logDetectors: readonly LogDetector[] = [
   awsVpcFlowDetector,
   zeekConnDetector,
   windowsFirewallDetector,
+  bind9QueryDetector,
   openvpnDetector,
   fortigateTrafficDetector,
   joomlaDetector,

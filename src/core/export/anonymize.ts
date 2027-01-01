@@ -1,3 +1,4 @@
+import { BIND9_QUERY_FORMAT, parseBind9QueryLine } from '../logs/parsers/bind9Query.parser';
 import { MODSECURITY_FORMAT, parseModsecurityLine } from '../logs/parsers/modsecurity.parser';
 import { generateMarkdownReport } from '../logs/report/generateMarkdownReport';
 import type { ReportData } from '../logs/report/reportData';
@@ -161,7 +162,15 @@ export async function prepareExport(source: ExportSource): Promise<ExportResult>
       raw = source.rows.map(row => row.text).join('\n') + (source.rows.length ? '\n' : '');
       lines = source.rows.length;
     }
-    if (source.format === MODSECURITY_FORMAT) {
+    if (source.format === BIND9_QUERY_FORMAT) {
+      // DNS names, endpoints, views and ECS can identify users or disclose internal infrastructure.
+      text = raw.split(/(\r\n|\r|\n)/u).map((line, index) => {
+        if (index % 2 || !line.trim()) return line;
+        counts.omitted++;
+        const entry = parseBind9QueryLine(line, 1);
+        return entry ? JSON.stringify({timestamp:entry.timestamp,recursion_desired:entry.metadata.recursionDesired,tcp:entry.metadata.tcp,has_ecs:entry.metadata.ecs!==null}) : '[Registro no interpretado omitido]';
+      }).join('');
+    } else if (source.format === MODSECURITY_FORMAT) {
       // Capture fields and even malformed rows can contain arbitrary secrets.
       // Keep only fixed labels and numeric observations, never arbitrary strings.
       text = raw.split(/(\r\n|\r|\n)/u).map((line, index) => {
