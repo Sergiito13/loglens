@@ -102,6 +102,19 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     if(Object.values(s.omitted).some(n=>n>0))add('Rankings BIND 9','Parciales por cardinalidad');
     add('Alcance BIND 9','Solo consultas observadas; no se deducen respuestas, bloqueos ni ataques.');
   }
+  if (result.fail2ban) {
+    const s = result.fail2ban;
+    add('Registros Fail2ban', s.records);
+    add('Registros Found (coincidencias)', s.categories.found);
+    add('Registros Ban', s.categories.ban);
+    add('Registros Unban', s.categories.unban);
+    add('Registros Restore Ban', s.categories.restore);
+    add('Registros Reban', s.categories.reban);
+    add('Registros Repeal Ban', s.categories.repeal);
+    add('Otros registros', s.categories.other);
+    if (Object.values(s.omitted).some(n => n > 0)) add('Rankings Fail2ban', 'Parciales por cardinalidad');
+    add('Interpretación', 'Coincidencias y acciones registradas; no acreditan ataques, éxito del firewall ni bloqueos vigentes. Hora sin zona.');
+  }
   if (result.openvpn) {
     const s = result.openvpn;
     add('Registros OpenVPN',s.records);
@@ -262,6 +275,7 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     database: 'Base de datos', namespace: 'Namespace', resourceName: 'Recurso',
   };
   for (const [key,label] of Object.entries(labels)) {
+    if (result.fail2ban && key === 'module') continue;
     const value = metadata[key];
     if (typeof value === 'string' || typeof value === 'number') add(label, value);
   }

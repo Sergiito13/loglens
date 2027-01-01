@@ -17,7 +17,7 @@ export function ReportCsvDialog({ file, result, anonymous, onClose }: Pick<Dashb
   // Do not collect raw context, re-read the file, generate Markdown, or send log entries.
   const source = useMemo<CsvReportSource | null>(() => {
     const analysis = result.reportAnalysis;
-    return analysis ? { filename: file.name,
+    return analysis ? { filename: file.name, format: result.format,
       analysis: { ...analysis, mainError: analysis.mainError && { ...analysis.mainError, metadata: {} } },
       details: reportDetails(result) } : null;
   }, [file, result]);

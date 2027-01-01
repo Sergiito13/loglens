@@ -1,0 +1,23 @@
+.ll-f2b-file{min-width:0;overflow-wrap:anywhere}
+.ll-f2b-metric{position:relative;min-width:0}.ll-f2b-metric>article{height:100%}
+.ll-f2b-action{position:absolute;inset:0;border:0;border-radius:14px;background:transparent;cursor:pointer}
+.ll-f2b-action:disabled{cursor:default}.ll-f2b-action:not(:disabled):hover{box-shadow:inset 0 0 0 1px #bc84fa88}
+.ll-f2b-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.ll-f2b-panels>*{min-width:0}.ll-f2b-wide{grid-column:1/-1}
+.ll-f2b-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ll-f2b-heading>b{flex-shrink:0;border:1px solid #a68ad733;background:#8270d51a;color:#c3b9f1;padding:5px 9px;border-radius:6px;font-size:10px;font-weight:600;letter-spacing:.06em}
+.ll-f2b-heading p,.ll-f2b-note{color:#a9b5d5;font-size:12px;margin:5px 0 0}
+.ll-f2b-stack{display:flex;gap:3px;height:20px;margin-top:18px;border-radius:7px;overflow:hidden}.ll-f2b-stack button{min-width:4px;border:0;cursor:pointer}
+.ll-f2b-complete{background:#63d6b7}.ll-f2b-noReply{background:#f3bd75}.ll-f2b-rejected{background:#ff9bad}.ll-f2b-reset{background:#fa788a}.ll-f2b-partial{background:#a78bfa}.ll-f2b-unknown{background:#8993b1}
+.ll-f2b-status{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}.ll-f2b-status button{display:grid;gap:7px;min-width:0;padding:12px 9px;border:1px solid #a68ad733;border-radius:10px;background:#a18bfa0d;color:inherit;text-align:left;cursor:pointer}
+.ll-f2b-status button:disabled{opacity:.52;cursor:default}.ll-f2b-status small{display:flex;align-items:center;gap:6px;min-height:30px;font-size:11px;color:#b5c3de}.ll-f2b-status i{width:8px;height:8px;flex-shrink:0;border-radius:50%}.ll-f2b-status strong{font-size:22px;color:#dbcaff}
+.ll-f2b-rank{list-style:none;padding:0;margin:10px 0 0}.ll-f2b-rank-row,.ll-f2b-traffic button{width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #a38cd826;background:transparent;color:inherit;cursor:pointer;padding:9px 3px;font-size:13px}
+.ll-f2b-rank-row strong,.ll-f2b-traffic strong{color:#ceb9ee;white-space:nowrap;flex-shrink:0;font-size:12px}
+.ll-f2b-rank-body{display:grid;gap:6px;flex:1;min-width:0;overflow-wrap:anywhere}.ll-f2b-rank-body code{font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.ll-f2b-track{display:block;height:6px;background:#a18bfa17;border-radius:4px;overflow:hidden}.ll-f2b-track i{height:100%;display:block;background:linear-gradient(90deg,#7358d2,#c59df7);border-radius:4px}
+.ll-f2b-rank-body small,.ll-f2b-traffic small{color:#9eadd0;font-size:11px}.ll-f2b-traffic small{display:block;margin-top:4px}.ll-f2b-traffic button:disabled{opacity:.65;cursor:default}
+.ll-f2b-rank-row:hover,.ll-f2b-traffic button:not(:disabled):hover,.ll-f2b-status button:not(:disabled):hover{background:#995edc19}
+.ll-f2b-rank-row:focus-visible,.ll-f2b-action:focus-visible,.ll-f2b-status button:focus-visible,.ll-f2b-traffic button:focus-visible,.ll-f2b-stack button:focus-visible{outline:2px solid #d5a5ff;outline-offset:2px}
+@media(max-width:850px){.ll-f2b-panels{grid-template-columns:minmax(0,1fr)}.ll-f2b-status{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.ll-f2b-status{grid-template-columns:repeat(2,minmax(0,1fr))}.ll-f2b-heading{flex-wrap:wrap}.ll-f2b-rank-row{gap:7px}}
+.ll-f2b-connection,.ll-f2b-authSuccess{background:#63d6b7}.ll-f2b-disconnect,.ll-f2b-authPending,.ll-f2b-warning{background:#f3bd75}.ll-f2b-authFailure,.ll-f2b-tlsError,.ll-f2b-daemonError{background:#ff9bad}.ll-f2b-other{background:#8993b1}.ll-f2b-status{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:520px){.ll-f2b-status{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ll-f2b-found{background:#f3bd75}.ll-f2b-ban,.ll-f2b-reban{background:#ff9bad}.ll-f2b-unban,.ll-f2b-repeal{background:#63d6b7}.ll-f2b-restore{background:#a78bfa}.ll-f2b-other{background:#8993b1}.ll-f2b-status{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:520px){.ll-f2b-status{grid-template-columns:repeat(2,minmax(0,1fr))}}

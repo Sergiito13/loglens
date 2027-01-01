@@ -19,6 +19,7 @@ import { nextcloudDetector } from './nextcloud.detector';
 import type { LogDetector } from '../types';
 
 import { bind9QueryDetector } from './bind9Query.detector';
+import { fail2banDetector } from './fail2ban.detector';
 import { openvpnDetector } from './openvpn.detector';
 import { awsVpcFlowDetector } from './awsVpcFlow.detector';
 import { fortigateTrafficDetector } from './fortigateTraffic.detector';
@@ -78,6 +79,7 @@ export const logDetectors: readonly LogDetector[] = [
   windowsFirewallDetector,
   bind9QueryDetector,
   openvpnDetector,
+  fail2banDetector,
   fortigateTrafficDetector,
   joomlaDetector,
   sqlServerErrorDetector,

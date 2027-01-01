@@ -1,7 +1,7 @@
-import { MAX_EXPORT_CHARS, redactText, type Counts } from '../../export/anonymize';
+import { MAX_EXPORT_CHARS, redactText, isFail2banReportFormat, type Counts } from '../../export/anonymize';
 import type { ReportData } from './reportData';
 
-export type CsvReportSource = Pick<ReportData, 'filename' | 'analysis' | 'details'>;
+export type CsvReportSource = Pick<ReportData, 'filename' | 'analysis' | 'details'> & Partial<Pick<ReportData, 'format'>>;
 export type CsvTableId = 'levels' | 'main-error' | 'peaks' | 'details';
 export type CsvTableOption = { id: CsvTableId; title: string; scope: string };
 export type CsvReportResult = { text: string; filename: string; rows: number; counts: Counts };
@@ -65,7 +65,8 @@ export function prepareReportCsv(source: CsvReportSource, tableId: CsvTableId, a
   } else if (tableId === 'main-error') {
     headings = ['Mensaje', 'Nivel', 'Apariciones', 'Primera fecha', 'Última fecha', 'Primera línea', 'Última línea'];
     const error = analysis.mainError!;
-    rows = [[error.message, error.level, error.count, error.first ?? 'Sin fecha', error.last ?? 'Sin fecha', error.line, error.lastLine]];
+    const message = anonymous && isFail2banReportFormat(source.format) ? (counts.omitted++, '[Mensaje omitido]') : error.message;
+    rows = [[message, error.level, error.count, error.first ?? 'Sin fecha', error.last ?? 'Sin fecha', error.line, error.lastLine]];
   } else if (tableId === 'peaks') {
     headings = ['Inicio (incluido)', 'Fin (excluido)', 'Errores'];
     const date = (n: number) => {
