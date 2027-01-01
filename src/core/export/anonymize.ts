@@ -1,3 +1,4 @@
+import { MODSECURITY_FORMAT, parseModsecurityLine } from '../logs/parsers/modsecurity.parser';
 import { generateMarkdownReport } from '../logs/report/generateMarkdownReport';
 import type { ReportData } from '../logs/report/reportData';
 import { normalizeReportOptions, type ReportOptions } from '../logs/report/reportOptions';
@@ -10,8 +11,8 @@ export const RULE_LABELS = {
 type Rule = keyof typeof RULE_LABELS;
 export type Counts = Record<Rule, number>;
 export type ExportSource =
-  | { kind: 'rows'; rows: { number: number; text: string }[] }
-  | { kind: 'file'; file: File }
+  | { kind: 'rows'; format?: string; rows: { number: number; text: string }[] }
+  | { kind: 'file'; file: File; format?: string }
   | { kind: 'report'; data: ReportData; options?: ReportOptions };
 export type ExportResult = { text: string; counts: Counts; lines: number; filename: string };
 const emptyCounts = (): Counts => ({ ip: 0, email: 0, query: 0, auth: 0, jwt: 0, fields: 0, omitted: 0 });
@@ -160,7 +161,16 @@ export async function prepareExport(source: ExportSource): Promise<ExportResult>
       raw = source.rows.map(row => row.text).join('\n') + (source.rows.length ? '\n' : '');
       lines = source.rows.length;
     }
-    text = redactText(raw, counts).text;
+    if (source.format === MODSECURITY_FORMAT) {
+      // Capture fields and even malformed rows can contain arbitrary secrets.
+      // Keep only fixed labels and numeric observations, never arbitrary strings.
+      text = raw.split(/(\r\n|\r|\n)/u).map((line, index) => {
+        if (index % 2 || !line.trim()) return line;
+        counts.omitted++;
+        const entry = parseModsecurityLine(line, 1);
+        return entry ? JSON.stringify({transaction:{time_stamp:entry.timestamp, is_interrupted:entry.metadata.interrupted??null, message_count:entry.metadata.messageCount??null, http_code:entry.metadata.status??null}}) : '[Registro no interpretado omitido]';
+      }).join('');
+    } else text = redactText(raw, counts).text;
   }
   if (text.length > MAX_EXPORT_CHARS) throw new RangeError('La salida supera 4 MiB.');
   return { text, counts, lines, filename: source.kind === 'report' ? 'loglens-informe-redactado.md' : 'loglens-registros-redactados.txt' };

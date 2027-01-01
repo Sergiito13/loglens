@@ -4,6 +4,7 @@ import { phpErrorEditorAdapter } from './phpError.adapter';
 import { haproxyHttpEditorAdapter } from './haproxyHttp.adapter';
 import { tomcatCatalinaEditorAdapter } from './tomcatCatalina.adapter';
 import { elasticsearchServerEditorAdapter } from './elasticsearchServer.adapter';
+import { modsecurityEditorAdapter } from './modsecurity.adapter';
 import { suricataEveEditorAdapter } from './suricataEve.adapter';
 import { rabbitmqJsonEditorAdapter } from './rabbitmqJson.adapter';
 import { mongodbJsonEditorAdapter } from './mongodbJson.adapter';
@@ -67,6 +68,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [dockerJsonEditorAdapter.format, dockerJsonEditorAdapter],
   [rabbitmqJsonEditorAdapter.format, rabbitmqJsonEditorAdapter],
   [suricataEveEditorAdapter.format, suricataEveEditorAdapter],
+  [modsecurityEditorAdapter.format, modsecurityEditorAdapter],
   [linuxAuditdEditorAdapter.format, linuxAuditdEditorAdapter],
   [mongodbJsonEditorAdapter.format, mongodbJsonEditorAdapter],
   [elasticsearchServerEditorAdapter.format, elasticsearchServerEditorAdapter],

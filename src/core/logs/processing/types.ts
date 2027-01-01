@@ -2,6 +2,7 @@ import type { AuditSummary } from '../analysis/linuxAuditdSummary';
 import type { CloudTrailSummary } from '../analysis/cloudTrailSummary';
 import type { PhpErrorSummary } from '../analysis/phpErrorSummary';
 import type { ElasticsearchSummary } from '../analysis/elasticsearchServerSummary';
+import type { ModsecuritySummary } from '../analysis/modsecuritySummary';
 import type { SuricataEveSummary } from '../analysis/suricataEveSummary';
 import type { RabbitmqSummary } from '../analysis/rabbitmqJsonSummary';
 import type { MongoSummary } from '../analysis/mongodbJsonSummary';
@@ -191,6 +192,7 @@ export interface LogProcessingResult {
   elasticsearchServer?: ElasticsearchSummary;
   rabbitmqJson?: RabbitmqSummary;
   suricataEve?: SuricataEveSummary;
+  modsecurity?: ModsecuritySummary;
   linuxAuditd?: AuditSummary;
   cri?: CriSummary;
   /** Physical lines in the Compose export, not inferred application events. */

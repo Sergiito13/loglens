@@ -29,7 +29,7 @@ export function AnonymizedExport({ source, file, onClose }: {
       setSnapshot({ source, file, whole, options, response: event.data });
     };
     worker.onerror = () => { if (active) setSnapshot({ source, file, whole, options, response: { ok: false } }); };
-    worker.postMessage(source.kind === 'report' ? { ...source, options } satisfies ExportSource : whole && file ? { kind: 'file', file } satisfies ExportSource : source);
+    worker.postMessage(source.kind === 'report' ? { ...source, options } satisfies ExportSource : whole && file ? { kind: 'file', file, format: source.format } satisfies ExportSource : source);
     return () => { active = false; worker.terminate(); };
   }, [source, whole, file, options]);
   const changeScope = (value: boolean) => {

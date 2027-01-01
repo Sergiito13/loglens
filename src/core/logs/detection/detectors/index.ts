@@ -3,6 +3,7 @@ import { phpErrorDetector } from './phpError.detector';
 import { haproxyHttpDetector } from './haproxyHttp.detector';
 import { tomcatCatalinaDetector } from './tomcatCatalina.detector';
 import { elasticsearchServerDetector } from './elasticsearchServer.detector';
+import { modsecurityDetector } from './modsecurity.detector';
 import { suricataEveDetector } from './suricataEve.detector';
 import { rabbitmqJsonDetector } from './rabbitmqJson.detector';
 import { mongodbJsonDetector } from './mongodbJson.detector';
@@ -61,6 +62,7 @@ export const logDetectors: readonly LogDetector[] = [
   dockerJsonDetector,
   rabbitmqJsonDetector,
   suricataEveDetector,
+  modsecurityDetector,
   mongodbJsonDetector,
   elasticsearchServerDetector,
   criDetector,

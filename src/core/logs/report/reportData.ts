@@ -155,6 +155,17 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     const latest = summary.latestEvents[0];
     if (latest) add('Primera línea física del evento agrupado más reciente', latest.firstLine);
   }
+  if (result.modsecurity) {
+    const m = result.modsecurity;
+    add('Transacciones ModSecurity v3', m.transactions);
+    add('Transacciones con mensajes de regla (no ataques confirmados)', m.withMessages);
+    add('Mensajes de regla registrados', m.messages);
+    add('Interrupciones explícitas registradas', m.interrupted);
+    add('Transacciones sin dato de interrupción', m.interruptionUnknown);
+    add('Transacciones sin sección de mensajes', m.messageUnknown);
+    if (!m.rules.omitted) add('ID de regla más frecuente por transacción', m.rules.rows[0]?.name);
+    if (m.rules.omitted) add('Ranking de reglas', 'Parcial por límite');
+  }
   if (result.suricataEve) {
     const eve = result.suricataEve;
     add('Registros Suricata EVE', eve.events);
