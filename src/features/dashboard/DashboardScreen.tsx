@@ -43,6 +43,8 @@ import { VPC_FORMAT } from '../../core/logs/parsers/awsVpcFlow.parser';
 import { AwsVpcFlowDashboard } from './formats/aws-vpc-flow/AwsVpcFlowDashboard';
 import { FORTIGATE_TRAFFIC_FORMAT } from '../../core/logs/parsers/fortigateTraffic.parser';
 import { FortigateTrafficDashboard } from './formats/fortigate-traffic/FortigateTrafficDashboard';
+import { WINDOWS_FIREWALL_FORMAT } from '../../core/logs/parsers/windowsFirewall.parser';
+import { WindowsFirewallDashboard } from './formats/windows-firewall/WindowsFirewallDashboard';
 import { ZEEK_CONN_FORMAT } from '../../core/logs/parsers/zeekConn.parser';
 import { ZeekConnDashboard } from './formats/zeek-conn/ZeekConnDashboard';
 import { IIS_W3C_FORMAT } from '../../core/logs/parsers/iisW3cSyntax';
@@ -152,6 +154,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case VPC_FORMAT:
       if(props.result.awsVpcFlow) return <AwsVpcFlowDashboard {...props} summary={props.result.awsVpcFlow}/>;
+      break;
+    case WINDOWS_FIREWALL_FORMAT:
+      if (props.result.windowsFirewall) return <WindowsFirewallDashboard {...props} summary={props.result.windowsFirewall} />;
       break;
     case ZEEK_CONN_FORMAT:
       if (props.result.zeekConn) return <ZeekConnDashboard {...props} summary={props.result.zeekConn} />;

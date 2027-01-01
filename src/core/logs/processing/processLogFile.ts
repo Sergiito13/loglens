@@ -42,6 +42,8 @@ import { AwsVpcFlowAggregator } from '../analysis/awsVpcFlowSummary';
 import { VPC_FORMAT, readVpcLine } from '../parsers/awsVpcFlow.parser';
 import { FortigateTrafficAggregator } from '../analysis/fortigateTrafficSummary';
 import { FORTIGATE_TRAFFIC_FORMAT } from '../parsers/fortigateTraffic.parser';
+import { WindowsFirewallAggregator } from '../analysis/windowsFirewallSummary';
+import { createWindowsFirewallLineReader, WINDOWS_FIREWALL_FORMAT } from '../parsers/windowsFirewall.parser';
 import { ZeekConnAggregator } from '../analysis/zeekConnSummary';
 import { createZeekConnLineReader, ZEEK_CONN_FORMAT } from '../parsers/zeekConn.parser';
 import { IisW3cAggregator } from '../analysis/iisW3cSummary';
@@ -346,13 +348,15 @@ export async function processLogFile(
   const awsVpcFlow = detection.format === VPC_FORMAT ? new AwsVpcFlowAggregator() : undefined;
   const fortigate = detection.format === FORTIGATE_TRAFFIC_FORMAT ? new FortigateTrafficAggregator() : undefined;
   const zeekConn = isZeekConn ? new ZeekConnAggregator() : undefined;
+  const windowsFirewall = detection.format === WINDOWS_FIREWALL_FORMAT ? new WindowsFirewallAggregator() : undefined;
+  const readWindowsFirewallLine = windowsFirewall ? createWindowsFirewallLineReader() : undefined;
   const readZeekLine = zeekConn ? createZeekConnLineReader() : undefined;
   const caddyAccess = isCaddyAccess ? new CaddyAccessAggregator() : undefined;
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
   const pfsense = detection.format === PFSENSE_FILTERLOG_FORMAT ? new PfsenseFilterlogAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || nextcloud || iisW3c || zeekConn || openvpn || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || nextcloud || iisW3c || windowsFirewall || zeekConn || openvpn || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || isPhpErrorLog || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -529,7 +533,7 @@ export async function processLogFile(
       return;
     }
 
-    const headerLine = readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber) ?? readZeekLine?.(raw, lineNumber) ?? (awsVpcFlow ? readVpcLine(raw,lineNumber) : undefined);
+    const headerLine = readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber) ?? readZeekLine?.(raw, lineNumber) ?? readWindowsFirewallLine?.(raw, lineNumber) ?? (awsVpcFlow ? readVpcLine(raw,lineNumber) : undefined);
     if (headerLine?.kind === 'ignored') return;
 
     totalNonEmptyLines++;
@@ -553,6 +557,7 @@ export async function processLogFile(
       iisW3c?.add(entry);
       awsVpcFlow?.add(entry);
       zeekConn?.add(entry);
+      windowsFirewall?.add(entry);
       openvpn?.add(entry);
       fortigate?.add(entry);
       joomla?.add(entry);
@@ -614,7 +619,7 @@ export async function processLogFile(
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
       if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
-      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !zeekConn && !openvpn && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !windowsFirewall && !zeekConn && !openvpn && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -706,7 +711,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: awsVpcFlow || openvpn || fortigate || pfsense || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: awsVpcFlow || openvpn || fortigate || pfsense || windowsFirewall || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -719,6 +724,7 @@ export async function processLogFile(
     ...(awsVpcFlow ? { awsVpcFlow: awsVpcFlow.result() } : {}),
     ...(fortigate ? { fortigateTraffic: fortigate.result() } : {}),
     ...(zeekConn ? { zeekConn: zeekConn.result() } : {}),
+    ...(windowsFirewall ? { windowsFirewall: windowsFirewall.result() } : {}),
     ...(openvpn ? { openvpn: openvpn.result() } : {}),
     ...(joomla ? { joomla: joomla.result() } : {}),
     ...(sqlServer ? { sqlServer: sqlServer.result() } : {}),

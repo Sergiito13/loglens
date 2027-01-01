@@ -110,6 +110,17 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Paquetes observados',s.packetRecords?s.packets:'Sin datos');
     if(Object.values(s.omitted).some(n=>n>0))add('Rankings AWS VPC','Parciales por cardinalidad');
   }
+  if (result.windowsFirewall) {
+    const s = result.windowsFirewall;
+    add('Registros Windows Firewall', s.records);
+    add('Conexiones permitidas (ALLOW)', s.actions.allow);
+    add('Paquetes descartados (DROP)', s.actions.drop);
+    add('Acciones desconocidas', s.actions.unknown);
+    add('Registros con campo size', s.sizeSamples);
+    if (s.sizeSamples) add('Suma de size registrado (bytes; no volumen total)', s.sizeSum);
+    add('Interpretación', 'Decisiones observadas; no acreditan incidentes ni ataques.');
+    if (Object.values(s.omitted).some(n => n > 0)) add('Rankings Windows Firewall', 'Parciales por cardinalidad');
+  }
   if (result.zeekConn) {
     const s = result.zeekConn;
     add('Conexiones Zeek registradas', s.connections);
