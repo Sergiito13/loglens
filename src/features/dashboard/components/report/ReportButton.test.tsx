@@ -17,3 +17,9 @@ it('offers original and anonymous CSV paths in the report menu', () => {
   expect(html).toContain('Exportar tablas CSV');
   expect(html).toContain('Exportar CSV anonimizado');
 });
+
+it('offers original and anonymous interactive HTML in the report menu', () => {
+  const html = renderToStaticMarkup(<ReportContext.Provider value={vi.fn()}><ReportButton /></ReportContext.Provider>);
+  expect(html).toContain('Exportar informe HTML');
+  expect(html).toContain('Exportar HTML anonimizado');
+});

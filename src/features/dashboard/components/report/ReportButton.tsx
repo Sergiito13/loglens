@@ -24,6 +24,8 @@ export function ReportButton() {
         <button type="button" onClick={() => { closeMenu(); open('anonymous'); }}>Generar informe anonimizado</button>
         <button type="button" onClick={() => { closeMenu(); open('csv-original'); }}>Exportar tablas CSV</button>
         <button type="button" onClick={() => { closeMenu(); open('csv-anonymous'); }}>Exportar CSV anonimizado</button>
+        <button type="button" onClick={() => { closeMenu(); open('html-original'); }}>Exportar informe HTML</button>
+        <button type="button" onClick={() => { closeMenu(); open('html-anonymous'); }}>Exportar HTML anonimizado</button>
       </div>
     </details>
   </div>;
