@@ -34,6 +34,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 
 - **Joomla**: prioridades, categorías, actividad UTC y navegación exacta al registro nativo. [Guía de importación](docs/joomla.md).
 
+- **Windows DHCP Server Audit (IPv4)**: actividad del servicio DHCP, direcciones y eventos de auditoría. [Guía](docs/windows-dhcp-audit.md).
 - **Windows Event Log (XML)**: niveles, proveedores, canales, equipo, gráfica UTC y navegación al XML original. [Guía de importación](docs/windows-event-xml.md).
 
 - **Redis Server**: texto nativo con niveles y roles explícitos, agrupación por PID, actividad en hora del servidor y acceso a la línea original. [Guía](docs/redis-server.md).

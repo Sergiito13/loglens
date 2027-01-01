@@ -1,0 +1,18 @@
+.ll-dhcp-file{min-width:0;overflow-wrap:anywhere}
+.ll-dhcp-quality{margin-top:16px}
+.ll-dhcp-note{margin-top:5px;color:#a9b5d5;font-size:12px}
+.ll-dhcp-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.ll-dhcp-panels>*{min-width:0}.ll-dhcp-wide{grid-column:1/-1}
+.ll-dhcp-list{list-style:none;padding:0;margin:10px 0 0}
+.ll-dhcp-row{display:flex;width:100%;gap:12px;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #a38cd826;background:transparent;color:inherit;cursor:pointer;padding:9px 3px;font-size:13px}
+.ll-dhcp-row>span{display:grid;gap:6px;flex:1;min-width:0;overflow-wrap:anywhere}
+.ll-dhcp-track{display:block;height:6px;background:#a18bfa17;border-radius:4px;overflow:hidden}
+.ll-dhcp-track i{height:100%;display:block;background:#a88bff}
+.ll-dhcp-row:hover{background:#995edc19}.ll-dhcp-row:focus-visible{outline:2px solid #d5a5ff;outline-offset:3px}
+.ll-dhcp-table{overflow:auto;max-width:100%;margin-top:16px}
+.ll-dhcp-table table{border-collapse:collapse;width:100%;font-size:12px}
+.ll-dhcp-table th{text-align:left;color:#bdb1df}
+.ll-dhcp-table th,.ll-dhcp-table td{padding:10px;border-bottom:1px solid #a38cd826;vertical-align:middle;overflow-wrap:anywhere}
+.ll-dhcp-table td small{display:block;color:#a9b5d5;margin-top:4px}
+.ll-dhcp-table .ll-dash-new{white-space:nowrap}
+@media(max-width:850px){.ll-dhcp-panels{grid-template-columns:minmax(0,1fr)}}

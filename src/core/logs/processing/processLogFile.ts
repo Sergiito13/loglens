@@ -30,6 +30,8 @@ import { sqlServerTextFile } from './sqlServerEncoding';
 import { JoomlaAggregator } from '../analysis/joomlaSummary';
 import { createJoomlaLineReader } from '../parsers/joomla.parser';
 import { JOOMLA_FORMAT, isJoomlaError } from '../parsers/joomlaSyntax';
+import { WindowsDhcpAuditAggregator } from '../analysis/windowsDhcpAuditSummary';
+import { createWindowsDhcpAuditReader, WINDOWS_DHCP_AUDIT_FORMAT } from '../parsers/windowsDhcpAudit.parser';
 import { PfsenseFilterlogAggregator } from '../analysis/pfsenseFilterlogSummary';
 import { PFSENSE_FILTERLOG_FORMAT } from '../parsers/pfsenseFilterlog.parser';
 import { SyslogAggregator } from '../analysis/syslogSummary';
@@ -353,10 +355,12 @@ export async function processLogFile(
   const readZeekLine = zeekConn ? createZeekConnLineReader() : undefined;
   const caddyAccess = isCaddyAccess ? new CaddyAccessAggregator() : undefined;
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
+  const windowsDhcpAudit = detection.format === WINDOWS_DHCP_AUDIT_FORMAT ? new WindowsDhcpAuditAggregator() : undefined;
+  const readDhcpLine = windowsDhcpAudit ? createWindowsDhcpAuditReader() : undefined;
   const pfsense = detection.format === PFSENSE_FILTERLOG_FORMAT ? new PfsenseFilterlogAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || nextcloud || iisW3c || windowsFirewall || zeekConn || openvpn || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || windowsDhcpAudit || nextcloud || iisW3c || windowsFirewall || zeekConn || openvpn || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || isPhpErrorLog || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -533,7 +537,7 @@ export async function processLogFile(
       return;
     }
 
-    const headerLine = readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber) ?? readZeekLine?.(raw, lineNumber) ?? readWindowsFirewallLine?.(raw, lineNumber) ?? (awsVpcFlow ? readVpcLine(raw,lineNumber) : undefined);
+    const headerLine = readDhcpLine?.(raw,lineNumber) ?? readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber) ?? readZeekLine?.(raw, lineNumber) ?? readWindowsFirewallLine?.(raw, lineNumber) ?? (awsVpcFlow ? readVpcLine(raw,lineNumber) : undefined);
     if (headerLine?.kind === 'ignored') return;
 
     totalNonEmptyLines++;
@@ -575,6 +579,7 @@ export async function processLogFile(
       nextcloud?.add(entry);
       syslog?.add(entry);
       pfsense?.add(entry);
+      windowsDhcpAudit?.add(entry);
       traefikAccess?.add(entry);
       postgresDashboard?.add(entry);
       mysqlDashboard?.add(entry);
@@ -619,7 +624,7 @@ export async function processLogFile(
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
       if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
-      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !windowsFirewall && !zeekConn && !openvpn && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !windowsDhcpAudit && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !windowsFirewall && !zeekConn && !openvpn && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -711,7 +716,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: awsVpcFlow || openvpn || fortigate || pfsense || windowsFirewall || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: awsVpcFlow || openvpn || fortigate || pfsense || windowsDhcpAudit || windowsFirewall || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -740,6 +745,7 @@ export async function processLogFile(
     ...(cri ? { cri: cri.result() } : {}),
     ...(nextcloud ? { nextcloud: nextcloud.result() } : {}),
     ...(syslog ? { syslog: syslog.result() } : {}),
+    ...(windowsDhcpAudit ? { windowsDhcpAudit: windowsDhcpAudit.result() } : {}),
     ...(pfsense ? { pfsenseFilterlog: pfsense.result() } : {}),
     ...(caddyAccess ? { caddyAccess: caddyAccess.result() } : {}),
     ...(traefikAccess ? { traefikAccess: traefikAccess.result() } : {}),

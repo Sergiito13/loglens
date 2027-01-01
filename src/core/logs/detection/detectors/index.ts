@@ -12,6 +12,7 @@ import { criDetector } from './cri.detector';
 import { dockerJsonDetector } from './dockerJson.detector';
 import { sqlServerErrorDetector } from './sqlServerError.detector';
 import { joomlaDetector } from './joomla.detector';
+import { windowsDhcpAuditDetector } from './windowsDhcpAudit.detector';
 import { pfsenseFilterlogDetector } from './pfsenseFilterlog.detector';
 import { syslogDetector } from './syslog.detector';
 import { nextcloudDetector } from './nextcloud.detector';
@@ -81,6 +82,7 @@ export const logDetectors: readonly LogDetector[] = [
   nextcloudDetector,
   syslogDetector,
   pfsenseFilterlogDetector,
+  windowsDhcpAuditDetector,
   springBootDetector,
   tomcatCatalinaDetector,
   postgresqlJsonDetector,

@@ -203,6 +203,16 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Rol Redis con más registros', result.redisServer.roles[0]?.name);
   }
   if (result.sqlServer) add('Proceso SQL Server', result.sqlServer.processes[0]?.name);
+  if (result.windowsDhcpAudit) {
+    const summary = result.windowsDhcpAudit;
+    add('Registros de auditoría DHCP', summary.records);
+    add('Registros con IPv4', summary.withIp);
+    add('Registros con nombre de host', summary.withHost);
+    add('Registros con MAC / identificador', summary.withMac);
+    add('ID de auditoría más frecuente', summary.events.rows[0]?.name);
+    add('Líneas sin interpretar', result.invalidLines);
+    add('Interpretación', 'Eventos observados; no establecen duración de concesión, estado actual ni zona horaria.');
+  }
   if (result.pfsenseFilterlog) {
     const summary = result.pfsenseFilterlog;
     add('Paquetes registrados pfSense', summary.records);

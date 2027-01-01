@@ -14,6 +14,7 @@ import { JOOMLA_FORMAT } from '../logs/parsers/joomlaSyntax';
 import { FORTIGATE_TRAFFIC_FORMAT } from '../logs/parsers/fortigateTraffic.parser';
 import { createWindowsFirewallLineReader, WINDOWS_FIREWALL_FORMAT } from '../logs/parsers/windowsFirewall.parser';
 import { createZeekConnLineReader, ZEEK_CONN_FORMAT } from '../logs/parsers/zeekConn.parser';
+import { createWindowsDhcpAuditReader, WINDOWS_DHCP_AUDIT_FORMAT } from '../logs/parsers/windowsDhcpAudit.parser';
 import { createIisW3cLineReader } from '../logs/parsers/iisW3c.parser';
 import { IIS_W3C_FORMAT } from '../logs/parsers/iisW3cSyntax';
 import { matchesNginxBackend, nginxBackend, type NginxBackendFilter } from '../logs/analysis/nginxBackends';
@@ -68,6 +69,14 @@ export async function scanMatches(
       Object.keys(query.filters).some(id=>id!=='pfAction')) return matches;
     await scanLines(file,(raw,line)=>{
       if(raw.trim() && !adapter.parser.parseLine(raw,line) && (!needle||raw.toLowerCase().includes(needle))) matches.push(line);
+    },{chunkSize:chunkBytes,progress});
+    return matches;
+  }
+  if (adapter.format === WINDOWS_DHCP_AUDIT_FORMAT && query.filters.dhcpRecord === 'invalid') {
+    if (activeFilters.length !== 1 || query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
+    const read = createWindowsDhcpAuditReader();
+    await scanLines(file,(raw,line)=>{
+      if(read(raw,line).kind==='issue' && (!needle || raw.toLowerCase().includes(needle))) matches.push(line);
     },{chunkSize:chunkBytes,progress});
     return matches;
   }
@@ -171,9 +180,9 @@ export async function scanMatches(
     },{chunkSize:chunkBytes,progress});
     return matches;
   }
-  if (adapter.format === IIS_W3C_FORMAT || adapter.format === JOOMLA_FORMAT) {
+  if (adapter.format === IIS_W3C_FORMAT || adapter.format === JOOMLA_FORMAT || adapter.format === WINDOWS_DHCP_AUDIT_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || exceptionKey) return matches;
-    const read = adapter.format === JOOMLA_FORMAT ? createJoomlaLineReader() : createIisW3cLineReader();
+    const read = adapter.format === WINDOWS_DHCP_AUDIT_FORMAT ? createWindowsDhcpAuditReader() : adapter.format === JOOMLA_FORMAT ? createJoomlaLineReader() : createIisW3cLineReader();
     await scanLines(file, (raw, line) => {
       const parsed = read(raw, line);
       if (parsed.kind !== 'entry') return;
