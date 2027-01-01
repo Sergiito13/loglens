@@ -9,6 +9,8 @@ import { HaproxyHttpDashboard } from './formats/haproxy-http/HaproxyHttpDashboar
 import { TOMCAT_CATALINA_FORMAT } from '../../core/logs/parsers/tomcatCatalina.parser';
 import { ELASTICSEARCH_SERVER_FORMAT } from '../../core/logs/parsers/elasticsearchServer.parser';
 import { ElasticsearchDashboard } from './formats/elasticsearch-server/ElasticsearchDashboard';
+import { MODSECURITY_FORMAT } from '../../core/logs/parsers/modsecurity.parser';
+import { ModsecurityDashboard } from './formats/modsecurity/ModsecurityDashboard';
 import { SURICATA_EVE_FORMAT } from '../../core/logs/parsers/suricataEve.parser';
 import { SuricataEveDashboard } from './formats/suricata-eve/SuricataEveDashboard';
 import { RABBITMQ_JSON_FORMAT } from '../../core/logs/parsers/rabbitmqJson.parser';
@@ -43,6 +45,8 @@ import { VPC_FORMAT } from '../../core/logs/parsers/awsVpcFlow.parser';
 import { AwsVpcFlowDashboard } from './formats/aws-vpc-flow/AwsVpcFlowDashboard';
 import { FORTIGATE_TRAFFIC_FORMAT } from '../../core/logs/parsers/fortigateTraffic.parser';
 import { FortigateTrafficDashboard } from './formats/fortigate-traffic/FortigateTrafficDashboard';
+import { WINDOWS_FIREWALL_FORMAT } from '../../core/logs/parsers/windowsFirewall.parser';
+import { WindowsFirewallDashboard } from './formats/windows-firewall/WindowsFirewallDashboard';
 import { ZEEK_CONN_FORMAT } from '../../core/logs/parsers/zeekConn.parser';
 import { ZeekConnDashboard } from './formats/zeek-conn/ZeekConnDashboard';
 import { IIS_W3C_FORMAT } from '../../core/logs/parsers/iisW3cSyntax';
@@ -102,6 +106,9 @@ function DashboardContent(props: DashboardProps) {
     case LINUX_AUDITD_FORMAT:
       if (props.result.linuxAuditd) return <LinuxAuditdDashboard {...props} summary={props.result.linuxAuditd} />;
       break;
+    case MODSECURITY_FORMAT:
+      if (props.result.modsecurity) return <ModsecurityDashboard {...props} summary={props.result.modsecurity} />;
+      break;
     case SURICATA_EVE_FORMAT:
       if (props.result.suricataEve) return <SuricataEveDashboard {...props} summary={props.result.suricataEve} />;
       break;
@@ -152,6 +159,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case VPC_FORMAT:
       if(props.result.awsVpcFlow) return <AwsVpcFlowDashboard {...props} summary={props.result.awsVpcFlow}/>;
+      break;
+    case WINDOWS_FIREWALL_FORMAT:
+      if (props.result.windowsFirewall) return <WindowsFirewallDashboard {...props} summary={props.result.windowsFirewall} />;
       break;
     case ZEEK_CONN_FORMAT:
       if (props.result.zeekConn) return <ZeekConnDashboard {...props} summary={props.result.zeekConn} />;

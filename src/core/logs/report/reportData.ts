@@ -110,6 +110,17 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Paquetes observados',s.packetRecords?s.packets:'Sin datos');
     if(Object.values(s.omitted).some(n=>n>0))add('Rankings AWS VPC','Parciales por cardinalidad');
   }
+  if (result.windowsFirewall) {
+    const s = result.windowsFirewall;
+    add('Registros Windows Firewall', s.records);
+    add('Conexiones permitidas (ALLOW)', s.actions.allow);
+    add('Paquetes descartados (DROP)', s.actions.drop);
+    add('Acciones desconocidas', s.actions.unknown);
+    add('Registros con campo size', s.sizeSamples);
+    if (s.sizeSamples) add('Suma de size registrado (bytes; no volumen total)', s.sizeSum);
+    add('Interpretación', 'Decisiones observadas; no acreditan incidentes ni ataques.');
+    if (Object.values(s.omitted).some(n => n > 0)) add('Rankings Windows Firewall', 'Parciales por cardinalidad');
+  }
   if (result.zeekConn) {
     const s = result.zeekConn;
     add('Conexiones Zeek registradas', s.connections);
@@ -154,6 +165,17 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     if (summary.ungroupedRecords > 0) add('Agrupación Auditd', 'Parcial');
     const latest = summary.latestEvents[0];
     if (latest) add('Primera línea física del evento agrupado más reciente', latest.firstLine);
+  }
+  if (result.modsecurity) {
+    const m = result.modsecurity;
+    add('Transacciones ModSecurity v3', m.transactions);
+    add('Transacciones con mensajes de regla (no ataques confirmados)', m.withMessages);
+    add('Mensajes de regla registrados', m.messages);
+    add('Interrupciones explícitas registradas', m.interrupted);
+    add('Transacciones sin dato de interrupción', m.interruptionUnknown);
+    add('Transacciones sin sección de mensajes', m.messageUnknown);
+    if (!m.rules.omitted) add('ID de regla más frecuente por transacción', m.rules.rows[0]?.name);
+    if (m.rules.omitted) add('Ranking de reglas', 'Parcial por límite');
   }
   if (result.suricataEve) {
     const eve = result.suricataEve;

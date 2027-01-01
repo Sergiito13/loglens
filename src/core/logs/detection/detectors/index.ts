@@ -3,6 +3,7 @@ import { phpErrorDetector } from './phpError.detector';
 import { haproxyHttpDetector } from './haproxyHttp.detector';
 import { tomcatCatalinaDetector } from './tomcatCatalina.detector';
 import { elasticsearchServerDetector } from './elasticsearchServer.detector';
+import { modsecurityDetector } from './modsecurity.detector';
 import { suricataEveDetector } from './suricataEve.detector';
 import { rabbitmqJsonDetector } from './rabbitmqJson.detector';
 import { mongodbJsonDetector } from './mongodbJson.detector';
@@ -20,6 +21,7 @@ import type { LogDetector } from '../types';
 import { openvpnDetector } from './openvpn.detector';
 import { awsVpcFlowDetector } from './awsVpcFlow.detector';
 import { fortigateTrafficDetector } from './fortigateTraffic.detector';
+import { windowsFirewallDetector } from './windowsFirewall.detector';
 import { zeekConnDetector } from './zeekConn.detector';
 import { iisW3cDetector } from './iisW3c.detector';
 import { caddyAccessDetector } from './caddyAccess.detector';
@@ -62,6 +64,7 @@ export const logDetectors: readonly LogDetector[] = [
   dockerJsonDetector,
   rabbitmqJsonDetector,
   suricataEveDetector,
+  modsecurityDetector,
   mongodbJsonDetector,
   elasticsearchServerDetector,
   criDetector,
@@ -71,6 +74,7 @@ export const logDetectors: readonly LogDetector[] = [
   iisW3cDetector,
   awsVpcFlowDetector,
   zeekConnDetector,
+  windowsFirewallDetector,
   openvpnDetector,
   fortigateTrafficDetector,
   joomlaDetector,

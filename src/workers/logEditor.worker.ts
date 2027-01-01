@@ -2,6 +2,8 @@ import { PHP_ERROR_FORMAT } from '../core/logs/parsers/phpError.parser';
 import { TOMCAT_CATALINA_FORMAT } from '../core/logs/parsers/tomcatCatalina.parser';
 import { parseJoomlaRow } from '../core/logs/parsers/joomla.parser';
 import { JOOMLA_FORMAT } from '../core/logs/parsers/joomlaSyntax';
+import { buildWindowsFirewallLayoutIndex } from '../core/editor/windowsFirewallLayoutIndex';
+import { parseWindowsFirewallRow, WINDOWS_FIREWALL_FORMAT } from '../core/logs/parsers/windowsFirewall.parser';
 import { buildZeekLayoutIndex } from '../core/editor/zeekLayoutIndex';
 import { parseZeekConnRow, ZEEK_CONN_FORMAT } from '../core/logs/parsers/zeekConn.parser';
 import { parseWindowsDhcpAuditRow, WINDOWS_DHCP_AUDIT_FORMAT } from '../core/logs/parsers/windowsDhcpAudit.parser';
@@ -25,6 +27,7 @@ import type { EditorRequest, EditorResponse, EditorBlock, ExplorerLine } from '.
 let traceController: AbortController | undefined;
 let file: File | undefined;
 let index: LineIndex | undefined;
+let windowsFirewallLayouts: Awaited<ReturnType<typeof buildWindowsFirewallLayoutIndex>> | undefined;
 let zeekLayouts: Awaited<ReturnType<typeof buildZeekLayoutIndex>> | undefined;
 let iisFields: Awaited<ReturnType<typeof buildIisFieldsIndex>> | undefined;
 let problem: string | null;
@@ -40,7 +43,8 @@ const mark = (row: EditorLine): ExplorerLine => {
   const item: ExplorerLine = { ...row, related: containsLine(base, row.number) };
   const fields = !row.truncated && iisFields?.(row.number);
   const layout = !row.truncated && zeekLayouts?.(row.number);
-  const entry = layout ? parseZeekConnRow(row.text,row.number,layout) : fields && (adapter?.format === WINDOWS_DHCP_AUDIT_FORMAT ? parseWindowsDhcpAuditRow(row.text,row.number,fields) : adapter?.format === JOOMLA_FORMAT ? parseJoomlaRow(row.text, row.number, fields) : parseIisW3cRow(row.text, row.number, fields));
+  const wfLayout = !row.truncated && windowsFirewallLayouts?.(row.number);
+  const entry = wfLayout ? parseWindowsFirewallRow(row.text,row.number,wfLayout) : layout ? parseZeekConnRow(row.text,row.number,layout) : fields && (adapter?.format === WINDOWS_DHCP_AUDIT_FORMAT ? parseWindowsDhcpAuditRow(row.text,row.number,fields) : adapter?.format === JOOMLA_FORMAT ? parseJoomlaRow(row.text, row.number, fields) : parseIisW3cRow(row.text, row.number, fields));
   if (entry && adapter) item.inspection = adapter.inspect(entry);
   return item;
 };
@@ -65,6 +69,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       backend = request.backend;
       laravelException = request.laravelException;
       index = await buildLineIndex(file, reporter('index', file.size));
+      if (adapter.format === WINDOWS_FIREWALL_FORMAT) windowsFirewallLayouts = await buildWindowsFirewallLayoutIndex(file);
       if (adapter.format === ZEEK_CONN_FORMAT) zeekLayouts = await buildZeekLayoutIndex(file);
       if (adapter.format === IIS_W3C_FORMAT) iisFields = await buildIisFieldsIndex(file);
       if (adapter.format === WINDOWS_DHCP_AUDIT_FORMAT) iisFields = await buildWindowsDhcpFieldsIndex(file);

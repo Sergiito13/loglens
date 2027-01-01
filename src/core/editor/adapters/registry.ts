@@ -4,6 +4,7 @@ import { phpErrorEditorAdapter } from './phpError.adapter';
 import { haproxyHttpEditorAdapter } from './haproxyHttp.adapter';
 import { tomcatCatalinaEditorAdapter } from './tomcatCatalina.adapter';
 import { elasticsearchServerEditorAdapter } from './elasticsearchServer.adapter';
+import { modsecurityEditorAdapter } from './modsecurity.adapter';
 import { suricataEveEditorAdapter } from './suricataEve.adapter';
 import { rabbitmqJsonEditorAdapter } from './rabbitmqJson.adapter';
 import { mongodbJsonEditorAdapter } from './mongodbJson.adapter';
@@ -20,6 +21,7 @@ import { nextcloudEditorAdapter } from './nextcloud.adapter';
 import { openvpnEditorAdapter } from './openvpn.adapter';
 import { awsVpcFlowAdapter } from './awsVpcFlow.adapter';
 import { fortigateTrafficEditorAdapter } from './fortigateTraffic.adapter';
+import { windowsFirewallEditorAdapter } from './windowsFirewall.adapter';
 import { zeekConnEditorAdapter } from './zeekConn.adapter';
 import { iisW3cEditorAdapter } from './iisW3c.adapter';
 import { kubernetesEventsEditorAdapter } from './kubernetesEvents.adapter';
@@ -60,6 +62,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [iisW3cEditorAdapter.format, iisW3cEditorAdapter],
   [awsVpcFlowAdapter.format, awsVpcFlowAdapter],
   [zeekConnEditorAdapter.format, zeekConnEditorAdapter],
+  [windowsFirewallEditorAdapter.format, windowsFirewallEditorAdapter],
   [openvpnEditorAdapter.format, openvpnEditorAdapter],
   [fortigateTrafficEditorAdapter.format, fortigateTrafficEditorAdapter],
   [joomlaEditorAdapter.format, joomlaEditorAdapter],
@@ -69,6 +72,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [dockerJsonEditorAdapter.format, dockerJsonEditorAdapter],
   [rabbitmqJsonEditorAdapter.format, rabbitmqJsonEditorAdapter],
   [suricataEveEditorAdapter.format, suricataEveEditorAdapter],
+  [modsecurityEditorAdapter.format, modsecurityEditorAdapter],
   [linuxAuditdEditorAdapter.format, linuxAuditdEditorAdapter],
   [mongodbJsonEditorAdapter.format, mongodbJsonEditorAdapter],
   [elasticsearchServerEditorAdapter.format, elasticsearchServerEditorAdapter],

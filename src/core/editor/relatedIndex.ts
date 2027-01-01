@@ -12,6 +12,7 @@ import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../log
 import { createJoomlaLineReader } from '../logs/parsers/joomla.parser';
 import { JOOMLA_FORMAT } from '../logs/parsers/joomlaSyntax';
 import { FORTIGATE_TRAFFIC_FORMAT } from '../logs/parsers/fortigateTraffic.parser';
+import { createWindowsFirewallLineReader, WINDOWS_FIREWALL_FORMAT } from '../logs/parsers/windowsFirewall.parser';
 import { createZeekConnLineReader, ZEEK_CONN_FORMAT } from '../logs/parsers/zeekConn.parser';
 import { createWindowsDhcpAuditReader, WINDOWS_DHCP_AUDIT_FORMAT } from '../logs/parsers/windowsDhcpAudit.parser';
 import { createIisW3cLineReader } from '../logs/parsers/iisW3c.parser';
@@ -168,9 +169,9 @@ export async function scanMatches(
     progress?.(file.size);
     return matches;
   }
-  if (adapter.format === ZEEK_CONN_FORMAT) {
+  if (adapter.format === ZEEK_CONN_FORMAT || adapter.format === WINDOWS_FIREWALL_FORMAT) {
     if (query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
-    const read=createZeekConnLineReader();
+    const read=adapter.format===WINDOWS_FIREWALL_FORMAT?createWindowsFirewallLineReader():createZeekConnLineReader();
     await scanLines(file,(raw,line)=>{
       const parsed=read(raw,line);
       if(parsed.kind!=='entry'||!activeFilters.every(filter=>filter(parsed.entry)))return;

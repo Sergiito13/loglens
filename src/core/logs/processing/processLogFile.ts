@@ -7,6 +7,8 @@ import { createPhpErrorRecordReader, isPhpError, PHP_ERROR_FORMAT } from '../par
 import { createTomcatCatalinaRecordReader, TOMCAT_CATALINA_FORMAT } from '../parsers/tomcatCatalina.parser';
 import { ElasticsearchAggregator } from '../analysis/elasticsearchServerSummary';
 import { ELASTICSEARCH_SERVER_FORMAT, isElasticsearchError } from '../parsers/elasticsearchServer.parser';
+import { ModsecurityAggregator } from '../analysis/modsecuritySummary';
+import { MODSECURITY_FORMAT } from '../parsers/modsecurity.parser';
 import { SuricataEveAggregator } from '../analysis/suricataEveSummary';
 import { SURICATA_EVE_FORMAT, eveTemporalGroup } from '../parsers/suricataEve.parser';
 import { RabbitmqAggregator } from '../analysis/rabbitmqJsonSummary';
@@ -42,6 +44,8 @@ import { AwsVpcFlowAggregator } from '../analysis/awsVpcFlowSummary';
 import { VPC_FORMAT, readVpcLine } from '../parsers/awsVpcFlow.parser';
 import { FortigateTrafficAggregator } from '../analysis/fortigateTrafficSummary';
 import { FORTIGATE_TRAFFIC_FORMAT } from '../parsers/fortigateTraffic.parser';
+import { WindowsFirewallAggregator } from '../analysis/windowsFirewallSummary';
+import { createWindowsFirewallLineReader, WINDOWS_FIREWALL_FORMAT } from '../parsers/windowsFirewall.parser';
 import { ZeekConnAggregator } from '../analysis/zeekConnSummary';
 import { createZeekConnLineReader, ZEEK_CONN_FORMAT } from '../parsers/zeekConn.parser';
 import { IisW3cAggregator } from '../analysis/iisW3cSummary';
@@ -281,17 +285,18 @@ export async function processLogFile(
   const isNextcloud = detection.format === NEXTCLOUD_FORMAT;
   const isRabbitmq = detection.format === RABBITMQ_JSON_FORMAT;
   const isZeekConn = detection.format === ZEEK_CONN_FORMAT;
+  const isModsecurity = detection.format === MODSECURITY_FORMAT;
   const isSuricata = detection.format === SURICATA_EVE_FORMAT;
   const isPostgresql = detection.format === POSTGRESQL_JSON_FORMAT;
   const isAspnetCore = detection.format === ASPNET_CORE_JSON_FORMAT;
   const isCaddyAccess = detection.format === CADDY_ACCESS_FORMAT;
   const isTraefikAccess = detection.format === TRAEFIK_ACCESS_FORMAT;
   const isSystemdJournal = detection.format === SYSTEMD_JOURNAL_FORMAT;
-  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isZeekConn && !isNextcloud && !isAspnetCore && !isSystemdJournal && !isTraefikAccess && !isCaddyAccess && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT && detection.format !== ELASTICSEARCH_SERVER_FORMAT && !isRabbitmq && !isSuricata) {
-    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de Nextcloud, ASP.NET Core, systemd Journal, Traefik Access Log, Caddy Access Log, Docker JSON File, MongoDB, Elasticsearch Server, RabbitMQ, Zeek Conn o Suricata EVE: un evento por línea.');
+  if ('name' in file && typeof file.name === 'string' && isNdjsonLogFilename(file.name) && !isZeekConn && !isNextcloud && !isAspnetCore && !isSystemdJournal && !isTraefikAccess && !isCaddyAccess && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT && detection.format !== ELASTICSEARCH_SERVER_FORMAT && !isRabbitmq && !isSuricata && !isModsecurity) {
+    throw new Error('Para importar un .jsonl o .ndjson, usa el JSON nativo de Nextcloud, ASP.NET Core, systemd Journal, Traefik Access Log, Caddy Access Log, Docker JSON File, MongoDB, Elasticsearch Server, RabbitMQ, Zeek Conn, ModSecurity v3 o Suricata EVE: un evento por línea.');
   }
-  if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isZeekConn && !isPostgresql && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT && detection.format !== ELASTICSEARCH_SERVER_FORMAT && !isRabbitmq && !isSuricata) {
-    throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL, Docker JSON File, MongoDB, Elasticsearch Server, RabbitMQ, Zeek Conn, Suricata EVE o una exportación JSON de Kubernetes Events.');
+  if ('name' in file && typeof file.name === 'string' && isJsonLogFilename(file.name) && !isZeekConn && !isPostgresql && detection.format !== DOCKER_JSON_FORMAT && detection.format !== MONGODB_JSON_FORMAT && detection.format !== ELASTICSEARCH_SERVER_FORMAT && !isRabbitmq && !isSuricata && !isModsecurity) {
+    throw new Error('Para importar un .json, usa el jsonlog nativo de PostgreSQL, Docker JSON File, MongoDB, Elasticsearch Server, RabbitMQ, Zeek Conn, ModSecurity v3, Suricata EVE o una exportación JSON de Kubernetes Events.');
   }
   const isApache = detection.format === APACHE_ERROR_FORMAT;
   const isMysql = detection.format === MYSQL_ERROR_FORMAT;
@@ -331,6 +336,7 @@ export async function processLogFile(
   const elasticsearch = detection.format === ELASTICSEARCH_SERVER_FORMAT ? new ElasticsearchAggregator() : undefined;
   const linuxAuditd = detection.format === LINUX_AUDITD_FORMAT ? new LinuxAuditdAggregator() : undefined;
   const rabbitmq = isRabbitmq ? new RabbitmqAggregator() : undefined;
+  const modsecurity = isModsecurity ? new ModsecurityAggregator() : undefined;
   const suricataEve = isSuricata ? new SuricataEveAggregator() : undefined;
   const mongodb = detection.format === MONGODB_JSON_FORMAT ? new MongodbAggregator() : undefined;
   const sqlServer = detection.format === SQL_SERVER_FORMAT ? new SqlServerAggregator() : undefined;
@@ -344,6 +350,8 @@ export async function processLogFile(
   const awsVpcFlow = detection.format === VPC_FORMAT ? new AwsVpcFlowAggregator() : undefined;
   const fortigate = detection.format === FORTIGATE_TRAFFIC_FORMAT ? new FortigateTrafficAggregator() : undefined;
   const zeekConn = isZeekConn ? new ZeekConnAggregator() : undefined;
+  const windowsFirewall = detection.format === WINDOWS_FIREWALL_FORMAT ? new WindowsFirewallAggregator() : undefined;
+  const readWindowsFirewallLine = windowsFirewall ? createWindowsFirewallLineReader() : undefined;
   const readZeekLine = zeekConn ? createZeekConnLineReader() : undefined;
   const caddyAccess = isCaddyAccess ? new CaddyAccessAggregator() : undefined;
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
@@ -352,7 +360,7 @@ export async function processLogFile(
   const pfsense = detection.format === PFSENSE_FILTERLOG_FORMAT ? new PfsenseFilterlogAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || windowsDhcpAudit || nextcloud || iisW3c || zeekConn || openvpn || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || windowsDhcpAudit || nextcloud || iisW3c || windowsFirewall || zeekConn || openvpn || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || isPhpErrorLog || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -529,7 +537,7 @@ export async function processLogFile(
       return;
     }
 
-    const headerLine = readDhcpLine?.(raw,lineNumber) ?? readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber) ?? readZeekLine?.(raw, lineNumber) ?? (awsVpcFlow ? readVpcLine(raw,lineNumber) : undefined);
+    const headerLine = readDhcpLine?.(raw,lineNumber) ?? readJoomlaLine?.(raw, lineNumber) ?? readIisLine?.(raw, lineNumber) ?? readZeekLine?.(raw, lineNumber) ?? readWindowsFirewallLine?.(raw, lineNumber) ?? (awsVpcFlow ? readVpcLine(raw,lineNumber) : undefined);
     if (headerLine?.kind === 'ignored') return;
 
     totalNonEmptyLines++;
@@ -553,12 +561,14 @@ export async function processLogFile(
       iisW3c?.add(entry);
       awsVpcFlow?.add(entry);
       zeekConn?.add(entry);
+      windowsFirewall?.add(entry);
       openvpn?.add(entry);
       fortigate?.add(entry);
       joomla?.add(entry);
       sqlServer?.add(entry);
       rabbitmq?.add(entry);
       suricataEve?.add(entry);
+      modsecurity?.add(entry);
       linuxAuditd?.add(entry);
       redisServer?.add(entry);
       haproxyHttp?.add(entry);
@@ -596,6 +606,7 @@ export async function processLogFile(
       }
       if (elasticsearch && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), isElasticsearchError(entry.level) ? 'error' : entry.level === 'WARN' ? 'warn' : 'other');
       if (linuxAuditd && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), 'other');
+      if (modsecurity && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp+'Z'), Number(entry.metadata.messageCount)>0?'warn':'other');
       if (suricataEve && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), eveTemporalGroup(entry));
       if (rabbitmq && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), isRabbitmqError(entry.level) ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other');
       if (mongodb && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp), isMongoError(entry.level) ? 'error' : entry.level === 'WARNING' ? 'warn' : 'other');
@@ -613,7 +624,7 @@ export async function processLogFile(
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
       if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
-      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !windowsDhcpAudit && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !zeekConn && !openvpn && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !windowsDhcpAudit && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !windowsFirewall && !zeekConn && !openvpn && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -630,7 +641,15 @@ export async function processLogFile(
       ==================================================== */
 
       if (entries.length < retainedEntriesLimit) {
-        entries.push(boundLinePreview && entry.raw.length > LINE_PREVIEW_CHARS ? {
+        entries.push(isModsecurity ? {
+          ...entry,
+          raw: '[Contenido original disponible en el editor]',
+          metadata: {
+            ...entry.metadata,
+            ...(typeof entry.metadata.ruleIds === 'string' && entry.metadata.ruleIds.length > LINE_PREVIEW_CHARS
+              ? { ruleIds: entry.metadata.ruleIds.slice(0, LINE_PREVIEW_CHARS), previewTruncated: true } : {}),
+          },
+        } : boundLinePreview && entry.raw.length > LINE_PREVIEW_CHARS ? {
           ...entry,
           message: entry.message.slice(0, LINE_PREVIEW_CHARS),
           raw: entry.raw.slice(0, LINE_PREVIEW_CHARS),
@@ -650,7 +669,7 @@ export async function processLogFile(
         issues.push({
           lineNumber,
 
-          raw: boundLinePreview ? raw.slice(0, LINE_PREVIEW_CHARS) : raw,
+          raw: isModsecurity ? '[Línea no interpretada disponible en el editor]' : boundLinePreview ? raw.slice(0, LINE_PREVIEW_CHARS) : raw,
 
           reason: headerLine?.kind === 'issue' ? headerLine.issue.reason : 'Unrecognized or invalid log entry',
         });
@@ -697,7 +716,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: awsVpcFlow || openvpn || fortigate || pfsense || windowsDhcpAudit || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: awsVpcFlow || openvpn || fortigate || pfsense || windowsDhcpAudit || windowsFirewall || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -710,10 +729,12 @@ export async function processLogFile(
     ...(awsVpcFlow ? { awsVpcFlow: awsVpcFlow.result() } : {}),
     ...(fortigate ? { fortigateTraffic: fortigate.result() } : {}),
     ...(zeekConn ? { zeekConn: zeekConn.result() } : {}),
+    ...(windowsFirewall ? { windowsFirewall: windowsFirewall.result() } : {}),
     ...(openvpn ? { openvpn: openvpn.result() } : {}),
     ...(joomla ? { joomla: joomla.result() } : {}),
     ...(sqlServer ? { sqlServer: sqlServer.result() } : {}),
     ...(rabbitmq ? { rabbitmqJson: rabbitmq.result() } : {}),
+    ...(modsecurity ? { modsecurity: modsecurity.result() } : {}),
     ...(suricataEve ? { suricataEve: suricataEve.result() } : {}),
     ...(linuxAuditd ? { linuxAuditd: linuxAuditd.result() } : {}),
     ...(redisServer ? { redisServer: redisServer.result() } : {}),
