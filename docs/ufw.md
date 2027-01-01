@@ -1,0 +1,11 @@
+# UFW Firewall
+
+Importa texto UTF-8 de registros UFW del kernel, por ejemplo una exportación dedicada de /var/log/ufw.log. Se admiten prefijos de fecha BSD (sin año/zona), RFC5424, fecha ISO con host y kernel:, y mensajes UFW directos (sin instante UTC). Los prefijos admitidos son BLOCK, ALLOW, AUDIT, AUDIT INVALID y LIMIT BLOCK. No se interpretan como UFW los mensajes de otras aplicaciones ni los mensajes genéricos del kernel sin prefijo.
+
+- BLOCK y LIMIT BLOCK son bloqueos explícitamente etiquetados; ALLOW es permiso explícito. AUDIT y AUDIT INVALID únicamente son auditoría, no una decisión deducida.
+- El panel cuenta registros observados IPv4/IPv6, protocolos, puertos de destino, interfaces e IP. Una segunda LEN de UDP no sustituye la longitud IP original. Puertos ausentes siguen ausentes.
+- El editor permite filtrar los valores literales y ver la línea física original; los rankings retienen como máximo 500 claves y 12 resultados visibles por campo. Las fechas sin zona se mantienen como texto original, no como instantes UTC.
+- No se infieren ataques, conexiones únicas, duración, estado actual o cobertura total de la política. UFW puede registrar solo ciertas clases de paquetes y limitar la frecuencia, según su configuración.
+- Los informes y CSV incluyen recuentos agregados sin IP, MAC, host o interfaces. La exportación anonimizada de líneas o del archivo completo proyecta únicamente prefijo UFW, fecha UTC explícita, versión IP, etiquetas de protocolo de una lista cerrada y datos numéricos de puertos/longitud/ICMP. Omite campos arbitrarios y líneas no interpretadas; no es una copia del registro ni garantiza anonimato, por lo que hay que revisar antes de compartir. La exportación original permanece intacta. No hay acceso a redes ni a un firewall activo.
+
+Referencias: [Ubuntu manpage ufw(8), sección LOGGING](https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html), [Ubuntu security documentation, Firewall](https://documentation.ubuntu.com/security/security-features/network/firewall/). Los prefijos se corroboraron en [las pruebas de logging de UFW empaquetadas en Debian](https://sources.debian.org/src/ufw/0.35-4/tests/good/logging/result). Los ejemplos en pruebas locales son sintéticos, no datos de un sistema real.

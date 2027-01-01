@@ -227,6 +227,16 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Rol Redis con más registros', result.redisServer.roles[0]?.name);
   }
   if (result.sqlServer) add('Proceso SQL Server', result.sqlServer.processes[0]?.name);
+  if (result.ufw) {
+    const summary = result.ufw;
+    add('Registros de paquetes UFW', summary.records);
+    add('Bloqueados UFW', summary.actions.block);
+    add('Permitidos UFW', summary.actions.allow);
+    add('Auditoría UFW (sin decisión inferida)', summary.actions.audit);
+    add('IPv4 / IPv6 UFW', summary.v4+' / '+summary.v6);
+    add('Sin instante UTC declarado', summary.undated);
+    add('Interpretación UFW', 'Registros observados; no son flujos únicos, ataques ni el estado actual del firewall. La política y el nivel de logging pueden limitar los registros.');
+  }
   if (result.windowsDhcpAudit) {
     const summary = result.windowsDhcpAudit;
     add('Registros de auditoría DHCP', summary.records);

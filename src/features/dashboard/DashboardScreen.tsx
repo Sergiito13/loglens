@@ -31,6 +31,8 @@ import { JOOMLA_FORMAT } from '../../core/logs/parsers/joomlaSyntax';
 import { JoomlaDashboard } from './formats/joomla/JoomlaDashboard';
 import { WINDOWS_EVENT_XML_FORMAT } from '../../core/logs/parsers/windowsEventXmlSyntax';
 import { WindowsEventXmlDashboard } from './formats/windows-event-xml/WindowsEventXmlDashboard';
+import { UFW_FORMAT } from '../../core/logs/parsers/ufw.parser';
+import { UfwDashboard } from './formats/ufw/UfwDashboard';
 import { WINDOWS_DHCP_AUDIT_FORMAT } from '../../core/logs/parsers/windowsDhcpAudit.parser';
 import { WindowsDhcpAuditDashboard } from './formats/windows-dhcp-audit/WindowsDhcpAuditDashboard';
 import { PFSENSE_FILTERLOG_FORMAT } from '../../core/logs/parsers/pfsenseFilterlog.parser';
@@ -142,6 +144,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case WINDOWS_EVENT_XML_FORMAT:
       if (props.result.windowsEventXml) return <WindowsEventXmlDashboard {...props} summary={props.result.windowsEventXml} />;
+      break;
+    case UFW_FORMAT:
+      if (props.result.ufw) return <UfwDashboard {...props} summary={props.result.ufw} />;
       break;
     case WINDOWS_DHCP_AUDIT_FORMAT:
       if (props.result.windowsDhcpAudit) return <WindowsDhcpAuditDashboard {...props} summary={props.result.windowsDhcpAudit} />;
