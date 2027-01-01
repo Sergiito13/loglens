@@ -39,6 +39,8 @@ import { SYSLOG_FORMAT } from '../../core/logs/parsers/syslogSyntax';
 import { SyslogDashboard } from './formats/syslog/SyslogDashboard';
 import { NEXTCLOUD_FORMAT } from '../../core/logs/parsers/nextcloudSyntax';
 import { NextcloudDashboard } from './formats/nextcloud/NextcloudDashboard';
+import { BIND9_QUERY_FORMAT } from '../../core/logs/parsers/bind9Query.parser';
+import { Bind9QueryDashboard } from './formats/bind9-query/Bind9QueryDashboard';
 import { OPENVPN_FORMAT } from '../../core/logs/parsers/openvpn.parser';
 import { OpenvpnDashboard } from './formats/openvpn/OpenvpnDashboard';
 import { VPC_FORMAT } from '../../core/logs/parsers/awsVpcFlow.parser';
@@ -153,6 +155,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case FORTIGATE_TRAFFIC_FORMAT:
       if (props.result.fortigateTraffic) return <FortigateTrafficDashboard {...props} summary={props.result.fortigateTraffic} />;
+      break;
+    case BIND9_QUERY_FORMAT:
+      if (props.result.bind9Query) return <Bind9QueryDashboard {...props} summary={props.result.bind9Query} />;
       break;
     case OPENVPN_FORMAT:
       if (props.result.openvpn) return <OpenvpnDashboard {...props} summary={props.result.openvpn} />;

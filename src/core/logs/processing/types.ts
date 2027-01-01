@@ -27,6 +27,7 @@ import type { MysqlErrorDashboardSummary } from '../analysis/mysqlErrorDashboard
 import type { MysqlSlowQueryDashboardSummary } from '../analysis/mysqlSlowQueryDashboardSummary';
 import type { PostgresqlDashboardSummary } from '../analysis/postgresqlDashboardSummary';
 import type { SpringBootDashboardSummary } from '../analysis/springBootDashboardSummary';
+import type { Bind9QuerySummary } from '../analysis/bind9QuerySummary';
 import type { OpenvpnSummary } from '../analysis/openvpnSummary';
 import type { AwsVpcFlowSummary } from '../analysis/awsVpcFlowSummary';
 import type { FortigateTrafficSummary } from '../analysis/fortigateTrafficSummary';
@@ -181,6 +182,7 @@ export interface LogProcessingResult {
   awsVpcFlow?: AwsVpcFlowSummary;
   zeekConn?: ZeekConnSummary;
   windowsFirewall?: WindowsFirewallSummary;
+  bind9Query?: Bind9QuerySummary;
   openvpn?: OpenvpnSummary;
   fortigateTraffic?: FortigateTrafficSummary;
   nextcloud?: NextcloudSummary;
