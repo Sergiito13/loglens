@@ -41,6 +41,8 @@ import { NEXTCLOUD_FORMAT } from '../../core/logs/parsers/nextcloudSyntax';
 import { NextcloudDashboard } from './formats/nextcloud/NextcloudDashboard';
 import { BIND9_QUERY_FORMAT } from '../../core/logs/parsers/bind9Query.parser';
 import { Bind9QueryDashboard } from './formats/bind9-query/Bind9QueryDashboard';
+import { FAIL2BAN_FORMAT } from '../../core/logs/parsers/fail2ban.parser';
+import { Fail2banDashboard } from './formats/fail2ban/Fail2banDashboard';
 import { OPENVPN_FORMAT } from '../../core/logs/parsers/openvpn.parser';
 import { OpenvpnDashboard } from './formats/openvpn/OpenvpnDashboard';
 import { VPC_FORMAT } from '../../core/logs/parsers/awsVpcFlow.parser';
@@ -158,6 +160,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case BIND9_QUERY_FORMAT:
       if (props.result.bind9Query) return <Bind9QueryDashboard {...props} summary={props.result.bind9Query} />;
+      break;
+    case FAIL2BAN_FORMAT:
+      if (props.result.fail2ban) return <Fail2banDashboard {...props} summary={props.result.fail2ban} />;
       break;
     case OPENVPN_FORMAT:
       if (props.result.openvpn) return <OpenvpnDashboard {...props} summary={props.result.openvpn} />;

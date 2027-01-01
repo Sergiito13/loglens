@@ -40,6 +40,8 @@ import { NextcloudAggregator } from '../analysis/nextcloudSummary';
 import { NEXTCLOUD_FORMAT } from '../parsers/nextcloudSyntax';
 import { Bind9QueryAggregator } from '../analysis/bind9QuerySummary';
 import { BIND9_QUERY_FORMAT } from '../parsers/bind9Query.parser';
+import { Fail2banAggregator } from '../analysis/fail2banSummary';
+import { FAIL2BAN_FORMAT } from '../parsers/fail2ban.parser';
 import { OpenvpnAggregator } from '../analysis/openvpnSummary';
 import { OPENVPN_FORMAT } from '../parsers/openvpn.parser';
 import { AwsVpcFlowAggregator } from '../analysis/awsVpcFlowSummary';
@@ -349,6 +351,7 @@ export async function processLogFile(
   const iisW3c = detection.format === IIS_W3C_FORMAT ? new IisW3cAggregator() : undefined;
   const readIisLine = iisW3c ? createIisW3cLineReader() : undefined;
   const bind9Query = detection.format === BIND9_QUERY_FORMAT ? new Bind9QueryAggregator() : undefined;
+  const fail2ban = detection.format === FAIL2BAN_FORMAT ? new Fail2banAggregator() : undefined;
   const openvpn = detection.format === OPENVPN_FORMAT ? new OpenvpnAggregator() : undefined;
   const awsVpcFlow = detection.format === VPC_FORMAT ? new AwsVpcFlowAggregator() : undefined;
   const fortigate = detection.format === FORTIGATE_TRAFFIC_FORMAT ? new FortigateTrafficAggregator() : undefined;
@@ -363,7 +366,7 @@ export async function processLogFile(
   const pfsense = detection.format === PFSENSE_FILTERLOG_FORMAT ? new PfsenseFilterlogAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(bind9Query || awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || windowsDhcpAudit || nextcloud || iisW3c || windowsFirewall || zeekConn || openvpn || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(bind9Query || awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || windowsDhcpAudit || nextcloud || iisW3c || windowsFirewall || zeekConn || openvpn || fail2ban || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || isPhpErrorLog || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -567,6 +570,7 @@ export async function processLogFile(
       windowsFirewall?.add(entry);
       bind9Query?.add(entry);
       openvpn?.add(entry);
+      fail2ban?.add(entry);
       fortigate?.add(entry);
       joomla?.add(entry);
       sqlServer?.add(entry);
@@ -628,7 +632,7 @@ export async function processLogFile(
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
       if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
-      if (!bind9Query && !linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !windowsDhcpAudit && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !windowsFirewall && !zeekConn && !openvpn && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!bind9Query && !linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !windowsDhcpAudit && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !windowsFirewall && !zeekConn && !openvpn && !fail2ban && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -720,7 +724,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: bind9Query || awsVpcFlow || openvpn || fortigate || pfsense || windowsDhcpAudit || windowsFirewall || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: bind9Query || awsVpcFlow || openvpn || fail2ban || fortigate || pfsense || windowsDhcpAudit || windowsFirewall || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -736,6 +740,7 @@ export async function processLogFile(
     ...(windowsFirewall ? { windowsFirewall: windowsFirewall.result() } : {}),
     ...(bind9Query ? { bind9Query: bind9Query.result() } : {}),
     ...(openvpn ? { openvpn: openvpn.result() } : {}),
+    ...(fail2ban ? { fail2ban: fail2ban.result() } : {}),
     ...(joomla ? { joomla: joomla.result() } : {}),
     ...(sqlServer ? { sqlServer: sqlServer.result() } : {}),
     ...(rabbitmq ? { rabbitmqJson: rabbitmq.result() } : {}),
