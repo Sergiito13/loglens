@@ -4,7 +4,8 @@ import { parseJoomlaRow } from '../core/logs/parsers/joomla.parser';
 import { JOOMLA_FORMAT } from '../core/logs/parsers/joomlaSyntax';
 import { buildZeekLayoutIndex } from '../core/editor/zeekLayoutIndex';
 import { parseZeekConnRow, ZEEK_CONN_FORMAT } from '../core/logs/parsers/zeekConn.parser';
-import { buildIisFieldsIndex, buildJoomlaFieldsIndex } from '../core/editor/iisFieldsIndex';
+import { parseWindowsDhcpAuditRow, WINDOWS_DHCP_AUDIT_FORMAT } from '../core/logs/parsers/windowsDhcpAudit.parser';
+import { buildWindowsDhcpFieldsIndex, buildIisFieldsIndex, buildJoomlaFieldsIndex } from '../core/editor/iisFieldsIndex';
 import { parseIisW3cRow } from '../core/logs/parsers/iisW3c.parser';
 import { IIS_W3C_FORMAT } from '../core/logs/parsers/iisW3cSyntax';
 import { buildLineIndex, readLinePage, readSelectedLines, MAX_PAGE_LINES } from '../core/editor/lineIndex';
@@ -39,7 +40,7 @@ const mark = (row: EditorLine): ExplorerLine => {
   const item: ExplorerLine = { ...row, related: containsLine(base, row.number) };
   const fields = !row.truncated && iisFields?.(row.number);
   const layout = !row.truncated && zeekLayouts?.(row.number);
-  const entry = layout ? parseZeekConnRow(row.text,row.number,layout) : fields && (adapter?.format === JOOMLA_FORMAT ? parseJoomlaRow(row.text, row.number, fields) : parseIisW3cRow(row.text, row.number, fields));
+  const entry = layout ? parseZeekConnRow(row.text,row.number,layout) : fields && (adapter?.format === WINDOWS_DHCP_AUDIT_FORMAT ? parseWindowsDhcpAuditRow(row.text,row.number,fields) : adapter?.format === JOOMLA_FORMAT ? parseJoomlaRow(row.text, row.number, fields) : parseIisW3cRow(row.text, row.number, fields));
   if (entry && adapter) item.inspection = adapter.inspect(entry);
   return item;
 };
@@ -66,6 +67,7 @@ self.onmessage = async (event: MessageEvent<EditorRequest>) => {
       index = await buildLineIndex(file, reporter('index', file.size));
       if (adapter.format === ZEEK_CONN_FORMAT) zeekLayouts = await buildZeekLayoutIndex(file);
       if (adapter.format === IIS_W3C_FORMAT) iisFields = await buildIisFieldsIndex(file);
+      if (adapter.format === WINDOWS_DHCP_AUDIT_FORMAT) iisFields = await buildWindowsDhcpFieldsIndex(file);
       if (adapter.format === JOOMLA_FORMAT) iisFields = await buildJoomlaFieldsIndex(file);
       base = problem === null && !route && !backend && !peakRange && !laravelException ? [] : await scanMatches(file, { problem, route, backend, peakRange, laravelException, text: '', filters: {} }, adapter, reporter('matches', file.size));
       send({ type: 'ready', lineCount: index.lineCount, matchCount: base.length, density: matchDensity(base, index.lineCount, Math.max(1, Math.min(80, index.lineCount))) });

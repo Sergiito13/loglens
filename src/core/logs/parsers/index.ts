@@ -13,6 +13,7 @@ import { dockerJsonParser } from './dockerJson.parser';
 import { sqlServerErrorParser } from './sqlServerError.parser';
 import { joomlaParser } from './joomla.parser';
 import { windowsEventXmlParser } from './windowsEventXml.parser';
+import { windowsDhcpAuditParser } from './windowsDhcpAudit.parser';
 import { pfsenseFilterlogParser } from './pfsenseFilterlog.parser';
 import { syslogParser } from './syslog.parser';
 import { nextcloudParser } from './nextcloud.parser';
@@ -59,4 +60,4 @@ import { mysqlSlowQueryParser } from './mysqlSlowQuery.parser';
 import { kubernetesEventsParser } from './kubernetesEvents.parser';
 import { phpFpmSlowParser } from './phpFpmSlow.parser';
 
-export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, dockerJsonParser, rabbitmqJsonParser, suricataEveParser, mongodbJsonParser, elasticsearchServerParser, criParser, cloudflareHttpParser, springBootParser, tomcatCatalinaParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser, phpFpmSlowParser, kubernetesEventsParser, cloudTrailParser, traefikAccessParser, caddyAccessParser, iisW3cParser, awsVpcFlowParser, zeekConnParser, openvpnParser, fortigateTrafficParser, joomlaParser, sqlServerErrorParser, nextcloudParser, syslogParser, pfsenseFilterlogParser, windowsEventXmlParser, redisServerParser, haproxyHttpParser, linuxAuditdParser, phpErrorParser];
+export const logParsers: readonly LogParser[] = [apacheErrorParser, nginxErrorParser, httpAccessParser, laravelParser, dockerComposeParser, dockerJsonParser, rabbitmqJsonParser, suricataEveParser, mongodbJsonParser, elasticsearchServerParser, criParser, cloudflareHttpParser, springBootParser, tomcatCatalinaParser, postgresqlJsonParser, mysqlErrorParser, aspnetCoreJsonParser, systemdJournalJsonParser, mysqlSlowQueryParser, phpFpmSlowParser, kubernetesEventsParser, cloudTrailParser, traefikAccessParser, caddyAccessParser, iisW3cParser, awsVpcFlowParser, zeekConnParser, openvpnParser, fortigateTrafficParser, joomlaParser, sqlServerErrorParser, nextcloudParser, syslogParser, pfsenseFilterlogParser, windowsDhcpAuditParser, windowsEventXmlParser, redisServerParser, haproxyHttpParser, linuxAuditdParser, phpErrorParser];

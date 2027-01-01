@@ -13,6 +13,7 @@ import type { CriSummary } from '../analysis/criSummary';
 import type { DockerJsonSummary } from '../analysis/dockerJsonSummary';
 import type { SqlServerSummary } from '../analysis/sqlServerErrorSummary';
 import type { JoomlaSummary } from '../analysis/joomlaSummary';
+import type { WindowsDhcpAuditSummary } from '../analysis/windowsDhcpAuditSummary';
 import type { PfsenseFilterlogSummary } from '../analysis/pfsenseFilterlogSummary';
 import type { SyslogSummary } from '../analysis/syslogSummary';
 import type { NextcloudSummary } from '../analysis/nextcloudSummary';
@@ -181,6 +182,7 @@ export interface LogProcessingResult {
   fortigateTraffic?: FortigateTrafficSummary;
   nextcloud?: NextcloudSummary;
   syslog?: SyslogSummary;
+  windowsDhcpAudit?: WindowsDhcpAuditSummary;
   pfsenseFilterlog?: PfsenseFilterlogSummary;
   joomla?: JoomlaSummary;
   sqlServer?: SqlServerSummary;
