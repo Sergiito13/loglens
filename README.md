@@ -221,3 +221,5 @@ npm run preview
 - [Exportación anonimizada local: reglas, alcance y límites](docs/anonymized-export.md)
 
 [Tipos de informe personalizables](docs/custom-report-types.md): ejecutivo, técnico e incidentes con selección de secciones y salida original o redactada localmente.
+
+- [Informe HTML interactivo sin conexión](docs/interactive-html-report.md): gráficos y tablas filtrables, original o redactado localmente.

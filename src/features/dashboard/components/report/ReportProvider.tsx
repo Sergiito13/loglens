@@ -10,6 +10,7 @@ import { ExportMenu } from '../../../export/ExportMenu';
 import { copyMarkdown, downloadMarkdown, printReport } from './reportActions';
 import { ReportContext, type ReportMode } from './ReportContext';
 import { ReportCsvDialog } from './ReportCsvDialog';
+import { ReportHtmlDialog } from './ReportHtmlDialog';
 import { ReportOptionsControl } from './ReportOptionsControl';
 import './Report.css';
 
@@ -42,7 +43,7 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
     setStatus('');
     setLoading(true);
     setMode(nextMode);
-    if (nextMode === 'csv-original' || nextMode === 'csv-anonymous') { setLoading(false); return; }
+    if (nextMode === 'csv-original' || nextMode === 'csv-anonymous' || nextMode === 'html-original' || nextMode === 'html-anonymous') { setLoading(false); return; }
     void collectReportData(file, result, next.signal).then(data => {
       if (next.signal.aborted) return;
       if (nextMode === 'anonymous') {
@@ -61,6 +62,7 @@ export function ReportProvider({ file, result, children }: Pick<DashboardProps, 
   return <ReportContext.Provider value={open}>
     {children}
     {(mode === 'csv-original' || mode === 'csv-anonymous') && <ReportCsvDialog file={file} result={result} anonymous={mode === 'csv-anonymous'} onClose={close} />}
+    {(mode === 'html-original' || mode === 'html-anonymous') && <ReportHtmlDialog file={file} result={result} anonymous={mode === 'html-anonymous'} onClose={close} />}
     {mode === 'anonymous' && (anonymousSource
       ? <AnonymizedExport source={anonymousSource} onClose={close} />
       : <dialog ref={dialog} className="ll-report-dialog" aria-labelledby="ll-report-loading-title" onClose={close}>

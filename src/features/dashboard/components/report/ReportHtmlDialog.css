@@ -1,0 +1,9 @@
+.ll-report-html iframe {
+  display: block;
+  width: 100%;
+  min-height: 340px;
+  height: min(52vh, 620px);
+  border: 1px solid var(--border, #393662);
+  border-radius: 9px;
+  background: #090e28;
+}
