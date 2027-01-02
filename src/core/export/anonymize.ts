@@ -1,6 +1,7 @@
 import { OPENSSH_FORMAT, OPENSSH_NAME, parseOpenSshLine } from '../logs/parsers/openssh.parser';
 import { BIND9_QUERY_FORMAT, parseBind9QueryLine } from '../logs/parsers/bind9Query.parser';
 import { FAIL2BAN_FORMAT, FAIL2BAN_NAME, parseFail2banLine } from '../logs/parsers/fail2ban.parser';
+import { POSTFIX_FORMAT, POSTFIX_NAME, parsePostfixLine } from '../logs/parsers/postfix.parser';
 import { SQUID_FORMAT, parseSquidLine, squidSafeFields } from '../logs/parsers/squid.parser';
 import { UFW_FORMAT, parseUfwLine } from '../logs/parsers/ufw.parser';
 import { MODSECURITY_FORMAT, parseModsecurityLine } from '../logs/parsers/modsecurity.parser';
@@ -17,6 +18,7 @@ type Rule = keyof typeof RULE_LABELS;
 export type Counts = Record<Rule, number>;
 export const isOpenSshReportFormat = (format: string | undefined) => format === OPENSSH_NAME || format === OPENSSH_FORMAT;
 export const isFail2banReportFormat = (format: string | undefined) => format === FAIL2BAN_NAME || format === FAIL2BAN_FORMAT;
+export const isPostfixReportFormat = (format: string | undefined) => format === POSTFIX_NAME || format === POSTFIX_FORMAT;
 export type ExportSource =
   | { kind: 'rows'; format?: string; rows: { number: number; text: string }[] }
   | { kind: 'file'; file: File; format?: string }
@@ -136,12 +138,12 @@ export async function prepareExport(source: ExportSource): Promise<ExportResult>
     const includes = (section: ReportOptions['sections'][number]) => options.sections.includes(section);
     const scrub = (value: string) => redactText(data.filename ? value.replaceAll(data.filename, () => { counts.omitted++; return '[Archivo omitido]'; }) : value, counts).text;
     const error = data.analysis.mainError;
-    const fail2ban = isFail2banReportFormat(data.format) || isOpenSshReportFormat(data.format);
+    const omitFreeText = isFail2banReportFormat(data.format) || isOpenSshReportFormat(data.format) || isPostfixReportFormat(data.format);
     const levels: Record<string, number> = Object.create(null);
     if (includes('levels')) for (const [key, value] of Object.entries(data.analysis.levels)) { const safe = scrub(key); levels[safe] = (levels[safe] ?? 0) + value; }
     const analysis = { ...data.analysis, levels,
       mainError: error && { ...error,
-        message: includes('mainError') && options.preset !== 'executive' ? fail2ban ? (counts.omitted++, '[Mensaje omitido]') : scrub(error.message) : '',
+        message: includes('mainError') && options.preset !== 'executive' ? omitFreeText ? (counts.omitted++, '[Mensaje omitido]') : scrub(error.message) : '',
         level: includes('mainError') ? scrub(error.level) : '',
         first: includes('mainError') && error.first ? scrub(error.first) : null,
         last: includes('mainError') && error.last ? scrub(error.last) : null, metadata: {} },
@@ -152,7 +154,7 @@ export async function prepareExport(source: ExportSource): Promise<ExportResult>
       details: includes('details') ? data.details.map((detail,index) => options.preset === 'executive' && index >= 4 ? { label: '', value: '' } : { label: scrub(detail.label), value: typeof detail.value === 'string' ? scrub(detail.value) : detail.value }) : [],
       context: includes('context') ? data.context.map(row => {
         if (row.truncated) { counts.omitted++; return { ...row, text: '[Contexto parcial omitido]' }; }
-        if(fail2ban){counts.omitted++;return {...row,text:'[Contexto omitido]'};}
+        if(omitFreeText){counts.omitted++;return {...row,text:'[Contexto omitido]'};}
         return { ...row, text: scrub(row.text) };
       }) : [],
     }, options);
@@ -194,6 +196,15 @@ export async function prepareExport(source: ExportSource): Promise<ExportResult>
         counts.omitted++;
         const entry = parseModsecurityLine(line, 1);
         return entry ? JSON.stringify({transaction:{time_stamp:entry.timestamp, is_interrupted:entry.metadata.interrupted??null, message_count:entry.metadata.messageCount??null, http_code:entry.metadata.status??null}}) : '[Registro no interpretado omitido]';
+      }).join('');
+    } else if (source.format === POSTFIX_FORMAT) {
+      // Mail logs may contain recipient data, identifiers and opaque relay replies.
+      text = raw.split(/(\r\n|\r|\n)/u).map((line, index) => {
+        if (index % 2 || !line.trim()) return line;
+        counts.omitted++;
+        const entry = parsePostfixLine(line, 1);
+        return entry ? JSON.stringify({timestamp:entry.timestamp,level:entry.level,category:entry.metadata.category,
+          deliveryStatus:entry.metadata.deliveryStatus,queueStatus:entry.metadata.queueStatus,dsn:entry.metadata.dsn,delay:entry.metadata.delay,noQueue:entry.metadata.noQueue}) : '[Registro no interpretado omitido]';
       }).join('');
     } else if (source.format === SQUID_FORMAT) {
       // URI, ident, client, peer and media type can contain arbitrary secrets.

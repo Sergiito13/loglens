@@ -1,3 +1,4 @@
+import { POSTFIX_FORMAT } from '../logs/parsers/postfix.parser';
 import { SQUID_FORMAT } from '../logs/parsers/squid.parser';
 import { OPENSSH_FORMAT } from '../logs/parsers/openssh.parser';
 import { UFW_FORMAT } from '../logs/parsers/ufw.parser';
@@ -73,7 +74,7 @@ export async function scanMatches(
     },{chunkSize:chunkBytes,progress});
     return matches;
   }
-  if ((adapter.format === UFW_FORMAT && query.filters.ufwAction === 'invalid') || (adapter.format === OPENSSH_FORMAT && query.filters.sshEvent === 'invalid-line')) {
+  if ((adapter.format === UFW_FORMAT && query.filters.ufwAction === 'invalid') || (adapter.format === OPENSSH_FORMAT && query.filters.sshEvent === 'invalid-line') || (adapter.format === POSTFIX_FORMAT && query.filters.postfixCategory === 'invalid')) {
     if (activeFilters.length !== 1 || query.problem !== null || query.route || query.backend || query.backendEndpoint || query.peakRange || exceptionKey) return matches;
     await scanLines(file,(raw,line)=>{
       if(raw.trim() && !adapter.parser.parseLine(raw,line) && (!needle||raw.toLowerCase().includes(needle))) matches.push(line);

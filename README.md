@@ -15,6 +15,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 - **AWS VPC Flow Logs**: registros v2, decisiones de red, contadores y calidad de captura. [Guía](docs/aws-vpc-flow.md).
 
 - **Fail2ban**: coincidencias y acciones registradas por jail, con navegación física. [Guía](docs/fail2ban.md).
+- **Postfix Mail Log**: estados de entrega, rechazos, errores y navegación por Queue ID. [Guía](docs/postfix-mail-log.md).
 - **OpenVPN Community 2.6**: autenticación, eventos de conexión, errores TLS y navegación física. [Guía](docs/openvpn.md).
 
 - **pfSense Filterlog**: CSV nativo con o sin encabezado Syslog; decisiones del cortafuegos, IPv4/IPv6, reglas, interfaces, protocolos, direcciones y puertos. [Guía](docs/pfsense-filterlog.md).

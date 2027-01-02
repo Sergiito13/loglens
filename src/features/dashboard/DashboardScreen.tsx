@@ -33,6 +33,8 @@ import { JOOMLA_FORMAT } from '../../core/logs/parsers/joomlaSyntax';
 import { JoomlaDashboard } from './formats/joomla/JoomlaDashboard';
 import { WINDOWS_EVENT_XML_FORMAT } from '../../core/logs/parsers/windowsEventXmlSyntax';
 import { WindowsEventXmlDashboard } from './formats/windows-event-xml/WindowsEventXmlDashboard';
+import { POSTFIX_FORMAT } from '../../core/logs/parsers/postfix.parser';
+import { PostfixDashboard } from './formats/postfix/PostfixDashboard';
 import { SQUID_FORMAT } from '../../core/logs/parsers/squid.parser';
 import { SquidDashboard } from './formats/squid/SquidDashboard';
 import { UFW_FORMAT } from '../../core/logs/parsers/ufw.parser';
@@ -148,6 +150,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case WINDOWS_EVENT_XML_FORMAT:
       if (props.result.windowsEventXml) return <WindowsEventXmlDashboard {...props} summary={props.result.windowsEventXml} />;
+      break;
+    case POSTFIX_FORMAT:
+      if (props.result.postfix) return <PostfixDashboard {...props} summary={props.result.postfix} />;
       break;
     case SQUID_FORMAT:
       if (props.result.squid) return <SquidDashboard {...props} summary={props.result.squid} />;
