@@ -227,6 +227,22 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Rol Redis con más registros', result.redisServer.roles[0]?.name);
   }
   if (result.sqlServer) add('Proceso SQL Server', result.sqlServer.processes[0]?.name);
+  if (result.postfix) {
+    const s = result.postfix;
+    add('Registros Postfix', s.records);
+    add('Registros de entrega explícita Postfix', s.deliveryRecords);
+    add('Sent Postfix', s.categories.sent);
+    add('Deferred Postfix', s.categories.deferred);
+    add('Bounced Postfix', s.categories.bounced);
+    add('Expirados Postfix', s.categories.expired);
+    add('Rechazos NOQUEUE Postfix', s.categories.rejected);
+    add('Avisos de rechazo Postfix', s.categories.rejectWarning);
+    add('Avisos Postfix', s.categories.warning);
+    add('Errores Postfix', s.categories.error);
+    add('Otros registros Postfix', s.categories.other);
+    add('Sin instante UTC declarado', s.undated);
+    add('Interpretación Postfix', 'Registros observados; no identifican mensajes únicos, buzones leídos ni ataques. Reintentos y distintos destinatarios pueden compartir un Queue ID.');
+  }
   if (result.squid) {
     const s = result.squid;
     add('Registros Squid', s.records);
@@ -298,6 +314,8 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   if (result.phpFpmSlow) add('Peticiones lentas PHP-FPM', result.phpFpmSlow.events);
   if (result.postgresqlDashboard) add('Sentencias con duración', result.postgresqlDashboard.timedStatements);
   if (result.aspnetCoreDashboard) add('Excepciones ASP.NET Core', result.aspnetCoreDashboard.exceptions);
+  // Postfix reports expose only the explicit count summary; the error context is handled separately.
+  if (result.postfix) return details;
   // Format metadata already comes from normalized parsers; only a bounded allowlist.
   const metadata = result.reportAnalysis?.mainError?.metadata ?? {};
   const labels: Record<string, string> = {

@@ -15,6 +15,7 @@ import { dockerJsonEditorAdapter } from './dockerJson.adapter';
 import { sqlServerEditorAdapter } from './sqlServerError.adapter';
 import { joomlaEditorAdapter } from './joomla.adapter';
 import { windowsEventXmlEditorAdapter } from './windowsEventXml.adapter';
+import { postfixEditorAdapter } from './postfix.adapter';
 import { squidEditorAdapter } from './squid.adapter';
 import { ufwEditorAdapter } from './ufw.adapter';
 import { windowsDhcpAuditEditorAdapter } from './windowsDhcpAudit.adapter';
@@ -61,6 +62,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [caddyAccessEditorAdapter.format, caddyAccessEditorAdapter],
   [nextcloudEditorAdapter.format, nextcloudEditorAdapter],
   [syslogEditorAdapter.format, syslogEditorAdapter],
+  [postfixEditorAdapter.format, postfixEditorAdapter],
   [ufwEditorAdapter.format, ufwEditorAdapter],
   [squidEditorAdapter.format, squidEditorAdapter],
   [opensshEditorAdapter.format, opensshEditorAdapter],

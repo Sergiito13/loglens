@@ -15,6 +15,7 @@ import type { CriSummary } from '../analysis/criSummary';
 import type { DockerJsonSummary } from '../analysis/dockerJsonSummary';
 import type { SqlServerSummary } from '../analysis/sqlServerErrorSummary';
 import type { JoomlaSummary } from '../analysis/joomlaSummary';
+import type { PostfixSummary } from '../analysis/postfixSummary';
 import type { SquidSummary } from '../analysis/squidSummary';
 import type { UfwSummary } from '../analysis/ufwSummary';
 import type { WindowsDhcpAuditSummary } from '../analysis/windowsDhcpAuditSummary';
@@ -192,6 +193,7 @@ export interface LogProcessingResult {
   fortigateTraffic?: FortigateTrafficSummary;
   nextcloud?: NextcloudSummary;
   syslog?: SyslogSummary;
+  postfix?: PostfixSummary;
   ufw?: UfwSummary;
   squid?: SquidSummary;
   openssh?: OpenSshSummary;
