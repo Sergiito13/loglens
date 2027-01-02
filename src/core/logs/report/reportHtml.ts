@@ -1,4 +1,4 @@
-import { MAX_EXPORT_CHARS, redactText, isFail2banReportFormat, type Counts } from '../../export/anonymize';
+import { MAX_EXPORT_CHARS, redactText, isFail2banReportFormat, isOpenSshReportFormat, type Counts } from '../../export/anonymize';
 import type { ReportData } from './reportData';
 
 export type HtmlReportSource = Omit<ReportData, 'context'>;
@@ -84,7 +84,7 @@ export function prepareHtmlReport(source: HtmlReportSource, anonymous: boolean):
   const levelRows = [...levels].sort(([a],[b]) => a.localeCompare(b));
   const error = analysis.mainError;
   const errorRows: Cell[][] = analysis.rankingLimited || !error ? [] : [
-    ['Mensaje', anonymous && isFail2banReportFormat(source.format) ? (counts.omitted++, '[Mensaje omitido]') : scrub(error.message || '(sin mensaje)')], ['Nivel', scrub(error.level)],
+    ['Mensaje', anonymous && (isFail2banReportFormat(source.format) || isOpenSshReportFormat(source.format)) ? (counts.omitted++, '[Mensaje omitido]') : scrub(error.message || '(sin mensaje)')], ['Nivel', scrub(error.level)],
     ['Apariciones exactas', error.count], ['Primera fecha', scrub(error.first ?? 'Sin fecha')],
     ['Última fecha', scrub(error.last ?? 'Sin fecha')], ['Primera línea física', error.line], ['Última línea física', error.lastLine],
   ];

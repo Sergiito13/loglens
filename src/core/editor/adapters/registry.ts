@@ -1,3 +1,4 @@
+import { opensshEditorAdapter } from './openssh.adapter';
 import { linuxAuditdEditorAdapter } from './linuxAuditd.adapter';
 import { cloudTrailEditorAdapter } from './cloudTrail.adapter';
 import { phpErrorEditorAdapter } from './phpError.adapter';
@@ -62,6 +63,7 @@ const adapters: ReadonlyMap<string, EditorAdapter> = new Map([
   [syslogEditorAdapter.format, syslogEditorAdapter],
   [ufwEditorAdapter.format, ufwEditorAdapter],
   [squidEditorAdapter.format, squidEditorAdapter],
+  [opensshEditorAdapter.format, opensshEditorAdapter],
   [windowsDhcpAuditEditorAdapter.format, windowsDhcpAuditEditorAdapter],
   [pfsenseFilterlogEditorAdapter.format, pfsenseFilterlogEditorAdapter],
   [windowsEventXmlEditorAdapter.format, windowsEventXmlEditorAdapter],

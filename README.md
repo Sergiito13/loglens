@@ -7,6 +7,7 @@ Analiza archivos de registro en el navegador. Los archivos se procesan localment
 - **Squid Access (native)**: registros de proxy en formato nativo, etiquetas de resultado, códigos, bytes y duración, filtros y navegación física. [Guía](docs/squid-access.md).
 
 - **ModSecurity v3 Audit JSON**: transacciones auditadas, mensajes de reglas, estados HTTP e interrupciones explícitas; editor e informe. [Guía](docs/modsecurity-v3-audit-json.md).
+- **OpenSSH (sshd)**: resultados de autenticación y cierres explícitos, filtros y exportación anonimizada. [Guía](docs/openssh.md).
 - **UFW Firewall**: registros nativos del kernel, acciones explícitas, protocolos, interfaces y puertos. [Guía](docs/ufw.md).
 - **Windows Firewall (pfirewall.log)**: decisiones ALLOW/DROP, IPv4/IPv6, protocolos, puertos y editor con esquema nativo dinámico. [Guía](docs/windows-firewall.md).
 - **Suricata EVE JSON**: eventos nativos NDJSON, alertas, prioridades, regla y veredicto, flujos correlacionados por `flow_id` exacto, editor e informe. [Guía](docs/suricata-eve-json.md).

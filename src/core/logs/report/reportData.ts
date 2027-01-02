@@ -242,6 +242,15 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Códigos no estándar 6xx', s.statusOther);
     add('Interpretación Squid', 'Registros observados al finalizar la operación; la duración no constituye latencia de origen. Etiquetas no equivalen a ataques ni sesiones únicas.');
   }
+  if (result.openssh) {
+    const s = result.openssh;
+    add('Registros OpenSSH', s.records); add('Aceptados', s.events.accepted); add('Fallidos', s.events.failed);
+    add('Usuario inválido', s.events.invalid); add('Conexión cerrada', s.events.closed);
+    add('Parciales / pospuestos', s.events.partial+' / '+s.events.postponed);
+    add('Marcador preauth', s.preauth); add('IPv4 / IPv6', s.v4+' / '+s.v6);
+    add('Sin instante UTC declarado', s.undated);
+    add('Interpretación OpenSSH', 'Observaciones registradas; no establecen ataques, sesiones únicas ni estado actual.');
+  }
   if (result.ufw) {
     const summary = result.ufw;
     add('Registros de paquetes UFW', summary.records);

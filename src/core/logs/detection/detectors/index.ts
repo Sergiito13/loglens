@@ -1,3 +1,4 @@
+import { opensshDetector } from './openssh.detector';
 import { linuxAuditdDetector } from './linuxAuditd.detector';
 import { phpErrorDetector } from './phpError.detector';
 import { haproxyHttpDetector } from './haproxyHttp.detector';
@@ -89,6 +90,7 @@ export const logDetectors: readonly LogDetector[] = [
   syslogDetector,
   ufwDetector,
   squidDetector,
+  opensshDetector,
   pfsenseFilterlogDetector,
   windowsDhcpAuditDetector,
   springBootDetector,
