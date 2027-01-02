@@ -14,6 +14,7 @@ import type { CriSummary } from '../analysis/criSummary';
 import type { DockerJsonSummary } from '../analysis/dockerJsonSummary';
 import type { SqlServerSummary } from '../analysis/sqlServerErrorSummary';
 import type { JoomlaSummary } from '../analysis/joomlaSummary';
+import type { SquidSummary } from '../analysis/squidSummary';
 import type { UfwSummary } from '../analysis/ufwSummary';
 import type { WindowsDhcpAuditSummary } from '../analysis/windowsDhcpAuditSummary';
 import type { PfsenseFilterlogSummary } from '../analysis/pfsenseFilterlogSummary';
@@ -191,6 +192,7 @@ export interface LogProcessingResult {
   nextcloud?: NextcloudSummary;
   syslog?: SyslogSummary;
   ufw?: UfwSummary;
+  squid?: SquidSummary;
   windowsDhcpAudit?: WindowsDhcpAuditSummary;
   pfsenseFilterlog?: PfsenseFilterlogSummary;
   joomla?: JoomlaSummary;

@@ -1,0 +1,18 @@
+.ll-squid-file{min-width:0;overflow-wrap:anywhere}
+.ll-squid-quality{margin-top:16px}
+.ll-squid-note{margin-top:5px;color:#a9b5d5;font-size:12px}
+.ll-squid-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.ll-squid-panels>*{min-width:0}.ll-squid-wide{grid-column:1/-1}
+.ll-squid-list{list-style:none;padding:0;margin:10px 0 0}
+.ll-squid-row{display:flex;width:100%;gap:12px;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #a38cd826;background:transparent;color:inherit;cursor:pointer;padding:9px 3px;font-size:13px}
+.ll-squid-row>span{display:grid;gap:6px;flex:1;min-width:0;overflow-wrap:anywhere}
+.ll-squid-track{display:block;height:6px;background:#a18bfa17;border-radius:4px;overflow:hidden}
+.ll-squid-track i{height:100%;display:block;background:#a88bff}
+.ll-squid-row:hover{background:#995edc19}.ll-squid-row:focus-visible{outline:2px solid #d5a5ff;outline-offset:3px}
+.ll-squid-table{overflow:auto;max-width:100%;margin-top:16px}
+.ll-squid-table table{border-collapse:collapse;width:100%;font-size:12px}
+.ll-squid-table th{text-align:left;color:#bdb1df}
+.ll-squid-table th,.ll-squid-table td{padding:10px;border-bottom:1px solid #a38cd826;vertical-align:middle;overflow-wrap:anywhere}
+.ll-squid-table td small{display:block;color:#a9b5d5;margin-top:4px}
+.ll-squid-table .ll-dash-new{white-space:nowrap}
+@media(max-width:850px){.ll-squid-panels{grid-template-columns:minmax(0,1fr)}}

@@ -37,6 +37,10 @@ function timeOf(timestamp: string): number {
 }
 
 function severity(entry: LogEntry): { level: string; error: boolean } {
+  if (entry.format === 'squid-access') {
+    const status = Number(entry.metadata.status);
+    return { level: entry.level, error: status >= 400 };
+  }
   if (entry.format === PHP_ERROR_FORMAT) return { level: entry.level, error: isPhpError(entry.level) };
   const status = entry.metadata.status ?? entry.metadata.edgeStatus ?? entry.metadata.downstreamStatus;
   if (entry.format === 'haproxy-http' && status === 0) return { level: 'HTTP sin respuesta', error: false };
