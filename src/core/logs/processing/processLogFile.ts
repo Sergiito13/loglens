@@ -30,6 +30,8 @@ import { sqlServerTextFile } from './sqlServerEncoding';
 import { JoomlaAggregator } from '../analysis/joomlaSummary';
 import { createJoomlaLineReader } from '../parsers/joomla.parser';
 import { JOOMLA_FORMAT, isJoomlaError } from '../parsers/joomlaSyntax';
+import { SquidAggregator } from '../analysis/squidSummary';
+import { SQUID_FORMAT, squidSafeFields } from '../parsers/squid.parser';
 import { UfwAggregator } from '../analysis/ufwSummary';
 import { UFW_FORMAT } from '../parsers/ufw.parser';
 import { WindowsDhcpAuditAggregator } from '../analysis/windowsDhcpAuditSummary';
@@ -365,11 +367,12 @@ export async function processLogFile(
   const traefikAccess = isTraefikAccess ? new TraefikAccessAggregator() : undefined;
   const windowsDhcpAudit = detection.format === WINDOWS_DHCP_AUDIT_FORMAT ? new WindowsDhcpAuditAggregator() : undefined;
   const readDhcpLine = windowsDhcpAudit ? createWindowsDhcpAuditReader() : undefined;
+  const squid = detection.format === SQUID_FORMAT ? new SquidAggregator() : undefined;
   const ufw = detection.format === UFW_FORMAT ? new UfwAggregator() : undefined;
   const pfsense = detection.format === PFSENSE_FILTERLOG_FORMAT ? new PfsenseFilterlogAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(bind9Query || awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || ufw || windowsDhcpAudit || nextcloud || iisW3c || windowsFirewall || zeekConn || openvpn || fail2ban || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(bind9Query || awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || ufw || squid || windowsDhcpAudit || nextcloud || iisW3c || windowsFirewall || zeekConn || openvpn || fail2ban || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || isPhpErrorLog || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -554,7 +557,8 @@ export async function processLogFile(
     const entry = headerLine ? headerLine.kind === 'entry' ? headerLine.entry : null : parser.parseLine(raw, lineNumber);
 
     if (entry) {
-      reportAggregator.add(entry);
+      // Squid reports retain only the closed aggregate projection, never URI or context.
+      reportAggregator.add(squid ? {...entry, raw:'', metadata:squidSafeFields(entry)} : entry);
       parsedLines++;
       if (isApache || access) onValidLine?.(lineNumber, byte, entry.format);
       else onValidLine?.(lineNumber, byte);
@@ -590,6 +594,7 @@ export async function processLogFile(
       nextcloud?.add(entry);
       syslog?.add(entry);
       ufw?.add(entry);
+      squid?.add(entry);
       pfsense?.add(entry);
       windowsDhcpAudit?.add(entry);
       traefikAccess?.add(entry);
@@ -636,7 +641,7 @@ export async function processLogFile(
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
       if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
-      if (!bind9Query && !linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !ufw && !windowsDhcpAudit && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !windowsFirewall && !zeekConn && !openvpn && !fail2ban && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!bind9Query && !linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !ufw && !squid && !windowsDhcpAudit && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !windowsFirewall && !zeekConn && !openvpn && !fail2ban && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -728,7 +733,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: bind9Query || awsVpcFlow || openvpn || fail2ban || fortigate || pfsense || ufw || windowsDhcpAudit || windowsFirewall || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: bind9Query || awsVpcFlow || openvpn || fail2ban || fortigate || pfsense || ufw || squid || windowsDhcpAudit || windowsFirewall || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -761,6 +766,7 @@ export async function processLogFile(
     ...(syslog ? { syslog: syslog.result() } : {}),
     ...(windowsDhcpAudit ? { windowsDhcpAudit: windowsDhcpAudit.result() } : {}),
     ...(ufw ? { ufw: ufw.result() } : {}),
+    ...(squid ? { squid: squid.result() } : {}),
     ...(pfsense ? { pfsenseFilterlog: pfsense.result() } : {}),
     ...(caddyAccess ? { caddyAccess: caddyAccess.result() } : {}),
     ...(traefikAccess ? { traefikAccess: traefikAccess.result() } : {}),

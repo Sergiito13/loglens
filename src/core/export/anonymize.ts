@@ -1,5 +1,6 @@
 import { BIND9_QUERY_FORMAT, parseBind9QueryLine } from '../logs/parsers/bind9Query.parser';
 import { FAIL2BAN_FORMAT, FAIL2BAN_NAME, parseFail2banLine } from '../logs/parsers/fail2ban.parser';
+import { SQUID_FORMAT, parseSquidLine, squidSafeFields } from '../logs/parsers/squid.parser';
 import { UFW_FORMAT, parseUfwLine } from '../logs/parsers/ufw.parser';
 import { MODSECURITY_FORMAT, parseModsecurityLine } from '../logs/parsers/modsecurity.parser';
 import { generateMarkdownReport } from '../logs/report/generateMarkdownReport';
@@ -191,6 +192,14 @@ export async function prepareExport(source: ExportSource): Promise<ExportResult>
         counts.omitted++;
         const entry = parseModsecurityLine(line, 1);
         return entry ? JSON.stringify({transaction:{time_stamp:entry.timestamp, is_interrupted:entry.metadata.interrupted??null, message_count:entry.metadata.messageCount??null, http_code:entry.metadata.status??null}}) : '[Registro no interpretado omitido]';
+      }).join('');
+    } else if (source.format === SQUID_FORMAT) {
+      // URI, ident, client, peer and media type can contain arbitrary secrets.
+      text = raw.split(/(\r\n|\r|\n)/u).map((line, index) => {
+        if (index % 2 || !line.trim()) return line;
+        counts.omitted++;
+        const entry = parseSquidLine(line, 1);
+        return entry ? JSON.stringify({timestamp:entry.timestamp,...squidSafeFields(entry)}) : '[Registro no interpretado omitido]';
       }).join('');
     } else if (source.format === UFW_FORMAT) {
       // UFW kernel fields can include identifying MAC, interfaces, hosts,

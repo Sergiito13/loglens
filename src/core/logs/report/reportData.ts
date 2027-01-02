@@ -227,6 +227,21 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
     add('Rol Redis con más registros', result.redisServer.roles[0]?.name);
   }
   if (result.sqlServer) add('Proceso SQL Server', result.sqlServer.processes[0]?.name);
+  if (result.squid) {
+    const s = result.squid;
+    add('Registros Squid', s.records);
+    add('Bytes entregados Squid (incluye cabeceras)', s.bytes);
+    add('Duración media Squid (ms enteros)', s.avgMs);
+    add('Duración máxima Squid (ms)', s.maxMs);
+    add('Etiqueta HIT observada', s.hits);
+    add('Etiqueta MISS observada', s.misses);
+    add('Etiqueta DENIED observada', s.denied);
+    add('Códigos 4xx Squid', s.status4xx);
+    add('Códigos 5xx Squid', s.status5xx);
+    add('Sin código (000)', s.statusUnknown);
+    add('Códigos no estándar 6xx', s.statusOther);
+    add('Interpretación Squid', 'Registros observados al finalizar la operación; la duración no constituye latencia de origen. Etiquetas no equivalen a ataques ni sesiones únicas.');
+  }
   if (result.ufw) {
     const summary = result.ufw;
     add('Registros de paquetes UFW', summary.records);
@@ -286,9 +301,9 @@ export function reportDetails(result: LogProcessingResult): ReportDetail[] {
   };
   for (const [key,label] of Object.entries(labels)) {
     if (result.fail2ban && key === 'module') continue;
+    if (result.squid && key === 'status') continue;
     const value = metadata[key];
     if (typeof value === 'string' || typeof value === 'number') add(label, value);
   }
   return details;
 }
-

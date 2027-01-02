@@ -13,6 +13,7 @@ import { dockerJsonDetector } from './dockerJson.detector';
 import { sqlServerErrorDetector } from './sqlServerError.detector';
 import { joomlaDetector } from './joomla.detector';
 import { windowsDhcpAuditDetector } from './windowsDhcpAudit.detector';
+import { squidDetector } from './squid.detector';
 import { ufwDetector } from './ufw.detector';
 import { pfsenseFilterlogDetector } from './pfsenseFilterlog.detector';
 import { syslogDetector } from './syslog.detector';
@@ -87,6 +88,7 @@ export const logDetectors: readonly LogDetector[] = [
   nextcloudDetector,
   syslogDetector,
   ufwDetector,
+  squidDetector,
   pfsenseFilterlogDetector,
   windowsDhcpAuditDetector,
   springBootDetector,
