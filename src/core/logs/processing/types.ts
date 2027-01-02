@@ -1,3 +1,4 @@
+import type { OpenSshSummary } from '../analysis/opensshSummary';
 import type { AuditSummary } from '../analysis/linuxAuditdSummary';
 import type { CloudTrailSummary } from '../analysis/cloudTrailSummary';
 import type { PhpErrorSummary } from '../analysis/phpErrorSummary';
@@ -193,6 +194,7 @@ export interface LogProcessingResult {
   syslog?: SyslogSummary;
   ufw?: UfwSummary;
   squid?: SquidSummary;
+  openssh?: OpenSshSummary;
   windowsDhcpAudit?: WindowsDhcpAuditSummary;
   pfsenseFilterlog?: PfsenseFilterlogSummary;
   joomla?: JoomlaSummary;

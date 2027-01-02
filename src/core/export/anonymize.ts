@@ -1,3 +1,4 @@
+import { OPENSSH_FORMAT, OPENSSH_NAME, parseOpenSshLine } from '../logs/parsers/openssh.parser';
 import { BIND9_QUERY_FORMAT, parseBind9QueryLine } from '../logs/parsers/bind9Query.parser';
 import { FAIL2BAN_FORMAT, FAIL2BAN_NAME, parseFail2banLine } from '../logs/parsers/fail2ban.parser';
 import { SQUID_FORMAT, parseSquidLine, squidSafeFields } from '../logs/parsers/squid.parser';
@@ -14,6 +15,7 @@ export const RULE_LABELS = {
 } as const;
 type Rule = keyof typeof RULE_LABELS;
 export type Counts = Record<Rule, number>;
+export const isOpenSshReportFormat = (format: string | undefined) => format === OPENSSH_NAME || format === OPENSSH_FORMAT;
 export const isFail2banReportFormat = (format: string | undefined) => format === FAIL2BAN_NAME || format === FAIL2BAN_FORMAT;
 export type ExportSource =
   | { kind: 'rows'; format?: string; rows: { number: number; text: string }[] }
@@ -134,7 +136,7 @@ export async function prepareExport(source: ExportSource): Promise<ExportResult>
     const includes = (section: ReportOptions['sections'][number]) => options.sections.includes(section);
     const scrub = (value: string) => redactText(data.filename ? value.replaceAll(data.filename, () => { counts.omitted++; return '[Archivo omitido]'; }) : value, counts).text;
     const error = data.analysis.mainError;
-    const fail2ban = isFail2banReportFormat(data.format);
+    const fail2ban = isFail2banReportFormat(data.format) || isOpenSshReportFormat(data.format);
     const levels: Record<string, number> = Object.create(null);
     if (includes('levels')) for (const [key, value] of Object.entries(data.analysis.levels)) { const safe = scrub(key); levels[safe] = (levels[safe] ?? 0) + value; }
     const analysis = { ...data.analysis, levels,
@@ -200,6 +202,16 @@ export async function prepareExport(source: ExportSource): Promise<ExportResult>
         counts.omitted++;
         const entry = parseSquidLine(line, 1);
         return entry ? JSON.stringify({timestamp:entry.timestamp,...squidSafeFields(entry)}) : '[Registro no interpretado omitido]';
+      }).join('');
+    } else if (source.format === OPENSSH_FORMAT) {
+      // Authentication records contain arbitrary user/host identifiers and key data.
+      text = raw.split(/(\r\n|\r|\n)/u).map((line,index)=>{
+        if(index%2||!line.trim())return line;
+        counts.omitted++;
+        const entry=parseOpenSshLine(line,1);
+        if(!entry)return '[Registro no interpretado omitido]';
+        const m=entry.metadata;
+        return JSON.stringify({timestamp:entry.timestamp,event:m.event,method:m.methodFamily,ipVersion:m.ipVersion,sourcePort:m.sourcePort,preauth:m.preauth,invalidUser:m.invalidUser});
       }).join('');
     } else if (source.format === UFW_FORMAT) {
       // UFW kernel fields can include identifying MAC, interfaces, hosts,

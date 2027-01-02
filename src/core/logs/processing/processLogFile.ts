@@ -1,3 +1,5 @@
+import { OpenSshAggregator } from '../analysis/opensshSummary';
+import { OPENSSH_FORMAT } from '../parsers/openssh.parser';
 import { LinuxAuditdAggregator } from '../analysis/linuxAuditdSummary';
 import { LINUX_AUDITD_FORMAT } from '../parsers/linuxAuditd.parser';
 import { processCloudTrail } from './processCloudTrail';
@@ -369,10 +371,11 @@ export async function processLogFile(
   const readDhcpLine = windowsDhcpAudit ? createWindowsDhcpAuditReader() : undefined;
   const squid = detection.format === SQUID_FORMAT ? new SquidAggregator() : undefined;
   const ufw = detection.format === UFW_FORMAT ? new UfwAggregator() : undefined;
+  const openssh = detection.format === OPENSSH_FORMAT ? new OpenSshAggregator() : undefined;
   const pfsense = detection.format === PFSENSE_FILTERLOG_FORMAT ? new PfsenseFilterlogAggregator() : undefined;
   const syslog = isSyslog ? new SyslogAggregator() : undefined;
   const nextcloud = isNextcloud ? new NextcloudAggregator() : undefined;
-  const boundLinePreview = Boolean(bind9Query || awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || ufw || squid || windowsDhcpAudit || nextcloud || iisW3c || windowsFirewall || zeekConn || openvpn || fail2ban || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
+  const boundLinePreview = Boolean(bind9Query || awsVpcFlow || linuxAuditd || haproxyHttp || elasticsearch || rabbitmq || modsecurity || suricataEve || redisServer || mongodb || cri || dockerJson || sqlServer || joomla || syslog || pfsense || ufw || squid || openssh || windowsDhcpAudit || nextcloud || iisW3c || windowsFirewall || zeekConn || openvpn || fail2ban || fortigate || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isApache);
 
   // These formats only need a bounded preview in the processing result.
   const retainedEntriesLimit = access || isLaravel || isJavaTrace || isMysqlSlowQuery || isPhpFpmSlow || isPhpErrorLog || boundLinePreview ? Math.min(PAGE_SIZE, maxEntries) : maxEntries;
@@ -595,6 +598,7 @@ export async function processLogFile(
       syslog?.add(entry);
       ufw?.add(entry);
       squid?.add(entry);
+      openssh?.add(entry);
       pfsense?.add(entry);
       windowsDhcpAudit?.add(entry);
       traefikAccess?.add(entry);
@@ -641,7 +645,7 @@ export async function processLogFile(
       if (sqlServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'ERROR' ? 'error' : 'other');
       if (redisServer && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), entry.level === 'WARNING' ? 'warn' : 'other');
       if (haproxyHttp && entry.timestamp) timeAggregator.addTime(Date.parse(entry.timestamp + 'Z'), Number(entry.metadata.status) >= 500 ? 'error' : Number(entry.metadata.status) >= 400 ? 'warn' : 'other');
-      if (!bind9Query && !linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !ufw && !squid && !windowsDhcpAudit && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !windowsFirewall && !zeekConn && !openvpn && !fail2ban && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
+      if (!bind9Query && !linuxAuditd && !haproxyHttp && !elasticsearch && !rabbitmq && !modsecurity && !suricataEve && !redisServer && !mongodb && !cri && !dockerJson && !sqlServer && !joomla && !isSyslog && !pfsense && !ufw && !squid && !openssh && !windowsDhcpAudit && !isNextcloud && !access && !iisW3c && !awsVpcFlow && !windowsFirewall && !zeekConn && !openvpn && !fail2ban && !fortigate && !compose && !cloudflare && !traefikAccess && !caddyAccess && !isPostgresql && !isMysql && !isAspnetCore && !isSystemdJournal && !isApache) timeAggregator.add(entry);
 
       /* ====================================================
          NGINX PROBLEM MATCHING — ALL PARSED ENTRIES
@@ -733,7 +737,7 @@ export async function processLogFile(
 
     levelCounts,
 
-    temporal: bind9Query || awsVpcFlow || openvpn || fail2ban || fortigate || pfsense || ufw || squid || windowsDhcpAudit || windowsFirewall || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
+    temporal: bind9Query || awsVpcFlow || openvpn || fail2ban || fortigate || pfsense || ufw || squid || openssh || windowsDhcpAudit || windowsFirewall || zeekConn || cri || dockerJson || isJavaTrace || compose || cloudflare || traefikAccess || caddyAccess || isPostgresql || isMysql || isAspnetCore || isSystemdJournal || isMysqlSlowQuery || isPhpFpmSlow || isApache ? undefined : timeAggregator.result(),
 
     nginxProblems: detection.format === 'nginx-error' ? problemAggregator.result() : undefined,
 
@@ -767,6 +771,7 @@ export async function processLogFile(
     ...(windowsDhcpAudit ? { windowsDhcpAudit: windowsDhcpAudit.result() } : {}),
     ...(ufw ? { ufw: ufw.result() } : {}),
     ...(squid ? { squid: squid.result() } : {}),
+    ...(openssh ? { openssh: openssh.result() } : {}),
     ...(pfsense ? { pfsenseFilterlog: pfsense.result() } : {}),
     ...(caddyAccess ? { caddyAccess: caddyAccess.result() } : {}),
     ...(traefikAccess ? { traefikAccess: traefikAccess.result() } : {}),

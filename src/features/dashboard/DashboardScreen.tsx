@@ -1,3 +1,5 @@
+import { OPENSSH_FORMAT } from '../../core/logs/parsers/openssh.parser';
+import { OpenSshDashboard } from './formats/openssh/OpenSshDashboard';
 import { LINUX_AUDITD_FORMAT } from '../../core/logs/parsers/linuxAuditd.parser';
 import { LinuxAuditdDashboard } from './formats/linux-auditd/LinuxAuditdDashboard';
 import { CLOUDTRAIL_FORMAT } from '../../core/logs/parsers/cloudTrailSyntax';
@@ -149,6 +151,9 @@ function DashboardContent(props: DashboardProps) {
       break;
     case SQUID_FORMAT:
       if (props.result.squid) return <SquidDashboard {...props} summary={props.result.squid} />;
+      break;
+    case OPENSSH_FORMAT:
+      if (props.result.openssh) return <OpenSshDashboard {...props} summary={props.result.openssh} />;
       break;
     case UFW_FORMAT:
       if (props.result.ufw) return <UfwDashboard {...props} summary={props.result.ufw} />;
